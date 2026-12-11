@@ -12,9 +12,9 @@
       "required": ["id", "date", "mode"],
       "properties": {
         "id": {
-          "description": "Stable and never reused: <city prefix>-<year>-<4-digit sequence>, e.g. ott-2026-0001.",
+          "description": "Stable and never reused: <city prefix>-<incident date>-<letter>, e.g. ott-2026-12-09-a, then -b, -c for more incidents that day (after -z comes -aa). Month-only dates give ott-2026-02-a. Set from the date when the entry is created and never changed, even if the date is later corrected.",
           "type": "string",
-          "pattern": "^[a-z]{3}-[0-9]{4}-[0-9]{4}$"
+          "pattern": "^[a-z]{3}-[0-9]{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?-[a-z]+$"
         },
         "date": {
           "description": "Date of the incident (not the report): YYYY-MM-DD, or YYYY-MM when only the month is known.",

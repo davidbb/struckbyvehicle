@@ -1,6 +1,6 @@
 # struckbyvehicle.ca — Design
 
-Status: v1 design, agreed December 2026. Phase 1 (data file, schema, validation and the `/ottawa` home page) is built; the map page and the pipeline are not yet.
+Status: v1 design, agreed December 2026. Phase 1 (data file, schema, validation and the `/ottawa` home page) is built, and so are the issue forms and the approval workflow. The map page and the feed scanner are not built yet.
 
 This document describes what the site does, the data it publishes, and how incidents get from a news story into the dataset. The [README](../README.md) is the short public version.
 
@@ -69,6 +69,9 @@ Static site on GitHub Pages, custom domain `struckbyvehicle.ca`. Cost is the dom
 | `scripts/validate.js` | Schema check plus rules a schema can't express |
 | `tests/` | Node tests; `tests/fixtures/` holds clearly fake example data that is never published |
 | `.github/workflows/validate.yml` | Runs `npm test` on every pull request and push to `main` |
+| `.github/ISSUE_TEMPLATE/` | "Report an incident" and "Correct an incident" issue forms |
+| `.github/workflows/approve-issue.yml` | Runs `scripts/approve-issue.js` when the owner adds the `approved` label |
+| `scripts/issue-entry.js` | Pure functions that turn an issue form into an entry or a correction |
 
 Relative links are used throughout, so the site also works from a `github.io` project URL before the custom domain is set.
 
@@ -112,7 +115,7 @@ Required:
 
 | Field | Type | Notes |
 |---|---|---|
-| `id` | string | `<city prefix>-<year>-<4-digit sequence>`, e.g. `ott-2026-0001`. Stable, unique, never reused, never changed. Ottawa's prefix is `ott`. |
+| `id` | string | `<city prefix>-<date>-<letter>`, e.g. `ott-2026-12-09-a`, then `-b`, `-c` for more incidents that day (after `-z` comes `-aa`). A month-only date gives `ott-2026-02-a`. Ottawa's prefix is `ott`. Set from the date when the entry is created and never changed, even if the date is later corrected; never reused, including for retracted entries. |
 | `date` | string | `YYYY-MM-DD`, or `YYYY-MM` when only the month is known. Date of the incident, not of the report. |
 | `mode` | string | One of `pedestrian`, `cyclist`, `micromobility`, `mobility_device`, `unknown`. |
 | `sources` | array | At least one `{ "url", "archive" }` pair. `archive` is a Wayback Machine snapshot. Not required for `unverified` entries. |
@@ -134,7 +137,7 @@ Optional (omit when unknown):
 ```json
 [
   {
-    "id": "ott-2026-0001",
+    "id": "ott-2026-01-04-a",
     "date": "2026-01-04",
     "mode": "pedestrian",
     "location": "Example St at Sample Ave",
@@ -149,7 +152,7 @@ Optional (omit when unknown):
     ]
   },
   {
-    "id": "ott-2026-0002",
+    "id": "ott-2026-02-a",
     "date": "2026-02",
     "mode": "unknown",
     "sources": [
@@ -170,7 +173,7 @@ One incident with several people struck is one entry with `count: N`. `severity`
 
 ### Validation
 
-`npm test` runs `scripts/validate.js` on every `data/*.json` file and then the unit tests. Besides the schema it checks: unique ids, the city's id prefix, real calendar dates, no dates in the future or before tracking started, `updated` not before `date`, coordinate precision and city bounds. The same check runs as a GitHub Action on every pull request.
+`npm test` runs `scripts/validate.js` on every `data/*.json` file and then the unit tests. Besides the schema it checks: unique ids, the city's id prefix, a real date inside the id, real calendar dates, no dates in the future or before tracking started, `updated` not before `date`, coordinate precision and city bounds. The same check runs as a GitHub Action on every pull request.
 
 ### Verification
 
@@ -226,12 +229,35 @@ Exact feed URLs are confirmed at build time.
 
 ### Review
 
-Each candidate becomes an issue containing the headline, link and feed. David opens it, reads the source, and either closes it (not an incident, or a duplicate of an existing entry) or fills in a short issue form:
+Each candidate becomes an issue containing the headline, link and feed. David opens it, reads the source, and either closes it (not an incident, or a duplicate of an existing entry) or fills in the **Report an incident** issue form (`.github/ISSUE_TEMPLATE/report-incident.yml`). Issue forms work in the GitHub mobile app and a phone browser.
 
-- date, mode, location, approximate coordinates, severity, count, notes
-- source URL (the archive link is created automatically)
+| Form field | Becomes | Notes |
+|---|---|---|
+| Source URL (required) | `sources[0].url` | |
+| Archive URL | `sources[0].archive` | Blank: the workflow asks the Wayback Machine for a snapshot, falling back to the latest existing one. |
+| More sources | more `sources` | One link per line, optionally followed by its archive link. |
+| Date | `date` | Required before approval, but can be filled in after the issue is opened. |
+| Person struck was | `mode` | Blank means `unknown`. |
+| Location, Severity, Notes | same | |
+| Coordinates | `lat`, `lng` | "45.4153, -75.6881" or a map link containing the pair. Rounded to 3 decimals. |
+| People struck | `count` | Only stored when 2 or more. |
+| Source type | `status` | "Unverified" sets `status: unverified`. |
 
-Adding the `approved` label triggers an Action that validates the form against the schema, creates the Wayback snapshot, assigns an `id`, commits the entry to the events file and closes the issue with a link to the commit.
+### Approval
+
+Adding the `approved` label runs `.github/workflows/approve-issue.yml`. It does nothing unless the label was added by the repository owner. The workflow:
+
+1. Reads the issue form (as data; nothing in the issue is executed).
+2. Requests Wayback snapshots for sources without one.
+3. Assigns the `id`: the first free letter for that date, counting entries on `main` and ids reserved by other pending approvals.
+4. Inserts the entry in date order, runs the full validator on the resulting file, and opens a pull request from branch `add/<id>` that says `Closes #<issue>`. The branch name reserves the id, so two approvals at once can't take the same one.
+5. Comments on the issue with the pull request link. Merging the pull request publishes the entry and closes the issue.
+
+If anything is wrong (bad date, a house number in the location, a source already used by another entry, Wayback failing), the workflow comments on the issue saying what to fix and removes the label. Edit the issue and add the label again. Approving the same issue again rebuilds its pull request from the latest `main`, which is also how to fix a pull request that conflicts after another one merged.
+
+Pull requests opened by the workflow's token don't trigger other workflows, so `validate.yml` doesn't run on them; the approval workflow runs the same validator before opening them.
+
+Repository settings this needs: the `approved`, `incident` and `correction` labels, and "Allow GitHub Actions to create and approve pull requests" under Settings › Actions › General.
 
 ### Manual adds
 
@@ -239,7 +265,7 @@ The same issue form, opened by hand. Paste a URL, which works from a phone's sha
 
 ### Corrections
 
-A correction is an issue that references the incident `id`. Approval edits the entry in place, as described in section 5.
+The **Correct an incident** form references the incident `id`. Fill in only what changes; blank fields are kept. It can also add a source, change the status (published, unverified, retracted) and remove fields. "What changed" is required and is appended to `notes`. Approval edits the entry in place, sets `updated`, and opens a pull request from branch `fix/<id>-issue-<n>`. The `id` never changes, even when the date does.
 
 ### LLM assistance (later, optional)
 
@@ -267,5 +293,4 @@ Incidents from January 1, 2026 onward are entered through the same issue flow. P
 ## 10. Open items for build time
 
 - Exact feed URLs and whether paramedic posts can be read as a feed.
-- Issue form fields and labels.
 - Scan schedule.

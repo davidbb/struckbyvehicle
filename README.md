@@ -39,7 +39,7 @@ We link to original reporting and never copy articles or photos.
 
 ## Report an incident or a correction
 
-[Open an issue](https://github.com/davidbb/struckbyvehicle/issues/new) with a link to a news story, police release or other public source. For a correction, include the incident ID shown on the site.
+[Open an issue](https://github.com/davidbb/struckbyvehicle/issues/new/choose) using the **Report an incident** form, with a link to a news story, police release or other public source. For a mistake, use **Correct an incident** with the incident ID shown on the site.
 
 Please don't include anyone's name or personal details in an issue. Issues are public and permanent.
 

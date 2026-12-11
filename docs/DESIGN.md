@@ -1,6 +1,6 @@
 # struckbyvehicle.ca — Design
 
-Status: v1 design, agreed December 2026. Nothing here is built yet.
+Status: v1 design, agreed December 2026. Phase 1 (data file, schema, validation and the `/ottawa` home page) is built; the map page and the pipeline are not yet.
 
 This document describes what the site does, the data it publishes, and how incidents get from a news story into the dataset. The [README](../README.md) is the short public version.
 
@@ -49,6 +49,29 @@ Coverage starts **January 1, 2026**. The site states "Tracking since January 1, 
 
 Static site on GitHub Pages, custom domain `struckbyvehicle.ca`. Cost is the domain only.
 
+### Stack
+
+- Plain HTML, CSS and vanilla JavaScript (ES modules). No framework, no bundler, no build step: GitHub Pages serves the repository as-is (`.nojekyll` turns off Jekyll).
+- The map page will use MapLibre GL JS with a PMTiles file.
+- Scripts and automation are Node.js only (no Python), with as few dependencies as possible. GitHub Actions use `actions/github-script` where a script is needed.
+- Data is one JSON file per city, validated against a JSON Schema.
+
+### Repository layout
+
+| Path | Content |
+|---|---|
+| `index.html` | Redirects `/` to `/ottawa/` |
+| `ottawa/index.html` | Ottawa home page |
+| `assets/incidents.js` | Pure functions (days since, filtering, sorting, formatting) shared by the page and the tests |
+| `assets/app.js`, `assets/style.css` | Page rendering and styles |
+| `data/ottawa.json` | Ottawa incidents (live, public) |
+| `schema/incidents.schema.json` | JSON Schema for a city's incidents file |
+| `scripts/validate.js` | Schema check plus rules a schema can't express |
+| `tests/` | Node tests; `tests/fixtures/` holds clearly fake example data that is never published |
+| `.github/workflows/validate.yml` | Runs `npm test` on every pull request and push to `main` |
+
+Relative links are used throughout, so the site also works from a `github.io` project URL before the custom domain is set.
+
 ### URLs
 
 City paths use lowercase slugs, not subdomains.
@@ -81,7 +104,7 @@ The page loads one events file and computes everything in the browser:
 
 ## 5. Data
 
-One file per city holds all incidents, for example `data/ottawa/events.json`. The exact path is settled at build time.
+One file per city holds all incidents: `data/<city>.json`, for example `data/ottawa.json`. The file is a JSON array of incidents. The live file contains only real, sourced incidents; example data lives in `tests/fixtures/`.
 
 ### Schema v1
 
@@ -89,7 +112,7 @@ Required:
 
 | Field | Type | Notes |
 |---|---|---|
-| `id` | string | Stable, unique, never reused, never changed. |
+| `id` | string | `<city prefix>-<year>-<4-digit sequence>`, e.g. `ott-2026-0001`. Stable, unique, never reused, never changed. Ottawa's prefix is `ott`. |
 | `date` | string | `YYYY-MM-DD`, or `YYYY-MM` when only the month is known. Date of the incident, not of the report. |
 | `mode` | string | One of `pedestrian`, `cyclist`, `micromobility`, `mobility_device`, `unknown`. |
 | `sources` | array | At least one `{ "url", "archive" }` pair. `archive` is a Wayback Machine snapshot. Not required for `unverified` entries. |
@@ -98,10 +121,10 @@ Optional (omit when unknown):
 
 | Field | Type | Notes |
 |---|---|---|
-| `location` | string | Plain text, such as an intersection or "Bank St near Gladstone Ave". Never a house number. |
-| `lat`, `lng` | number | Rounded to the intersection or block, never more precise. |
+| `location` | string | Plain text, such as an intersection or "Bank St near Gladstone Ave". Never a house number, so it can't start with a digit (write "Hwy 417"). |
+| `lat`, `lng` | number | Rounded to the intersection or block: at most 3 decimals (about 100 m). Both or neither. Must fall inside the city. |
 | `severity` | string | `injured`, `serious` or `killed`. Omit if the report doesn't say. |
-| `count` | integer | People struck, when more than one. Missing means one. |
+| `count` | integer | People struck, when more than one (2 or more). Missing means one. |
 | `notes` | string | Short public note in our own words. Used for corrections. |
 | `updated` | string | `YYYY-MM-DD`. Set only when an entry is edited after publication. |
 | `status` | string | `unverified` or `retracted`. Missing means published. |
@@ -139,7 +162,15 @@ Optional (omit when unknown):
 ]
 ```
 
-The example is illustrative. The ID format is settled at build time.
+The example is illustrative.
+
+### Multiple people struck
+
+One incident with several people struck is one entry with `count: N`. `severity` is the most severe outcome, and `notes` gives the breakdown (for example, "One killed, one injured."). Revisit with a per-person list only if this becomes common.
+
+### Validation
+
+`npm test` runs `scripts/validate.js` on every `data/*.json` file and then the unit tests. Besides the schema it checks: unique ids, the city's id prefix, real calendar dates, no dates in the future or before tracking started, `updated` not before `date`, coordinate precision and city bounds. The same check runs as a GitHub Action on every pull request.
 
 ### Verification
 
@@ -236,6 +267,5 @@ Incidents from January 1, 2026 onward are entered through the same issue flow. P
 ## 10. Open items for build time
 
 - Exact feed URLs and whether paramedic posts can be read as a feed.
-- `id` format and events file path.
 - Issue form fields and labels.
 - Scan schedule.

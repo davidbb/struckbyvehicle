@@ -236,6 +236,20 @@ export function correctIncident(data, form, { today }) {
   return { data: next, incident };
 }
 
+/**
+ * The entry from config/manual-archive.json that covers url's site (the domain or
+ * any subdomain of it), or null. Those sites block automatic Wayback snapshots.
+ */
+export function manualArchiveSite(url, sites) {
+  let host;
+  try {
+    host = new URL(url).hostname.toLowerCase().replace(/\.$/, '');
+  } catch {
+    return null;
+  }
+  return sites.find((s) => host === s.domain || host.endsWith(`.${s.domain}`)) || null;
+}
+
 /** Serialises a city file the way it's stored in the repository. */
 export function formatData(data) {
   return `${JSON.stringify(data, null, 2)}\n`;

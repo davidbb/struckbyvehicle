@@ -36,3 +36,15 @@ test('placeholders get real snapshots; blocked sites and failures are listed', a
   assert.deepEqual(report.manual, [{ id: 'ott-2026-01-01-a', url: 'https://www.cbc.ca/x' }]);
   assert.deepEqual(report.failed, [{ id: 'ott-2026-01-02-a', url: 'https://down.example/2' }]);
 });
+
+test('links left when time runs out are skipped, not failed', async () => {
+  const data = [{ id: 'ott-2026-01-01-a', sources: [
+    { url: 'https://a.example/1', archive: 'https://web.archive.org/web/2026/https://a.example/1' },
+    { url: 'https://a.example/2', archive: 'https://web.archive.org/web/2026/https://a.example/2' },
+  ] }];
+  let t = 0;
+  const report = await archiveSources(data, { deadline: 1, now: () => t++, archive: async (url) => snap(url) });
+  assert.equal(report.archived.length, 1);
+  assert.deepEqual(report.skipped, [{ id: 'ott-2026-01-01-a', url: 'https://a.example/2' }]);
+  assert.equal(data[0].sources[1].archive, 'https://web.archive.org/web/2026/https://a.example/2');
+});

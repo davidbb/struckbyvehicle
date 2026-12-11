@@ -1,0 +1,84 @@
+name: Report an incident
+description: Someone struck by a vehicle in Ottawa. Only the source link is required.
+title: "Incident: "
+labels: ["incident"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Paste a link to a news story, police release or other public source. Everything else is optional: leave a field blank if the source doesn't say.
+
+        **Don't include names, ages, addresses or licence plates.** Issues are public and permanent.
+  - type: input
+    id: source
+    attributes:
+      label: Source URL
+      description: News story, police release, paramedic or City post.
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: archive
+    attributes:
+      label: Archive URL
+      description: A web.archive.org snapshot of the source. Leave blank and one is requested automatically.
+      placeholder: https://web.archive.org/web/...
+  - type: textarea
+    id: more-sources
+    attributes:
+      label: More sources
+      description: Other stories about the same incident, one per line. Add its archive link after a space if you have one.
+  - type: input
+    id: date
+    attributes:
+      label: Date
+      description: Date of the incident, not the article. YYYY-MM-DD, or YYYY-MM if only the month is known.
+      placeholder: 2026-12-09
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Person struck was
+      options:
+        - pedestrian
+        - cyclist
+        - micromobility (e-scooter, e-bike, skateboard)
+        - mobility device (wheelchair, mobility scooter)
+        - unknown
+  - type: input
+    id: location
+    attributes:
+      label: Location
+      description: An intersection or "Bank St near Gladstone Ave". Never a house number.
+  - type: input
+    id: coordinates
+    attributes:
+      label: Coordinates
+      description: "Latitude, longitude, or a map link that contains them. Rounded to 3 decimals automatically."
+      placeholder: 45.415, -75.688
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      description: Most severe outcome reported.
+      options:
+        - injured
+        - serious
+        - killed
+  - type: input
+    id: count
+    attributes:
+      label: People struck
+      description: Only when more than one.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Short public note in your own words. Never copy article text.
+  - type: dropdown
+    id: verified
+    attributes:
+      label: Source type
+      description: Eyewitness and ordinary social posts are kept hidden until a news, police, paramedic or City source confirms them.
+      options:
+        - Verified (news, police, paramedics, City)
+        - Unverified (eyewitness or social post)

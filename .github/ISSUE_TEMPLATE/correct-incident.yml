@@ -1,0 +1,96 @@
+name: Correct an incident
+description: Fix, add a source to, verify or retract an existing incident.
+title: "Correction: "
+labels: ["correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill in only what changes. Blank fields are left as they are.
+
+        **Don't include names, ages, addresses or licence plates.** Issues are public and permanent.
+  - type: input
+    id: incident-id
+    attributes:
+      label: Incident ID
+      description: Shown on the site, for example ott-2026-12-09-a.
+      placeholder: ott-2026-12-09-a
+    validations:
+      required: true
+  - type: textarea
+    id: correction-note
+    attributes:
+      label: What changed
+      description: One public sentence in your own words. It is added to the incident's notes.
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status
+      options:
+        - Published (verified source)
+        - Unverified (hide from the site)
+        - Retracted (not an incident, a duplicate, or outside Ottawa)
+  - type: input
+    id: source
+    attributes:
+      label: Add a source URL
+      placeholder: https://
+  - type: input
+    id: archive
+    attributes:
+      label: Archive URL
+      description: A web.archive.org snapshot of the new source. Leave blank and one is requested automatically.
+  - type: input
+    id: date
+    attributes:
+      label: Date
+      description: YYYY-MM-DD or YYYY-MM. The incident ID doesn't change.
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Person struck was
+      options:
+        - pedestrian
+        - cyclist
+        - micromobility (e-scooter, e-bike, skateboard)
+        - mobility device (wheelchair, mobility scooter)
+        - unknown
+  - type: input
+    id: location
+    attributes:
+      label: Location
+  - type: input
+    id: coordinates
+    attributes:
+      label: Coordinates
+      placeholder: 45.415, -75.688
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - injured
+        - serious
+        - killed
+  - type: input
+    id: count
+    attributes:
+      label: People struck
+  - type: textarea
+    id: notes
+    attributes:
+      label: Replace notes
+      description: Replaces the whole public note. The "What changed" sentence is added after it.
+  - type: checkboxes
+    id: clear
+    attributes:
+      label: Remove fields
+      description: Tick a field to remove it (it becomes unknown).
+      options:
+        - label: Location
+        - label: Coordinates
+        - label: Severity
+        - label: People struck
+        - label: Notes

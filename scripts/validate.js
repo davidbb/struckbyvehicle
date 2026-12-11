@@ -12,7 +12,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const schema = JSON.parse(readFileSync(join(root, 'schema/incidents.schema.json'), 'utf8'));
 
 // Per-city settings. Add a line here when a city is added.
-const CITIES = {
+export const CITIES = {
   ottawa: {
     idPrefix: 'ott',
     trackingSince: '2026-01-01',
@@ -58,6 +58,10 @@ export function validateIncidents(data, { city, today = todayInTimeZone() } = {}
     seen.add(inc.id);
 
     if (cfg && !inc.id.startsWith(`${cfg.idPrefix}-`)) errors.push(`${at} id must start with "${cfg.idPrefix}-"`);
+    // The id carries the date the entry was created with. It never changes, so it
+    // may differ from a corrected date, but it must itself be a real date.
+    const idDate = inc.id.slice(4).replace(/-[a-z]+$/, '');
+    if (!isRealDate(idDate)) errors.push(`${at} id date ${idDate} is not a real date`);
 
     for (const field of ['date', 'updated']) {
       const v = inc[field];

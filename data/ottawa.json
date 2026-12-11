@@ -4,10 +4,16 @@
     "date": "2026-12-09",
     "mode": "pedestrian",
     "location": "Elgin St near Frank St",
+    "lat": 45.415,
+    "lng": -75.688,
     "severity": "injured",
     "count": 2,
     "notes": "Two people crossing on foot were hit at night and taken to hospital in stable condition. Police charged both with not using a marked crossing.",
     "sources": [
+      {
+        "url": "https://ottawacitizen.com/news/two-pedestrians-charged-after-being-struck-by-vehicle-on-elgin-street/",
+        "archive": "https://web.archive.org/web/20261211153331/https://ottawacitizen.com/news/two-pedestrians-charged-after-being-struck-by-vehicle-on-elgin-street/"
+      },
       {
         "url": "https://ca.news.yahoo.com/pedestrians-hit-vehicle-charged-jaywalking-184655335.html",
         "archive": "https://web.archive.org/web/20261211152802/https://ca.news.yahoo.com/pedestrians-hit-vehicle-charged-jaywalking-184655335.html"

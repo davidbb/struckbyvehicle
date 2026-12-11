@@ -186,6 +186,7 @@ function fakeGitHub({ issueBody, refs = [], pulls = [] }) {
     if (method === 'POST' && path === '/pulls') return { number: 9, html_url: 'https://github.com/o/r/pull/9' };
     if (method === 'PATCH' && path.startsWith('/pulls/')) return { number: Number(path.split('/')[2]), html_url: 'https://github.com/o/r/pull/x' };
     if (method === 'POST' && path.endsWith('/comments')) return {};
+    if (method === 'POST' && path.endsWith('/labels')) return [];
     if (method === 'DELETE') return {};
     throw new Error(`unexpected ${method} ${path}`);
   };
@@ -227,6 +228,7 @@ test('a problem is explained on the issue and the label is removed', async () =>
   const note = gh.calls.find((c) => c.path.endsWith('/comments'));
   assert.match(note.payload.body, /location/);
   assert.ok(gh.calls.some((c) => c.method === 'DELETE' && c.path === '/issues/7/labels/approved'));
+  assert.ok(!gh.calls.some((c) => c.path === '/issues/7/labels')); // not an archive problem
   assert.ok(!gh.calls.some((c) => c.method === 'PUT'));
 });
 
@@ -235,6 +237,7 @@ test('a missing archive that Wayback can\'t make is explained', async () => {
   const result = await run({ ...runOpts(gh.api), archive: async () => null });
   assert.equal(result.ok, false);
   assert.match(result.problems[0], /couldn't archive/);
+  assert.ok(gh.calls.some((c) => c.method === 'POST' && c.path === '/issues/7/labels'));
 });
 
 test('approving again rebuilds the same PR', async () => {
@@ -277,6 +280,8 @@ test('blocked sites skip Wayback and the issue asks for a manual archive', async
   assert.equal(result.problems.length, 1);
   assert.match(result.problems[0], /Manual archive needed.*cbc\.ca/);
   assert.ok(gh.calls.some((c) => c.method === 'DELETE' && c.path === '/issues/7/labels/approved'));
+  const label = gh.calls.find((c) => c.method === 'POST' && c.path === '/issues/7/labels');
+  assert.deepEqual(label.payload.labels, ['needs-manual-archive']);
 
   // With the snapshot pasted in, the same issue goes through.
   const fixed = fakeGitHub({
@@ -287,4 +292,5 @@ test('blocked sites skip Wayback and the issue asks for a manual archive', async
     }),
   });
   assert.equal((await run(runOpts(fixed.api))).ok, true);
+  assert.ok(fixed.calls.some((c) => c.method === 'DELETE' && c.path === '/issues/7/labels/needs-manual-archive'));
 });

@@ -1,0 +1,43 @@
+name: Archive sources
+
+# Replaces placeholder archive links (no snapshot timestamp, such as
+# https://web.archive.org/web/2026/<url>) with real Wayback snapshots and commits
+# the result to the same branch. Runs on pushes to branches other than main that
+# change data files, or by hand from the Actions tab. Sites in
+# config/manual-archive.json are skipped and listed in the run summary.
+on:
+  push:
+    branches-ignore: [main]
+    paths: ['data/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: archive-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: node scripts/archive-sources.js
+      - run: npm test
+      # Commits made with GITHUB_TOKEN don't start other workflows, so the tests
+      # above stand in for the Validate run on this commit.
+      - name: Commit snapshots
+        run: |
+          git diff --quiet data/ && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Archive sources with the Wayback Machine"
+          git push

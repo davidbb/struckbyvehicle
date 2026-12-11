@@ -19,6 +19,7 @@ import {
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LABEL = 'approved';
+export const MANUAL_ARCHIVE_LABEL = 'needs-manual-archive';
 const ADD_BRANCH = 'add/'; // add/<incident id>: the branch name reserves the id
 
 export function makeApi({ token, repo, apiUrl = 'https://api.github.com', fetchImpl = fetch }) {
@@ -86,9 +87,11 @@ export async function run({
   manualSites = JSON.parse(readFileSync(join(root, 'config', 'manual-archive.json'), 'utf8')),
 }) {
   const comment = (body) => api('POST', `/issues/${issueNumber}/comments`, { body });
-  const reject = async (problems) => {
+  const reject = async (problems, { manualArchive = false } = {}) => {
     await comment(`I couldn't build this entry:\n\n${problems.map((p) => `- ${p}`).join('\n')}\n\nEdit the issue, then add the \`${LABEL}\` label again.`);
     await api('DELETE', `/issues/${issueNumber}/labels/${LABEL}`).catch(() => {});
+    // Issues waiting on a hand-made snapshot are easy to find by this label.
+    if (manualArchive) await api('POST', `/issues/${issueNumber}/labels`, { labels: [MANUAL_ARCHIVE_LABEL] }).catch(() => {});
     log(`Rejected: ${problems.join(' | ')}`);
     return { ok: false, problems };
   };
@@ -124,7 +127,7 @@ export async function run({
       archiveProblems.push(`The Wayback Machine couldn't archive ${s.url}. Save it at https://web.archive.org/save and ${where}. If this site keeps failing, add it to config/manual-archive.json.`);
     }
   }
-  if (archiveProblems.length) return reject(archiveProblems);
+  if (archiveProblems.length) return reject(archiveProblems, { manualArchive: true });
 
   const data = readData();
   const marker = `<!-- approve-issue:${issueNumber} -->`;
@@ -198,6 +201,7 @@ export async function run({
   } else {
     pr = await api('POST', '/pulls', { title: `${verb} ${id}`, head: branch, base, body });
   }
+  await api('DELETE', `/issues/${issueNumber}/labels/${MANUAL_ARCHIVE_LABEL}`).catch(() => {});
   await comment(`Approved as \`${id}\`: ${pr.html_url}. Merge it to publish.`);
   log(`Opened ${pr.html_url}`);
   return { ok: true, id, branch, pr: pr.number };

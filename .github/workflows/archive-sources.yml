@@ -8,7 +8,7 @@ name: Archive sources
 on:
   push:
     branches-ignore: [main]
-    paths: ['data/**']
+    paths: ['data/**', 'config/manual-archive.json', 'scripts/archive-sources.js', '.github/workflows/archive-sources.yml']
   workflow_dispatch:
 
 permissions:

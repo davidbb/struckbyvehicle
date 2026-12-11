@@ -1,0 +1,241 @@
+# struckbyvehicle.ca — Design
+
+Status: v1 design, agreed December 2026. Nothing here is built yet.
+
+This document describes what the site does, the data it publishes, and how incidents get from a news story into the dataset. The [README](../README.md) is the short public version.
+
+## 1. Purpose
+
+struckbyvehicle.ca is a public record of people struck by vehicles in Ottawa. It exists because:
+
+- News coverage has reported 2026 as Ottawa's deadliest year.
+- The mayor has ordered a study of dangerous intersections, and that study is not finished. Until it is, there is no easy public place to see how often this happens and where.
+
+The site answers two questions at a glance: how long has it been since someone was last struck, and what has happened recently. A map shows roughly where.
+
+Ottawa is the first city. The structure leaves room for others later.
+
+## 2. Principles
+
+1. **A person decides.** Software finds candidate stories. A human confirms every entry. An earlier fully automated attempt (Python, an LLM and a database) failed because news reports vary too much in how they describe location, victims and multiple injuries, and every run needed manual fixes.
+2. **Maintainable from a phone.** Adding, approving and correcting entries all happen in GitHub issues, which work from a phone browser or share sheet.
+3. **Minimal data.** Most reports carry little detail. The schema has four required fields, and a missing field means unknown.
+4. **Link, don't copy.** We link to the original source and an archived snapshot. We never copy article text or photos.
+5. **Privacy first.** No names, ages, exact addresses or precise coordinates, ever. Git history is permanent, so this is enforced before anything is committed.
+6. **No hidden state.** No database. The data is a file in the repository, and git history is the audit trail.
+7. **Prefer false alarms over misses.** The scanner is tuned to over-report. Rejecting a candidate costs seconds; a missed incident undermines the count.
+
+## 3. Scope: what counts
+
+An incident is logged when a vehicle strikes a person who is **not inside a motor vehicle** in Ottawa.
+
+| Included (`mode`) | Examples |
+|---|---|
+| `pedestrian` | Walking, running, standing, in a crosswalk or not |
+| `cyclist` | Bicycle riders |
+| `micromobility` | E-scooters, e-bikes, skateboards, similar |
+| `mobility_device` | Wheelchairs, mobility scooters |
+| `unknown` | The report doesn't say |
+
+Excluded: motorcyclists, and occupants of cars, trucks or buses. Near-misses with no contact are excluded.
+
+Every documented incident counts, at any location (road, parking lot, driveway, transit platform), with or without a reported injury. "Vehicle" includes cars, trucks, buses and trains.
+
+Each incident has exactly one `mode`. If an incident involves people in different modes, choose the most specific mode that applies to the person struck and explain in `notes`.
+
+Coverage starts **January 1, 2026**. The site states "Tracking since January 1, 2026".
+
+## 4. Site
+
+Static site on GitHub Pages, custom domain `struckbyvehicle.ca`. Cost is the domain only.
+
+### URLs
+
+City paths use lowercase slugs, not subdomains.
+
+| Path | Content |
+|---|---|
+| `/` | Redirects to `/ottawa` for now. Can become a city picker later. |
+| `/ottawa` | Home page |
+| `/ottawa/map` | Map page |
+
+### Home page
+
+- A large number: **days since the last documented person struck**.
+- A list of recent incidents: date, mode, approximate location if known, severity if known, and links to sources.
+- "Tracking since January 1, 2026" and a link to how the data works.
+
+### Map page
+
+Approximate incident locations. Incidents without coordinates appear in the list but not on the map.
+
+The base map uses [Protomaps](https://protomaps.com/): a single map file covering only the Ottawa area, self-hosted on Pages, refreshed about once a year. No third-party tile service or API key.
+
+### Client-side computation
+
+The page loads one events file and computes everything in the browser:
+
+- **Days since** = days between today and the most recent `date`, both in Ottawa's time zone (`America/Toronto`). Only entries with a full `YYYY-MM-DD` date count. Month-only dates (`YYYY-MM`) are listed but excluded from days-since.
+- Entries with `status: unverified` or `status: retracted` are excluded from the list, the map and days-since.
+- Counts (for example, incidents this year) are computed from the same filtered set.
+
+## 5. Data
+
+One file per city holds all incidents, for example `data/ottawa/events.json`. The exact path is settled at build time.
+
+### Schema v1
+
+Required:
+
+| Field | Type | Notes |
+|---|---|---|
+| `id` | string | Stable, unique, never reused, never changed. |
+| `date` | string | `YYYY-MM-DD`, or `YYYY-MM` when only the month is known. Date of the incident, not of the report. |
+| `mode` | string | One of `pedestrian`, `cyclist`, `micromobility`, `mobility_device`, `unknown`. |
+| `sources` | array | At least one `{ "url", "archive" }` pair. `archive` is a Wayback Machine snapshot. Not required for `unverified` entries. |
+
+Optional (omit when unknown):
+
+| Field | Type | Notes |
+|---|---|---|
+| `location` | string | Plain text, such as an intersection or "Bank St near Gladstone Ave". Never a house number. |
+| `lat`, `lng` | number | Rounded to the intersection or block, never more precise. |
+| `severity` | string | `injured`, `serious` or `killed`. Omit if the report doesn't say. |
+| `count` | integer | People struck, when more than one. Missing means one. |
+| `notes` | string | Short public note in our own words. Used for corrections. |
+| `updated` | string | `YYYY-MM-DD`. Set only when an entry is edited after publication. |
+| `status` | string | `unverified` or `retracted`. Missing means published. |
+
+### Example
+
+```json
+[
+  {
+    "id": "ott-2026-0001",
+    "date": "2026-01-04",
+    "mode": "pedestrian",
+    "location": "Example St at Sample Ave",
+    "lat": 45.42,
+    "lng": -75.69,
+    "severity": "serious",
+    "sources": [
+      {
+        "url": "https://news.example/article",
+        "archive": "https://web.archive.org/web/2026/https://news.example/article"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-0002",
+    "date": "2026-02",
+    "mode": "unknown",
+    "sources": [
+      {
+        "url": "https://news.example/another",
+        "archive": "https://web.archive.org/web/2026/https://news.example/another"
+      }
+    ]
+  }
+]
+```
+
+The example is illustrative. The ID format is settled at build time.
+
+### Verification
+
+Verified public sources are news outlets, police, paramedics and the City.
+
+Reports from eyewitnesses or ordinary social media posts are logged with `status: unverified`. They stay hidden from the site until a verified source is linked, at which point `status` is removed and the entry is published.
+
+### Corrections and retractions
+
+- Corrections edit the entry in place, set `updated`, and add a short public `notes` line saying what changed.
+- An entry that turns out to be wrong (not in Ottawa, not a person struck, a duplicate) gets `status: retracted` and a note. It is never deleted, and its `id` is never reused.
+- Git history keeps every previous version.
+
+## 6. Pipeline
+
+Human in the loop, entirely on GitHub.
+
+```
+RSS feeds ──► scheduled Action ──► one issue per candidate ──► David reviews
+                 (keywords,                                       │
+                  dedupe)                              fills form, adds "approved"
+                                                                  │
+                                                                  ▼
+                                               Action validates and commits the entry
+                                                                  │
+                                                                  ▼
+                                                   GitHub Pages rebuilds the site
+```
+
+### Discovery
+
+A scheduled GitHub Action reads RSS feeds:
+
+- Ottawa Police news releases
+- CBC Ottawa
+- CTV Ottawa
+- Ottawa Citizen
+- CityNews Ottawa
+- Ottawa Paramedic Service posts, if they can be read as a feed
+
+Exact feed URLs are confirmed at build time.
+
+**Keywords.** A story is a candidate when it contains a road-user word *and* a vehicle word:
+
+- Road-user words: pedestrian, cyclist, scooter, struck, hit by (list to grow)
+- Vehicle words: vehicle, car, truck, bus, train (list to grow)
+
+"Collision" on its own is not a keyword, since it mostly matches crashes between vehicles.
+
+**Dedupe.** Seen URLs are recorded in a file in the repository, so each story produces at most one issue.
+
+**Misses.** When an incident is found some other way, it's logged along with why the scanner missed it, and the keyword list is adjusted.
+
+### Review
+
+Each candidate becomes an issue containing the headline, link and feed. David opens it, reads the source, and either closes it (not an incident, or a duplicate of an existing entry) or fills in a short issue form:
+
+- date, mode, location, approximate coordinates, severity, count, notes
+- source URL (the archive link is created automatically)
+
+Adding the `approved` label triggers an Action that validates the form against the schema, creates the Wayback snapshot, assigns an `id`, commits the entry to the events file and closes the issue with a link to the commit.
+
+### Manual adds
+
+The same issue form, opened by hand. Paste a URL, which works from a phone's share sheet. Same approval step.
+
+### Corrections
+
+A correction is an issue that references the incident `id`. Approval edits the entry in place, as described in section 5.
+
+### LLM assistance (later, optional)
+
+Not part of launch. A later option is a small model, such as Claude Haiku, that reads the candidate article and **comments** suggested field values on the issue. It never edits data or applies labels. Its API key lives in Actions secrets with a spending cap.
+
+## 7. Privacy, copyright and security
+
+- **Never recorded:** names, ages, exact addresses, licence plates, precise coordinates, photos. This applies to issues too, since public issues are as permanent as commits.
+- **Coordinates** are rounded to the intersection or block.
+- **Sources:** link to the original and to a Wayback snapshot. Never copy article text or images. Notes are written in our own words.
+- **Secrets:** any keys go in Actions secrets. Workflows triggered from forks never receive secrets.
+- **Third-party Actions** are pinned to a full commit SHA.
+- **Approval** is limited to the maintainer: only an `approved` label applied by a repository maintainer triggers a commit.
+
+## 8. Backfill
+
+Incidents from January 1, 2026 onward are entered through the same issue flow. Published 2026 counts from news coverage are used as a cross-check: if the dataset's count for a period is below the reported figure, there are missed incidents to find.
+
+## 9. Future
+
+- More cities, each with its own slug and events file, and `/` becomes a city picker.
+- Optional LLM suggestions on issues (section 6).
+- Simple yearly or monthly counts on the home page.
+
+## 10. Open items for build time
+
+- Exact feed URLs and whether paramedic posts can be read as a feed.
+- `id` format and events file path.
+- Issue form fields and labels.
+- Scan schedule.

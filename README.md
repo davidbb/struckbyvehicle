@@ -46,3 +46,7 @@ Please don't include anyone's name or personal details in an issue. Issues are p
 ## Other cities
 
 Ottawa is first. The site is built so other cities can be added later.
+
+## Working on the site
+
+The site is plain HTML, CSS and JavaScript with no build step. To preview it, serve the repository root with any static server (for example `npx serve .`) and open `/ottawa/`. To check the data and run the tests, use Node 22 or later: `npm ci && npm test`.

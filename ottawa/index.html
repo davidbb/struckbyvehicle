@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Struck by Vehicle: Ottawa</title>
+  <meta name="description" content="A sourced public record of pedestrians, cyclists and others struck by vehicles in Ottawa, and how many days it has been since the last one.">
+  <link rel="canonical" href="https://struckbyvehicle.ca/ottawa/">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="module" src="../assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#recent">Skip to recent incidents</a>
+
+  <header class="site-header">
+    <p class="site-name">Struck by Vehicle <span aria-hidden="true">·</span> Ottawa</p>
+  </header>
+
+  <main id="app" data-src="../data/ottawa.json" data-city="Ottawa" data-tracking-since="January 1, 2026">
+    <section class="counter">
+      <h1>
+        <span class="counter-number" id="days-since">…</span>
+        <span class="counter-label" id="counter-label">days since the last documented person struck by a vehicle in Ottawa</span>
+      </h1>
+      <p class="counter-detail" id="last-incident"></p>
+    </section>
+
+    <section class="recent" id="recent" aria-labelledby="recent-heading" tabindex="-1">
+      <h2 id="recent-heading">Recent incidents</h2>
+      <p class="status" id="status" role="status">Loading incidents…</p>
+      <noscript><p class="status">This page needs JavaScript to show the count and the list of incidents. The raw data is in <a href="../data/ottawa.json">ottawa.json</a>.</p></noscript>
+      <ol class="incident-list" id="incident-list"></ol>
+      <button type="button" class="show-all" id="show-all" hidden>Show all incidents</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Tracking since January 1, 2026.</strong> Pedestrians, cyclists, e-scooter and e-bike riders, and people using mobility devices. Every incident links to a public source.</p>
+    <p><a href="https://github.com/davidbb/struckbyvehicle#how-the-data-works">How the data works</a> <span aria-hidden="true">·</span> <a href="https://github.com/davidbb/struckbyvehicle#report-an-incident-or-a-correction">Report an incident or a correction</a> <span aria-hidden="true">·</span> <a href="../data/ottawa.json">Download the data</a></p>
+  </footer>
+</body>
+</html>

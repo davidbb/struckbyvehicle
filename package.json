@@ -1,0 +1,16 @@
+{
+  "name": "struckbyvehicle",
+  "private": true,
+  "description": "Data, validation and static site for struckbyvehicle.ca",
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate.js",
+    "test": "node scripts/validate.js && node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0"
+  }
+}

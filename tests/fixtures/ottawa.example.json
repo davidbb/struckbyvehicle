@@ -1,0 +1,82 @@
+[
+  {
+    "id": "ott-2026-0001",
+    "date": "2026-01-04",
+    "mode": "pedestrian",
+    "location": "Example St at Sample Ave",
+    "lat": 45.421,
+    "lng": -75.697,
+    "severity": "serious",
+    "sources": [
+      {
+        "url": "https://news.example/fake-story-1",
+        "archive": "https://web.archive.org/web/2026/https://news.example/fake-story-1"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-0002",
+    "date": "2026-02",
+    "mode": "unknown",
+    "sources": [
+      {
+        "url": "https://news.example/fake-story-2",
+        "archive": "https://web.archive.org/web/2026/https://news.example/fake-story-2"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-0003",
+    "date": "2026-03-15",
+    "mode": "cyclist",
+    "location": "Sample Ave near Placeholder Rd",
+    "severity": "killed",
+    "count": 2,
+    "notes": "FAKE EXAMPLE. Two cyclists struck; one killed, one injured.",
+    "updated": "2026-03-20",
+    "sources": [
+      {
+        "url": "https://police.example/fake-release",
+        "archive": "https://web.archive.org/web/2026/https://police.example/fake-release"
+      },
+      {
+        "url": "https://news.example/fake-story-3",
+        "archive": "https://web.archive.org/web/2026/https://news.example/fake-story-3"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-0004",
+    "date": "2026-03-20",
+    "mode": "micromobility",
+    "status": "unverified",
+    "notes": "FAKE EXAMPLE. Eyewitness post only, hidden until a public source confirms it."
+  },
+  {
+    "id": "ott-2026-0005",
+    "date": "2026-03-25",
+    "mode": "pedestrian",
+    "status": "retracted",
+    "notes": "FAKE EXAMPLE. Retracted: turned out to be outside Ottawa.",
+    "updated": "2026-03-26",
+    "sources": [
+      {
+        "url": "https://news.example/fake-story-5",
+        "archive": "https://web.archive.org/web/2026/https://news.example/fake-story-5"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-0006",
+    "date": "2026-03-10",
+    "mode": "mobility_device",
+    "location": "Placeholder Rd at Example St",
+    "severity": "injured",
+    "sources": [
+      {
+        "url": "https://news.example/fake-story-6",
+        "archive": "https://web.archive.org/web/2026/https://news.example/fake-story-6"
+      }
+    ]
+  }
+]

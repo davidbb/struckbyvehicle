@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://struckbyvehicle.ca/schema/incidents.schema.json",
+  "title": "Struck by Vehicle incidents (schema v1)",
+  "description": "All incidents for one city. Missing optional fields mean unknown. See docs/DESIGN.md, section 5.",
+  "type": "array",
+  "items": { "$ref": "#/$defs/incident" },
+  "$defs": {
+    "incident": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "date", "mode"],
+      "properties": {
+        "id": {
+          "description": "Stable and never reused: <city prefix>-<year>-<4-digit sequence>, e.g. ott-2026-0001.",
+          "type": "string",
+          "pattern": "^[a-z]{3}-[0-9]{4}-[0-9]{4}$"
+        },
+        "date": {
+          "description": "Date of the incident (not the report): YYYY-MM-DD, or YYYY-MM when only the month is known.",
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?$"
+        },
+        "mode": {
+          "description": "How the person struck was travelling.",
+          "enum": ["pedestrian", "cyclist", "micromobility", "mobility_device", "unknown"]
+        },
+        "sources": {
+          "description": "Verified public sources. Required unless status is unverified.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/source" }
+        },
+        "location": {
+          "description": "Plain text such as an intersection or 'Bank St near Gladstone Ave'. Never a house number, so it may not start with a digit (write 'Hwy 417', not '417').",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[^0-9]"
+        },
+        "lat": {
+          "description": "Rounded to the intersection or block (at most 3 decimals). Requires lng.",
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "lng": {
+          "description": "Rounded to the intersection or block (at most 3 decimals). Requires lat.",
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "severity": {
+          "description": "Most severe outcome reported. Omit if the report doesn't say.",
+          "enum": ["injured", "serious", "killed"]
+        },
+        "count": {
+          "description": "People struck, when more than one. Missing means one.",
+          "type": "integer",
+          "minimum": 2
+        },
+        "notes": {
+          "description": "Short public note in our own words.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "updated": {
+          "description": "YYYY-MM-DD. Set only when an entry is edited after publication.",
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+        },
+        "status": {
+          "description": "Missing means published.",
+          "enum": ["unverified", "retracted"]
+        }
+      },
+      "dependentRequired": {
+        "lat": ["lng"],
+        "lng": ["lat"]
+      },
+      "if": {
+        "not": {
+          "required": ["status"],
+          "properties": { "status": { "const": "unverified" } }
+        }
+      },
+      "then": { "required": ["sources"] }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "archive"],
+      "properties": {
+        "url": {
+          "description": "The original news story, police release or other verified public source.",
+          "type": "string",
+          "pattern": "^https?://[^\\s]+$"
+        },
+        "archive": {
+          "description": "A Wayback Machine snapshot of url.",
+          "type": "string",
+          "pattern": "^https://web\\.archive\\.org/web/[^\\s]+$"
+        }
+      }
+    }
+  }
+}

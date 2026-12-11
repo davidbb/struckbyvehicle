@@ -1,0 +1,146 @@
+import {
+  todayInTimeZone, publishedIncidents, sortNewestFirst, daysSinceLast,
+  formatDate, MODE_LABELS, SEVERITY_LABELS, sourceLabel, isSafeUrl,
+} from './incidents.js';
+
+const INITIAL_LIMIT = 25;
+
+const app = document.getElementById('app');
+const daysEl = document.getElementById('days-since');
+const labelEl = document.getElementById('counter-label');
+const lastEl = document.getElementById('last-incident');
+const statusEl = document.getElementById('status');
+const listEl = document.getElementById('incident-list');
+const showAllBtn = document.getElementById('show-all');
+const city = app.dataset.city;
+
+let incidents = [];
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function link(href, text, label) {
+  const a = el('a', null, text);
+  a.href = href;
+  a.rel = 'noopener noreferrer';
+  if (label) a.setAttribute('aria-label', label);
+  return a;
+}
+
+function renderCounter() {
+  const today = todayInTimeZone();
+  const days = daysSinceLast(incidents, today);
+  if (days === null) {
+    daysEl.hidden = true;
+    labelEl.textContent = `No person struck by a vehicle in ${city} has been documented yet.`;
+    lastEl.textContent = `Tracking since ${app.dataset.trackingSince}.`;
+    return;
+  }
+  daysEl.hidden = false;
+  daysEl.textContent = String(days);
+  labelEl.textContent = `${days === 1 ? 'day' : 'days'} since the last documented person struck by a vehicle in ${city}`;
+  const latest = sortNewestFirst(publishedIncidents(incidents))
+    .find((i) => i.date.length === 10 && i.date <= today);
+  lastEl.textContent = days === 0
+    ? 'The most recent was today.'
+    : `The most recent was on ${formatDate(latest.date)}.`;
+}
+
+function renderIncident(incident) {
+  const li = el('li', 'incident');
+  li.id = incident.id;
+
+  const head = el('p', 'incident-head');
+  const time = el('time', 'incident-date', formatDate(incident.date));
+  time.dateTime = incident.date;
+  head.append(time);
+  const count = incident.count > 1 ? `${incident.count} people: ` : '';
+  head.append(' ', el('span', 'incident-mode', count + (MODE_LABELS[incident.mode] || MODE_LABELS.unknown)));
+  if (incident.severity && SEVERITY_LABELS[incident.severity]) {
+    head.append(' ', el('span', `severity severity-${incident.severity}`, SEVERITY_LABELS[incident.severity]));
+  }
+  li.append(head);
+
+  li.append(el('p', 'incident-location', incident.location || 'Location not reported'));
+
+  if (incident.notes) li.append(el('p', 'incident-notes', incident.notes));
+  if (incident.updated) li.append(el('p', 'incident-updated', `Updated ${formatDate(incident.updated)}`));
+
+  const sources = (incident.sources || []).filter((s) => isSafeUrl(s.url));
+  if (sources.length) {
+    const ul = el('ul', 'incident-sources');
+    ul.setAttribute('aria-label', 'Sources');
+    for (const s of sources) {
+      const item = el('li');
+      const name = sourceLabel(s.url);
+      item.append(link(s.url, name));
+      if (s.archive && isSafeUrl(s.archive)) {
+        item.append(' (', link(s.archive, 'archived', `Archived copy of the ${name} source`), ')');
+      }
+      ul.append(item);
+    }
+    li.append(ul);
+  }
+
+  const ref = el('p', 'incident-id', `ID ${incident.id}`);
+  li.append(ref);
+  return li;
+}
+
+function renderList(showAll) {
+  const shown = sortNewestFirst(publishedIncidents(incidents));
+  listEl.replaceChildren();
+  if (shown.length === 0) {
+    statusEl.textContent = 'None yet. Incidents appear here once they are confirmed with a public source.';
+    showAllBtn.hidden = true;
+    return;
+  }
+  const visible = showAll ? shown : shown.slice(0, INITIAL_LIMIT);
+  listEl.append(...visible.map(renderIncident));
+  statusEl.textContent = visible.length < shown.length
+    ? `Showing the ${visible.length} most recent of ${shown.length} documented incidents.`
+    : `${shown.length} documented ${shown.length === 1 ? 'incident' : 'incidents'}.`;
+  showAllBtn.hidden = visible.length >= shown.length;
+  showAllBtn.textContent = `Show all ${shown.length} incidents`;
+}
+
+showAllBtn.addEventListener('click', () => {
+  renderList(true);
+  // Move focus to the first newly shown incident so keyboard users keep their place.
+  const next = listEl.children[INITIAL_LIMIT];
+  if (next) {
+    next.tabIndex = -1;
+    next.focus();
+  }
+});
+
+async function load() {
+  try {
+    const res = await fetch(app.dataset.src, { cache: 'no-cache' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (!Array.isArray(data)) throw new Error('Data is not a list');
+    incidents = data.filter((i) => i && typeof i.id === 'string' && typeof i.date === 'string');
+  } catch (err) {
+    console.error('Could not load incidents', err);
+    daysEl.hidden = true;
+    labelEl.textContent = 'The count could not be loaded right now.';
+    lastEl.textContent = '';
+    statusEl.textContent = 'The incident data could not be loaded. Please try again later.';
+    return;
+  }
+  renderCounter();
+  renderList(false);
+}
+
+// Keep the count right if the page stays open past midnight.
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && incidents.length) renderCounter();
+});
+setInterval(() => { if (incidents.length) renderCounter(); }, 10 * 60 * 1000);
+
+load();

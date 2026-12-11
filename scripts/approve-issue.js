@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { CITIES, validateIncidents } from './validate.js';
 import { todayInTimeZone } from '../assets/incidents.js';
 import {
-  parseIssueForm, formKind, readForm, addIncident, correctIncident, formatData,
+  parseIssueForm, formKind, readForm, addIncident, correctIncident, formatData, manualArchiveSite,
 } from './issue-entry.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -83,6 +83,7 @@ export async function run({
   api, issueNumber, approver, owner, city = 'ottawa', base = 'main',
   readData = () => JSON.parse(readFileSync(join(root, 'data', `${city}.json`), 'utf8')),
   archive = archiveFor, today = todayInTimeZone(), log = console.log,
+  manualSites = JSON.parse(readFileSync(join(root, 'config', 'manual-archive.json'), 'utf8')),
 }) {
   const comment = (body) => api('POST', `/issues/${issueNumber}/comments`, { body });
   const reject = async (problems) => {
@@ -107,13 +108,23 @@ export async function run({
   const form = readForm(fields, kind);
   if (form.errors.length) return reject(form.errors);
 
+  // Sites in config/manual-archive.json are never sent to Wayback: the issue asks
+  // for a snapshot made by hand instead. Every missing archive is listed at once.
+  const where = 'paste the snapshot link into Archive URL (or after the link in More sources)';
+  const archiveProblems = [];
   for (const s of form.sources) {
     if (s.archive) continue;
+    const site = manualArchiveSite(s.url, manualSites);
+    if (site) {
+      archiveProblems.push(`**Manual archive needed:** ${site.domain} blocks automatic archiving, so ${s.url} wasn't sent to the Wayback Machine. Save it yourself at https://web.archive.org/save and ${where}.`);
+      continue;
+    }
     s.archive = await archive(s.url);
     if (!s.archive) {
-      return reject([`The Wayback Machine couldn't archive ${s.url}. Save it at https://web.archive.org/save and paste the snapshot link into Archive URL (or after the link in More sources).`]);
+      archiveProblems.push(`The Wayback Machine couldn't archive ${s.url}. Save it at https://web.archive.org/save and ${where}. If this site keeps failing, add it to config/manual-archive.json.`);
     }
   }
+  if (archiveProblems.length) return reject(archiveProblems);
 
   const data = readData();
   const marker = `<!-- approve-issue:${issueNumber} -->`;

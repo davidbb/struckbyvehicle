@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  parseIssueForm, formKind, readForm, letterSuffix, nextId, addIncident, correctIncident, parseCoordinates,
+  parseIssueForm, formKind, readForm, letterSuffix, manualArchiveSite, nextId, addIncident, correctIncident, parseCoordinates,
 } from '../scripts/issue-entry.js';
 import { run } from '../scripts/approve-issue.js';
 import { validateIncidents } from '../scripts/validate.js';
@@ -195,6 +195,7 @@ function fakeGitHub({ issueBody, refs = [], pulls = [] }) {
 const runOpts = (api) => ({
   api, issueNumber: 7, approver: 'owner', owner: 'owner', readData: () => fixture,
   archive: async (url) => `https://web.archive.org/web/2026/${url}`, today: TODAY, log: () => {},
+  manualSites: [{ domain: 'cbc.ca' }],
 });
 
 test('approval opens a PR that adds the entry and closes the issue', async () => {
@@ -250,4 +251,40 @@ test('a correction opens a fix branch', async () => {
   const gh = fakeGitHub({ issueBody: body(CORRECTION) });
   const result = await run(runOpts(gh.api));
   assert.equal(result.branch, 'fix/ott-2026-01-04-a-issue-7');
+});
+
+test('sites that block archiving are matched by domain and subdomain', () => {
+  const sites = JSON.parse(readFileSync(new URL('../config/manual-archive.json', import.meta.url), 'utf8'));
+  assert.ok(sites.every((x) => /^[a-z0-9.-]+$/.test(x.domain) && x.reason));
+  assert.equal(manualArchiveSite('https://www.cbc.ca/news/canada/ottawa/story-1.123', sites).domain, 'cbc.ca');
+  assert.equal(manualArchiveSite('https://cbc.ca/x', sites).domain, 'cbc.ca');
+  assert.equal(manualArchiveSite('https://notcbc.ca/x', sites), null);
+  assert.equal(manualArchiveSite('https://ca.news.yahoo.com/x', sites), null);
+});
+
+test('blocked sites skip Wayback and the issue asks for a manual archive', async () => {
+  const gh = fakeGitHub({
+    issueBody: body({
+      ...REPORT,
+      'Source URL': 'https://www.cbc.ca/news/canada/ottawa/fake-story',
+      'More sources': 'https://cbc.ca/other https://web.archive.org/web/2026/https://cbc.ca/other\nhttps://news.example/ok',
+    }),
+  });
+  const tried = [];
+  const result = await run({ ...runOpts(gh.api), archive: async (url) => { tried.push(url); return `https://web.archive.org/web/2026/${url}`; } });
+  assert.equal(result.ok, false);
+  assert.deepEqual(tried, ['https://news.example/ok']); // the CBC link was never sent
+  assert.equal(result.problems.length, 1);
+  assert.match(result.problems[0], /Manual archive needed.*cbc\.ca/);
+  assert.ok(gh.calls.some((c) => c.method === 'DELETE' && c.path === '/issues/7/labels/approved'));
+
+  // With the snapshot pasted in, the same issue goes through.
+  const fixed = fakeGitHub({
+    issueBody: body({
+      ...REPORT,
+      'Source URL': 'https://www.cbc.ca/news/canada/ottawa/fake-story',
+      'Archive URL': 'https://web.archive.org/web/2026/https://www.cbc.ca/news/canada/ottawa/fake-story',
+    }),
+  });
+  assert.equal((await run(runOpts(fixed.api))).ok, true);
 });

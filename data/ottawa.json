@@ -1,5 +1,764 @@
 [
   {
+    "id": "ott-2026-01-03-a",
+    "date": "2026-01-03",
+    "mode": "pedestrian",
+    "location": "Laurier Ave E at Nicholas St",
+    "severity": "injured",
+    "notes": "A driver struck a pedestrian in the evening, causing non-life-threatening injuries.",
+    "sources": [
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/pedestrian-struck-by-vehicle-in-sandy-hill-suffers-non-life-threatening-injuries/",
+        "archive": "https://web.archive.org/web/20261211221847/https://www.ctvnews.ca/ottawa/article/pedestrian-struck-by-vehicle-in-sandy-hill-suffers-non-life-threatening-injuries/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-01-23-a",
+    "date": "2026-01-23",
+    "mode": "pedestrian",
+    "location": "Rideau St near Nelson St",
+    "severity": "serious",
+    "notes": "A driver struck a pedestrian, who was taken to a trauma centre.",
+    "sources": [
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/pedestrian-taken-to-trauma-centre-after-being-hit-by-vehicle-on-rideau-street/",
+        "archive": "https://web.archive.org/web/20261211221921/https://www.ctvnews.ca/ottawa/article/pedestrian-taken-to-trauma-centre-after-being-hit-by-vehicle-on-rideau-street/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-02-03-a",
+    "date": "2026-02-03",
+    "mode": "pedestrian",
+    "location": "Rideau St between Charlotte St and Wurtemburg St",
+    "severity": "killed",
+    "notes": "A driver struck a woman just after 7 p.m.; she died of her injuries later in February.",
+    "sources": [
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/pedestrian-struck-by-a-vehicle-on-rideau-street-in-ottawa/",
+        "archive": "https://web.archive.org/web/20261211221953/https://www.ctvnews.ca/ottawa/article/pedestrian-struck-by-a-vehicle-on-rideau-street-in-ottawa/"
+      },
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/pedestrian-dies-after-being-struck-by-a-vehicle-on-rideau-street-in-ottawa-earlier-this-month/",
+        "archive": "https://web.archive.org/web/20261211222025/https://www.ctvnews.ca/ottawa/article/pedestrian-dies-after-being-struck-by-a-vehicle-on-rideau-street-in-ottawa-earlier-this-month/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-02-06-a",
+    "date": "2026-02-06",
+    "mode": "pedestrian",
+    "location": "Fisher Ave near Viewmount Dr",
+    "severity": "serious",
+    "notes": "A sedan driver struck a pedestrian who was crossing, about 10:15 a.m., and fled.",
+    "sources": [
+      {
+        "url": "https://www.ottawapolice.ca/en/news/posts/seeking-witnesses-fisher-aveviewmont-dr-hit-and-run/",
+        "archive": "https://web.archive.org/web/20261211222054/https://www.ottawapolice.ca/en/news/posts/seeking-witnesses-fisher-aveviewmont-dr-hit-and-run/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-02-25-a",
+    "date": "2026-02-25",
+    "mode": "pedestrian",
+    "location": "Rideau St near Cobourg St",
+    "severity": "killed",
+    "count": 4,
+    "notes": "An SUV driver struck four people and crashed into a building in the morning. One man died and three others were hurt. The driver was later charged with careless driving causing death.",
+    "sources": [
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/man-facing-charges-in-fatal-february-crash-at-rideau-st-drop-in/",
+        "archive": "https://web.archive.org/web/20261211222123/https://www.ctvnews.ca/ottawa/article/man-facing-charges-in-fatal-february-crash-at-rideau-st-drop-in/"
+      },
+      {
+        "url": "https://ca.news.yahoo.com/closer-look-one-deadliest-years-215402963.html",
+        "archive": "https://web.archive.org/web/20261211224935/https://ca.news.yahoo.com/closer-look-one-deadliest-years-215402963.html"
+      },
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/injuries-reported-after-vehicle-strikes-building-in-ottawa/",
+        "archive": "https://web.archive.org/web/20260225143952/https://www.ctvnews.ca/ottawa/article/injuries-reported-after-vehicle-strikes-building-in-ottawa/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-03-02-a",
+    "date": "2026-03-02",
+    "mode": "pedestrian",
+    "location": "Elgin St near Gladstone Ave",
+    "severity": "serious",
+    "notes": "An OC Transpo bus driver struck a woman near a stop about 12:20 p.m., trapping her legs under the bus until firefighters freed her. Serious injuries; stable.",
+    "sources": [
+      {
+        "url": "https://ca.news.yahoo.com/woman-injured-oc-transpo-bus-200629103.html",
+        "archive": "https://web.archive.org/web/20260302224241/https://ca.news.yahoo.com/woman-injured-oc-transpo-bus-200629103.html"
+      },
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/woman-taken-to-hospital-after-being-trapped-under-oc-transpo-bus/",
+        "archive": "https://web.archive.org/web/20260303085929/https://www.ctvnews.ca/ottawa/article/woman-taken-to-hospital-after-being-trapped-under-oc-transpo-bus/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-03-09-a",
+    "date": "2026-03-09",
+    "mode": "pedestrian",
+    "location": "South Keys Shopping Centre parking lot, Bank St",
+    "severity": "killed",
+    "notes": "A driver struck a woman in a mall parking lot in the afternoon; she died in hospital.",
+    "sources": [
+      {
+        "url": "https://www.ottawapolice.ca/en/news/posts/seeking-witnesses-fatal-bank-street-collision/",
+        "archive": "https://web.archive.org/web/20261211222329/https://www.ottawapolice.ca/en/news/posts/seeking-witnesses-fatal-bank-street-collision/"
+      },
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/woman-struck-by-vehicle-in-south-keys-parking-lot-dies/",
+        "archive": "https://web.archive.org/web/20261211222358/https://www.ctvnews.ca/ottawa/article/woman-struck-by-vehicle-in-south-keys-parking-lot-dies/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-03-12-a",
+    "date": "2026-03-12",
+    "mode": "pedestrian",
+    "location": "Main Halyard Lane at Flagstaff Dr",
+    "notes": "A driver struck a child near St. Juan Diego School, per paramedics.",
+    "sources": [
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/child-struck-by-vehicle-outside-ottawa-elementary-school/",
+        "archive": "https://web.archive.org/web/20261211222428/https://www.ctvnews.ca/ottawa/article/child-struck-by-vehicle-outside-ottawa-elementary-school/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-03-23-a",
+    "date": "2026-03-23",
+    "mode": "pedestrian",
+    "location": "Cedarview Rd at Kennevale Dr",
+    "severity": "killed",
+    "notes": "A pickup driver struck a school crossing guard on duty in the morning and fled. The driver was arrested the next day and later found guilty of dangerous driving causing death.",
+    "sources": [
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/ottawa-crossing-guard-dies-after-being-struck-by-a-vehicle-in-barrhaven/",
+        "archive": "https://web.archive.org/web/20261211222500/https://www.ctvnews.ca/ottawa/article/ottawa-crossing-guard-dies-after-being-struck-by-a-vehicle-in-barrhaven/"
+      },
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/pedestrian-struck-by-a-vehicle-in-barrhaven/",
+        "archive": "https://web.archive.org/web/20261211222536/https://www.ctvnews.ca/ottawa/article/pedestrian-struck-by-a-vehicle-in-barrhaven/"
+      },
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/19-year-old-found-guilty-of-dangerous-driving-in-death-of-ottawa-crossing-guard/",
+        "archive": "https://web.archive.org/web/20260926080853/https://www.ctvnews.ca/ottawa/article/19-year-old-found-guilty-of-dangerous-driving-in-death-of-ottawa-crossing-guard/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-03-26-a",
+    "date": "2026-03-26",
+    "mode": "cyclist",
+    "location": "Haig Dr",
+    "severity": "serious",
+    "notes": "A driver struck a cyclist about 6:15 a.m. (police think the cyclist may have fallen first), causing life-threatening injuries.",
+    "sources": [
+      {
+        "url": "https://www.ottawapolice.ca/en/news/posts/seeking-witnesses-to-a-serious-collision-involving-a-cyclist-on-haig-dr/",
+        "archive": "https://web.archive.org/web/20261207152810/https://www.ottawapolice.ca/en/news/posts/seeking-witnesses-to-a-serious-collision-involving-a-cyclist-on-haig-dr/"
+      },
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/cyclist-treated-for-serious-injuries-after-being-struck-by-a-vehicle-in-alta-vista-neighbourhood/",
+        "archive": "https://web.archive.org/web/20260408194529/https://www.ctvnews.ca/ottawa/article/cyclist-treated-for-serious-injuries-after-being-struck-by-a-vehicle-in-alta-vista-neighbourhood/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-05-01-a",
+    "date": "2026-05-01",
+    "mode": "pedestrian",
+    "location": "Meadowlands Dr E at Merivale Rd",
+    "severity": "injured",
+    "notes": "A driver struck a pedestrian crossing Meadowlands about 3:10 p.m. and fled in a dark sedan. The pedestrian was treated in hospital.",
+    "sources": [
+      {
+        "url": "https://www.facebook.com/OttawaPoliceService/photos/the-ottawa-police-service-is-seeking-witnesses-to-a-collision-involving-a-pedest/1411376721020837/",
+        "archive": "https://web.archive.org/web/2026/https://www.facebook.com/OttawaPoliceService/photos/the-ottawa-police-service-is-seeking-witnesses-to-a-collision-involving-a-pedest/1411376721020837/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-05-01-b",
+    "date": "2026-05-01",
+    "mode": "pedestrian",
+    "location": "Laurier Ave W at O'Connor St",
+    "severity": "serious",
+    "notes": "An SUV driver left the road, struck a man on the sidewalk and crashed into a building about 4:20 p.m. The driver was charged with careless driving causing bodily harm.",
+    "sources": [
+      {
+        "url": "https://ca.news.yahoo.com/suv-strikes-pedestrian-crashes-building-002502365.html",
+        "archive": "https://web.archive.org/web/20260502015925/https://ca.news.yahoo.com/suv-strikes-pedestrian-crashes-building-002502365.html"
+      },
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/driver-charged-after-suv-strikes-pedestrian-crashes-into-building-in-downtown-ottawa/",
+        "archive": "https://web.archive.org/web/20261207161209/https://www.ctvnews.ca/ottawa/article/driver-charged-after-suv-strikes-pedestrian-crashes-into-building-in-downtown-ottawa/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-05-11-a",
+    "date": "2026-05-11",
+    "mode": "pedestrian",
+    "location": "Fallowfield Rd at Via Park Place (Fallowfield park-and-ride)",
+    "severity": "killed",
+    "notes": "A sedan driver struck a woman at a pedestrian crossing in the evening; she died May 17. The driver was charged in July with careless driving causing death.",
+    "sources": [
+      {
+        "url": "https://ca.news.yahoo.com/pedestrian-dies-days-being-struck-174601653.html",
+        "archive": "https://web.archive.org/web/20260519182850/https://ca.news.yahoo.com/pedestrian-dies-days-being-struck-174601653.html"
+      },
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/driver-charged-following-fatal-crash-near-fallowfield-station-in-may/",
+        "archive": "https://web.archive.org/web/20261211222809/https://www.ctvnews.ca/ottawa/article/driver-charged-following-fatal-crash-near-fallowfield-station-in-may/"
+      },
+      {
+        "url": "https://ca.news.yahoo.com/closer-look-one-deadliest-years-215402963.html",
+        "archive": "https://web.archive.org/web/20261211224935/https://ca.news.yahoo.com/closer-look-one-deadliest-years-215402963.html"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-05-22-a",
+    "date": "2026-05-22",
+    "mode": "pedestrian",
+    "location": "Hwy 417 at Bronson Ave",
+    "severity": "serious",
+    "notes": "A driver struck a pedestrian on the highway around 3 a.m., leaving them critically injured. OPP sought the driver of a transport truck.",
+    "sources": [
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/opp-seek-driver-of-transport-truck-after-pedestrian-struck-on-hwy-417-early-friday/",
+        "archive": "https://web.archive.org/web/20261211222840/https://www.ctvnews.ca/ottawa/article/opp-seek-driver-of-transport-truck-after-pedestrian-struck-on-hwy-417-early-friday/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-06-14-a",
+    "date": "2026-06-14",
+    "mode": "micromobility",
+    "location": "Carling Ave near Fairlawn Ave",
+    "severity": "killed",
+    "notes": "A car driver struck and killed a man riding a moped-style scooter shortly before 8:10 p.m.",
+    "sources": [
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/man-on-scooter-dies-after-colliding-with-car-on-carling-ave/",
+        "archive": "https://web.archive.org/web/20261211222912/https://www.ctvnews.ca/ottawa/article/man-on-scooter-dies-after-colliding-with-car-on-carling-ave/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-06-16-a",
+    "date": "2026-06-16",
+    "mode": "micromobility",
+    "location": "Greenbank Rd at Strandherd Dr",
+    "severity": "serious",
+    "notes": "A refrigerated cube van driver hit an e-bike rider around 9:30 a.m., causing life-threatening injuries.",
+    "sources": [
+      {
+        "url": "https://www.facebook.com/OttawaPoliceService/photos/the-ottawa-police-service-is-seeking-witnesses-to-a-collision-that-occurred-on-t/1447460264079149/",
+        "archive": "https://web.archive.org/web/2026/https://www.facebook.com/OttawaPoliceService/photos/the-ottawa-police-service-is-seeking-witnesses-to-a-collision-that-occurred-on-t/1447460264079149/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-07-30-a",
+    "date": "2026-07-30",
+    "mode": "pedestrian",
+    "location": "Hwy 417 eastbound near Riverside Dr",
+    "severity": "injured",
+    "notes": "A driver struck a pedestrian on the highway in the afternoon, causing non-life-threatening injuries.",
+    "sources": [
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/pedestrian-suffers-non-life-threatening-injuries-in-hwy-417-collision-eastbound-lanes-near-riverside-drive-reopened/",
+        "archive": "https://web.archive.org/web/20261211222943/https://www.ctvnews.ca/ottawa/article/pedestrian-suffers-non-life-threatening-injuries-in-hwy-417-collision-eastbound-lanes-near-riverside-drive-reopened/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-08-03-a",
+    "date": "2026-08-03",
+    "mode": "cyclist",
+    "location": "Strandherd Dr at Greenbank Rd",
+    "severity": "injured",
+    "notes": "A driver struck a teen cyclist about 4:50 p.m., injuring their arm.",
+    "sources": [
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/teen-cyclist-hit-by-vehicle-in-barrhaven-sent-to-hospital-with-injured-arm/",
+        "archive": "https://web.archive.org/web/20261211223014/https://www.ctvnews.ca/ottawa/article/teen-cyclist-hit-by-vehicle-in-barrhaven-sent-to-hospital-with-injured-arm/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-08-06-a",
+    "date": "2026-08-06",
+    "mode": "cyclist",
+    "location": "West Hunt Club Rd at Antares Dr",
+    "severity": "serious",
+    "notes": "An OC Transpo bus driver hit a cyclist about 4:25 p.m., causing serious but not life-threatening injuries.",
+    "sources": [
+      {
+        "url": "https://ca.news.yahoo.com/cyclist-hospitalized-collision-oc-transpo-214301999.html",
+        "archive": "https://web.archive.org/web/20261211223043/https://ca.news.yahoo.com/cyclist-hospitalized-collision-oc-transpo-214301999.html"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-08-11-a",
+    "date": "2026-08-11",
+    "mode": "pedestrian",
+    "location": "Hwy 174 eastbound at Blair Rd",
+    "severity": "killed",
+    "notes": "A driver struck and killed a pedestrian on the highway at night.",
+    "sources": [
+      {
+        "url": "https://www.ottawapolice.ca/en/news/posts/fatal-collision-hwy-174-eb-at-blair-rd/",
+        "archive": "https://web.archive.org/web/20261204094820/https://www.ottawapolice.ca/en/news/posts/fatal-collision-hwy-174-eb-at-blair-rd/"
+      },
+      {
+        "url": "https://ottawacitizen.com/news/pedestrian-killed-in-crash-on-hwy-174-near-blair-road",
+        "archive": "https://web.archive.org/web/20261211225031/https://ottawacitizen.com/news/pedestrian-killed-in-crash-on-hwy-174-near-blair-road/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-08-14-a",
+    "date": "2026-08-14",
+    "mode": "pedestrian",
+    "location": "Bronson Ave at Renfrew Ave",
+    "severity": "serious",
+    "notes": "A driver struck a man just after 5:30 p.m., south of the Hwy 417 overpass; he was taken to a trauma centre.",
+    "sources": [
+      {
+        "url": "https://ca.news.yahoo.com/ottawa-pedestrian-serious-condition-being-235104290.html",
+        "archive": "https://web.archive.org/web/20260816042313/https://ca.news.yahoo.com/ottawa-pedestrian-serious-condition-being-235104290.html"
+      },
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/man-suffers-serious-injuries-after-being-struck-by-vehicle-on-bronson-avenue/",
+        "archive": "https://web.archive.org/web/20261204235808/https://www.ctvnews.ca/ottawa/article/man-suffers-serious-injuries-after-being-struck-by-vehicle-on-bronson-avenue/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-08-15-a",
+    "date": "2026-08-15",
+    "mode": "cyclist",
+    "location": "Queen Elizabeth Dr near Fifth Ave",
+    "severity": "injured",
+    "notes": "Around noon, a driver hit a cyclist on the Rideau Canal pathway and then crashed into a pathway barrier. The cyclist had non-life-threatening injuries.",
+    "sources": [
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/no-injuries-after-driver-crashes-into-rideau-canal-pathway-barrier/",
+        "archive": "https://web.archive.org/web/20260816075046/https://www.ctvnews.ca/ottawa/article/no-injuries-after-driver-crashes-into-rideau-canal-pathway-barrier/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-08-24-a",
+    "date": "2026-08-24",
+    "mode": "cyclist",
+    "location": "Carp Rd, Carp",
+    "severity": "serious",
+    "notes": "An SUV driver struck a cyclist, who ended up under the SUV until firefighters freed them.",
+    "sources": [
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/cyclist-seriously-injured-after-being-struck-by-suv-in-carp/",
+        "archive": "https://web.archive.org/web/20261211223259/https://www.ctvnews.ca/ottawa/article/cyclist-seriously-injured-after-being-struck-by-suv-in-carp/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-09-02-a",
+    "date": "2026-09-02",
+    "mode": "pedestrian",
+    "location": "Hwy 417 near Parkdale Ave",
+    "severity": "killed",
+    "notes": "An OC Transpo bus driver struck a man in the eastbound lanes around 8:15 p.m.; he died. OPP investigated.",
+    "sources": [
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/pedestrian-dead-after-being-struck-by-oc-transpo-bus-on-hwy-417-in-ottawa/",
+        "archive": "https://web.archive.org/web/20261211223330/https://www.ctvnews.ca/ottawa/article/pedestrian-dead-after-being-struck-by-oc-transpo-bus-on-hwy-417-in-ottawa/"
+      },
+      {
+        "url": "https://ca.news.yahoo.com/pedestrian-critically-injured-being-hit-012141741.html",
+        "archive": "https://web.archive.org/web/20261211223359/https://ca.news.yahoo.com/pedestrian-critically-injured-being-hit-012141741.html"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-09-14-a",
+    "date": "2026-09-14",
+    "mode": "cyclist",
+    "location": "Sussex Dr near Bruyère St",
+    "severity": "serious",
+    "notes": "A driver struck a cyclist in the morning; the cyclist was treated for critical injuries.",
+    "sources": [
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/cyclist-treated-for-injuries-after-being-struck-by-a-vehicle-on-sussex-drive/",
+        "archive": "https://web.archive.org/web/20261211223455/https://www.ctvnews.ca/ottawa/article/cyclist-treated-for-injuries-after-being-struck-by-a-vehicle-on-sussex-drive/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-09-20-a",
+    "date": "2026-09-20",
+    "mode": "pedestrian",
+    "location": "Hazeldean Rd near Tillage St",
+    "severity": "killed",
+    "notes": "A driver struck a woman in the early evening; she died of her injuries, per CBC's Nov. 25 analysis.",
+    "sources": [
+      {
+        "url": "https://www.ottawapolice.ca/en/news/posts/seeking-witnesses-to-a-serious-collision-on-hazeldean-rd-tillage-st/",
+        "archive": "https://web.archive.org/web/20261211223528/https://www.ottawapolice.ca/en/news/posts/seeking-witnesses-to-a-serious-collision-on-hazeldean-rd-tillage-st/"
+      },
+      {
+        "url": "https://ca.news.yahoo.com/closer-look-one-deadliest-years-215402963.html",
+        "archive": "https://web.archive.org/web/20261211224935/https://ca.news.yahoo.com/closer-look-one-deadliest-years-215402963.html"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-09-22-a",
+    "date": "2026-09-22",
+    "mode": "pedestrian",
+    "location": "McArthur Ave, Vanier",
+    "severity": "killed",
+    "count": 2,
+    "notes": "A driver crashed into the front of a barber shop, killing one man inside and seriously injuring another. The driver was charged with impaired driving offences.",
+    "sources": [
+      {
+        "url": "https://www.ottawapolice.ca/en/news/posts/seeking-witnesses-to-a-fatal-collision-on-mcarthur-avenue/",
+        "archive": "https://web.archive.org/web/20261007074754/https://www.ottawapolice.ca/en/news/posts/seeking-witnesses-to-a-fatal-collision-on-mcarthur-avenue/"
+      },
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/1-dead-1-injured-after-vehicle-strikes-vanier-barber-shop/",
+        "archive": "https://web.archive.org/web/20261204025053/https://www.ctvnews.ca/ottawa/article/1-dead-1-injured-after-vehicle-strikes-vanier-barber-shop/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-09-25-a",
+    "date": "2026-09-25",
+    "mode": "cyclist",
+    "location": "Innes Rd at Bearbrook Rd",
+    "severity": "injured",
+    "notes": "A driver struck a cyclist about 8:15 a.m., causing non-life-threatening injuries.",
+    "sources": [
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/non-life-threatening-injuries-to-cyclist-struck-by-vehicle-in-blackburn-hamlet/",
+        "archive": "https://web.archive.org/web/20260927095442/https://www.ctvnews.ca/ottawa/article/non-life-threatening-injuries-to-cyclist-struck-by-vehicle-in-blackburn-hamlet/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-09-26-a",
+    "date": "2026-09-26",
+    "mode": "pedestrian",
+    "location": "Bank St at Albion Rd",
+    "severity": "serious",
+    "notes": "A driver struck a man about 1:20 p.m., causing life-threatening injuries.",
+    "sources": [
+      {
+        "url": "https://www.ottawapolice.ca/en/news/posts/seeking-witnesses-to-a-serious-collision-on-bank-st-albion-rd/",
+        "archive": "https://web.archive.org/web/20261211225101/https://www.ottawapolice.ca/en/news/posts/seeking-witnesses-to-a-serious-collision-on-bank-st-albion-rd/"
+      },
+      {
+        "url": "https://ca.news.yahoo.com/pedestrian-seventies-hit-car-sustained-133808390.html",
+        "archive": "https://web.archive.org/web/20261211225126/https://ca.news.yahoo.com/pedestrian-seventies-hit-car-sustained-133808390.html"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-10-14-a",
+    "date": "2026-10-14",
+    "mode": "pedestrian",
+    "location": "Strandherd Dr at Cresthaven Dr",
+    "severity": "killed",
+    "notes": "A driver struck and killed a man around 6:20 a.m.",
+    "sources": [
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/pedestrian-struck-by-a-vehicle-in-barrhaven-2/",
+        "archive": "https://web.archive.org/web/20261016103046/https://www.ctvnews.ca/ottawa/article/pedestrian-struck-by-a-vehicle-in-barrhaven-2/"
+      },
+      {
+        "url": "https://ca.news.yahoo.com/pedestrian-struck-killed-barrhaven-123339881.html",
+        "archive": "https://web.archive.org/web/20261211223834/https://ca.news.yahoo.com/pedestrian-struck-killed-barrhaven-123339881.html"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-10-15-a",
+    "date": "2026-10-15",
+    "mode": "pedestrian",
+    "location": "Friel St at Besserer St",
+    "severity": "killed",
+    "notes": "A driver struck a woman about 8:30 a.m.; she died in hospital overnight.",
+    "sources": [
+      {
+        "url": "https://www.ottawapolice.ca/en/news/posts/woman-dies-following-injuries-sustained-on-friel-street/",
+        "archive": "https://web.archive.org/web/20261211223921/https://www.ottawapolice.ca/en/news/posts/woman-dies-following-injuries-sustained-on-friel-street/"
+      },
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/pedestrian-dies-after-being-struck-by-a-vehicle-in-sandy-hill-on-thursday/",
+        "archive": "https://web.archive.org/web/20261208032842/https://www.ctvnews.ca/ottawa/article/pedestrian-dies-after-being-struck-by-a-vehicle-in-sandy-hill-on-thursday/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-10-18-a",
+    "date": "2026-10-18",
+    "mode": "pedestrian",
+    "location": "Hazeldean Rd, Stittsville",
+    "severity": "injured",
+    "count": 3,
+    "notes": "A driver drove through the wall of a bakery around 4:20 p.m., injuring two women and a young child inside (minor injuries). The driver was charged with careless driving.",
+    "sources": [
+      {
+        "url": "https://www.cp24.com/news/canada/2026/10/19/several-injured-including-child-after-vehicle-strikes-stittsville-bakery/",
+        "archive": "https://web.archive.org/web/20261022071428/https://www.cp24.com/news/canada/2026/10/19/several-injured-including-child-after-vehicle-strikes-stittsville-bakery/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-10-20-a",
+    "date": "2026-10-20",
+    "mode": "pedestrian",
+    "location": "Riverside Dr north of Heron Rd",
+    "severity": "serious",
+    "notes": "A driver struck a woman about 4:30 a.m., causing life-threatening injuries.",
+    "sources": [
+      {
+        "url": "https://www.ottawapolice.ca/en/news/posts/pedestrian-struck-on-riverside-drive-life-threatening-condition/",
+        "archive": "https://web.archive.org/web/20261211224020/https://www.ottawapolice.ca/en/news/posts/pedestrian-struck-on-riverside-drive-life-threatening-condition/"
+      },
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/pedestrian-struck-by-a-vehicle-on-riverside-drive/",
+        "archive": "https://web.archive.org/web/20261211224048/https://www.ctvnews.ca/ottawa/article/pedestrian-struck-by-a-vehicle-on-riverside-drive/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-10-20-b",
+    "date": "2026-10-20",
+    "mode": "cyclist",
+    "location": "Fairbanks Ave at Crestview Rd",
+    "severity": "serious",
+    "notes": "A pickup driver struck an elderly cyclist about 2:10 p.m.; critical condition.",
+    "sources": [
+      {
+        "url": "https://www.ottawapolice.ca/en/news/posts/cyclist-struck-on-fairbanks-avenue-critical-condition/",
+        "archive": "https://web.archive.org/web/20261211224119/https://www.ottawapolice.ca/en/news/posts/cyclist-struck-on-fairbanks-avenue-critical-condition/"
+      },
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/elderly-cyclist-teen-pedestrian-seriously-injured-in-separate-ottawa-collisions/",
+        "archive": "https://web.archive.org/web/20261207135345/https://www.ctvnews.ca/ottawa/article/elderly-cyclist-teen-pedestrian-seriously-injured-in-separate-ottawa-collisions/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-10-20-c",
+    "date": "2026-10-20",
+    "mode": "pedestrian",
+    "location": "Earl Armstrong Rd near Canyon Walk Dr",
+    "severity": "serious",
+    "notes": "A driver struck a teen pedestrian in the afternoon, causing serious injuries.",
+    "sources": [
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/elderly-cyclist-teen-pedestrian-seriously-injured-in-separate-ottawa-collisions/",
+        "archive": "https://web.archive.org/web/20261207135345/https://www.ctvnews.ca/ottawa/article/elderly-cyclist-teen-pedestrian-seriously-injured-in-separate-ottawa-collisions/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-10-20-d",
+    "date": "2026-10-20",
+    "mode": "pedestrian",
+    "location": "Conroy Rd at Johnston Rd",
+    "severity": "injured",
+    "notes": "A driver struck a man at the intersection about 10:20 p.m. and fled, the day's third driver to hit a pedestrian. Non-life-threatening injuries.",
+    "sources": [
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/vehicle-fled-the-scene-after-striking-pedestrian-in-ottawas-south-end-police/",
+        "archive": "https://web.archive.org/web/20261211225205/https://www.ctvnews.ca/ottawa/article/vehicle-fled-the-scene-after-striking-pedestrian-in-ottawas-south-end-police/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-10-21-a",
+    "date": "2026-10-21",
+    "mode": "pedestrian",
+    "location": "Greenbank Rd near Cambrian Rd",
+    "severity": "killed",
+    "notes": "A driver struck and killed a woman about 6:15 p.m.",
+    "sources": [
+      {
+        "url": "https://www.ottawapolice.ca/en/news/posts/fatal-collision-on-cambrian-rd-seeking-witnesses/",
+        "archive": "https://web.archive.org/web/20261024035217/https://www.ottawapolice.ca/en/news/posts/fatal-collision-on-cambrian-rd-seeking-witnesses/"
+      },
+      {
+        "url": "https://ca.news.yahoo.com/pedestrian-dies-being-struck-vehicle-010518288.html",
+        "archive": "https://web.archive.org/web/20261211225233/https://ca.news.yahoo.com/pedestrian-dies-being-struck-vehicle-010518288.html"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-10-24-a",
+    "date": "2026-10-24",
+    "mode": "pedestrian",
+    "location": "Huntmar Dr, Kanata",
+    "severity": "serious",
+    "notes": "An SUV driver struck a woman about 6:15 p.m., causing life-threatening injuries.",
+    "sources": [
+      {
+        "url": "https://www.ottawapolice.ca/en/news/posts/serious-collision-on-huntmar-drive-seeking-witnesses/",
+        "archive": "https://web.archive.org/web/20261208101831/https://www.ottawapolice.ca/en/news/posts/serious-collision-on-huntmar-drive-seeking-witnesses/"
+      },
+      {
+        "url": "https://ca.news.yahoo.com/woman-struck-vehicle-kanata-life-145110803.html",
+        "archive": "https://web.archive.org/web/20261211224327/https://ca.news.yahoo.com/woman-struck-vehicle-kanata-life-145110803.html"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-10-27-a",
+    "date": "2026-10-27",
+    "mode": "pedestrian",
+    "location": "Strandherd Dr near Woodroffe Ave",
+    "severity": "serious",
+    "notes": "A small-SUV driver struck a man about 5:40 p.m., seriously injuring him.",
+    "sources": [
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/pedestrian-seriously-injured-after-being-struck-by-suv-in-barrhaven/",
+        "archive": "https://web.archive.org/web/20261211224412/https://www.ctvnews.ca/ottawa/article/pedestrian-seriously-injured-after-being-struck-by-suv-in-barrhaven/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-11-10-a",
+    "date": "2026-11-10",
+    "mode": "pedestrian",
+    "location": "Viewmount Dr at Saginaw Cres",
+    "severity": "killed",
+    "notes": "A driver struck and killed a woman about 7:40 p.m.",
+    "sources": [
+      {
+        "url": "https://www.ottawapolice.ca/en/news/posts/fatal-collision-on-viewmount-drive-police-seeking-witnesses/",
+        "archive": "https://web.archive.org/web/20261211224452/https://www.ottawapolice.ca/en/news/posts/fatal-collision-on-viewmount-drive-police-seeking-witnesses/"
+      },
+      {
+        "url": "https://ca.news.yahoo.com/elderly-woman-struck-killed-vehicle-153235819.html",
+        "archive": "https://web.archive.org/web/20261211232517/https://ca.news.yahoo.com/elderly-woman-struck-killed-vehicle-153235819.html"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-11-11-a",
+    "date": "2026-11-11",
+    "mode": "pedestrian",
+    "location": "Woodroffe Ave near the Nepean Sportsplex",
+    "severity": "serious",
+    "notes": "A driver struck a young pedestrian, causing serious injuries.",
+    "sources": [
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/pedestrian-seriously-injured-after-being-struck-by-vehicle-near-nepean-sportsplex/",
+        "archive": "https://web.archive.org/web/20261211224547/https://www.ctvnews.ca/ottawa/article/pedestrian-seriously-injured-after-being-struck-by-vehicle-near-nepean-sportsplex/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-11-13-a",
+    "date": "2026-11-13",
+    "mode": "pedestrian",
+    "location": "Smyth Rd near Saunderson Dr",
+    "severity": "serious",
+    "notes": "A school bus driver struck a man, causing serious but not life-threatening injuries.",
+    "sources": [
+      {
+        "url": "https://ca.news.yahoo.com/pedestrian-seriously-injured-struck-school-234351289.html",
+        "archive": "https://web.archive.org/web/20261211224616/https://ca.news.yahoo.com/pedestrian-seriously-injured-struck-school-234351289.html"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-11-26-a",
+    "date": "2026-11-26",
+    "mode": "pedestrian",
+    "location": "King Edward Ave at George St",
+    "severity": "injured",
+    "notes": "A driver struck a woman, causing non-life-threatening injuries.",
+    "sources": [
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/pedestrian-struck-by-a-vehicle-on-king-edward-avenue/",
+        "archive": "https://web.archive.org/web/20261207144344/https://www.ctvnews.ca/ottawa/article/pedestrian-struck-by-a-vehicle-on-king-edward-avenue/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-11-29-a",
+    "date": "2026-11-29",
+    "mode": "cyclist",
+    "location": "Walkley Rd near Heron Rd",
+    "notes": "A driver struck a cyclist about 5:35 p.m.; paramedics took them to hospital.",
+    "sources": [
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/cyclist-struck-by-vehicle-on-walkley-road-paramedics/",
+        "archive": "https://web.archive.org/web/20261203044933/https://www.ctvnews.ca/ottawa/article/cyclist-struck-by-vehicle-on-walkley-road-paramedics/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-11-29-b",
+    "date": "2026-11-29",
+    "mode": "pedestrian",
+    "location": "Merivale Rd at Shillington Ave",
+    "severity": "serious",
+    "notes": "A driver struck a man about 8:30 p.m.; critical condition.",
+    "sources": [
+      {
+        "url": "https://www.ottawapolice.ca/en/news/posts/police-seek-witnesses-to-serious-collision-involving-pedestrian/",
+        "archive": "https://web.archive.org/web/20261207103333/https://www.ottawapolice.ca/en/news/posts/police-seek-witnesses-to-serious-collision-involving-pedestrian/"
+      },
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/pedestrian-struck-by-a-vehicle-on-merivale-road/",
+        "archive": "https://web.archive.org/web/20261201211308/https://www.ctvnews.ca/ottawa/article/pedestrian-struck-by-a-vehicle-on-merivale-road/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-11-30-a",
+    "date": "2026-11-30",
+    "mode": "pedestrian",
+    "location": "Cope Dr at Tapadero Ave",
+    "severity": "serious",
+    "notes": "A driver struck a pedestrian in the evening, causing serious injuries.",
+    "sources": [
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/pedestrian-seriously-injured-after-being-struck-by-vehicle-in-stittsville/",
+        "archive": "https://web.archive.org/web/20261205024927/https://www.ctvnews.ca/ottawa/article/pedestrian-seriously-injured-after-being-struck-by-vehicle-in-stittsville/"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-12-06-a",
+    "date": "2026-12-06",
+    "mode": "pedestrian",
+    "location": "Innes Rd, Blackburn Hamlet",
+    "severity": "injured",
+    "notes": "A driver struck a pedestrian in the morning, causing minor injuries.",
+    "sources": [
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/pedestrian-taken-to-hospital-with-minor-injuries-after-being-struck-by-vehicle-in-blackburn-hamlet/",
+        "archive": "https://web.archive.org/web/20261209040150/https://www.ctvnews.ca/ottawa/article/pedestrian-taken-to-hospital-with-minor-injuries-after-being-struck-by-vehicle-in-blackburn-hamlet/"
+      }
+    ]
+  },
+  {
     "id": "ott-2026-12-09-a",
     "date": "2026-12-09",
     "mode": "pedestrian",
@@ -8,7 +767,7 @@
     "lng": -75.688,
     "severity": "injured",
     "count": 2,
-    "notes": "Two people crossing on foot were hit at night and taken to hospital in stable condition. Police charged both with not using a marked crossing.",
+    "notes": "A driver struck two people crossing on foot at night; both were taken to hospital in stable condition. Police charged both pedestrians with not using a marked crossing.",
     "sources": [
       {
         "url": "https://ottawacitizen.com/news/two-pedestrians-charged-after-being-struck-by-vehicle-on-elgin-street/",

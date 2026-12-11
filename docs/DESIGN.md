@@ -73,6 +73,7 @@ Static site on GitHub Pages, custom domain `struckbyvehicle.ca`. Cost is the dom
 | `.github/workflows/approve-issue.yml` | Runs `scripts/approve-issue.js` when the owner adds the `approved` label |
 | `scripts/issue-entry.js` | Pure functions that turn an issue form into an entry or a correction |
 | `config/manual-archive.json` | Sites that block automatic Wayback snapshots; their archive links are made by hand |
+| `.github/workflows/archive-sources.yml` | Runs `scripts/archive-sources.js`, which swaps placeholder archive links for real snapshots |
 
 Relative links are used throughout, so the site also works from a `github.io` project URL before the custom domain is set.
 
@@ -129,7 +130,7 @@ Optional (omit when unknown):
 | `lat`, `lng` | number | Rounded to the intersection or block: at most 3 decimals (about 100 m). Both or neither. Must fall inside the city. |
 | `severity` | string | `injured`, `serious` or `killed`. Omit if the report doesn't say. |
 | `count` | integer | People struck, when more than one (2 or more). Missing means one. |
-| `notes` | string | Short public note in our own words. Used for corrections. |
+| `notes` | string | Short public note in our own words, in the active voice with the driver as the actor (section 7). Used for corrections. |
 | `updated` | string | `YYYY-MM-DD`. Set only when an entry is edited after publication. |
 | `status` | string | `unverified` or `retracted`. Missing means published. |
 
@@ -249,16 +250,20 @@ Each candidate becomes an issue containing the headline, link and feed. David op
 Adding the `approved` label runs `.github/workflows/approve-issue.yml`. It does nothing unless the label was added by the repository owner. The workflow:
 
 1. Reads the issue form (as data; nothing in the issue is executed).
-2. Requests Wayback snapshots for sources without one, except for sites listed in `config/manual-archive.json` (currently `cbc.ca`). Those are never sent to Wayback: the issue gets a "Manual archive needed" comment, the label comes off, and David pastes a snapshot he made himself into Archive URL before approving again. A site that keeps failing gets added to that list, with the reason and the date.
+2. Requests Wayback snapshots for sources without one, except for sites listed in `config/manual-archive.json` (currently `cbc.ca` and `facebook.com`). Those are never sent to Wayback: the issue gets a "Manual archive needed" comment and the `needs-manual-archive` label, the `approved` label comes off, and David pastes a snapshot he made himself into Archive URL before approving again. A site that keeps failing gets added to that list, with the reason and the date.
 3. Assigns the `id`: the first free letter for that date, counting entries on `main` and ids reserved by other pending approvals.
 4. Inserts the entry in date order, runs the full validator on the resulting file, and opens a pull request from branch `add/<id>` that says `Closes #<issue>`. The branch name reserves the id, so two approvals at once can't take the same one.
 5. Comments on the issue with the pull request link. Merging the pull request publishes the entry and closes the issue.
 
-If anything is wrong (bad date, a house number in the location, a source already used by another entry, Wayback failing), the workflow comments on the issue saying what to fix and removes the label. Edit the issue and add the label again. Approving the same issue again rebuilds its pull request from the latest `main`, which is also how to fix a pull request that conflicts after another one merged.
+If anything is wrong (bad date, a house number in the location, a source already used by another entry, Wayback failing), the workflow comments on the issue saying what to fix and removes the label. Archive problems also add the `needs-manual-archive` label, so issues waiting on a hand-made snapshot can be filtered; a successful approval removes it. Edit the issue and add the label again. Approving the same issue again rebuilds its pull request from the latest `main`, which is also how to fix a pull request that conflicts after another one merged.
 
 Pull requests opened by the workflow's token don't trigger other workflows, so `validate.yml` doesn't run on them; the approval workflow runs the same validator before opening them.
 
-Repository settings this needs: the `approved`, `incident` and `correction` labels, and "Allow GitHub Actions to create and approve pull requests" under Settings › Actions › General.
+### Archiving sources in bulk
+
+Entries added outside the issue flow, such as the 2026 backfill, may use a placeholder archive link: `https://web.archive.org/web/2026/<url>`, which only looks up the nearest capture. Pushing a branch (not `main`) that changes `data/` runs `.github/workflows/archive-sources.yml`, which can also be started by hand from the Actions tab. It asks the Wayback Machine for a snapshot of every source whose archive link has no 14-digit timestamp, runs `npm test`, and commits the real links back to the branch. Sites in `config/manual-archive.json` are skipped. The run summary lists those, and any that Wayback couldn't save, for David to archive by hand.
+
+Repository settings this needs: the `approved`, `incident`, `correction` and `needs-manual-archive` labels, and "Allow GitHub Actions to create and approve pull requests" under Settings › Actions › General.
 
 ### Manual adds
 
@@ -277,6 +282,7 @@ Not part of launch. A later option is a small model, such as Claude Haiku, that 
 - **Never recorded:** names, ages, exact addresses, licence plates, precise coordinates, photos. This applies to issues too, since public issues are as permanent as commits.
 - **Coordinates** are rounded to the intersection or block.
 - **Sources:** link to the original and to a Wayback snapshot. Never copy article text or images. Notes are written in our own words.
+- **Voice:** our notes and summaries use the active voice and name the driver as the actor: "a driver struck a pedestrian", "a cube van driver hit an e-bike rider". Never use the passive or shared-blame phrasing common in news coverage ("pedestrian struck by vehicle", "an e-bike and a van collided"). Vehicles don't act on their own; that is the point of the site's name.
 - **Secrets:** any keys go in Actions secrets. Workflows triggered from forks never receive secrets.
 - **Third-party Actions** are pinned to a full commit SHA.
 - **Approval** is limited to the maintainer: only an `approved` label applied by a repository maintainer triggers a commit.

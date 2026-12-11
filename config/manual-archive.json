@@ -3,5 +3,10 @@
     "domain": "cbc.ca",
     "reason": "Wayback Save Page Now fails for CBC pages. CBC's syndicated copies on ca.news.yahoo.com archive fine.",
     "added": "2026-12-11"
+  },
+  {
+    "domain": "facebook.com",
+    "reason": "Facebook pages need a login, so automatic Wayback snapshots usually capture a login wall instead of the post.",
+    "added": "2026-12-11"
   }
 ]

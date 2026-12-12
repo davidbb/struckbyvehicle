@@ -692,6 +692,8 @@
     "date": "2026-11-26",
     "mode": "pedestrian",
     "location": "King Edward Ave at George St",
+    "lat": 45.429,
+    "lng": -75.686,
     "severity": "injured",
     "notes": "A driver struck a woman, causing non-life-threatening injuries.",
     "sources": [
@@ -706,6 +708,8 @@
     "date": "2026-11-29",
     "mode": "cyclist",
     "location": "Walkley Rd near Heron Rd",
+    "lat": 45.381,
+    "lng": -75.638,
     "notes": "A driver struck a cyclist about 5:35 p.m.; paramedics took them to hospital.",
     "sources": [
       {
@@ -719,6 +723,8 @@
     "date": "2026-11-29",
     "mode": "pedestrian",
     "location": "Merivale Rd at Shillington Ave",
+    "lat": 45.379,
+    "lng": -75.733,
     "severity": "serious",
     "notes": "A driver struck a man about 8:30 p.m.; critical condition.",
     "sources": [
@@ -737,6 +743,8 @@
     "date": "2026-11-30",
     "mode": "pedestrian",
     "location": "Cope Dr at Tapadero Ave",
+    "lat": 45.272,
+    "lng": -75.882,
     "severity": "serious",
     "notes": "A driver struck a pedestrian in the evening, causing serious injuries.",
     "sources": [
@@ -751,6 +759,8 @@
     "date": "2026-12-06",
     "mode": "pedestrian",
     "location": "Innes Rd, Blackburn Hamlet",
+    "lat": 45.431,
+    "lng": -75.567,
     "severity": "injured",
     "notes": "A driver struck a pedestrian in the morning, causing minor injuries.",
     "sources": [

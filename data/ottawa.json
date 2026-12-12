@@ -4,6 +4,8 @@
     "date": "2026-01-03",
     "mode": "pedestrian",
     "location": "Laurier Ave E at Nicholas St",
+    "lat": 45.423,
+    "lng": -75.687,
     "severity": "injured",
     "notes": "A driver struck a pedestrian in the evening, causing non-life-threatening injuries.",
     "sources": [
@@ -18,6 +20,8 @@
     "date": "2026-01-23",
     "mode": "pedestrian",
     "location": "Rideau St near Nelson St",
+    "lat": 45.429,
+    "lng": -75.684,
     "severity": "serious",
     "notes": "A driver struck a pedestrian, who was taken to a trauma centre.",
     "sources": [
@@ -32,6 +36,8 @@
     "date": "2026-02-03",
     "mode": "pedestrian",
     "location": "Rideau St between Charlotte St and Wurtemburg St",
+    "lat": 45.433,
+    "lng": -75.676,
     "severity": "killed",
     "notes": "A driver struck a woman just after 7 p.m.; she died of her injuries later in February.",
     "sources": [
@@ -50,6 +56,8 @@
     "date": "2026-02-06",
     "mode": "pedestrian",
     "location": "Fisher Ave near Viewmount Dr",
+    "lat": 45.355,
+    "lng": -75.707,
     "severity": "serious",
     "notes": "A sedan driver struck a pedestrian who was crossing, about 10:15 a.m., and fled.",
     "sources": [
@@ -64,6 +72,8 @@
     "date": "2026-02-25",
     "mode": "pedestrian",
     "location": "Rideau St near Cobourg St",
+    "lat": 45.432,
+    "lng": -75.678,
     "severity": "killed",
     "count": 4,
     "killed": 1,
@@ -88,6 +98,8 @@
     "date": "2026-03-02",
     "mode": "pedestrian",
     "location": "Elgin St near Gladstone Ave",
+    "lat": 45.415,
+    "lng": -75.688,
     "severity": "serious",
     "notes": "An OC Transpo bus driver struck a woman near a stop about 12:20 p.m., trapping her legs under the bus until firefighters freed her. Serious injuries; stable.",
     "sources": [
@@ -106,6 +118,8 @@
     "date": "2026-03-09",
     "mode": "pedestrian",
     "location": "South Keys Shopping Centre parking lot, Bank St",
+    "lat": 45.356,
+    "lng": -75.654,
     "severity": "killed",
     "notes": "A driver struck a woman in a mall parking lot in the afternoon; she died in hospital.",
     "sources": [
@@ -124,6 +138,8 @@
     "date": "2026-03-12",
     "mode": "pedestrian",
     "location": "Main Halyard Lane at Flagstaff Dr",
+    "lat": 45.248,
+    "lng": -75.759,
     "notes": "A driver struck a child near St. Juan Diego School, per paramedics.",
     "sources": [
       {
@@ -137,6 +153,8 @@
     "date": "2026-03-23",
     "mode": "pedestrian",
     "location": "Cedarview Rd at Kennevale Dr",
+    "lat": 45.266,
+    "lng": -75.773,
     "severity": "killed",
     "notes": "A pickup driver struck a school crossing guard on duty in the morning and fled. The driver was arrested the next day and later found guilty of dangerous driving causing death.",
     "sources": [
@@ -159,6 +177,8 @@
     "date": "2026-03-26",
     "mode": "cyclist",
     "location": "Haig Dr",
+    "lat": 45.394,
+    "lng": -75.637,
     "severity": "serious",
     "notes": "A driver struck a cyclist about 6:15 a.m. (police think the cyclist may have fallen first), causing life-threatening injuries.",
     "sources": [
@@ -177,6 +197,8 @@
     "date": "2026-05-01",
     "mode": "pedestrian",
     "location": "Meadowlands Dr E at Merivale Rd",
+    "lat": 45.351,
+    "lng": -75.733,
     "severity": "injured",
     "notes": "A driver struck a pedestrian crossing Meadowlands about 3:10 p.m. and fled in a dark sedan. The pedestrian was treated in hospital.",
     "sources": [
@@ -191,6 +213,8 @@
     "date": "2026-05-01",
     "mode": "pedestrian",
     "location": "Laurier Ave W at O'Connor St",
+    "lat": 45.419,
+    "lng": -75.697,
     "severity": "serious",
     "notes": "An SUV driver left the road, struck a man on the sidewalk and crashed into a building about 4:20 p.m. The driver was charged with careless driving causing bodily harm.",
     "sources": [
@@ -208,7 +232,9 @@
     "id": "ott-2026-05-11-a",
     "date": "2026-05-11",
     "mode": "pedestrian",
-    "location": "Fallowfield Rd at Via Park Place (Fallowfield park-and-ride)",
+    "location": "Fallowfield Rd at Via Park Place",
+    "lat": 45.298,
+    "lng": -75.735,
     "severity": "killed",
     "notes": "A sedan driver struck a woman at a pedestrian crossing in the evening; she died May 17. The driver was charged in July with careless driving causing death.",
     "sources": [
@@ -231,6 +257,8 @@
     "date": "2026-05-22",
     "mode": "pedestrian",
     "location": "Hwy 417 at Bronson Ave",
+    "lat": 45.405,
+    "lng": -75.702,
     "severity": "serious",
     "notes": "A driver struck a pedestrian on the highway around 3 a.m., leaving them critically injured. OPP sought the driver of a transport truck.",
     "sources": [
@@ -245,6 +273,8 @@
     "date": "2026-06-14",
     "mode": "micromobility",
     "location": "Carling Ave near Fairlawn Ave",
+    "lat": 45.37,
+    "lng": -75.77,
     "severity": "killed",
     "notes": "A car driver struck and killed a man riding a moped-style scooter shortly before 8:10 p.m.",
     "sources": [
@@ -259,6 +289,8 @@
     "date": "2026-06-16",
     "mode": "micromobility",
     "location": "Greenbank Rd at Strandherd Dr",
+    "lat": 45.271,
+    "lng": -75.746,
     "severity": "serious",
     "notes": "A refrigerated cube van driver hit an e-bike rider around 9:30 a.m., causing life-threatening injuries.",
     "sources": [
@@ -273,6 +305,8 @@
     "date": "2026-07-30",
     "mode": "pedestrian",
     "location": "Hwy 417 eastbound near Riverside Dr",
+    "lat": 45.417,
+    "lng": -75.657,
     "severity": "injured",
     "notes": "A driver struck a pedestrian on the highway in the afternoon, causing non-life-threatening injuries.",
     "sources": [
@@ -287,6 +321,8 @@
     "date": "2026-08-03",
     "mode": "cyclist",
     "location": "Strandherd Dr at Greenbank Rd",
+    "lat": 45.271,
+    "lng": -75.746,
     "severity": "injured",
     "notes": "A driver struck a teen cyclist about 4:50 p.m., injuring their arm.",
     "sources": [
@@ -301,6 +337,8 @@
     "date": "2026-08-06",
     "mode": "cyclist",
     "location": "West Hunt Club Rd at Antares Dr",
+    "lat": 45.336,
+    "lng": -75.705,
     "severity": "serious",
     "notes": "An OC Transpo bus driver hit a cyclist about 4:25 p.m., causing serious but not life-threatening injuries.",
     "sources": [
@@ -315,6 +353,8 @@
     "date": "2026-08-11",
     "mode": "pedestrian",
     "location": "Hwy 174 eastbound at Blair Rd",
+    "lat": 45.432,
+    "lng": -75.606,
     "severity": "killed",
     "notes": "A driver struck and killed a pedestrian on the highway at night.",
     "sources": [
@@ -333,6 +373,8 @@
     "date": "2026-08-14",
     "mode": "pedestrian",
     "location": "Bronson Ave at Renfrew Ave",
+    "lat": 45.403,
+    "lng": -75.701,
     "severity": "serious",
     "notes": "A driver struck a man just after 5:30 p.m., south of the Hwy 417 overpass; he was taken to a trauma centre.",
     "sources": [
@@ -351,6 +393,8 @@
     "date": "2026-08-15",
     "mode": "cyclist",
     "location": "Queen Elizabeth Dr near Fifth Ave",
+    "lat": 45.404,
+    "lng": -75.682,
     "severity": "injured",
     "notes": "Around noon, a driver hit a cyclist on the Rideau Canal pathway and then crashed into a pathway barrier. The cyclist had non-life-threatening injuries.",
     "sources": [
@@ -364,7 +408,9 @@
     "id": "ott-2026-08-24-a",
     "date": "2026-08-24",
     "mode": "cyclist",
-    "location": "Carp Rd, Carp",
+    "location": "Carp Rd at March Rd",
+    "lat": 45.334,
+    "lng": -76.023,
     "severity": "serious",
     "notes": "An SUV driver struck a cyclist, who ended up under the SUV until firefighters freed them.",
     "sources": [
@@ -379,6 +425,8 @@
     "date": "2026-09-02",
     "mode": "pedestrian",
     "location": "Hwy 417 near Parkdale Ave",
+    "lat": 45.397,
+    "lng": -75.727,
     "severity": "killed",
     "notes": "An OC Transpo bus driver struck a man in the eastbound lanes around 8:15 p.m.; he died. OPP investigated.",
     "sources": [
@@ -397,6 +445,8 @@
     "date": "2026-09-14",
     "mode": "cyclist",
     "location": "Sussex Dr near Bruyère St",
+    "lat": 45.431,
+    "lng": -75.698,
     "severity": "serious",
     "notes": "A driver struck a cyclist in the morning; the cyclist was treated for critical injuries.",
     "sources": [
@@ -411,6 +461,8 @@
     "date": "2026-09-20",
     "mode": "pedestrian",
     "location": "Hazeldean Rd near Tillage St",
+    "lat": 45.289,
+    "lng": -75.903,
     "severity": "killed",
     "notes": "A driver struck a woman in the early evening; she died of her injuries, per CBC's Nov. 25 analysis.",
     "sources": [
@@ -429,6 +481,8 @@
     "date": "2026-09-22",
     "mode": "pedestrian",
     "location": "McArthur Ave, Vanier",
+    "lat": 45.431,
+    "lng": -75.662,
     "severity": "killed",
     "count": 2,
     "killed": 1,
@@ -449,6 +503,8 @@
     "date": "2026-09-25",
     "mode": "cyclist",
     "location": "Innes Rd at Bearbrook Rd",
+    "lat": 45.432,
+    "lng": -75.565,
     "severity": "injured",
     "notes": "A driver struck a cyclist about 8:15 a.m., causing non-life-threatening injuries.",
     "sources": [
@@ -463,6 +519,8 @@
     "date": "2026-09-26",
     "mode": "pedestrian",
     "location": "Bank St at Albion Rd",
+    "lat": 45.354,
+    "lng": -75.643,
     "severity": "serious",
     "notes": "A driver struck a man about 1:20 p.m., causing life-threatening injuries.",
     "sources": [
@@ -481,6 +539,8 @@
     "date": "2026-10-14",
     "mode": "pedestrian",
     "location": "Strandherd Dr at Cresthaven Dr",
+    "lat": 45.273,
+    "lng": -75.71,
     "severity": "killed",
     "notes": "A driver struck and killed a man around 6:20 a.m.",
     "sources": [
@@ -499,6 +559,8 @@
     "date": "2026-10-15",
     "mode": "pedestrian",
     "location": "Friel St at Besserer St",
+    "lat": 45.429,
+    "lng": -75.682,
     "severity": "killed",
     "notes": "A driver struck a woman about 8:30 a.m.; she died in hospital overnight.",
     "sources": [
@@ -517,6 +579,8 @@
     "date": "2026-10-18",
     "mode": "pedestrian",
     "location": "Hazeldean Rd, Stittsville",
+    "lat": 45.288,
+    "lng": -75.905,
     "severity": "injured",
     "count": 3,
     "notes": "A driver drove through the wall of a bakery around 4:20 p.m., injuring two women and a young child inside (minor injuries). The driver was charged with careless driving.",
@@ -532,6 +596,8 @@
     "date": "2026-10-20",
     "mode": "pedestrian",
     "location": "Riverside Dr north of Heron Rd",
+    "lat": 45.377,
+    "lng": -75.692,
     "severity": "serious",
     "notes": "A driver struck a woman about 4:30 a.m., causing life-threatening injuries.",
     "sources": [
@@ -550,6 +616,8 @@
     "date": "2026-10-20",
     "mode": "cyclist",
     "location": "Fairbanks Ave at Crestview Rd",
+    "lat": 45.396,
+    "lng": -75.657,
     "severity": "serious",
     "notes": "A pickup driver struck an elderly cyclist about 2:10 p.m.; critical condition.",
     "sources": [
@@ -568,6 +636,8 @@
     "date": "2026-10-20",
     "mode": "pedestrian",
     "location": "Earl Armstrong Rd near Canyon Walk Dr",
+    "lat": 45.278,
+    "lng": -75.677,
     "severity": "serious",
     "notes": "A driver struck a teen pedestrian in the afternoon, causing serious injuries.",
     "sources": [
@@ -582,6 +652,8 @@
     "date": "2026-10-20",
     "mode": "pedestrian",
     "location": "Conroy Rd at Johnston Rd",
+    "lat": 45.373,
+    "lng": -75.624,
     "severity": "injured",
     "notes": "A driver struck a man at the intersection about 10:20 p.m. and fled, the day's third driver to hit a pedestrian. Non-life-threatening injuries.",
     "sources": [
@@ -596,6 +668,8 @@
     "date": "2026-10-21",
     "mode": "pedestrian",
     "location": "Greenbank Rd near Cambrian Rd",
+    "lat": 45.253,
+    "lng": -75.736,
     "severity": "killed",
     "notes": "A driver struck and killed a woman about 6:15 p.m.",
     "sources": [
@@ -632,6 +706,8 @@
     "date": "2026-10-27",
     "mode": "pedestrian",
     "location": "Strandherd Dr near Woodroffe Ave",
+    "lat": 45.276,
+    "lng": -75.719,
     "severity": "serious",
     "notes": "A small-SUV driver struck a man about 5:40 p.m., seriously injuring him.",
     "sources": [
@@ -646,6 +722,8 @@
     "date": "2026-11-10",
     "mode": "pedestrian",
     "location": "Viewmount Dr at Saginaw Cres",
+    "lat": 45.346,
+    "lng": -75.719,
     "severity": "killed",
     "notes": "A driver struck and killed a woman about 7:40 p.m.",
     "sources": [
@@ -664,6 +742,8 @@
     "date": "2026-11-11",
     "mode": "pedestrian",
     "location": "Woodroffe Ave near the Nepean Sportsplex",
+    "lat": 45.326,
+    "lng": -75.747,
     "severity": "serious",
     "notes": "A driver struck a young pedestrian, causing serious injuries.",
     "sources": [
@@ -678,6 +758,8 @@
     "date": "2026-11-13",
     "mode": "pedestrian",
     "location": "Smyth Rd near Saunderson Dr",
+    "lat": 45.4,
+    "lng": -75.632,
     "severity": "serious",
     "notes": "A school bus driver struck a man, causing serious but not life-threatening injuries.",
     "sources": [

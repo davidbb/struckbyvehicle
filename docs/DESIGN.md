@@ -24,6 +24,7 @@ Ottawa is the first city. The structure leaves room for others later.
 5. **Privacy first.** No names, ages, exact addresses or precise coordinates, ever. Git history is permanent, so this is enforced before anything is committed.
 6. **No hidden state.** No database. The data is a file in the repository, and git history is the audit trail.
 7. **Prefer false alarms over misses.** The scanner is tuned to over-report. Rejecting a candidate costs seconds; a missed incident undermines the count.
+8. **Be a light guest.** This is a volunteer project that runs on the generosity of free, public infrastructure: GitHub Pages and Actions, the Internet Archive's Wayback Machine, news RSS feeds, OpenStreetMap and Protomaps. So we build things that are light, portable and kind to those services. The scanner checks feeds every 4 hours, not every few minutes. Only stories we approve are sent to the Wayback Machine, never every candidate. The map is one small Ottawa-only file we host ourselves, rebuilt once a year instead of pulling tiles from someone else's server. Everything is plain files in one repository, so the site can move to another host if it has to.
 
 ## 3. Scope: what counts
 

@@ -32,6 +32,7 @@
     "location": "Sample Ave near Placeholder Rd",
     "severity": "killed",
     "count": 2,
+    "killed": 1,
     "notes": "FAKE EXAMPLE. Two cyclists struck; one killed, one injured.",
     "updated": "2026-03-20",
     "sources": [

@@ -69,6 +69,11 @@ body:
     attributes:
       label: People struck
       description: Only when more than one.
+  - type: input
+    id: killed
+    attributes:
+      label: People killed
+      description: Only when more than one person was struck and at least one died.
   - type: textarea
     id: notes
     attributes:

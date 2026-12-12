@@ -72,6 +72,15 @@ export function validateIncidents(data, { city, today = todayInTimeZone() } = {}
     if (cfg && inc.date < cfg.trackingSince.slice(0, inc.date.length)) {
       errors.push(`${at} date ${inc.date} is before tracking started (${cfg.trackingSince})`);
     }
+    if (inc.killed !== undefined) {
+      if (inc.severity !== 'killed' || !(inc.count > 1)) {
+        errors.push(`${at} killed is only used when count is 2 or more and severity is killed`);
+      } else if (inc.killed > inc.count) {
+        errors.push(`${at} killed (${inc.killed}) is more than count (${inc.count})`);
+      }
+    } else if (inc.severity === 'killed' && inc.count > 1) {
+      errors.push(`${at} says how many of the ${inc.count} people died: add killed`);
+    }
     if (inc.updated && inc.updated < inc.date) errors.push(`${at} updated is before the incident date`);
 
     if (inc.lat !== undefined) {

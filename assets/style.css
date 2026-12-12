@@ -86,6 +86,26 @@ a { color: var(--link); text-underline-offset: 0.15em; }
 }
 .counter-detail { margin: 1rem 0 0; color: var(--muted); }
 
+.year-totals {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  margin-top: 1.75rem;
+}
+.year-stat { flex: 0 1 12rem; }
+.year-stat p { margin: 0; }
+.year-stat-label { font-size: 0.95rem; font-weight: 600; color: var(--muted); }
+.year-stat-number {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.year-stat-killed { color: var(--accent); }
+.year-stat-compare { margin-top: 0.2rem !important; font-size: 0.85rem; color: var(--muted); }
+.year-previous { margin: 0.75rem 0 0; color: var(--muted); font-size: 0.95rem; }
+.year-note { max-width: 30rem; margin: 0.75rem auto 0; color: var(--muted); font-size: 0.85rem; }
+
 .recent { padding-top: 1.5rem; }
 .recent:focus { outline: none; }
 .recent h2 { margin: 0 0 0.5rem; font-size: 1.25rem; }

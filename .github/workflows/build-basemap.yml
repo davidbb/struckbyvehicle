@@ -95,5 +95,7 @@ jobs:
               -f body="Built by the Build base map workflow from https://build.protomaps.com/$DAY.pmtiles. Check the map at /ottawa/map on the preview before merging."
           else
             git commit -m "$msg"
+            # The branch may have moved on while the map was building.
+            git pull --rebase origin "$GITHUB_REF_NAME"
             git push origin "HEAD:$GITHUB_REF_NAME"
           fi

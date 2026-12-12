@@ -4,6 +4,8 @@
     "date": "2026-01-03",
     "mode": "pedestrian",
     "location": "Laurier Ave E at Nicholas St",
+    "lat": 45.423,
+    "lng": -75.687,
     "severity": "injured",
     "notes": "A driver struck a pedestrian in the evening, causing non-life-threatening injuries.",
     "sources": [
@@ -18,6 +20,8 @@
     "date": "2026-01-23",
     "mode": "pedestrian",
     "location": "Rideau St near Nelson St",
+    "lat": 45.429,
+    "lng": -75.684,
     "severity": "serious",
     "notes": "A driver struck a pedestrian, who was taken to a trauma centre.",
     "sources": [
@@ -32,6 +36,8 @@
     "date": "2026-02-03",
     "mode": "pedestrian",
     "location": "Rideau St between Charlotte St and Wurtemburg St",
+    "lat": 45.433,
+    "lng": -75.676,
     "severity": "killed",
     "notes": "A driver struck a woman just after 7 p.m.; she died of her injuries later in February.",
     "sources": [
@@ -50,6 +56,8 @@
     "date": "2026-02-06",
     "mode": "pedestrian",
     "location": "Fisher Ave near Viewmount Dr",
+    "lat": 45.355,
+    "lng": -75.707,
     "severity": "serious",
     "notes": "A sedan driver struck a pedestrian who was crossing, about 10:15 a.m., and fled.",
     "sources": [
@@ -64,6 +72,8 @@
     "date": "2026-02-25",
     "mode": "pedestrian",
     "location": "Rideau St near Cobourg St",
+    "lat": 45.432,
+    "lng": -75.678,
     "severity": "killed",
     "count": 4,
     "killed": 1,
@@ -88,6 +98,8 @@
     "date": "2026-03-02",
     "mode": "pedestrian",
     "location": "Elgin St near Gladstone Ave",
+    "lat": 45.415,
+    "lng": -75.688,
     "severity": "serious",
     "notes": "An OC Transpo bus driver struck a woman near a stop about 12:20 p.m., trapping her legs under the bus until firefighters freed her. Serious injuries; stable.",
     "sources": [
@@ -106,6 +118,8 @@
     "date": "2026-03-09",
     "mode": "pedestrian",
     "location": "South Keys Shopping Centre parking lot, Bank St",
+    "lat": 45.356,
+    "lng": -75.654,
     "severity": "killed",
     "notes": "A driver struck a woman in a mall parking lot in the afternoon; she died in hospital.",
     "sources": [
@@ -124,6 +138,8 @@
     "date": "2026-03-12",
     "mode": "pedestrian",
     "location": "Main Halyard Lane at Flagstaff Dr",
+    "lat": 45.248,
+    "lng": -75.759,
     "notes": "A driver struck a child near St. Juan Diego School, per paramedics.",
     "sources": [
       {
@@ -137,6 +153,8 @@
     "date": "2026-03-23",
     "mode": "pedestrian",
     "location": "Cedarview Rd at Kennevale Dr",
+    "lat": 45.266,
+    "lng": -75.773,
     "severity": "killed",
     "notes": "A pickup driver struck a school crossing guard on duty in the morning and fled. The driver was arrested the next day and later found guilty of dangerous driving causing death.",
     "sources": [
@@ -159,6 +177,8 @@
     "date": "2026-03-26",
     "mode": "cyclist",
     "location": "Haig Dr",
+    "lat": 45.394,
+    "lng": -75.637,
     "severity": "serious",
     "notes": "A driver struck a cyclist about 6:15 a.m. (police think the cyclist may have fallen first), causing life-threatening injuries.",
     "sources": [

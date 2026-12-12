@@ -25,6 +25,7 @@ const REPORT = {
   Coordinates: '45.42137, -75.69712',
   Severity: 'serious',
   'People struck': '',
+  'People killed': '',
   Notes: '',
   'Source type': 'Verified (news, police, paramedics, City)',
 };
@@ -41,6 +42,7 @@ const CORRECTION = {
   Coordinates: '',
   Severity: '',
   'People struck': '',
+  'People killed': '',
   'Replace notes': '',
   'Remove fields': '- [ ] Location\n- [x] Coordinates\n- [ ] Severity\n- [ ] People struck\n- [ ] Notes',
 };
@@ -293,4 +295,15 @@ test('blocked sites skip Wayback and the issue asks for a manual archive', async
   });
   assert.equal((await run(runOpts(fixed.api))).ok, true);
   assert.ok(fixed.calls.some((c) => c.method === 'DELETE' && c.path === '/issues/7/labels/needs-manual-archive'));
+});
+
+test('people killed is read from the form for multi-victim entries', () => {
+  const form = readForm(parseIssueForm(body({
+    ...REPORT, Severity: 'killed', 'People struck': '3', 'People killed': '1',
+  })), 'report');
+  assert.deepEqual(form.errors, []);
+  assert.equal(form.set.count, 3);
+  assert.equal(form.set.killed, 1);
+  const bad = readForm(parseIssueForm(body({ ...REPORT, 'People killed': 'one' })), 'report');
+  assert.equal(bad.errors.length, 1);
 });

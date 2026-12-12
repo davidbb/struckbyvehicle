@@ -123,6 +123,13 @@ export function readForm(fields, kind) {
     else set.count = undefined; // one person is the default, so "1" removes the field
   }
 
+  const killedText = fields['People killed'];
+  if (killedText) {
+    const n = Number(killedText);
+    if (!Number.isInteger(n) || n < 1) errors.push(`"People killed" must be a whole number, not "${killedText}".`);
+    else set.killed = n;
+  }
+
   const notes = fields.Notes ?? fields['Replace notes'];
   if (notes) set.notes = notes.replace(/\s+/g, ' ');
 
@@ -158,7 +165,7 @@ export function nextId(prefix, date, takenIds) {
 }
 
 // Field order in the file, so entries read the same way everywhere.
-const ORDER = ['id', 'date', 'mode', 'location', 'lat', 'lng', 'severity', 'count', 'notes', 'updated', 'status', 'sources'];
+const ORDER = ['id', 'date', 'mode', 'location', 'lat', 'lng', 'severity', 'count', 'killed', 'notes', 'updated', 'status', 'sources'];
 
 function ordered(inc) {
   const out = {};
@@ -205,7 +212,7 @@ const CLEARABLE = {
   Location: ['location'],
   Coordinates: ['lat', 'lng'],
   Severity: ['severity'],
-  'People struck': ['count'],
+  'People struck': ['count', 'killed'],
   Notes: ['notes'],
 };
 

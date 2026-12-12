@@ -59,6 +59,11 @@
           "type": "integer",
           "minimum": 2
         },
+        "killed": {
+          "description": "How many of the people struck died. Only on entries with count 2 or more and severity killed, where it is required.",
+          "type": "integer",
+          "minimum": 1
+        },
         "notes": {
           "description": "Short public note in our own words.",
           "type": "string",

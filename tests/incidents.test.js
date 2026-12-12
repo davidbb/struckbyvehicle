@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   todayInTimeZone, publishedIncidents, sortNewestFirst, daysSinceLast, formatDate, isSafeUrl,
+  yearTotals, sameDateLastYear,
 } from '../assets/incidents.js';
 import { validateIncidents } from '../scripts/validate.js';
 
@@ -96,4 +97,39 @@ test('unverified entries may omit sources', () => {
 test('an id may keep its original date after the date is corrected', () => {
   const inc = { ...fixture[0], id: 'ott-2026-01-03-a' };
   assert.deepEqual(validateIncidents([inc], { city: 'ottawa', today: '2026-12-11' }), []);
+});
+
+test('yearly totals count people, not incidents', () => {
+  const data = [
+    { id: 'ott-2026-01-05-a', date: '2026-01-05', mode: 'pedestrian', severity: 'killed' },
+    { id: 'ott-2026-02-10-a', date: '2026-02-10', mode: 'pedestrian', severity: 'killed', count: 4, killed: 1 },
+    { id: 'ott-2026-03-01-a', date: '2026-03-01', mode: 'cyclist', severity: 'serious' },
+    { id: 'ott-2026-03-02-a', date: '2026-03-02', mode: 'cyclist' }, // severity unknown counts as injured
+    { id: 'ott-2026-04-a', date: '2026-04', mode: 'unknown', severity: 'injured', count: 2 },
+    { id: 'ott-2026-05-01-a', date: '2026-05-01', mode: 'pedestrian', severity: 'killed', status: 'unverified' },
+    { id: 'ott-2026-05-02-a', date: '2026-05-02', mode: 'pedestrian', severity: 'killed', status: 'retracted' },
+    { id: 'ott-2027-01-02-a', date: '2027-01-02', mode: 'pedestrian', severity: 'injured' },
+  ];
+  assert.deepEqual(yearTotals(data, 2026), { killed: 2, injured: 7 });
+  assert.deepEqual(yearTotals(data, 2027), { killed: 0, injured: 1 });
+  assert.deepEqual(yearTotals(data, 2025), { killed: 0, injured: 0 });
+  // Up to a date: month-only entries count once their month has ended.
+  assert.deepEqual(yearTotals(data, 2026, '2026-03-01'), { killed: 2, injured: 4 });
+  assert.deepEqual(yearTotals(data, 2026, '2026-04-30'), { killed: 2, injured: 5 });
+  assert.deepEqual(yearTotals(data, 2026, '2026-05-01'), { killed: 2, injured: 7 });
+});
+
+test('the same date last year handles leap days', () => {
+  assert.equal(sameDateLastYear('2027-03-03'), '2026-03-03');
+  assert.equal(sameDateLastYear('2028-02-29'), '2027-02-28');
+});
+
+test('validation requires killed on multi-victim deaths and keeps it consistent', () => {
+  const base = { id: 'ott-2026-03-15-a', date: '2026-03-15', mode: 'pedestrian', sources: [{ url: 'https://a.example/x', archive: 'https://web.archive.org/web/2026/https://a.example/x' }] };
+  const check = (extra) => validateIncidents([{ ...base, ...extra }], { city: 'ottawa', today: '2026-12-11' });
+  assert.deepEqual(check({ severity: 'killed', count: 2, killed: 1 }), []);
+  assert.equal(check({ severity: 'killed', count: 2 }).length, 1);
+  assert.equal(check({ severity: 'killed', count: 2, killed: 3 }).length, 1);
+  assert.equal(check({ severity: 'injured', count: 2, killed: 1 }).length, 1);
+  assert.equal(check({ severity: 'killed', killed: 1 }).length, 1);
 });

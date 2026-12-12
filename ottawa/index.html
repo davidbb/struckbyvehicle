@@ -16,13 +16,30 @@
     <p class="site-name">Struck by Vehicle <span aria-hidden="true">·</span> Ottawa</p>
   </header>
 
-  <main id="app" data-src="../data/ottawa.json" data-city="Ottawa" data-tracking-since="January 1, 2026">
+  <main id="app" data-src="../data/ottawa.json" data-city="Ottawa" data-tracking-since="January 1, 2026" data-tracking-year="2026">
     <section class="counter">
       <h1>
         <span class="counter-number" id="days-since">…</span>
         <span class="counter-label" id="counter-label">days since the last documented person struck by a vehicle in Ottawa</span>
       </h1>
       <p class="counter-detail" id="last-incident"></p>
+
+      <div class="year-totals" id="year-totals" hidden>
+        <div class="year-stat">
+          <p class="year-stat-label">People killed</p>
+          <p class="year-stat-number year-stat-killed" id="killed-count"></p>
+          <p class="year-stat-sub" id="killed-sub"></p>
+          <p class="year-stat-compare" id="killed-compare" hidden></p>
+        </div>
+        <div class="year-stat">
+          <p class="year-stat-label">People injured</p>
+          <p class="year-stat-number" id="injured-count"></p>
+          <p class="year-stat-sub" id="injured-sub"></p>
+          <p class="year-stat-compare" id="injured-compare" hidden></p>
+        </div>
+      </div>
+      <p class="year-previous" id="year-previous" hidden></p>
+      <p class="year-note" id="year-note" hidden>Pedestrians, cyclists and e-scooter or e-bike riders documented with a public source. Nobody inside a vehicle is counted. &ldquo;Injured&rdquo; means everyone struck who survived. Ottawa Police counted 15 pedestrian deaths in 2026.</p>
     </section>
 
     <section class="recent" id="recent" aria-labelledby="recent-heading" tabindex="-1">

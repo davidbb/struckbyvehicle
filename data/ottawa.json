@@ -66,6 +66,7 @@
     "location": "Rideau St near Cobourg St",
     "severity": "killed",
     "count": 4,
+    "killed": 1,
     "notes": "An SUV driver struck four people and crashed into a building in the morning. One man died and three others were hurt. The driver was later charged with careless driving causing death.",
     "sources": [
       {
@@ -430,6 +431,7 @@
     "location": "McArthur Ave, Vanier",
     "severity": "killed",
     "count": 2,
+    "killed": 1,
     "notes": "A driver crashed into the front of a barber shop, killing one man inside and seriously injuring another. The driver was charged with impaired driving offences.",
     "sources": [
       {

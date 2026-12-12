@@ -47,6 +47,41 @@ export function daysSinceLast(incidents, today) {
   return Math.max(0, Math.round(dayNumber(today) - dayNumber(latest)));
 }
 
+/**
+ * People killed and injured among published incidents in one year. Counts
+ * people, not incidents. "Injured" is everyone struck who didn't die, including
+ * entries whose severity wasn't reported. With `through` (YYYY-MM-DD), only
+ * incidents up to that date count; month-only dates count once their month has
+ * ended. Without it, month-only dates count toward their year.
+ */
+export function yearTotals(incidents, year, through) {
+  const prefix = `${year}-`;
+  let killed = 0;
+  let injured = 0;
+  for (const i of publishedIncidents(incidents)) {
+    if (typeof i.date !== 'string' || !i.date.startsWith(prefix)) continue;
+    if (through) {
+      const inRange = FULL_DATE.test(i.date) ? i.date <= through : i.date < through.slice(0, 7);
+      if (!inRange) continue;
+    }
+    const people = Number.isInteger(i.count) && i.count > 1 ? i.count : 1;
+    let died = 0;
+    if (i.severity === 'killed') {
+      died = Number.isInteger(i.killed) ? Math.min(Math.max(i.killed, 1), people) : 1;
+    }
+    killed += died;
+    injured += people - died;
+  }
+  return { killed, injured };
+}
+
+/** The same calendar date one year earlier (Feb 29 becomes Feb 28). */
+export function sameDateLastYear(isoDate) {
+  const [y, m, d] = isoDate.split('-').map(Number);
+  const day = m === 2 && d === 29 ? 28 : d;
+  return `${y - 1}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
   'August', 'September', 'October', 'November', 'December'];
 

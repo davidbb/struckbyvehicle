@@ -1,6 +1,6 @@
 import {
   todayInTimeZone, publishedIncidents, sortNewestFirst, daysSinceLast,
-  formatDate, MODE_LABELS, SEVERITY_LABELS, sourceLabel, isSafeUrl,
+  formatDate, yearTotals, sameDateLastYear, MODE_LABELS, SEVERITY_LABELS, sourceLabel, isSafeUrl,
 } from './incidents.js';
 
 const INITIAL_LIMIT = 25;
@@ -13,6 +13,10 @@ const statusEl = document.getElementById('status');
 const listEl = document.getElementById('incident-list');
 const showAllBtn = document.getElementById('show-all');
 const city = app.dataset.city;
+const trackingYear = Number(app.dataset.trackingYear);
+const yearTotalsEl = document.getElementById('year-totals');
+const yearPreviousEl = document.getElementById('year-previous');
+const yearNoteEl = document.getElementById('year-note');
 
 let incidents = [];
 
@@ -31,8 +35,37 @@ function link(href, text, label) {
   return a;
 }
 
+function people(n) {
+  return n === 1 ? '1 person' : `${n} people`;
+}
+
+function renderYearTotals(today) {
+  const year = Number(today.slice(0, 4));
+  const current = yearTotals(incidents, year);
+  // Compare with last year only when last year was fully tracked.
+  const hasLastYear = Number.isInteger(trackingYear) && year - 1 >= trackingYear;
+  const soFar = hasLastYear ? yearTotals(incidents, year - 1, sameDateLastYear(today)) : null;
+
+  for (const key of ['killed', 'injured']) {
+    document.getElementById(`${key}-count`).textContent = String(current[key]);
+    document.getElementById(`${key}-sub`).textContent = `walking or riding in ${year} so far`;
+    const compare = document.getElementById(`${key}-compare`);
+    compare.hidden = !soFar;
+    if (soFar) compare.textContent = `${soFar[key]} by this date in ${year - 1}`;
+  }
+
+  yearPreviousEl.hidden = !hasLastYear;
+  if (hasLastYear) {
+    const last = yearTotals(incidents, year - 1);
+    yearPreviousEl.textContent = `All of ${year - 1}: ${people(last.killed)} killed, ${people(last.injured)} injured.`;
+  }
+  yearTotalsEl.hidden = false;
+  yearNoteEl.hidden = false;
+}
+
 function renderCounter() {
   const today = todayInTimeZone();
+  renderYearTotals(today);
   const days = daysSinceLast(incidents, today);
   if (days === null) {
     daysEl.hidden = true;

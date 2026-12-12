@@ -106,6 +106,7 @@ The page loads one events file and computes everything in the browser:
 - **Days since** = days between today and the most recent `date`, both in Ottawa's time zone (`America/Toronto`). Only entries with a full `YYYY-MM-DD` date count. Month-only dates (`YYYY-MM`) are listed but excluded from days-since.
 - Entries with `status: unverified` or `status: retracted` are excluded from the list, the map and days-since.
 - Counts (for example, incidents this year) are computed from the same filtered set.
+- **Yearly counters** count people, not incidents: people killed and people injured this year so far. Killed is `killed` (or 1 when `severity` is `killed` and one person was struck); injured is everyone else struck, whatever the reported severity, including none. Month-only dates count toward their year. From the second tracked year on, each number also shows the total up to the same date last year (Feb 29 compares with Feb 28; month-only dates count once their month has ended), plus last year's full totals.
 
 ## 5. Data
 
@@ -130,6 +131,7 @@ Optional (omit when unknown):
 | `lat`, `lng` | number | Rounded to the intersection or block: at most 3 decimals (about 100 m). Both or neither. Must fall inside the city. |
 | `severity` | string | `injured`, `serious` or `killed`. Omit if the report doesn't say. |
 | `count` | integer | People struck, when more than one (2 or more). Missing means one. |
+| `killed` | integer | How many of the people struck died. Only with `count` and `severity: killed`, where it is required. |
 | `notes` | string | Short public note in our own words, in the active voice with the driver as the actor (section 7). Used for corrections. |
 | `updated` | string | `YYYY-MM-DD`. Set only when an entry is edited after publication. |
 | `status` | string | `unverified` or `retracted`. Missing means published. |
@@ -171,7 +173,7 @@ The example is illustrative.
 
 ### Multiple people struck
 
-One incident with several people struck is one entry with `count: N`. `severity` is the most severe outcome, and `notes` gives the breakdown (for example, "One killed, one injured."). Revisit with a per-person list only if this becomes common.
+One incident with several people struck is one entry with `count: N`. `severity` is the most severe outcome, `killed` says how many died when `severity` is `killed`, and `notes` gives the breakdown (for example, "One killed, one injured."). Revisit with a per-person list only if this becomes common.
 
 ### Validation
 
@@ -295,7 +297,6 @@ Incidents from January 1, 2026 onward are entered through the same issue flow. P
 
 - More cities, each with its own slug and events file, and `/` becomes a city picker.
 - Optional LLM suggestions on issues (section 6).
-- Simple yearly or monthly counts on the home page.
 
 ## 10. Open items for build time
 

@@ -302,7 +302,7 @@ export function pruneState(state, now) {
 export async function fetchText(url, fetchImpl = fetch) {
   const res = await fetchImpl(url, {
     headers: { 'User-Agent': USER_AGENT, Accept: 'application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.9, text/html;q=0.8, */*;q=0.5' },
-    signal: AbortSignal.timeout(30_000),
+    signal: AbortSignal.timeout(45_000),
     redirect: 'follow',
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -327,8 +327,31 @@ async function readFeed(feed, { get, state, today }) {
     return { count: links.length, stories };
   }
   const items = parseFeed(text);
-  if (!items.length) throw new Error('no items (not an RSS or Atom feed?)');
+  if (!items.length) {
+    const start = stripTags(text).slice(0, 80);
+    throw new Error(`no items (not an RSS or Atom feed? It starts: "${start}")`);
+  }
   return { count: items.length, stories: items };
+}
+
+/** Tries the feed's url, then each of its fallbackUrls, until one reads. */
+async function readFeedWithFallbacks(feed, opts) {
+  let firstError;
+  for (const url of [feed.url, ...(feed.fallbackUrls || [])]) {
+    try {
+      const result = await readFeed({ ...feed, url }, opts);
+      return { ...result, url };
+    } catch (err) {
+      firstError ||= err;
+    }
+  }
+  throw firstError;
+}
+
+/** True when `outlet` (a Google News source name) is one of the names in `names`. */
+export function outletIn(outlet, names) {
+  const o = String(outlet).toLowerCase();
+  return names.some((n) => o === n.toLowerCase());
 }
 
 /**
@@ -347,18 +370,26 @@ export async function scan({
   const archiveDeadline = now + archiveBudgetMs;
   const known = new Set([...knownUrls].map(normalizeUrl));
   const candidates = [];
+  // Outlet names (as Google News gives them) whose own feed was read this run.
+  // Google News copies from those outlets are skipped: their Ottawa stories come
+  // from the outlet's feed, and the rest are from other cities.
+  const readDirectly = [];
 
-  for (const feed of config.feeds) {
+  // Direct feeds first, so readDirectly is complete before the Google News searches.
+  const feeds = [...config.feeds].sort((a, b) => Number(!!a.aggregator) - Number(!!b.aggregator));
+  for (const feed of feeds) {
     if (feed.enabled === false) continue;
     const health = state.feeds[feed.id] ||= { failures: 0 };
     try {
-      const { count, stories } = await readFeed(feed, { get, state: dryRun ? structuredClone(state) : state, today });
-      report.feeds.push({ id: feed.id, name: feed.name, ok: true, items: count });
+      const { count, stories, url } = await readFeedWithFallbacks(feed, { get, state: dryRun ? structuredClone(state) : state, today });
+      report.feeds.push({ id: feed.id, name: feed.name, ok: true, items: count, url, fallback: url !== feed.url });
+      readDirectly.push(...(feed.googleNames || []));
       if (health.issue) report.problems.push({ feed, recovered: true, issue: health.issue });
       Object.assign(health, { failures: 0, lastOk: new Date(now).toISOString() });
       for (const s of stories) {
         if (s.published && Date.parse(s.published) < lookback) continue;
         const outlet = feed.aggregator ? (s.source || 'unknown outlet') : feed.name;
+        if (feed.aggregator && outletIn(outlet, readDirectly)) continue;
         const headline = redactHeadline(feed.aggregator ? splitAggregatorTitle(s.title, s.source) : s.title);
         const match = matchStory(`${s.title}\n${s.summary}`, kw);
         if (!match) continue;
@@ -472,7 +503,10 @@ export async function refreshOpenFlags(state, api) {
 
 export function summaryMarkdown(report, { dryRun = false } = {}) {
   const lines = [`## Feed scan${dryRun ? ' (dry run: no issues opened)' : ''}`, '', '| Feed | Status | Items |', '|---|---|---|'];
-  for (const f of report.feeds) lines.push(`| ${f.name} | ${f.ok ? 'OK' : `Failed (${f.failures} in a row): ${f.error}`} | ${f.ok ? f.items : ''} |`);
+  for (const f of report.feeds) {
+    const status = f.ok ? `OK${f.fallback ? ` (from fallback ${f.url})` : ''}` : `Failed (${f.failures} in a row): ${f.error}`;
+    lines.push(`| ${f.name} | ${status} | ${f.ok ? f.items : ''} |`);
+  }
   const list = (items, fmt) => items.map(fmt).join('\n');
   lines.push('', `**New candidates:** ${report.opened.length}`);
   if (report.opened.length) lines.push(list(report.opened, (c) => `- ${c.issue ? `#${c.issue} ` : ''}${c.headline} (${c.outlet}) ${c.url}`));

@@ -1,8 +1,12 @@
 import * as maplibregl from './vendor/maplibre-gl/maplibre-gl.mjs';
 import { layers, namedFlavor } from './vendor/protomaps-basemaps/basemaps.mjs';
-import { todayInTimeZone, formatDate, MODE_LABELS, SEVERITY_LABELS, sourceLabel, isSafeUrl } from './incidents.js';
+import {
+  todayInTimeZone, formatDate, MODE_LABELS, SEVERITY_LABELS, sourceLabel, isSafeUrl,
+  linkedIncident, hiddenIncidentMessage, incidentPermalink,
+} from './incidents.js';
 import {
   ALL, filterIncidents, toGeoJSON, mappedSummary, yearOptions, boundsOf, parseFilters,
+  hasCoordinates, incidentYear,
 } from './map-data.js';
 import {
   SEVERITY_COLORS, SEVERITY_LEGEND, MODE_LEGEND, markerSvg, markerImageData,
@@ -20,6 +24,7 @@ const form = document.getElementById('map-filters');
 const yearSelect = document.getElementById('filter-year');
 const modeSelect = document.getElementById('filter-mode');
 const severitySelect = document.getElementById('filter-severity');
+const noticeEl = document.getElementById('map-notice');
 
 const abs = (path) => new URL(path, document.baseURI).href;
 
@@ -27,6 +32,12 @@ let incidents = [];
 let byId = new Map();
 let map;
 let popup;
+let currentYear;
+
+/** Shareable link to an incident on the Incidents list. */
+function permalink(id) {
+  return incidentPermalink(new URL('../', window.location.href).href, id);
+}
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -178,7 +189,7 @@ function incidentDetails(incident, { compact = false } = {}) {
     box.append(ul);
   }
   const ref = el('p', 'incident-id');
-  ref.append(link(`../#${incident.id}`, `ID ${incident.id}`, `Incident ${incident.id} on the list`));
+  ref.append('ID ', link(permalink(incident.id), incident.id, `Incident ${incident.id} on the Incidents list`));
   box.append(ref);
   return box;
 }
@@ -195,6 +206,14 @@ function showPopup(lngLat, ids) {
     .setLngLat(lngLat)
     .setDOMContent(content)
     .addTo(map);
+  // A popup for one incident gets its own shareable address, e.g. map/#ott-2026-11-10-a.
+  setHash(list.length === 1 ? list[0].id : '');
+  popup.on('close', () => setHash(''));
+}
+
+function setHash(id) {
+  const { pathname, search } = window.location;
+  history.replaceState(null, '', `${pathname}${search}${id ? `#${id}` : ''}`);
 }
 
 async function onClusterClick(e) {
@@ -231,7 +250,7 @@ function syncUrl(filters, defaultYear) {
   if (filters.mode !== ALL) params.set('mode', filters.mode);
   if (filters.severity !== ALL) params.set('severity', filters.severity);
   const qs = params.toString();
-  history.replaceState(null, '', qs ? `?${qs}` : window.location.pathname);
+  history.replaceState(null, '', `${qs ? `?${qs}` : window.location.pathname}${window.location.hash}`);
 }
 
 function describeYear(year) {
@@ -272,6 +291,48 @@ function fillYears(years, selected) {
   all.value = ALL;
   yearSelect.append(all);
   yearSelect.value = String(selected);
+}
+
+// ---- Links to one incident (map/#ott-2026-11-10-a) -----------------------
+
+function showNotice(...parts) {
+  noticeEl.replaceChildren(...parts);
+  noticeEl.hidden = parts.length === 0;
+}
+
+/** Open the popup of the incident named in the URL fragment, if any. */
+function goToLinkedIncident() {
+  const target = linkedIncident(incidents, window.location.hash);
+  if (!target) {
+    showNotice();
+    return;
+  }
+  if (target.state !== 'published') {
+    showNotice(hiddenIncidentMessage(target));
+    return;
+  }
+  const { incident } = target;
+  if (!hasCoordinates(incident)) {
+    showNotice(
+      `Incident ${incident.id} (${formatDate(incident.date)}) has no map location yet. `,
+      link(permalink(incident.id), 'See it on the Incidents list'),
+      '.',
+    );
+    return;
+  }
+  showNotice();
+  // Widen the filters if they hide the linked incident.
+  if (filterIncidents([incident], currentFilters()).length === 0) {
+    yearSelect.value = String(incidentYear(incident));
+    modeSelect.value = ALL;
+    severitySelect.value = ALL;
+    update({ defaultYear: currentYear });
+  }
+  if (!map) return;
+  const at = [incident.lng, incident.lat];
+  // Zoom past clustering so the marker itself shows under the popup.
+  map.jumpTo({ center: at, zoom: Math.max(map.getZoom(), CLUSTER_MAX_ZOOM + 1) });
+  showPopup(at, [incident.id]);
 }
 
 // ---- Start ----------------------------------------------------------------
@@ -320,7 +381,7 @@ function startMap(onReady) {
 async function load() {
   renderLegend();
   const today = todayInTimeZone();
-  const currentYear = Number(today.slice(0, 4));
+  currentYear = Number(today.slice(0, 4));
 
   try {
     const res = await fetch(app.dataset.src, { cache: 'no-cache' });
@@ -346,10 +407,15 @@ async function load() {
 
   update();
   try {
-    startMap(() => update({ fit: true }));
+    startMap(() => {
+      update({ fit: true });
+      goToLinkedIncident();
+      window.addEventListener('hashchange', goToLinkedIncident);
+    });
   } catch (err) {
     console.error('Could not start the map', err);
     statusEl.textContent += ' The map could not be shown in this browser.';
+    goToLinkedIncident();
   }
 }
 

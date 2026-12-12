@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   todayInTimeZone, publishedIncidents, sortNewestFirst, daysSinceLast, formatDate, isSafeUrl,
-  yearTotals, sameDateLastYear,
+  yearTotals, sameDateLastYear, linkedIncident, hiddenIncidentMessage, incidentPermalink,
 } from '../assets/incidents.js';
 import { validateIncidents } from '../scripts/validate.js';
 
@@ -132,4 +132,29 @@ test('validation requires killed on multi-victim deaths and keeps it consistent'
   assert.equal(check({ severity: 'killed', count: 2, killed: 3 }).length, 1);
   assert.equal(check({ severity: 'injured', count: 2, killed: 1 }).length, 1);
   assert.equal(check({ severity: 'killed', killed: 1 }).length, 1);
+});
+
+test('incident links resolve to published, hidden or missing incidents', () => {
+  const data = [
+    { id: 'ott-2026-11-10-a', date: '2026-11-10', mode: 'pedestrian', sources: [] },
+    { id: 'ott-2026-11-11-a', date: '2026-11-11', mode: 'cyclist', status: 'unverified' },
+    { id: 'ott-2026-11-12-a', date: '2026-11-12', mode: 'cyclist', status: 'retracted', sources: [] },
+  ];
+  assert.equal(linkedIncident(data, '#ott-2026-11-10-a').state, 'published');
+  assert.equal(linkedIncident(data, '#OTT-2026-11-10-A').incident, data[0]);
+  assert.equal(linkedIncident(data, '#ott-2026-11-11-a').state, 'unverified');
+  assert.equal(linkedIncident(data, '#ott-2026-11-12-a').state, 'retracted');
+  assert.deepEqual(linkedIncident(data, '#ott-2026-01-01-z'), { id: 'ott-2026-01-01-z', state: 'missing' });
+  assert.equal(linkedIncident(data, '#recent'), null);
+  assert.equal(linkedIncident(data, ''), null);
+  assert.equal(linkedIncident(data, '#%E0%A4%A'), null);
+  assert.match(hiddenIncidentMessage(linkedIncident(data, '#ott-2026-11-12-a')), /retracted/);
+  assert.match(hiddenIncidentMessage({ id: 'ott-2026-01-01-z', state: 'missing' }), /no incident/);
+});
+
+test('permalinks point at the list page without query or old fragment', () => {
+  assert.equal(
+    incidentPermalink('https://struckbyvehicle.ca/ottawa/?x=1#recent', 'ott-2026-11-10-a'),
+    'https://struckbyvehicle.ca/ottawa/#ott-2026-11-10-a',
+  );
 });

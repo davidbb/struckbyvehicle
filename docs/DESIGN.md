@@ -216,13 +216,13 @@ RSS feeds ──► scheduled Action ──► one issue per candidate ──►
 | Feed | How it's read | Notes |
 |---|---|---|
 | CTV News Ottawa | RSS: `ctvnews.ca/arc/outboundfeeds/rss/category/ottawa/` | Source of most backfilled entries. Bell Media: CP24 and CFRA republish some of the same stories. |
-| Ottawa Citizen | RSS: `ottawacitizen.com/category/news/local-news/feed` | Postmedia. |
+| Ottawa Citizen | Google News search limited to `ottawacitizen.com` | Postmedia. The site no longer serves RSS: every feed URL redirects to the home page. |
 | Ottawa Sun | RSS: `ottawasun.com/category/news/local-news/feed` | Postmedia; often the same story as the Citizen. |
-| CBC Ottawa | RSS: `cbc.ca/webfeed/rss/rss-canada-ottawa` | Yahoo News Canada republishes CBC stories. cbc.ca can't be archived automatically, so the issue links a search for the Yahoo copy. |
+| CBC Ottawa | Google News search limited to `cbc.ca` | CBC's RSS feed times out from GitHub Actions. Yahoo News Canada republishes CBC stories, and cbc.ca can't be archived automatically, so the issue links a search for the Yahoo copy. |
 | CityNews Ottawa | RSS: `ottawa.citynews.ca/feed/` | Rogers. Also runs Canadian Press copy. |
 | Radio-Canada Ottawa-Gatineau | RSS: `ici.radio-canada.ca/rss/4159` | French. Also covers Gatineau, so some candidates will be outside Ottawa. |
 | Ottawa Police news | The news page `ottawapolice.ca/en/news/` (no RSS) | Each new release is opened once and checked. Matching releases are archived at once, because releases disappear within months. |
-| Google News searches | RSS search for "Ottawa" (quoted), English and French, last 3 days | Catch-all for outlets not listed (Global, CP24, Yahoo, Le Droit, community papers). Copies from an outlet whose own feed worked that run are skipped (each feed's `googleNames`), which drops other cities' stories from the same chains. Links are Google redirects, so the issue asks for the outlet's own link, and approval rejects Google links. |
+| Google News searches | RSS search for "Ottawa" (quoted, excluding Ottawa County in Michigan and US towns named Ottawa), English and French, last 3 days | Catch-all for outlets not listed (Global, CP24, Yahoo, Le Droit, community papers). Copies from an outlet whose own feed worked that run are skipped (each feed's `googleNames`), which drops other cities' stories from the same chains. Links are Google redirects, so the issue asks for the outlet's own link, and approval rejects Google links. |
 
 Not read, and why:
 

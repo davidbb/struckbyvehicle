@@ -124,3 +124,39 @@ export function isSafeUrl(url) {
     return false;
   }
 }
+
+const INCIDENT_ID = /^[a-z]{3}-[0-9]{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?-[a-z]+$/;
+
+/**
+ * The incident a link fragment such as "#ott-2026-11-10-a" points at, or null
+ * when the fragment isn't an incident ID (e.g. "#recent"). `state` is
+ * "published", "unverified", "retracted" or "missing".
+ */
+export function linkedIncident(incidents, hash) {
+  let id;
+  try {
+    id = decodeURIComponent(String(hash || '').replace(/^#/, '')).trim().toLowerCase();
+  } catch {
+    return null;
+  }
+  if (!INCIDENT_ID.test(id)) return null;
+  const incident = (Array.isArray(incidents) ? incidents : []).find((i) => i && i.id === id);
+  if (!incident) return { id, state: 'missing' };
+  if (!incident.status) return { id, state: 'published', incident };
+  return { id, state: incident.status === 'retracted' ? 'retracted' : 'unverified', incident };
+}
+
+/** What to tell a visitor who followed a link to an incident that isn't shown. */
+export function hiddenIncidentMessage({ id, state }) {
+  if (state === 'retracted') return `Incident ${id} was retracted after it was logged, so it is no longer listed.`;
+  if (state === 'unverified') return `Incident ${id} is waiting for a public source and isn't shown yet.`;
+  return `There is no incident with the ID ${id}.`;
+}
+
+/** Shareable link to one incident on a city's list page, e.g. ".../ottawa/#ott-2026-11-10-a". */
+export function incidentPermalink(listPageUrl, id) {
+  const url = new URL(listPageUrl);
+  url.search = '';
+  url.hash = id;
+  return url.href;
+}

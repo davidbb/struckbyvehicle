@@ -145,6 +145,28 @@ a { color: var(--link); text-underline-offset: 0.15em; }
 }
 .incident-sources a { display: inline-block; padding: 0.125rem 0; }
 .incident-id { margin-top: 0.25rem !important; font-size: 0.8rem; }
+.incident-id a { color: inherit; }
+.copy-link {
+  margin-left: 0.375rem;
+  padding: 0.125rem 0.5rem;
+  min-height: 1.75rem;
+  font: inherit;
+  color: var(--link);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.incident { scroll-margin-top: 1rem; }
+.incident:focus { outline: none; }
+.incident.is-linked { box-shadow: inset 4px 0 0 var(--accent), 0 0 0 2px var(--accent); }
+.link-notice {
+  margin: 0 0 1rem;
+  padding: 0.625rem 0.875rem;
+  background: var(--card);
+  border-left: 4px solid var(--muted);
+  border-radius: 6px;
+}
 
 .show-all {
   display: block;
@@ -270,5 +292,5 @@ body.map-page { max-width: 72rem; }
 }
 
 @media print {
-  .skip-link, .show-all { display: none; }
+  .skip-link, .show-all, .copy-link { display: none; }
 }

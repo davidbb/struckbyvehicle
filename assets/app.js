@@ -1,6 +1,7 @@
 import {
   todayInTimeZone, publishedIncidents, sortNewestFirst, daysSinceLast,
   formatDate, yearTotals, sameDateLastYear, MODE_LABELS, SEVERITY_LABELS, sourceLabel, isSafeUrl,
+  linkedIncident, hiddenIncidentMessage, incidentPermalink,
 } from './incidents.js';
 
 const INITIAL_LIMIT = 25;
@@ -17,6 +18,7 @@ const trackingYear = Number(app.dataset.trackingYear);
 const yearTotalsEl = document.getElementById('year-totals');
 const yearPreviousEl = document.getElementById('year-previous');
 const yearNoteEl = document.getElementById('year-note');
+const linkNoticeEl = document.getElementById('link-notice');
 
 let incidents = [];
 
@@ -119,7 +121,13 @@ function renderIncident(incident) {
     li.append(ul);
   }
 
-  const ref = el('p', 'incident-id', `ID ${incident.id}`);
+  const ref = el('p', 'incident-id', 'ID ');
+  ref.append(link(`#${incident.id}`, incident.id, `Link to incident ${incident.id}`));
+  const copy = el('button', 'copy-link', 'Copy link');
+  copy.type = 'button';
+  copy.dataset.id = incident.id;
+  copy.setAttribute('aria-label', `Copy link to incident ${incident.id}`);
+  ref.append(' ', copy);
   li.append(ref);
   return li;
 }
@@ -140,6 +148,73 @@ function renderList(showAll) {
   showAllBtn.hidden = visible.length >= shown.length;
   showAllBtn.textContent = `Show all ${shown.length} incidents`;
 }
+
+// ---- Links to one incident (#ott-2026-11-10-a) ---------------------------
+
+function showLinkNotice(message) {
+  linkNoticeEl.textContent = message;
+  linkNoticeEl.hidden = !message;
+}
+
+/** Scroll to and highlight the incident named in the URL fragment, if any. */
+function goToLinkedIncident() {
+  for (const node of listEl.querySelectorAll('.is-linked')) node.classList.remove('is-linked');
+  const target = linkedIncident(incidents, window.location.hash);
+  if (!target) {
+    showLinkNotice('');
+    return;
+  }
+  if (target.state !== 'published') {
+    showLinkNotice(hiddenIncidentMessage(target));
+    linkNoticeEl.scrollIntoView({ block: 'center' });
+    return;
+  }
+  showLinkNotice('');
+  // Older incidents are only rendered once the full list is shown.
+  if (!document.getElementById(target.id)) renderList(true);
+  const item = document.getElementById(target.id);
+  if (!item) return;
+  item.classList.add('is-linked');
+  item.tabIndex = -1;
+  item.focus({ preventScroll: true });
+  item.scrollIntoView({ block: 'center' });
+}
+
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const area = el('textarea');
+  area.value = text;
+  area.setAttribute('readonly', '');
+  area.style.position = 'fixed';
+  area.style.opacity = '0';
+  document.body.append(area);
+  area.select();
+  const ok = document.execCommand('copy');
+  area.remove();
+  if (!ok) throw new Error('Copy failed');
+}
+
+listEl.addEventListener('click', async (e) => {
+  const button = e.target.closest('.copy-link');
+  if (!button) return;
+  const url = incidentPermalink(window.location.href, button.dataset.id);
+  try {
+    await copyText(url);
+    button.textContent = 'Copied';
+  } catch {
+    // No clipboard access: put the link in the address bar so it can be copied from there.
+    history.replaceState(null, '', `#${button.dataset.id}`);
+    goToLinkedIncident();
+    button.textContent = 'Link is in the address bar';
+  }
+  clearTimeout(button.resetTimer);
+  button.resetTimer = setTimeout(() => { button.textContent = 'Copy link'; }, 2500);
+});
+
+window.addEventListener('hashchange', () => { if (incidents.length) goToLinkedIncident(); });
 
 showAllBtn.addEventListener('click', () => {
   renderList(true);
@@ -168,6 +243,7 @@ async function load() {
   }
   renderCounter();
   renderList(false);
+  goToLinkedIncident();
 }
 
 // Keep the count right if the page stays open past midnight.

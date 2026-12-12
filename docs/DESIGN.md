@@ -260,7 +260,7 @@ Not read, and why:
 
 French equivalents are included (piéton, cycliste, trottinette, happé, heurté, voiture...). "Collision" or "crash" never matches on its own or with another vehicle word, so crashes between vehicles stay out. Words match whole (with plurals), so "car" doesn't match "card".
 
-**Candidate issues.** Each candidate becomes an issue labelled `incident` and `candidate`, titled "Candidate: <headline>". Ages in headlines are removed. The body is the **Report an incident** form with Source URL (and Archive URL, when the Wayback Machine saved it at scan time) already filled in, so editing the issue and adding `approved` goes through the normal approval flow. The rest is left blank for David: the article's publication date is shown as a hint, but the incident date is often earlier. Article text is never copied into the issue.
+**Candidate issues.** Each candidate becomes an issue labelled `incident` and `candidate`, titled "Candidate: <headline>". Ages in headlines are removed. The body is the **Report an incident** form with Source URL already filled in and Archive URL left blank (the scanner never archives: approval saves the snapshot, so irrelevant stories aren't sent to the Wayback Machine), so editing the issue and adding `approved` goes through the normal approval flow. The rest is left blank for David: the article's publication date is shown as a hint, but the incident date is often earlier. Article text is never copied into the issue.
 
 **Duplicates and syndication.** The same incident usually reaches us several times: CTV and CP24, the Citizen and the Sun, CBC and Yahoo, the police release and every outlet's story about it, and Google News copies of all of them.
 

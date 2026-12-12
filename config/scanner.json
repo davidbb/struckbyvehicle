@@ -70,7 +70,7 @@
       "type": "links",
       "url": "https://www.ottawapolice.ca/en/news/",
       "linkPattern": "/en/news/posts/",
-      "note": "No RSS feed. The scanner reads the news page, opens each new release once, and archives matching ones right away because releases disappear."
+      "note": "No RSS feed. The scanner reads the news page, opens each new release once. Releases can disappear, so approve real ones promptly: approval archives them."
     },
     {
       "id": "google-news-en",

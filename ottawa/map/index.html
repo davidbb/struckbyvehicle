@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Map: Struck by Vehicle, Ottawa</title>
+  <meta name="description" content="Approximate locations where drivers struck pedestrians, cyclists and others in Ottawa, with the date and a public source for each.">
+  <link rel="canonical" href="https://struckbyvehicle.ca/ottawa/map/">
+  <link rel="stylesheet" href="../../assets/vendor/maplibre-gl/maplibre-gl.css">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script src="../../assets/vendor/pmtiles/pmtiles.js"></script>
+  <script type="module" src="../../assets/map.js"></script>
+</head>
+<body class="map-page">
+  <a class="skip-link" href="#map-status">Skip to the map summary</a>
+
+  <header class="site-header">
+    <p class="site-name">Struck by Vehicle <span aria-hidden="true">·</span> Ottawa</p>
+    <nav class="site-nav" aria-label="Pages">
+      <a href="../">Incidents</a>
+      <a href="./" aria-current="page">Map</a>
+    </nav>
+  </header>
+
+  <main id="map-app" data-src="../../data/ottawa.json" data-tiles="../../assets/map/ottawa.pmtiles" data-assets="../../assets/map/" data-tracking-year="2026">
+    <h1 class="map-title">Where drivers struck people in Ottawa</h1>
+
+    <form class="map-filters" id="map-filters" aria-label="Filter incidents">
+      <label>Year
+        <select name="year" id="filter-year"></select>
+      </label>
+      <label>Who was struck
+        <select name="mode" id="filter-mode">
+          <option value="all">Everyone</option>
+          <option value="pedestrian">Pedestrians</option>
+          <option value="cyclist">Cyclists</option>
+          <option value="micromobility">E-scooter or e-bike riders</option>
+          <option value="mobility_device">Mobility device users</option>
+          <option value="unknown">Not reported</option>
+        </select>
+      </label>
+      <label>Outcome
+        <select name="severity" id="filter-severity">
+          <option value="all">Any outcome</option>
+          <option value="killed">Killed</option>
+          <option value="serious">Serious injuries</option>
+          <option value="injured">Injured</option>
+          <option value="unknown">Not reported</option>
+        </select>
+      </label>
+    </form>
+
+    <p class="status map-status" id="map-status" role="status" tabindex="-1">Loading incidents…</p>
+
+    <div class="map-frame">
+      <div id="map" class="map" role="region" aria-label="Map of incident locations. The same incidents are listed on the Incidents page."></div>
+      <p class="map-empty" id="map-empty" hidden></p>
+    </div>
+
+    <section class="map-legend" aria-labelledby="legend-heading">
+      <h2 id="legend-heading" class="visually-hidden">Legend</h2>
+      <ul class="legend-list" id="legend-severity" aria-label="Colour shows the outcome"></ul>
+      <ul class="legend-list" id="legend-mode" aria-label="Symbol shows who was struck"></ul>
+      <p class="legend-note">Locations are approximate, rounded to the nearest block or intersection. Numbered circles group nearby incidents; zoom in or tap one to see them. Incidents with no reported location are on the <a href="../">Incidents</a> list but not the map.</p>
+    </section>
+    <noscript><p class="status">This map needs JavaScript. The same incidents are listed on the <a href="../">Incidents</a> page.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Tracking since January 1, 2026.</strong> Pedestrians, cyclists, e-scooter and e-bike riders, and people using mobility devices. Every incident links to a public source.</p>
+    <p><a href="https://github.com/davidbb/struckbyvehicle#how-the-data-works">How the data works</a> <span aria-hidden="true">·</span> <a href="https://github.com/davidbb/struckbyvehicle#report-an-incident-or-a-correction">Report an incident or a correction</a> <span aria-hidden="true">·</span> <a href="../../data/ottawa.json">Download the data</a></p>
+    <p class="map-credit">Base map: <a href="https://protomaps.com">Protomaps</a>, data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+  </footer>
+</body>
+</html>

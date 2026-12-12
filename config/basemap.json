@@ -1,6 +1,6 @@
 {
-  "comment": "Area and detail of the self-hosted Ottawa base map. Changing this file rebuilds assets/map/ottawa.pmtiles (see .github/workflows/build-basemap.yml).",
-  "bbox": [-76.40, 44.93, -75.20, 45.58],
+  "comment": "Area (matches the Ottawa bounds in scripts/validate.js) and detail of the self-hosted Ottawa base map. Changing this file rebuilds assets/map/ottawa.pmtiles (see .github/workflows/build-basemap.yml).",
+  "bbox": [-76.40, 44.90, -75.20, 45.60],
   "maxzoom": 14,
   "output": "assets/map/ottawa.pmtiles",
   "maxMegabytes": 90

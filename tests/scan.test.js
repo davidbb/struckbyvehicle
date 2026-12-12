@@ -110,12 +110,14 @@ test('issueBody is a Report an incident form the approval flow can read', () => 
   const body = issueBody({
     url: 'https://news.example/a', headline: 'Pedestrian struck', outlet: 'Example News', published: '2026-12-10T12:00:00Z',
     match: { roadUser: ['pedestrian'], vehicle: ['vehicle'] }, feedName: 'Example', feedType: 'rss', aggregator: false,
-  }, { archive: 'https://web.archive.org/web/20261210120000/https://news.example/a' });
+  });
   const fields = parseIssueForm(body);
   assert.equal(formKind(fields), 'report');
   const form = readForm(fields, 'report');
   assert.deepEqual(form.errors, []);
-  assert.deepEqual(form.sources, [{ url: 'https://news.example/a', archive: 'https://web.archive.org/web/20261210120000/https://news.example/a' }]);
+  assert.equal(form.sources.length, 1);
+  assert.equal(form.sources[0].url, 'https://news.example/a');
+  assert.ok(!form.sources[0].archive, 'Archive URL is left for approval to fill');
   assert.equal(form.status, null);
   assert.ok(!('date' in form.set));
 });
@@ -167,14 +169,13 @@ test('scan opens one issue per story and comments copies onto it', async () => {
       { title: 'Pedestrian struck by vehicle on Example Road - Outlet C', link: 'https://news.google.com/rss/articles/y', source: 'Outlet C' },
     ]),
   });
-  const archive = async (url) => `https://web.archive.org/web/20261211180000/${url}`;
-  const report = await scan({ config: testConfig([CTV, SUN, GOOGLE]), state, api, repo: 'x/y', get, archive, now: NOW, log: () => {} });
+  const report = await scan({ config: testConfig([CTV, SUN, GOOGLE]), state, api, repo: 'x/y', get, now: NOW, log: () => {} });
 
   assert.equal(report.opened.length, 2);
   const issues = calls.filter((c) => c.method === 'POST' && c.path === '/issues');
   assert.deepEqual(issues.map((c) => c.body.title), ['Candidate: Pedestrian struck by vehicle on Example Road', 'Candidate: Cyclist hit by car on Sample Avenue']);
   assert.deepEqual(issues[0].body.labels, ['incident', 'candidate']);
-  assert.match(issues[0].body.body, /web\.archive\.org\/web\/20261211180000/);
+  assert.doesNotMatch(issues[0].body.body, /web\.archive\.org/, 'the scanner never archives');
 
   const comments = calls.filter((c) => c.path.endsWith('/comments'));
   assert.equal(comments.length, 3); // Outlet B copy, Outlet B same street, Outlet C via Google
@@ -182,7 +183,7 @@ test('scan opens one issue per story and comments copies onto it', async () => {
   assert.equal(report.grouped.filter((g) => g.quiet).length, 1, 'the Google copy of Outlet A adds nothing');
 
   // A second run with the same feeds does nothing.
-  const again = await scan({ config: testConfig([CTV, SUN, GOOGLE]), state, api, repo: 'x/y', get, archive, now: NOW + 3600_000, log: () => {} });
+  const again = await scan({ config: testConfig([CTV, SUN, GOOGLE]), state, api, repo: 'x/y', get, now: NOW + 3600_000, log: () => {} });
   assert.equal(again.opened.length + again.grouped.length, 0);
 });
 
@@ -196,7 +197,7 @@ test('scan skips stories already in the data, old stories, and caps issues per r
   const state = emptyState();
   const report = await scan({
     config: { ...testConfig([CTV]), maxIssuesPerRun: 2 }, state, api, repo: 'x/y', get: feedsFrom({ [CTV.url]: rss(items) }),
-    knownUrls: new Set(['https://www.a.example/known']), archive: async () => null, now: NOW, log: () => {},
+    knownUrls: new Set(['https://www.a.example/known']), now: NOW, log: () => {},
   });
   assert.equal(report.skipped.length, 1);
   assert.equal(report.opened.length, 2);
@@ -204,7 +205,7 @@ test('scan skips stories already in the data, old stories, and caps issues per r
   assert.ok(!state.seen[normalizeUrl(report.deferred[0].url)], 'deferred stories are tried again next run');
 });
 
-test('scan reads police release pages once and archives matching ones', async () => {
+test('scan reads police release pages once and opens matching ones without archiving', async () => {
   const { api, calls } = fakeApi();
   const state = emptyState();
   const get = feedsFrom({
@@ -212,12 +213,9 @@ test('scan reads police release pages once and archives matching ones', async ()
     'https://police.example/en/news/posts/serious-collision/': '<p>A driver struck a pedestrian on Example Road.</p>',
     'https://police.example/en/news/posts/arrest/': '<p>Police arrested a suspect.</p>',
   });
-  let archived = 0;
-  const archive = async (url) => { archived++; return `https://web.archive.org/web/20261211180000/${url}`; };
-  const report = await scan({ config: testConfig([POLICE]), state, api, repo: 'x/y', get, archive, now: NOW, log: () => {} });
+  const report = await scan({ config: testConfig([POLICE]), state, api, repo: 'x/y', get, now: NOW, log: () => {} });
   assert.equal(report.opened.length, 1);
-  assert.equal(archived, 1);
-  assert.match(calls.find((c) => c.path === '/issues').body.body, /police releases often disappear/);
+  assert.doesNotMatch(calls.find((c) => c.path === '/issues').body.body, /web\.archive\.org/);
   assert.equal(Object.keys(state.checked).length, 2);
 });
 
@@ -268,7 +266,7 @@ test('a feed falls back to its other URLs', async () => {
   const { api } = fakeApi();
   const feed = { ...CTV, fallbackUrls: ['https://a.example/feed2'] };
   const get = feedsFrom({ [CTV.url]: '<html>Just a moment...</html>', 'https://a.example/feed2': rss([{ title: 'Driver hits cyclist', link: 'https://a.example/9/' }]) });
-  const report = await scan({ config: testConfig([feed]), state: emptyState(), api, repo: 'x/y', get, archive: async () => null, now: NOW, log: () => {} });
+  const report = await scan({ config: testConfig([feed]), state: emptyState(), api, repo: 'x/y', get, now: NOW, log: () => {} });
   assert.equal(report.feeds[0].ok, true);
   assert.equal(report.feeds[0].fallback, true);
   assert.equal(report.opened.length, 1);

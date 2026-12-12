@@ -2,7 +2,9 @@
 // Reads the news and police feeds in config/scanner.json and opens one
 // "Report an incident" issue per candidate story, pre-filled with its link, for
 // David to confirm or close. Nothing here edits data/: approval stays with the
-// `approved` label flow in scripts/approve-issue.js.
+// `approved` label flow in scripts/approve-issue.js. Nothing here archives
+// either: Archive URL is left blank and approval saves the snapshot, so stories
+// that turn out to be irrelevant are never sent to the Wayback Machine.
 //
 // A story is a candidate when its headline or summary pairs a road-user word
 // (pedestrian, cyclist...) or a strike word (struck, hit...) with a vehicle word
@@ -21,7 +23,7 @@
 import { readFileSync, appendFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { makeApi, archiveFor } from './approve-issue.js';
+import { makeApi } from './approve-issue.js';
 import { manualArchiveSite } from './issue-entry.js';
 import { todayInTimeZone } from '../assets/incidents.js';
 
@@ -240,7 +242,7 @@ function yahooSearchLink(headline) {
   return `https://ca.search.yahoo.com/search?p=${encodeURIComponent(`site:ca.news.yahoo.com "${headline}"`)}`;
 }
 
-export function issueBody(story, { archive = null, manualSite = null } = {}) {
+export function issueBody(story, { manualSite = null } = {}) {
   const lines = [
     '**The feed scanner found this story.** Read the source. Close the issue if a driver didn\'t strike someone outside a vehicle in Ottawa, or if the incident is already logged. Otherwise edit the issue to fill in what the source says, then add the `approved` label.',
     '',
@@ -257,10 +259,8 @@ export function issueBody(story, { archive = null, manualSite = null } = {}) {
     lines.push(`- ${manualSite.domain} can't be archived automatically.`);
     if (manualSite.domain === 'cbc.ca') lines.push(`- Yahoo News Canada usually republishes CBC stories, and those archive fine: [look for the Yahoo copy](${yahooSearchLink(story.headline)}). If you find it, use it as Source URL and put the CBC link in More sources.`);
   }
-  if (story.feedType === 'links' && archive) lines.push('- Archived when the scanner found it, because police releases often disappear.');
   const values = {
     'Source URL': story.url,
-    'Archive URL': archive || '',
     'Source type': 'Verified (news, police, paramedics, City)',
   };
   lines.push('', ...FORM_FIELDS.flatMap((f) => [`### ${f}`, '', values[f] || '_No response_', '']));
@@ -363,14 +363,12 @@ export function outletIn(outlet, names) {
  */
 export async function scan({
   config, state, api, repo, knownUrls = new Set(), manualSites = [], dryRun = false,
-  get = (u) => fetchText(u), archive = archiveFor, now = Date.now(), log = console.log,
-  archiveBudgetMs = 15 * 60_000,
+  get = (u) => fetchText(u), now = Date.now(), log = console.log,
 }) {
   const today = todayInTimeZone(new Date(now));
   const kw = compileKeywords(config.keywords);
   const report = { feeds: [], opened: [], grouped: [], skipped: [], deferred: [], problems: [] };
   const lookback = now - (config.lookbackDays ?? 4) * DAY;
-  const archiveDeadline = now + archiveBudgetMs;
   const known = new Set([...knownUrls].map(normalizeUrl));
   const candidates = [];
   // Outlet names (as Google News gives them) whose own feed was read this run.
@@ -415,7 +413,6 @@ export async function scan({
   candidates.sort((a, b) => Number(a.aggregator) - Number(b.aggregator) || when(a) - when(b));
   const recent = dryRun ? structuredClone(state.recent) : state.recent;
   const seen = dryRun ? { ...state.seen } : state.seen;
-  let archiveTime = now;
 
   for (const c of candidates) {
     if (seen[c.key] || recent.some((r) => r.key === c.key)) continue;
@@ -442,17 +439,11 @@ export async function scan({
       continue;
     }
     const manualSite = manualArchiveSite(c.url, manualSites);
-    let snap = null;
-    if (!c.aggregator && !manualSite && !dryRun && archiveTime < archiveDeadline) {
-      snap = await archive(c.url);
-      archiveTime = Date.now();
-      if (snap && !/^https:\/\/web\.archive\.org\/web\/\d{14}\//.test(snap)) snap = null;
-    }
     const title = `Candidate: ${c.headline}`.slice(0, 250);
     let issue = { number: 0, html_url: '(dry run)' };
     if (!dryRun) {
       issue = await api('POST', '/issues', {
-        title, body: issueBody(c, { archive: snap, manualSite }), labels: ['incident', CANDIDATE_LABEL],
+        title, body: issueBody(c, { manualSite }), labels: ['incident', CANDIDATE_LABEL],
       });
     }
     seen[c.key] = today;
@@ -460,7 +451,7 @@ export async function scan({
       issue: issue.number, key: c.key, url: c.url, headline: c.headline, published: c.published, seenAt: new Date(now).toISOString(),
       tokens: c.tokens, streets: c.streets, outlets: [c.outlet],
     });
-    report.opened.push({ ...c, issue: issue.number, archived: !!snap });
+    report.opened.push({ ...c, issue: issue.number });
     log(`Opened #${issue.number}: ${c.headline} (${c.outlet})`);
   }
 

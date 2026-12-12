@@ -75,7 +75,7 @@ Static site on GitHub Pages, custom domain `struckbyvehicle.ca`. Cost is the dom
 | `config/manual-archive.json` | Sites that block automatic Wayback snapshots; their archive links are made by hand |
 | `.github/workflows/archive-sources.yml` | Runs `scripts/archive-sources.js`, which swaps placeholder archive links for real snapshots |
 | `config/scanner.json` | Feeds the scanner reads, and its keyword lists |
-| `.github/workflows/scan-feeds.yml` | Runs `scripts/scan-feeds.js` hourly; it opens a candidate issue for each new matching story |
+| `.github/workflows/scan-feeds.yml` | Runs `scripts/scan-feeds.js` every 4 hours; it opens a candidate issue for each new matching story |
 
 Relative links are used throughout, so the site also works from a `github.io` project URL before the custom domain is set.
 
@@ -211,18 +211,18 @@ RSS feeds ──► scheduled Action ──► one issue per candidate ──►
 
 ### Discovery
 
-`.github/workflows/scan-feeds.yml` runs `scripts/scan-feeds.js` every hour (and by hand from the Actions tab, with a dry-run option that only lists what it would open). The feeds and keywords are in `config/scanner.json`, so changing them doesn't need code.
+`.github/workflows/scan-feeds.yml` runs `scripts/scan-feeds.js` every 4 hours (and by hand from the Actions tab, with a dry-run option that only lists what it would open). The feeds and keywords are in `config/scanner.json`, so changing them doesn't need code.
 
 | Feed | How it's read | Notes |
 |---|---|---|
 | CTV News Ottawa | RSS: `ctvnews.ca/arc/outboundfeeds/rss/category/ottawa/` | Source of most backfilled entries. Bell Media: CP24 and CFRA republish some of the same stories. |
-| Ottawa Citizen | RSS: `ottawacitizen.com/category/news/local-news/feed` | Postmedia. |
+| Ottawa Citizen | Google News search limited to `ottawacitizen.com` | Postmedia. The site no longer serves RSS: every feed URL redirects to the home page. |
 | Ottawa Sun | RSS: `ottawasun.com/category/news/local-news/feed` | Postmedia; often the same story as the Citizen. |
-| CBC Ottawa | RSS: `cbc.ca/webfeed/rss/rss-canada-ottawa` | Yahoo News Canada republishes CBC stories. cbc.ca can't be archived automatically, so the issue links a search for the Yahoo copy. |
+| CBC Ottawa | Google News search limited to `cbc.ca` | CBC's RSS feed times out from GitHub Actions. Yahoo News Canada republishes CBC stories, and cbc.ca can't be archived automatically, so the issue links a search for the Yahoo copy. |
 | CityNews Ottawa | RSS: `ottawa.citynews.ca/feed/` | Rogers. Also runs Canadian Press copy. |
 | Radio-Canada Ottawa-Gatineau | RSS: `ici.radio-canada.ca/rss/4159` | French. Also covers Gatineau, so some candidates will be outside Ottawa. |
 | Ottawa Police news | The news page `ottawapolice.ca/en/news/` (no RSS) | Each new release is opened once and checked. Matching releases are archived at once, because releases disappear within months. |
-| Google News searches | RSS search for "Ottawa" (quoted), English and French, last 3 days | Catch-all for outlets not listed (Global, CP24, Yahoo, Le Droit, community papers). Copies from an outlet whose own feed worked that run are skipped (each feed's `googleNames`), which drops other cities' stories from the same chains. Links are Google redirects, so the issue asks for the outlet's own link, and approval rejects Google links. |
+| Google News searches | RSS search for "Ottawa" (quoted, excluding Ottawa County in Michigan and US towns named Ottawa), English and French, last 3 days | Catch-all for outlets not listed (Global, CP24, Yahoo, Le Droit, community papers). Copies from an outlet whose own feed worked that run are skipped (each feed's `googleNames`), which drops other cities' stories from the same chains. Links are Google redirects, so the issue asks for the outlet's own link, and approval rejects Google links. |
 
 Not read, and why:
 
@@ -250,7 +250,7 @@ French equivalents are included (piéton, cycliste, trottinette, happé, heurté
 
 **Limits.** Stories published more than 4 days before a scan are ignored, and at most 10 issues are opened per run (the rest wait for the next run).
 
-**Broken feeds.** A feed can list `fallbackUrls`, tried in order when its main URL fails. The run summary shows every feed's status, and the start of the page when a URL returns something that isn't a feed. A feed that fails 12 runs in a row (about half a day) gets one issue labelled `scanner-problem`, which closes itself when the feed works again. A feed can be switched off with `"enabled": false`.
+**Broken feeds.** A feed can list `fallbackUrls`, tried in order when its main URL fails. The run summary shows every feed's status, and the start of the page when a URL returns something that isn't a feed. A feed that fails 3 runs in a row (about half a day) gets one issue labelled `scanner-problem`, which closes itself when the feed works again. A feed can be switched off with `"enabled": false`.
 
 **Misses.** When an incident is found some other way, it's logged along with why the scanner missed it, and the keyword list or the feed list is adjusted.
 

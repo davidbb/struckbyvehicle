@@ -250,6 +250,9 @@ export function issueBody(story, { archive = null, manualSite = null } = {}) {
     `- Matched: ${[...story.match.roadUser, ...story.match.vehicle].join(', ')}`,
   ];
   if (story.aggregator) lines.push('- **This is a Google News link.** Open it and replace Source URL with the outlet\'s own link before approving.');
+  if (story.aggregator && /^CBC\b/i.test(story.outlet)) {
+    lines.push(`- cbc.ca can't be archived automatically, and Yahoo News Canada usually republishes CBC stories: [look for the Yahoo copy](${yahooSearchLink(story.headline)}).`);
+  }
   if (manualSite) {
     lines.push(`- ${manualSite.domain} can't be archived automatically.`);
     if (manualSite.domain === 'cbc.ca') lines.push(`- Yahoo News Canada usually republishes CBC stories, and those archive fine: [look for the Yahoo copy](${yahooSearchLink(story.headline)}). If you find it, use it as Source URL and put the CBC link in More sources.`);

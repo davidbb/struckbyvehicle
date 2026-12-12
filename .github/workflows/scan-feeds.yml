@@ -1,13 +1,13 @@
 name: Scan feeds
 
-# Reads the feeds in config/scanner.json every hour and opens a "candidate"
+# Reads the feeds in config/scanner.json every 4 hours and opens a "candidate"
 # issue for each new story about someone struck by a driver. Nothing is added to
 # the data until the owner fills in the issue and adds the "approved" label.
 # State (stories already handled, feed health) lives on the scanner-state branch.
 # Run it by hand from the Actions tab; tick "Dry run" to see what it would open.
 on:
   schedule:
-    - cron: '23 * * * *'
+    - cron: '23 */4 * * *'
   workflow_dispatch:
     inputs:
       dry_run:

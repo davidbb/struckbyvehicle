@@ -1,7 +1,7 @@
 {
   "lookbackDays": 4,
   "maxIssuesPerRun": 10,
-  "brokenFeedRuns": 12,
+  "brokenFeedRuns": 3,
   "feeds": [
     {
       "id": "ctv-ottawa",
@@ -17,17 +17,11 @@
     },
     {
       "id": "ottawa-citizen",
-      "name": "Ottawa Citizen",
+      "name": "Ottawa Citizen (via Google News)",
       "type": "rss",
-      "url": "https://ottawacitizen.com/category/news/local-news/feed",
-      "note": "Postmedia. The Ottawa Sun often runs the same story.",
-      "googleNames": [
-        "Ottawa Citizen"
-      ],
-      "fallbackUrls": [
-        "https://ottawacitizen.com/feed/",
-        "https://ottawacitizen.com/category/news/feed/"
-      ]
+      "aggregator": true,
+      "url": "https://news.google.com/rss/search?q=site:ottawacitizen.com+(pedestrian+OR+pedestrians+OR+cyclist+OR+scooter+OR+%22e-bike%22+OR+struck+OR+hit+OR+%22run+over%22)+when:3d&hl=en-CA&gl=CA&ceid=CA:en",
+      "note": "ottawacitizen.com no longer serves RSS: every feed URL redirects to the home page (dry runs, 2026-12-12). Links are Google redirects."
     },
     {
       "id": "ottawa-sun",
@@ -41,18 +35,11 @@
     },
     {
       "id": "cbc-ottawa",
-      "name": "CBC Ottawa",
+      "name": "CBC Ottawa (via Google News)",
       "type": "rss",
-      "url": "https://www.cbc.ca/webfeed/rss/rss-canada-ottawa",
-      "note": "Yahoo News Canada republishes CBC stories; cite the Yahoo copy because cbc.ca can't be archived automatically. Timed out from GitHub on the first dry run (2026-12-12).",
-      "googleNames": [
-        "CBC",
-        "CBC.ca",
-        "CBC News"
-      ],
-      "fallbackUrls": [
-        "https://rss.cbc.ca/lineup/canada-ottawa.xml"
-      ]
+      "aggregator": true,
+      "url": "https://news.google.com/rss/search?q=site:cbc.ca+%22Ottawa%22+(pedestrian+OR+pedestrians+OR+cyclist+OR+scooter+OR+%22e-bike%22+OR+struck+OR+hit+OR+%22run+over%22)+-%22Ottawa+County%22+-Michigan+-Illinois+-Kansas+-Ohio+when:3d&hl=en-CA&gl=CA&ceid=CA:en",
+      "note": "cbc.ca's RSS feed times out from GitHub Actions (dry runs, 2026-12-12). Yahoo News Canada republishes CBC stories; cite the Yahoo copy because cbc.ca can't be archived automatically."
     },
     {
       "id": "citynews-ottawa",
@@ -89,9 +76,9 @@
       "id": "google-news-en",
       "name": "Google News search",
       "type": "rss",
-      "url": "https://news.google.com/rss/search?q=%22Ottawa%22+(pedestrian+OR+cyclist+OR+scooter+OR+%22e-bike%22+OR+wheelchair)+(struck+OR+hit+OR+killed+OR+injured+OR+collision)+when:3d&hl=en-CA&gl=CA&ceid=CA:en",
+      "url": "https://news.google.com/rss/search?q=%22Ottawa%22+(pedestrian+OR+cyclist+OR+scooter+OR+%22e-bike%22+OR+wheelchair)+(struck+OR+hit+OR+killed+OR+injured+OR+collision)+-%22Ottawa+County%22+-Michigan+-Illinois+-Kansas+-Ohio+when:3d&hl=en-CA&gl=CA&ceid=CA:en",
       "aggregator": true,
-      "note": "Catches outlets not read directly (Global, CP24, Yahoo, community papers). \"Ottawa\" is quoted so Google doesn't return other cities. Copies from outlets in googleNames are skipped when that outlet's own feed worked. Links are Google redirects."
+      "note": "Catches outlets not read directly (Global, CP24, Yahoo, community papers). \"Ottawa\" is quoted so Google doesn't return other cities. Copies from outlets in googleNames are skipped when that outlet's own feed worked. Links are Google redirects. Ottawa County (Michigan) and US towns named Ottawa are excluded."
     },
     {
       "id": "google-news-fr",

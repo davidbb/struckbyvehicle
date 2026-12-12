@@ -1,0 +1,390 @@
+[
+  {
+    "id": "ott-2026-01-01-a",
+    "date": "2026-01-01",
+    "mode": "pedestrian",
+    "location": "Example St at Sample Ave 1",
+    "lat": 45.421,
+    "lng": -75.697,
+    "severity": "killed",
+    "notes": "FAKE EXAMPLE 1. A driver struck a pedestrian.",
+    "sources": [
+      {
+        "url": "https://news.example/fake-1",
+        "archive": "https://web.archive.org/web/2026/https://news.example/fake-1"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-02-08-a",
+    "date": "2026-02-08",
+    "mode": "cyclist",
+    "location": "Example St at Sample Ave 2",
+    "lat": 45.418,
+    "lng": -75.693,
+    "severity": "serious",
+    "notes": "FAKE EXAMPLE 2. A driver struck a cyclist.",
+    "sources": [
+      {
+        "url": "https://news.example/fake-2",
+        "archive": "https://web.archive.org/web/2026/https://news.example/fake-2"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-03-15-a",
+    "date": "2026-03-15",
+    "mode": "micromobility",
+    "location": "Example St at Sample Ave 3",
+    "lat": 45.425,
+    "lng": -75.69,
+    "severity": "injured",
+    "notes": "FAKE EXAMPLE 3. A driver struck a micromobility.",
+    "sources": [
+      {
+        "url": "https://news.example/fake-3",
+        "archive": "https://web.archive.org/web/2026/https://news.example/fake-3"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-04-22-a",
+    "date": "2026-04-22",
+    "mode": "mobility_device",
+    "location": "Example St at Sample Ave 4",
+    "lat": 45.411,
+    "lng": -75.709,
+    "notes": "FAKE EXAMPLE 4. A driver struck a mobility device.",
+    "sources": [
+      {
+        "url": "https://news.example/fake-4",
+        "archive": "https://web.archive.org/web/2026/https://news.example/fake-4"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-05-02-a",
+    "date": "2026-05-02",
+    "mode": "unknown",
+    "location": "Example St at Sample Ave 5",
+    "lat": 45.404,
+    "lng": -75.686,
+    "severity": "killed",
+    "notes": "FAKE EXAMPLE 5. A driver struck a unknown.",
+    "sources": [
+      {
+        "url": "https://news.example/fake-5",
+        "archive": "https://web.archive.org/web/2026/https://news.example/fake-5"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-06-09-a",
+    "date": "2026-06-09",
+    "mode": "pedestrian",
+    "location": "Example St at Sample Ave 6",
+    "lat": 45.389,
+    "lng": -75.758,
+    "severity": "serious",
+    "notes": "FAKE EXAMPLE 6. A driver struck a pedestrian.",
+    "sources": [
+      {
+        "url": "https://news.example/fake-6",
+        "archive": "https://web.archive.org/web/2026/https://news.example/fake-6"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-07-16-a",
+    "date": "2026-07-16",
+    "mode": "cyclist",
+    "location": "Example St at Sample Ave 7",
+    "lat": 45.349,
+    "lng": -75.756,
+    "severity": "injured",
+    "notes": "FAKE EXAMPLE 7. A driver struck a cyclist.",
+    "sources": [
+      {
+        "url": "https://news.example/fake-7",
+        "archive": "https://web.archive.org/web/2026/https://news.example/fake-7"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-08-23-a",
+    "date": "2026-08-23",
+    "mode": "micromobility",
+    "location": "Example St at Sample Ave 8",
+    "lat": 45.443,
+    "lng": -75.635,
+    "notes": "FAKE EXAMPLE 8. A driver struck a micromobility.",
+    "sources": [
+      {
+        "url": "https://news.example/fake-8",
+        "archive": "https://web.archive.org/web/2026/https://news.example/fake-8"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-09-03-a",
+    "date": "2026-09-03",
+    "mode": "mobility_device",
+    "location": "Example St at Sample Ave 9",
+    "lat": 45.476,
+    "lng": -75.513,
+    "severity": "killed",
+    "notes": "FAKE EXAMPLE 9. A driver struck a mobility device.",
+    "sources": [
+      {
+        "url": "https://news.example/fake-9",
+        "archive": "https://web.archive.org/web/2026/https://news.example/fake-9"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-10-10-a",
+    "date": "2026-10-10",
+    "mode": "unknown",
+    "location": "Example St at Sample Ave 10",
+    "lat": 45.322,
+    "lng": -75.892,
+    "severity": "serious",
+    "notes": "FAKE EXAMPLE 10. A driver struck a unknown.",
+    "sources": [
+      {
+        "url": "https://news.example/fake-10",
+        "archive": "https://web.archive.org/web/2026/https://news.example/fake-10"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-11-17-a",
+    "date": "2026-11-17",
+    "mode": "pedestrian",
+    "location": "Example St at Sample Ave 11",
+    "lat": 45.28,
+    "lng": -75.763,
+    "severity": "injured",
+    "notes": "FAKE EXAMPLE 11. A driver struck a pedestrian.",
+    "sources": [
+      {
+        "url": "https://news.example/fake-11",
+        "archive": "https://web.archive.org/web/2026/https://news.example/fake-11"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-01-24-a",
+    "date": "2026-01-24",
+    "mode": "cyclist",
+    "location": "Example St at Sample Ave 12",
+    "lat": 45.401,
+    "lng": -75.723,
+    "notes": "FAKE EXAMPLE 12. A driver struck a cyclist.",
+    "sources": [
+      {
+        "url": "https://news.example/fake-12",
+        "archive": "https://web.archive.org/web/2026/https://news.example/fake-12"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-02-04-a",
+    "date": "2026-02-04",
+    "mode": "micromobility",
+    "location": "Example St at Sample Ave 13",
+    "lat": 45.434,
+    "lng": -75.678,
+    "severity": "killed",
+    "notes": "FAKE EXAMPLE 13. A driver struck a micromobility.",
+    "sources": [
+      {
+        "url": "https://news.example/fake-13",
+        "archive": "https://web.archive.org/web/2026/https://news.example/fake-13"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-03-11-a",
+    "date": "2026-03-11",
+    "mode": "mobility_device",
+    "location": "Example St at Sample Ave 14",
+    "lat": 45.392,
+    "lng": -75.68,
+    "severity": "serious",
+    "notes": "FAKE EXAMPLE 14. A driver struck a mobility device.",
+    "sources": [
+      {
+        "url": "https://news.example/fake-14",
+        "archive": "https://web.archive.org/web/2026/https://news.example/fake-14"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-04-18-a",
+    "date": "2026-04-18",
+    "mode": "unknown",
+    "location": "Example St at Sample Ave 15",
+    "lat": 45.358,
+    "lng": -75.661,
+    "severity": "injured",
+    "notes": "FAKE EXAMPLE 15. A driver struck a unknown.",
+    "sources": [
+      {
+        "url": "https://news.example/fake-15",
+        "archive": "https://web.archive.org/web/2026/https://news.example/fake-15"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-05-25-a",
+    "date": "2026-05-25",
+    "mode": "pedestrian",
+    "location": "Example St at Sample Ave 16",
+    "lat": 45.299,
+    "lng": -75.927,
+    "notes": "FAKE EXAMPLE 16. A driver struck a pedestrian.",
+    "sources": [
+      {
+        "url": "https://news.example/fake-16",
+        "archive": "https://web.archive.org/web/2026/https://news.example/fake-16"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-06-05-a",
+    "date": "2026-06-05",
+    "mode": "cyclist",
+    "location": "Example St at Sample Ave 17",
+    "lat": 45.434,
+    "lng": -75.66,
+    "severity": "killed",
+    "notes": "FAKE EXAMPLE 17. A driver struck a cyclist.",
+    "sources": [
+      {
+        "url": "https://news.example/fake-17",
+        "archive": "https://web.archive.org/web/2026/https://news.example/fake-17"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-07-12-a",
+    "date": "2026-07-12",
+    "mode": "micromobility",
+    "location": "Example St at Sample Ave 18",
+    "lat": 45.415,
+    "lng": -75.651,
+    "severity": "serious",
+    "notes": "FAKE EXAMPLE 18. A driver struck a micromobility.",
+    "sources": [
+      {
+        "url": "https://news.example/fake-18",
+        "archive": "https://web.archive.org/web/2026/https://news.example/fake-18"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-08-19-a",
+    "date": "2026-08-19",
+    "mode": "mobility_device",
+    "location": "Example St at Sample Ave 19",
+    "lat": 45.336,
+    "lng": -75.723,
+    "severity": "injured",
+    "notes": "FAKE EXAMPLE 19. A driver struck a mobility device.",
+    "sources": [
+      {
+        "url": "https://news.example/fake-19",
+        "archive": "https://web.archive.org/web/2026/https://news.example/fake-19"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-09-26-a",
+    "date": "2026-09-26",
+    "mode": "unknown",
+    "location": "Example St at Sample Ave 20",
+    "lat": 45.412,
+    "lng": -75.739,
+    "notes": "FAKE EXAMPLE 20. A driver struck a unknown.",
+    "sources": [
+      {
+        "url": "https://news.example/fake-20",
+        "archive": "https://web.archive.org/web/2026/https://news.example/fake-20"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-06-02-b",
+    "date": "2026-06-02",
+    "mode": "pedestrian",
+    "location": "Example St at Sample Ave 1",
+    "lat": 45.421,
+    "lng": -75.697,
+    "severity": "injured",
+    "count": 2,
+    "notes": "FAKE EXAMPLE. A driver struck two pedestrians at the same corner.",
+    "sources": [
+      {
+        "url": "https://news.example/fake-same",
+        "archive": "https://web.archive.org/web/2026/https://news.example/fake-same"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-04-a",
+    "date": "2026-04",
+    "mode": "cyclist",
+    "location": "Placeholder Rd",
+    "lat": 45.37,
+    "lng": -75.7,
+    "sources": [
+      {
+        "url": "https://news.example/fake-month",
+        "archive": "https://web.archive.org/web/2026/https://news.example/fake-month"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-05-05-a",
+    "date": "2026-05-05",
+    "mode": "pedestrian",
+    "location": "No coordinates example",
+    "sources": [
+      {
+        "url": "https://news.example/fake-nocoords",
+        "archive": "https://web.archive.org/web/2026/https://news.example/fake-nocoords"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-05-06-a",
+    "date": "2026-05-06",
+    "mode": "pedestrian",
+    "location": "Unverified example",
+    "lat": 45.4,
+    "lng": -75.7,
+    "status": "unverified",
+    "sources": [
+      {
+        "url": "https://social.example/fake-post",
+        "archive": "https://web.archive.org/web/2026/https://social.example/fake-post"
+      }
+    ]
+  },
+  {
+    "id": "ott-2026-05-07-a",
+    "date": "2026-05-07",
+    "mode": "cyclist",
+    "location": "Retracted example",
+    "lat": 45.41,
+    "lng": -75.71,
+    "status": "retracted",
+    "sources": [
+      {
+        "url": "https://news.example/fake-retracted",
+        "archive": "https://web.archive.org/web/2026/https://news.example/fake-retracted"
+      }
+    ]
+  }
+]

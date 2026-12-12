@@ -8,13 +8,14 @@ News coverage has reported 2026 as Ottawa's deadliest year, and the City's study
 
 The site is live. It lists every incident we've documented in Ottawa since January 1, 2026, each with a source.
 
-**Coming soon:** a map of approximate locations. Most incidents don't have map coordinates yet, so the map page isn't published. We'll add coordinates and turn the map on later.
+A map of approximate locations is at [struckbyvehicle.ca/ottawa/map](https://struckbyvehicle.ca/ottawa/map/). Most incidents don't have map coordinates yet, so the map shows only some of them for now. We're adding coordinates as we go.
 
 ## What you'll see
 
 - **Days since** a driver last struck someone in Ottawa, as far as we've documented.
 - **This year's totals:** how many people drivers have killed and injured in 2026.
 - **Recent incidents**, each linked to a news report or police release.
+- **A map** of approximate locations, filtered by year, who was struck and outcome.
 
 Tracking since January 1, 2026.
 
@@ -54,4 +55,4 @@ Ottawa is first. The site is built so other cities can be added later.
 
 ## Working on the site
 
-The site is plain HTML, CSS and JavaScript with no build step. To preview it, serve the repository root with any static server (for example `npx serve .`) and open `/ottawa/`. To check the data and run the tests, use Node 22 or later: `npm ci && npm test`.
+The site is plain HTML, CSS and JavaScript with no build step. To preview it, serve the repository root with any static server (for example `npx serve .`) and open `/ottawa/`. The map at `/ottawa/map/` needs a server that answers range requests (`npx serve .` does; Python's `http.server` doesn't). To check the data and run the tests, use Node 22 or later: `npm ci && npm test`.

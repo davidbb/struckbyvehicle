@@ -1,6 +1,6 @@
 # struckbyvehicle.ca — Design
 
-Status: v1 design, agreed December 2026. Phase 1 (data file, schema, validation and the `/ottawa` home page) is built, and so are the issue forms, the approval workflow and the feed scanner. The map page is not built yet.
+Status: v1 design, agreed December 2026. Phase 1 (data file, schema, validation and the `/ottawa` home page) is built, and so are the issue forms, the approval workflow the feed scanner and the `/ottawa/map` page.
 
 This document describes what the site does, the data it publishes, and how incidents get from a news story into the dataset. The [README](../README.md) is the short public version.
 
@@ -100,6 +100,28 @@ City paths use lowercase slugs, not subdomains.
 Approximate incident locations. Incidents without coordinates appear in the list but not on the map.
 
 The base map uses [Protomaps](https://protomaps.com/): a single map file covering only the Ottawa area, self-hosted on Pages, refreshed about once a year. No third-party tile service or API key.
+
+- **Markers:** colour shows the outcome (killed, serious injuries, injured, not reported) and the symbol shows who was struck (pedestrian, cyclist, e-scooter or e-bike rider, mobility device user, not reported).
+- **Filters:** year (this year by default, or all years), who was struck, and outcome. Filters are kept in the address (`?year=all&mode=cyclist`) so a filtered map can be shared. Month-only dates show under their year.
+- **Clusters:** nearby markers group into a numbered circle when zoomed out and split apart as you zoom in. Incidents at the same spot never split, so tapping them lists them all.
+- **Popup:** tapping a marker shows the date, outcome, who was struck, location, notes, source links and the incident ID, which links to the entry on the list.
+- **Status line:** "N of M matching incidents are on the map", so incidents without coordinates aren't silently missing.
+- No heatmap for now.
+
+How the pieces fit:
+
+| File | What it is |
+|---|---|
+| `ottawa/map/index.html` | The page |
+| `assets/map.js` | Map setup, layers, popups, filters |
+| `assets/map-data.js` | Pure filtering and GeoJSON functions (tested in `tests/map.test.js`) |
+| `assets/map-icons.js` | Marker colours and symbols (Material Icons, Apache 2.0) |
+| `assets/vendor/` | MapLibre GL JS, PMTiles and Protomaps basemaps, copied from npm (see its README) |
+| `assets/map/ottawa.pmtiles` | The base map file |
+| `assets/map/fonts/`, `assets/map/sprites/` | Label fonts (Latin ranges only) and map icons from [protomaps/basemaps-assets](https://github.com/protomaps/basemaps-assets) |
+| `config/basemap.json` | Area, zoom and size limit of the base map file |
+
+**Refreshing the base map.** The *Build base map* workflow cuts the area in `config/basemap.json` out of the latest Protomaps daily build of OpenStreetMap and saves `assets/map/ottawa.pmtiles`. It runs every January 15, whenever `config/basemap.json` changes, or by hand from the Actions tab (*Run workflow*). On `main` it opens a pull request with the new file; on any other branch it commits to that branch. The file is about 30 MB at zoom 14 (the map stretches it for closer zooms). The workflow fails if it grows past `maxMegabytes` (90), well under GitHub's 100 MB file limit and Pages' 1 GB site limit. Each refresh adds a new copy to the repository history, which is fine at once a year.
 
 ### Client-side computation
 

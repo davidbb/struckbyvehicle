@@ -1,0 +1,101 @@
+name: Build base map
+
+# Cuts the Ottawa area out of the latest Protomaps daily build of
+# OpenStreetMap and saves it as assets/map/ottawa.pmtiles. Runs once a year,
+# when config/basemap.json changes, or by hand from the Actions tab.
+# On the default branch it opens a pull request; on any other branch it
+# commits the new file to that branch.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 12 15 1 *' # January 15 every year
+  push:
+    paths:
+      - config/basemap.json
+      - .github/workflows/build-basemap.yml
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: build-basemap-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - name: Install the pmtiles command
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --repo protomaps/go-pmtiles --pattern '*Linux_x86_64.tar.gz' --dir /tmp/pmtiles
+          tar -xzf /tmp/pmtiles/*.tar.gz -C /tmp/pmtiles
+          /tmp/pmtiles/pmtiles version
+
+      - name: Find the latest Protomaps build
+        id: source
+        run: |
+          # Daily builds are named YYYYMMDD.pmtiles and old ones are removed,
+          # so look back a few days for the newest one that exists.
+          for i in $(seq 0 14); do
+            day=$(date -u -d "-$i day" +%Y%m%d)
+            url="https://build.protomaps.com/$day.pmtiles"
+            if curl -sfI "$url" > /dev/null; then
+              echo "url=$url" >> "$GITHUB_OUTPUT"
+              echo "day=$day" >> "$GITHUB_OUTPUT"
+              echo "Using $url"
+              exit 0
+            fi
+          done
+          echo "No Protomaps build found in the last 15 days" >&2
+          exit 1
+
+      - name: Extract the Ottawa area
+        run: |
+          bbox=$(jq -r '.bbox | join(",")' config/basemap.json)
+          maxzoom=$(jq -r '.maxzoom' config/basemap.json)
+          out=$(jq -r '.output' config/basemap.json)
+          limit=$(jq -r '.maxMegabytes' config/basemap.json)
+          mkdir -p "$(dirname "$out")"
+          /tmp/pmtiles/pmtiles extract "${{ steps.source.outputs.url }}" "$out" --bbox="$bbox" --maxzoom="$maxzoom"
+          size=$(stat -c %s "$out")
+          echo "Extract is $((size / 1048576)) MB"
+          if [ "$size" -gt $((limit * 1048576)) ]; then
+            echo "The map file is over ${limit} MB. Lower maxzoom or shrink the bbox in config/basemap.json." >&2
+            exit 1
+          fi
+          /tmp/pmtiles/pmtiles show "$out"
+
+      - name: Save the map file
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DAY: ${{ steps.source.outputs.day }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          out=$(jq -r '.output' config/basemap.json)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$out"
+          if git diff --cached --quiet; then
+            echo "The map file did not change."
+            exit 0
+          fi
+          msg="Refresh the Ottawa base map from Protomaps build $DAY"
+          if [ "$GITHUB_REF_NAME" = "$DEFAULT_BRANCH" ]; then
+            branch="basemap/refresh-$DAY"
+            git switch -c "$branch"
+            git commit -m "$msg"
+            git push origin "$branch"
+            gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="$msg" -f head="$branch" -f base="$DEFAULT_BRANCH" \
+              -f body="Built by the Build base map workflow from https://build.protomaps.com/$DAY.pmtiles. Check the map at /ottawa/map on the preview before merging."
+          else
+            git commit -m "$msg"
+            # The branch may have moved on while the map was building.
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi

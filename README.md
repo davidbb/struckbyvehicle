@@ -8,13 +8,14 @@ News coverage has reported 2026 as Ottawa's deadliest year, and the City's study
 
 The site is live. It lists every incident we've documented in Ottawa since January 1, 2026, each with a source.
 
-A map of approximate locations is at [struckbyvehicle.ca/ottawa/map](https://struckbyvehicle.ca/ottawa/map/). Most incidents don't have map coordinates yet, so the map shows only some of them for now. We're adding coordinates as we go.
+A map of approximate locations is at [struckbyvehicle.ca/ottawa/map](https://struckbyvehicle.ca/ottawa/map/). Nearly every incident is on it. The few without a known location are still listed on the main page.
 
 ## What you'll see
 
 - **Days since** a driver last struck someone in Ottawa, as far as we've documented.
 - **This year's totals:** how many people drivers have killed and injured in 2026.
 - **Recent incidents**, each linked to a news report or police release.
+- **A link for each incident** (for example `struckbyvehicle.ca/ottawa/#ott-2026-12-09-a`) that you can share, and that opens it on the list or the map.
 - **A map** of approximate locations, filtered by year, who was struck and outcome.
 
 Tracking since January 1, 2026.

@@ -1,0 +1,152 @@
+{
+  "lookbackDays": 4,
+  "maxIssuesPerRun": 10,
+  "brokenFeedRuns": 12,
+  "feeds": [
+    {
+      "id": "ctv-ottawa",
+      "name": "CTV News Ottawa",
+      "type": "rss",
+      "url": "https://www.ctvnews.ca/arc/outboundfeeds/rss/category/ottawa/?outputType=xml",
+      "note": "Bell Media. CP24 and CFRA republish some of the same stories."
+    },
+    {
+      "id": "ottawa-citizen",
+      "name": "Ottawa Citizen",
+      "type": "rss",
+      "url": "https://ottawacitizen.com/category/news/local-news/feed",
+      "note": "Postmedia. The Ottawa Sun often runs the same story."
+    },
+    {
+      "id": "ottawa-sun",
+      "name": "Ottawa Sun",
+      "type": "rss",
+      "url": "https://ottawasun.com/category/news/local-news/feed",
+      "note": "Postmedia sister paper of the Citizen."
+    },
+    {
+      "id": "cbc-ottawa",
+      "name": "CBC Ottawa",
+      "type": "rss",
+      "url": "https://www.cbc.ca/webfeed/rss/rss-canada-ottawa",
+      "note": "Yahoo News Canada republishes CBC stories; cite the Yahoo copy because cbc.ca can't be archived automatically."
+    },
+    {
+      "id": "citynews-ottawa",
+      "name": "CityNews Ottawa",
+      "type": "rss",
+      "url": "https://ottawa.citynews.ca/feed/",
+      "note": "Rogers. Also runs Canadian Press wire copy."
+    },
+    {
+      "id": "radio-canada-ottawa",
+      "name": "Radio-Canada Ottawa-Gatineau",
+      "type": "rss",
+      "url": "https://ici.radio-canada.ca/rss/4159",
+      "note": "French. Covers Gatineau too, so expect some stories from outside Ottawa."
+    },
+    {
+      "id": "ottawa-police",
+      "name": "Ottawa Police news",
+      "type": "links",
+      "url": "https://www.ottawapolice.ca/en/news/",
+      "linkPattern": "/en/news/posts/",
+      "note": "No RSS feed. The scanner reads the news page, opens each new release once, and archives matching ones right away because releases disappear."
+    },
+    {
+      "id": "google-news-en",
+      "name": "Google News search",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=Ottawa+(pedestrian+OR+cyclist+OR+scooter+OR+%22e-bike%22+OR+wheelchair)+(struck+OR+hit+OR+killed+OR+injured+OR+collision)+when:3d&hl=en-CA&gl=CA&ceid=CA:en",
+      "aggregator": true,
+      "note": "Catches outlets not listed here (Global, CP24, Yahoo, Ottawa Sun, community papers). Links are Google redirects."
+    },
+    {
+      "id": "google-news-fr",
+      "name": "Google News search (French)",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=Ottawa+(pi%C3%A9ton+OR+pi%C3%A9tonne+OR+cycliste+OR+trottinette)+(happ%C3%A9+OR+happ%C3%A9e+OR+heurt%C3%A9+OR+heurt%C3%A9e+OR+frapp%C3%A9+OR+frapp%C3%A9e+OR+collision)+when:3d&hl=fr-CA&gl=CA&ceid=CA:fr",
+      "aggregator": true,
+      "note": "Le Droit, Radio-Canada and ONFR. Links are Google redirects."
+    }
+  ],
+  "keywords": {
+    "roadUser": [
+      "pedestrian",
+      "cyclist",
+      "bicyclist",
+      "bicycle",
+      "bike",
+      "e-bike",
+      "scooter",
+      "e-scooter",
+      "skateboarder",
+      "wheelchair",
+      "walker",
+      "jogger",
+      "crossing guard",
+      "on foot",
+      "crosswalk",
+      "piéton",
+      "piétonne",
+      "piétons",
+      "piétonnes",
+      "cycliste",
+      "vélo",
+      "trottinette",
+      "brigadier",
+      "brigadière"
+    ],
+    "action": [
+      "struck",
+      "strikes",
+      "hit",
+      "hits",
+      "hit by",
+      "hit and run",
+      "run over",
+      "mowed",
+      "knocked down",
+      "pinned",
+      "trapped under",
+      "dragged",
+      "happé",
+      "happée",
+      "happés",
+      "heurté",
+      "heurtée",
+      "frappé",
+      "frappée",
+      "renversé",
+      "renversée",
+      "délit de fuite"
+    ],
+    "vehicle": [
+      "vehicle",
+      "car",
+      "truck",
+      "bus",
+      "train",
+      "van",
+      "SUV",
+      "pickup",
+      "minivan",
+      "driver",
+      "motorist",
+      "LRT",
+      "O-Train",
+      "OC Transpo",
+      "transit",
+      "collision",
+      "crash",
+      "véhicule",
+      "voiture",
+      "camion",
+      "autobus",
+      "conducteur",
+      "conductrice",
+      "automobiliste",
+      "fourgonnette"
+    ]
+  }
+}

@@ -91,6 +91,13 @@ export function readForm(fields, kind) {
     errors.push('A source URL is required.');
   }
   sources.push(...parseSourceLines(fields['More sources'], errors));
+  // The feed scanner can only give Google News redirect links for stories it
+  // finds through Google News. They aren't a source, so ask for the outlet's own.
+  for (const s of sources) {
+    if (/^https?:\/\/news\.google\.com\//i.test(s.url)) {
+      errors.push(`${s.url} is a Google News link. Open it and paste the outlet's own link instead.`);
+    }
+  }
 
   const date = fields.Date;
   if (date) {

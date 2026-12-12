@@ -1,6 +1,6 @@
 # struckbyvehicle.ca — Design
 
-Status: v1 design, agreed December 2026. Phase 1 (data file, schema, validation and the `/ottawa` home page) is built, and so are the issue forms and the approval workflow. The map page and the feed scanner are not built yet.
+Status: v1 design, agreed December 2026. Phase 1 (data file, schema, validation and the `/ottawa` home page) is built, and so are the issue forms, the approval workflow and the feed scanner. The map page is not built yet.
 
 This document describes what the site does, the data it publishes, and how incidents get from a news story into the dataset. The [README](../README.md) is the short public version.
 
@@ -74,6 +74,8 @@ Static site on GitHub Pages, custom domain `struckbyvehicle.ca`. Cost is the dom
 | `scripts/issue-entry.js` | Pure functions that turn an issue form into an entry or a correction |
 | `config/manual-archive.json` | Sites that block automatic Wayback snapshots; their archive links are made by hand |
 | `.github/workflows/archive-sources.yml` | Runs `scripts/archive-sources.js`, which swaps placeholder archive links for real snapshots |
+| `config/scanner.json` | Feeds the scanner reads, and its keyword lists |
+| `.github/workflows/scan-feeds.yml` | Runs `scripts/scan-feeds.js` hourly; it opens a candidate issue for each new matching story |
 
 Relative links are used throughout, so the site also works from a `github.io` project URL before the custom domain is set.
 
@@ -209,31 +211,52 @@ RSS feeds ──► scheduled Action ──► one issue per candidate ──►
 
 ### Discovery
 
-A scheduled GitHub Action reads RSS feeds:
+`.github/workflows/scan-feeds.yml` runs `scripts/scan-feeds.js` every hour (and by hand from the Actions tab, with a dry-run option that only lists what it would open). The feeds and keywords are in `config/scanner.json`, so changing them doesn't need code.
 
-- Ottawa Police news releases
-- CBC Ottawa
-- CTV Ottawa
-- Ottawa Citizen
-- CityNews Ottawa
-- Ottawa Paramedic Service posts, if they can be read as a feed
+| Feed | How it's read | Notes |
+|---|---|---|
+| CTV News Ottawa | RSS: `ctvnews.ca/arc/outboundfeeds/rss/category/ottawa/` | Source of most backfilled entries. Bell Media: CP24 and CFRA republish some of the same stories. |
+| Ottawa Citizen | RSS: `ottawacitizen.com/category/news/local-news/feed` | Postmedia. |
+| Ottawa Sun | RSS: `ottawasun.com/category/news/local-news/feed` | Postmedia; often the same story as the Citizen. |
+| CBC Ottawa | RSS: `cbc.ca/webfeed/rss/rss-canada-ottawa` | Yahoo News Canada republishes CBC stories. cbc.ca can't be archived automatically, so the issue links a search for the Yahoo copy. |
+| CityNews Ottawa | RSS: `ottawa.citynews.ca/feed/` | Rogers. Also runs Canadian Press copy. |
+| Radio-Canada Ottawa-Gatineau | RSS: `ici.radio-canada.ca/rss/4159` | French. Also covers Gatineau, so some candidates will be outside Ottawa. |
+| Ottawa Police news | The news page `ottawapolice.ca/en/news/` (no RSS) | Each new release is opened once and checked. Matching releases are archived at once, because releases disappear within months. |
+| Google News searches | RSS search, English and French, last 3 days | Catch-all for outlets not listed (Global, CP24, Yahoo, Le Droit, community papers). Links are Google redirects, so the issue asks for the outlet's own link, and approval rejects Google links. |
 
-Exact feed URLs are confirmed at build time.
+Not read, and why:
 
-**Keywords.** A story is a candidate when it contains a road-user word *and* a vehicle word:
+- **Ottawa Paramedic Service** posts on X, which has no feed. Its Bluesky handle has no posts. Paramedic details usually reach CTV and CityNews within hours.
+- **Ottawa Police on Bluesky and Facebook**: the Bluesky account posts safety campaigns, not collision releases, and Facebook can't be read without a login.
+- **City of Ottawa and OC Transpo** news pages don't report collisions; incidents involving a bus show up in the news feeds.
+- **OPP** (highways 417 and 416 inside Ottawa): covered through Google News for now.
 
-- Road-user words: pedestrian, cyclist, scooter, struck, hit by (list to grow)
-- Vehicle words: vehicle, car, truck, bus, train (list to grow)
+**Keywords.** A story is a candidate when its headline or summary has:
 
-"Collision" on its own is not a keyword, since it mostly matches crashes between vehicles.
+- a road-user word (pedestrian, cyclist, scooter, wheelchair, crossing guard...) or a strike word (struck, hit, run over, trapped under...), *and* a vehicle word (vehicle, car, truck, bus, train, driver, OC Transpo, collision, crash...); or
+- a road-user word *and* a strike word, because headlines like "Pedestrian struck and killed in Barrhaven" leave the vehicle out.
 
-**Dedupe.** Seen URLs are recorded in a file in the repository, so each story produces at most one issue.
+French equivalents are included (piéton, cycliste, trottinette, happé, heurté, voiture...). "Collision" or "crash" never matches on its own or with another vehicle word, so crashes between vehicles stay out. Words match whole (with plurals), so "car" doesn't match "card".
 
-**Misses.** When an incident is found some other way, it's logged along with why the scanner missed it, and the keyword list is adjusted.
+**Candidate issues.** Each candidate becomes an issue labelled `incident` and `candidate`, titled "Candidate: <headline>". Ages in headlines are removed. The body is the **Report an incident** form with Source URL (and Archive URL, when the Wayback Machine saved it at scan time) already filled in, so editing the issue and adding `approved` goes through the normal approval flow. The rest is left blank for David: the article's publication date is shown as a hint, but the incident date is often earlier. Article text is never copied into the issue.
+
+**Duplicates and syndication.** The same incident usually reaches us several times: CTV and CP24, the Citizen and the Sun, CBC and Yahoo, the police release and every outlet's story about it, and Google News copies of all of them.
+
+1. **Seen URLs.** Every story that opened or joined an issue is recorded, and stories whose link is already a source in `data/ottawa.json` are skipped.
+2. **Same story.** A story whose headline closely matches an earlier candidate from the last 3 days (same words, ignoring small ones) is added as a comment on that issue ("Same story from another outlet"), not a new issue. Look-alike template headlines that name different streets are kept apart. A Google News copy of a story already on the issue from the same outlet adds nothing.
+3. **Same place.** A different headline that names the same street within 2 days is also added as a comment ("Possibly the same incident"), with a one-tap link to report it separately if it's a different incident. If that earlier issue has been closed, a new issue is opened instead.
+
+**State.** Seen URLs, recent candidates and feed health are kept in `scanner/state.json` on the `scanner-state` branch. Keeping them off `main` means scans don't add commits there or rebuild the site. Seen URLs are forgotten after 180 days.
+
+**Limits.** Stories published more than 4 days before a scan are ignored, and at most 10 issues are opened per run (the rest wait for the next run).
+
+**Broken feeds.** The run summary shows every feed's status. A feed that fails 12 runs in a row (about half a day) gets one issue labelled `scanner-problem`, which closes itself when the feed works again. A feed can be switched off with `"enabled": false`.
+
+**Misses.** When an incident is found some other way, it's logged along with why the scanner missed it, and the keyword list or the feed list is adjusted.
 
 ### Review
 
-Each candidate becomes an issue containing the headline, link and feed. David opens it, reads the source, and either closes it (not an incident, or a duplicate of an existing entry) or fills in the **Report an incident** issue form (`.github/ISSUE_TEMPLATE/report-incident.yml`). Issue forms work in the GitHub mobile app and a phone browser.
+David opens a candidate issue, reads the source, and either closes it (not an incident, or a duplicate of an existing entry) or edits it to fill in the rest of the **Report an incident** form (`.github/ISSUE_TEMPLATE/report-incident.yml`); candidate issues already have its headings and the source link. Copies from other outlets that the scanner added as comments can go into More sources. Issues and their edits work in the GitHub mobile app and a phone browser.
 
 | Form field | Becomes | Notes |
 |---|---|---|
@@ -265,7 +288,7 @@ Pull requests opened by the workflow's token don't trigger other workflows, so `
 
 Entries added outside the issue flow, such as the 2026 backfill, may use a placeholder archive link: `https://web.archive.org/web/2026/<url>`, which only looks up the nearest capture. Pushing a branch (not `main`) that changes `data/` runs `.github/workflows/archive-sources.yml`, which can also be started by hand from the Actions tab. It asks the Wayback Machine for a snapshot of every source whose archive link has no 14-digit timestamp, runs `npm test`, and commits the real links back to the branch. Sites in `config/manual-archive.json` are skipped. The run summary lists those, and any that Wayback couldn't save, for David to archive by hand.
 
-Repository settings this needs: the `approved`, `incident`, `correction` and `needs-manual-archive` labels, and "Allow GitHub Actions to create and approve pull requests" under Settings › Actions › General.
+Repository settings this needs: the `approved`, `incident`, `correction` and `needs-manual-archive` labels (the scanner creates `candidate` and `scanner-problem` itself), and "Allow GitHub Actions to create and approve pull requests" under Settings › Actions › General.
 
 ### Manual adds
 
@@ -300,5 +323,5 @@ Incidents from January 1, 2026 onward are entered through the same issue flow. P
 
 ## 10. Open items for build time
 
-- Exact feed URLs and whether paramedic posts can be read as a feed.
-- Scan schedule.
+- Confirm on the first run that each feed URL in `config/scanner.json` works from GitHub Actions.
+- Optional: a feed for OPP highway releases.

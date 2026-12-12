@@ -1,0 +1,7 @@
+{
+  "comment": "Area and detail of the self-hosted Ottawa base map. Changing this file rebuilds assets/map/ottawa.pmtiles (see .github/workflows/build-basemap.yml).",
+  "bbox": [-76.40, 44.93, -75.20, 45.58],
+  "maxzoom": 14,
+  "output": "assets/map/ottawa.pmtiles",
+  "maxMegabytes": 90
+}

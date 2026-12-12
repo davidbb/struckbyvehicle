@@ -8,42 +8,74 @@
       "name": "CTV News Ottawa",
       "type": "rss",
       "url": "https://www.ctvnews.ca/arc/outboundfeeds/rss/category/ottawa/?outputType=xml",
-      "note": "Bell Media. CP24 and CFRA republish some of the same stories."
+      "note": "Bell Media. CP24 and CFRA republish some of the same stories.",
+      "googleNames": [
+        "CTV News",
+        "CTV News Ottawa",
+        "CTVNews"
+      ]
     },
     {
       "id": "ottawa-citizen",
       "name": "Ottawa Citizen",
       "type": "rss",
       "url": "https://ottawacitizen.com/category/news/local-news/feed",
-      "note": "Postmedia. The Ottawa Sun often runs the same story."
+      "note": "Postmedia. The Ottawa Sun often runs the same story.",
+      "googleNames": [
+        "Ottawa Citizen"
+      ],
+      "fallbackUrls": [
+        "https://ottawacitizen.com/feed/",
+        "https://ottawacitizen.com/category/news/feed/"
+      ]
     },
     {
       "id": "ottawa-sun",
       "name": "Ottawa Sun",
       "type": "rss",
       "url": "https://ottawasun.com/category/news/local-news/feed",
-      "note": "Postmedia sister paper of the Citizen."
+      "note": "Postmedia sister paper of the Citizen.",
+      "googleNames": [
+        "Ottawa Sun"
+      ]
     },
     {
       "id": "cbc-ottawa",
       "name": "CBC Ottawa",
       "type": "rss",
       "url": "https://www.cbc.ca/webfeed/rss/rss-canada-ottawa",
-      "note": "Yahoo News Canada republishes CBC stories; cite the Yahoo copy because cbc.ca can't be archived automatically."
+      "note": "Yahoo News Canada republishes CBC stories; cite the Yahoo copy because cbc.ca can't be archived automatically. Timed out from GitHub on the first dry run (2026-12-12).",
+      "googleNames": [
+        "CBC",
+        "CBC.ca",
+        "CBC News"
+      ],
+      "fallbackUrls": [
+        "https://rss.cbc.ca/lineup/canada-ottawa.xml"
+      ]
     },
     {
       "id": "citynews-ottawa",
       "name": "CityNews Ottawa",
       "type": "rss",
       "url": "https://ottawa.citynews.ca/feed/",
-      "note": "Rogers. Also runs Canadian Press wire copy."
+      "note": "Rogers. Also runs Canadian Press wire copy.",
+      "googleNames": [
+        "CityNews Ottawa",
+        "CityNews"
+      ]
     },
     {
       "id": "radio-canada-ottawa",
       "name": "Radio-Canada Ottawa-Gatineau",
       "type": "rss",
       "url": "https://ici.radio-canada.ca/rss/4159",
-      "note": "French. Covers Gatineau too, so expect some stories from outside Ottawa."
+      "note": "French. Covers Gatineau too, so expect some stories from outside Ottawa.",
+      "googleNames": [
+        "Radio-Canada",
+        "Radio-Canada.ca",
+        "ICI Radio-Canada"
+      ]
     },
     {
       "id": "ottawa-police",
@@ -57,15 +89,15 @@
       "id": "google-news-en",
       "name": "Google News search",
       "type": "rss",
-      "url": "https://news.google.com/rss/search?q=Ottawa+(pedestrian+OR+cyclist+OR+scooter+OR+%22e-bike%22+OR+wheelchair)+(struck+OR+hit+OR+killed+OR+injured+OR+collision)+when:3d&hl=en-CA&gl=CA&ceid=CA:en",
+      "url": "https://news.google.com/rss/search?q=%22Ottawa%22+(pedestrian+OR+cyclist+OR+scooter+OR+%22e-bike%22+OR+wheelchair)+(struck+OR+hit+OR+killed+OR+injured+OR+collision)+when:3d&hl=en-CA&gl=CA&ceid=CA:en",
       "aggregator": true,
-      "note": "Catches outlets not listed here (Global, CP24, Yahoo, Ottawa Sun, community papers). Links are Google redirects."
+      "note": "Catches outlets not read directly (Global, CP24, Yahoo, community papers). \"Ottawa\" is quoted so Google doesn't return other cities. Copies from outlets in googleNames are skipped when that outlet's own feed worked. Links are Google redirects."
     },
     {
       "id": "google-news-fr",
       "name": "Google News search (French)",
       "type": "rss",
-      "url": "https://news.google.com/rss/search?q=Ottawa+(pi%C3%A9ton+OR+pi%C3%A9tonne+OR+cycliste+OR+trottinette)+(happ%C3%A9+OR+happ%C3%A9e+OR+heurt%C3%A9+OR+heurt%C3%A9e+OR+frapp%C3%A9+OR+frapp%C3%A9e+OR+collision)+when:3d&hl=fr-CA&gl=CA&ceid=CA:fr",
+      "url": "https://news.google.com/rss/search?q=%22Ottawa%22+(pi%C3%A9ton+OR+pi%C3%A9tonne+OR+cycliste+OR+trottinette)+(happ%C3%A9+OR+happ%C3%A9e+OR+heurt%C3%A9+OR+heurt%C3%A9e+OR+frapp%C3%A9+OR+frapp%C3%A9e+OR+collision)+when:3d&hl=fr-CA&gl=CA&ceid=CA:fr",
       "aggregator": true,
       "note": "Le Droit, Radio-Canada and ONFR. Links are Google redirects."
     }

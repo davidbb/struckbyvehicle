@@ -222,7 +222,7 @@ RSS feeds ──► scheduled Action ──► one issue per candidate ──►
 | CityNews Ottawa | RSS: `ottawa.citynews.ca/feed/` | Rogers. Also runs Canadian Press copy. |
 | Radio-Canada Ottawa-Gatineau | RSS: `ici.radio-canada.ca/rss/4159` | French. Also covers Gatineau, so some candidates will be outside Ottawa. |
 | Ottawa Police news | The news page `ottawapolice.ca/en/news/` (no RSS) | Each new release is opened once and checked. Matching releases are archived at once, because releases disappear within months. |
-| Google News searches | RSS search, English and French, last 3 days | Catch-all for outlets not listed (Global, CP24, Yahoo, Le Droit, community papers). Links are Google redirects, so the issue asks for the outlet's own link, and approval rejects Google links. |
+| Google News searches | RSS search for "Ottawa" (quoted), English and French, last 3 days | Catch-all for outlets not listed (Global, CP24, Yahoo, Le Droit, community papers). Copies from an outlet whose own feed worked that run are skipped (each feed's `googleNames`), which drops other cities' stories from the same chains. Links are Google redirects, so the issue asks for the outlet's own link, and approval rejects Google links. |
 
 Not read, and why:
 
@@ -250,7 +250,7 @@ French equivalents are included (piéton, cycliste, trottinette, happé, heurté
 
 **Limits.** Stories published more than 4 days before a scan are ignored, and at most 10 issues are opened per run (the rest wait for the next run).
 
-**Broken feeds.** The run summary shows every feed's status. A feed that fails 12 runs in a row (about half a day) gets one issue labelled `scanner-problem`, which closes itself when the feed works again. A feed can be switched off with `"enabled": false`.
+**Broken feeds.** A feed can list `fallbackUrls`, tried in order when its main URL fails. The run summary shows every feed's status, and the start of the page when a URL returns something that isn't a feed. A feed that fails 12 runs in a row (about half a day) gets one issue labelled `scanner-problem`, which closes itself when the feed works again. A feed can be switched off with `"enabled": false`.
 
 **Misses.** When an incident is found some other way, it's logged along with why the scanner missed it, and the keyword list or the feed list is adjusted.
 

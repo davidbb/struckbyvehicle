@@ -263,3 +263,28 @@ test('matchStory catches headlines that leave the vehicle out', () => {
   assert.ok(matchStory('Woman trapped under OC Transpo bus', kw));
   assert.equal(matchStory('Man hit with bat in ByWard Market', kw), null);
 });
+
+test('a feed falls back to its other URLs', async () => {
+  const { api } = fakeApi();
+  const feed = { ...CTV, fallbackUrls: ['https://a.example/feed2'] };
+  const get = feedsFrom({ [CTV.url]: '<html>Just a moment...</html>', 'https://a.example/feed2': rss([{ title: 'Driver hits cyclist', link: 'https://a.example/9/' }]) });
+  const report = await scan({ config: testConfig([feed]), state: emptyState(), api, repo: 'x/y', get, archive: async () => null, now: NOW, log: () => {} });
+  assert.equal(report.feeds[0].ok, true);
+  assert.equal(report.feeds[0].fallback, true);
+  assert.equal(report.opened.length, 1);
+});
+
+test('Google News copies from outlets read directly are skipped, but not when that feed failed', async () => {
+  const google = rss([
+    { title: 'Pedestrian hit by car in Lethbridge - Outlet A', link: 'https://news.google.com/rss/articles/l', source: 'Outlet A' },
+    { title: 'Cyclist struck by truck in Kanata - Outlet C', link: 'https://news.google.com/rss/articles/k', source: 'Outlet C' },
+  ]);
+  const feed = { ...CTV, googleNames: ['Outlet A'] };
+  const run = async (pages) => scan({
+    config: testConfig([GOOGLE, feed]), state: emptyState(), api: fakeApi().api, repo: 'x/y', get: feedsFrom(pages), now: NOW, dryRun: true, log: () => {},
+  });
+  const ok = await run({ [CTV.url]: rss([]).replace('</channel>', '<item><title>x</title><link>https://a.example/z</link></item></channel>'), [GOOGLE.url]: google });
+  assert.deepEqual(ok.opened.map((c) => c.outlet), ['Outlet C']);
+  const failed = await run({ [GOOGLE.url]: google });
+  assert.deepEqual(failed.opened.map((c) => c.outlet).sort(), ['Outlet A', 'Outlet C']);
+});

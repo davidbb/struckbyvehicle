@@ -197,6 +197,8 @@
     "date": "2026-05-01",
     "mode": "pedestrian",
     "location": "Meadowlands Dr E at Merivale Rd",
+    "lat": 45.351,
+    "lng": -75.733,
     "severity": "injured",
     "notes": "A driver struck a pedestrian crossing Meadowlands about 3:10 p.m. and fled in a dark sedan. The pedestrian was treated in hospital.",
     "sources": [
@@ -211,6 +213,8 @@
     "date": "2026-05-01",
     "mode": "pedestrian",
     "location": "Laurier Ave W at O'Connor St",
+    "lat": 45.419,
+    "lng": -75.697,
     "severity": "serious",
     "notes": "An SUV driver left the road, struck a man on the sidewalk and crashed into a building about 4:20 p.m. The driver was charged with careless driving causing bodily harm.",
     "sources": [
@@ -228,7 +232,9 @@
     "id": "ott-2026-05-11-a",
     "date": "2026-05-11",
     "mode": "pedestrian",
-    "location": "Fallowfield Rd at Via Park Place (Fallowfield park-and-ride)",
+    "location": "Fallowfield Rd at Via Park Place",
+    "lat": 45.298,
+    "lng": -75.735,
     "severity": "killed",
     "notes": "A sedan driver struck a woman at a pedestrian crossing in the evening; she died May 17. The driver was charged in July with careless driving causing death.",
     "sources": [
@@ -251,6 +257,8 @@
     "date": "2026-05-22",
     "mode": "pedestrian",
     "location": "Hwy 417 at Bronson Ave",
+    "lat": 45.405,
+    "lng": -75.702,
     "severity": "serious",
     "notes": "A driver struck a pedestrian on the highway around 3 a.m., leaving them critically injured. OPP sought the driver of a transport truck.",
     "sources": [
@@ -265,6 +273,8 @@
     "date": "2026-06-14",
     "mode": "micromobility",
     "location": "Carling Ave near Fairlawn Ave",
+    "lat": 45.37,
+    "lng": -75.77,
     "severity": "killed",
     "notes": "A car driver struck and killed a man riding a moped-style scooter shortly before 8:10 p.m.",
     "sources": [
@@ -279,6 +289,8 @@
     "date": "2026-06-16",
     "mode": "micromobility",
     "location": "Greenbank Rd at Strandherd Dr",
+    "lat": 45.271,
+    "lng": -75.746,
     "severity": "serious",
     "notes": "A refrigerated cube van driver hit an e-bike rider around 9:30 a.m., causing life-threatening injuries.",
     "sources": [

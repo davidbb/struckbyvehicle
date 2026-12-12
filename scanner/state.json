@@ -1,0 +1,126 @@
+{
+ "version": 1,
+ "seen": {
+  "ctvnews.ca/ottawa/article/city-of-ottawa-to-ask-residents-about-their-travel-habits-in-2027": "2026-12-12",
+  "ctvnews.ca/ottawa/article/2-pedestrians-struck-by-a-vehicle-in-centretown": "2026-12-12",
+  "ctvnews.ca/ottawa/article/school-bus-strikes-hydro-pole-in-kemptville-ont-no-children-onboard": "2026-12-12"
+ },
+ "checked": {
+  "ottawapolice.ca/en/news/posts/four-arrested-following-attempted-vehicle-thefts-in-south-manotick": "2026-12-12",
+  "ottawapolice.ca/en/news/posts/arrest-warrant-issued-for-17-year-old-in-relation-to-earl-grey-drive-homicide-investigation": "2026-12-12",
+  "ottawapolice.ca/en/news/posts/seeking-public-assistance-to-identify-two-individuals-in-aggravated-assault-investigation": "2026-12-12",
+  "ottawapolice.ca/en/news/posts/update-man-charged-in-heritage-park-sexual-assault-investigation": "2026-12-12",
+  "ottawapolice.ca/en/news/posts/suspect-sought-in-metcalfe-residential-break-and-enter": "2026-12-12",
+  "ottawapolice.ca/en/news/posts/media-availability-south-retail-theft-enforcement": "2026-12-12",
+  "ottawapolice.ca/en/news/posts/cold-water-reminder": "2026-12-12",
+  "ottawapolice.ca/en/news/posts/driving-instructor-arrested-and-charged-following-investigation-involving-teenaged-girl": "2026-12-12",
+  "ottawapolice.ca/en/news/posts/a-roadside-delivery-and-a-lasting-friendship": "2026-12-12",
+  "ottawapolice.ca/en/news/posts/weekend-ride-checks-1-150-drivers-stopped-across-ottawa": "2026-12-12"
+ },
+ "recent": [
+  {
+   "issue": 15,
+   "key": "ctvnews.ca/ottawa/article/city-of-ottawa-to-ask-residents-about-their-travel-habits-in-2027",
+   "url": "https://www.ctvnews.ca/ottawa/article/city-of-ottawa-to-ask-residents-about-their-travel-habits-in-2027/",
+   "headline": "City of Ottawa to ask residents about their travel habits in 2027",
+   "published": "2026-12-10T16:37:39.000Z",
+   "seenAt": "2026-12-12T15:37:26.444Z",
+   "tokens": [
+    "city",
+    "ask",
+    "residents",
+    "about",
+    "their",
+    "travel",
+    "habits",
+    "2027"
+   ],
+   "streets": [],
+   "outlets": [
+    "CTV News Ottawa"
+   ]
+  },
+  {
+   "issue": 16,
+   "key": "ctvnews.ca/ottawa/article/2-pedestrians-struck-by-a-vehicle-in-centretown",
+   "url": "https://www.ctvnews.ca/ottawa/article/2-pedestrians-struck-by-a-vehicle-in-centretown/",
+   "headline": "Police charge 2 pedestrians after they were struck by vehicle in Ottawa’s Centretown",
+   "published": "2026-12-11T02:37:21.000Z",
+   "seenAt": "2026-12-12T15:37:26.444Z",
+   "tokens": [
+    "charge",
+    "pedestrians",
+    "they",
+    "struck",
+    "vehicle",
+    "centretown"
+   ],
+   "streets": [],
+   "outlets": [
+    "CTV News Ottawa"
+   ]
+  },
+  {
+   "issue": 17,
+   "key": "ctvnews.ca/ottawa/article/school-bus-strikes-hydro-pole-in-kemptville-ont-no-children-onboard",
+   "url": "https://www.ctvnews.ca/ottawa/article/school-bus-strikes-hydro-pole-in-kemptville-ont-no-children-onboard/",
+   "headline": "School bus strikes hydro pole in Kemptville, Ont. No children onboard",
+   "published": "2026-12-11T21:51:06.000Z",
+   "seenAt": "2026-12-12T15:37:26.444Z",
+   "tokens": [
+    "school",
+    "bus",
+    "strikes",
+    "hydro",
+    "pole",
+    "kemptville",
+    "ont",
+    "no",
+    "children",
+    "onboard"
+   ],
+   "streets": [],
+   "outlets": [
+    "CTV News Ottawa"
+   ]
+  }
+ ],
+ "feeds": {
+  "ctv-ottawa": {
+   "failures": 0,
+   "lastOk": "2026-12-12T15:37:26.444Z"
+  },
+  "ottawa-sun": {
+   "failures": 0,
+   "lastOk": "2026-12-12T15:37:26.444Z"
+  },
+  "citynews-ottawa": {
+   "failures": 0,
+   "lastOk": "2026-12-12T15:37:26.444Z"
+  },
+  "radio-canada-ottawa": {
+   "failures": 0,
+   "lastOk": "2026-12-12T15:37:26.444Z"
+  },
+  "ottawa-police": {
+   "failures": 0,
+   "lastOk": "2026-12-12T15:37:26.444Z"
+  },
+  "ottawa-citizen": {
+   "failures": 1,
+   "lastError": "2026-12-12: HTTP 503"
+  },
+  "cbc-ottawa": {
+   "failures": 1,
+   "lastError": "2026-12-12: HTTP 503"
+  },
+  "google-news-en": {
+   "failures": 1,
+   "lastError": "2026-12-12: HTTP 503"
+  },
+  "google-news-fr": {
+   "failures": 1,
+   "lastError": "2026-12-12: HTTP 503"
+  }
+ }
+}

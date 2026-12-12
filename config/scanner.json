@@ -1,7 +1,7 @@
 {
   "lookbackDays": 4,
   "maxIssuesPerRun": 10,
-  "brokenFeedRuns": 12,
+  "brokenFeedRuns": 3,
   "feeds": [
     {
       "id": "ctv-ottawa",

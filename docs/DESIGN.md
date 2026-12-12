@@ -75,7 +75,7 @@ Static site on GitHub Pages, custom domain `struckbyvehicle.ca`. Cost is the dom
 | `config/manual-archive.json` | Sites that block automatic Wayback snapshots; their archive links are made by hand |
 | `.github/workflows/archive-sources.yml` | Runs `scripts/archive-sources.js`, which swaps placeholder archive links for real snapshots |
 | `config/scanner.json` | Feeds the scanner reads, and its keyword lists |
-| `.github/workflows/scan-feeds.yml` | Runs `scripts/scan-feeds.js` hourly; it opens a candidate issue for each new matching story |
+| `.github/workflows/scan-feeds.yml` | Runs `scripts/scan-feeds.js` every 4 hours; it opens a candidate issue for each new matching story |
 
 Relative links are used throughout, so the site also works from a `github.io` project URL before the custom domain is set.
 
@@ -211,7 +211,7 @@ RSS feeds ──► scheduled Action ──► one issue per candidate ──►
 
 ### Discovery
 
-`.github/workflows/scan-feeds.yml` runs `scripts/scan-feeds.js` every hour (and by hand from the Actions tab, with a dry-run option that only lists what it would open). The feeds and keywords are in `config/scanner.json`, so changing them doesn't need code.
+`.github/workflows/scan-feeds.yml` runs `scripts/scan-feeds.js` every 4 hours (and by hand from the Actions tab, with a dry-run option that only lists what it would open). The feeds and keywords are in `config/scanner.json`, so changing them doesn't need code.
 
 | Feed | How it's read | Notes |
 |---|---|---|
@@ -250,7 +250,7 @@ French equivalents are included (piéton, cycliste, trottinette, happé, heurté
 
 **Limits.** Stories published more than 4 days before a scan are ignored, and at most 10 issues are opened per run (the rest wait for the next run).
 
-**Broken feeds.** A feed can list `fallbackUrls`, tried in order when its main URL fails. The run summary shows every feed's status, and the start of the page when a URL returns something that isn't a feed. A feed that fails 12 runs in a row (about half a day) gets one issue labelled `scanner-problem`, which closes itself when the feed works again. A feed can be switched off with `"enabled": false`.
+**Broken feeds.** A feed can list `fallbackUrls`, tried in order when its main URL fails. The run summary shows every feed's status, and the start of the page when a URL returns something that isn't a feed. A feed that fails 3 runs in a row (about half a day) gets one issue labelled `scanner-problem`, which closes itself when the feed works again. A feed can be switched off with `"enabled": false`.
 
 **Misses.** When an incident is found some other way, it's logged along with why the scanner missed it, and the keyword list or the feed list is adjusted.
 

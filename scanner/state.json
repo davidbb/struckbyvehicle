@@ -14,7 +14,13 @@
   "news.google.com/rss/articles/CBMiWkFVX3lxTE4yQ3Q2b0ptWUtiZjJwWm1SZlRTYWhuakl4c1VXQXYtVHpoS1pWdjRkWm9wYUxnS2ljak9hOEF0QW5kVGhYdzU5dHhUazZrTjE2N2xUbjNYZHRyQQ": "2026-12-12",
   "news.google.com/rss/articles/CBMiowFBVV95cUxNSzUwWkNUUGx0bzNmSlEtcnk4SVF0d3hKLWt3amppSHZHSWpEaEtDczA3eE1wblJvTVZnTWJWdE5QNC1jcVRpczh3Mlg4bHRMQlFBR2Y3TGI0cUt5M1poQ0xqWU1NZ0E1b0ZjejVRNHgyOFgySjlzSTZ4cnl3cTQ0bEdxNndPVTBBVV9nNEhLQkx6QUl1cEF3dmtfWDRtcmJvdWdF": "2026-12-12",
   "news.google.com/rss/articles/CBMiUEFVX3lxTE1kV19Pc2lEbk40Y2VxZ1Q4ZVV1ckg5cTNlUFktMUxaRXZPU0FRY2Nvd3VRVWZVcGRER1YtWFNEUDc1YkZKYm45c3VxSUtaWmtq": "2026-12-12",
-  "news.google.com/rss/articles/CBMivAFBVV95cUxQcHJsanc4TWY4bUZISTI3Uk1hem03MTRRblY3RldGWkVsM1p3enV0MmRZZmhhRktXWDFlSGhrRDZVSENFb3ByMmt1MUVCQjB4dEdObUgtUFlvVG5KNDB2SVlRLUlWRTI3X1FRX2JXemdEdFU3aW55Ujl3d2RqWXhEX0RCb1pOd0hpTVh0R0Y0Zk9NNVNIY0E1NUJNM204X1lhYmxnd2NCZHBoVE82eHpLODBWdHFzYkU1SC14Mg": "2026-12-12"
+  "news.google.com/rss/articles/CBMivAFBVV95cUxQcHJsanc4TWY4bUZISTI3Uk1hem03MTRRblY3RldGWkVsM1p3enV0MmRZZmhhRktXWDFlSGhrRDZVSENFb3ByMmt1MUVCQjB4dEdObUgtUFlvVG5KNDB2SVlRLUlWRTI3X1FRX2JXemdEdFU3aW55Ujl3d2RqWXhEX0RCb1pOd0hpTVh0R0Y0Zk9NNVNIY0E1NUJNM204X1lhYmxnd2NCZHBoVE82eHpLODBWdHFzYkU1SC14Mg": "2026-12-12",
+  "news.google.com/rss/articles/CBMiUEFVX3lxTE9CZDdrZnVhZ1JMcW9vY0lVQ1hLYzJET2txNFJWbXJOQ3RHS3YwODVLYXVPTEdFUGdKQldjSTMtN0xzSFA1bGk5c2gwM0RRVk5D": "2026-12-12",
+  "news.google.com/rss/articles/CBMiWkFVX3lxTFBac0tWYXV1emVQYzBTZXg4NXZyYW1TcTd2Y0pyU1lkWURBSmRLNFhuV2FUTm5teVhKdElnT0ZLQWp2Qm9waWlfdGdtenpjUjhzbEFXTk1YdUZfdw": "2026-12-12",
+  "news.google.com/rss/articles/CBMiogFBVV95cUxQNmRTemt6VUJEem9DdlJvYWgydVpUZjRJYWpEVjIwenk0bVJCbGkxUG9ZQjZ1VVMxdHIxZVlkMU1hR2NwcURsdW5UZGRXTnBXYnNJRmFkZjEwODhma3RkWXRpMUFMNy1oaXNqUV95M2xpcFl2RUlnUG9oZEdicWN0SkVvWllwWF8zcXJHVVd6dGduR0JrenhWejNacXZ0VUJ3cGc": "2026-12-12",
+  "news.google.com/rss/articles/CBMiUEFVX3lxTE9RbHFOU1ZUOTJpLXlqeG8tMEp6Tmh6Vi1ncGJ6WVFVZUhZVUFheVUxbkQ2aGJoeE9TcGluVFk4czNZYXR6UkQ5Uml1YXNOdElz": "2026-12-12",
+  "news.google.com/rss/articles/CBMiggFBVV95cUxPYXdHMW5adkVwdTlCa2M4aHc3T3g3TDR6eVlCY3FOSUlYVTFqai1zeDhRR1pFX1FlWndCMmJ3cUhtRXBnTGFyaG1UUWs1R0NuTU5GZjVrbGpTay1IeUZVUG1NMWtCLVdmS3VVM20zT196UzEzZlFwQWxlX3l0VDVueFVR": "2026-12-12",
+  "news.google.com/rss/articles/CBMiakFVX3lxTE9CeTNGMjJOblZ1eEZRM1pYTUxaeHQ4TjVKNE9JUEswR1dlaGVUQkZJV0hWUDRCbVp3UHFPbnc4cW1tM0hrSjAtdEpjdzJsNWNlSk9HaVBMWG9jWk5fa1NzRWN4Z3RvY0gyMnc": "2026-12-12"
  },
  "checked": {
   "ottawapolice.ca/en/news/posts/four-arrested-following-attempted-vehicle-thefts-in-south-manotick": "2026-12-12",
@@ -117,7 +123,8 @@
    "streets": [],
    "outlets": [
     "CTV News Ottawa"
-   ]
+   ],
+   "open": true
   },
   {
    "issue": 22,
@@ -138,7 +145,8 @@
    "streets": [],
    "outlets": [
     "CBC"
-   ]
+   ],
+   "open": false
   },
   {
    "issue": 23,
@@ -158,7 +166,8 @@
    "streets": [],
    "outlets": [
     "CBC"
-   ]
+   ],
+   "open": true
   },
   {
    "issue": 24,
@@ -182,7 +191,8 @@
    "streets": [],
    "outlets": [
     "arabcanadanews.ca"
-   ]
+   ],
+   "open": true
   },
   {
    "issue": 25,
@@ -202,7 +212,8 @@
    "streets": [],
    "outlets": [
     "CBC"
-   ]
+   ],
+   "open": true
   },
   {
    "issue": 26,
@@ -226,7 +237,8 @@
    "outlets": [
     "Yahoo News Canada",
     "Ottawa Citizen"
-   ]
+   ],
+   "open": false
   },
   {
    "issue": 27,
@@ -245,7 +257,8 @@
    "streets": [],
    "outlets": [
     "CBC"
-   ]
+   ],
+   "open": false
   },
   {
    "issue": 28,
@@ -268,7 +281,8 @@
    "streets": [],
    "outlets": [
     "CBC"
-   ]
+   ],
+   "open": true
   },
   {
    "issue": 29,
@@ -290,7 +304,8 @@
    "streets": [],
    "outlets": [
     "CBC"
-   ]
+   ],
+   "open": false
   },
   {
    "issue": 30,
@@ -315,49 +330,110 @@
    "streets": [],
    "outlets": [
     "unpublished.ca"
+   ],
+   "open": false
+  },
+  {
+   "issue": 37,
+   "key": "news.google.com/rss/articles/CBMiWkFVX3lxTFBac0tWYXV1emVQYzBTZXg4NXZyYW1TcTd2Y0pyU1lkWURBSmRLNFhuV2FUTm5teVhKdElnT0ZLQWp2Qm9waWlfdGdtenpjUjhzbEFXTk1YdUZfdw",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBac0tWYXV1emVQYzBTZXg4NXZyYW1TcTd2Y0pyU1lkWURBSmRLNFhuV2FUTm5teVhKdElnT0ZLQWp2Qm9waWlfdGdtenpjUjhzbEFXTk1YdUZfdw?oc=5",
+   "headline": "Police concerned about increase of vehicle-pedestrian collisions",
+   "published": "2026-12-12T02:57:29.000Z",
+   "seenAt": "2026-12-13T04:25:18.928Z",
+   "tokens": [
+    "concerned",
+    "about",
+    "increase",
+    "vehicle",
+    "pedestrian",
+    "collisions"
+   ],
+   "streets": [],
+   "outlets": [
+    "CBC"
+   ]
+  },
+  {
+   "issue": 38,
+   "key": "news.google.com/rss/articles/CBMiogFBVV95cUxQNmRTemt6VUJEem9DdlJvYWgydVpUZjRJYWpEVjIwenk0bVJCbGkxUG9ZQjZ1VVMxdHIxZVlkMU1hR2NwcURsdW5UZGRXTnBXYnNJRmFkZjEwODhma3RkWXRpMUFMNy1oaXNqUV95M2xpcFl2RUlnUG9oZEdicWN0SkVvWllwWF8zcXJHVVd6dGduR0JrenhWejNacXZ0VUJ3cGc",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQNmRTemt6VUJEem9DdlJvYWgydVpUZjRJYWpEVjIwenk0bVJCbGkxUG9ZQjZ1VVMxdHIxZVlkMU1hR2NwcURsdW5UZGRXTnBXYnNJRmFkZjEwODhma3RkWXRpMUFMNy1oaXNqUV95M2xpcFl2RUlnUG9oZEdicWN0SkVvWllwWF8zcXJHVVd6dGduR0JrenhWejNacXZ0VUJ3cGc?oc=5",
+   "headline": "Woman, fatally struck by vehicle east of Perth, Ont.",
+   "published": "2026-12-12T16:26:49.000Z",
+   "seenAt": "2026-12-13T04:25:18.928Z",
+   "tokens": [
+    "fatally",
+    "struck",
+    "vehicle",
+    "east",
+    "perth",
+    "ont"
+   ],
+   "streets": [],
+   "outlets": [
+    "CBC"
+   ]
+  },
+  {
+   "issue": 39,
+   "key": "news.google.com/rss/articles/CBMiggFBVV95cUxPYXdHMW5adkVwdTlCa2M4aHc3T3g3TDR6eVlCY3FOSUlYVTFqai1zeDhRR1pFX1FlWndCMmJ3cUhtRXBnTGFyaG1UUWs1R0NuTU5GZjVrbGpTay1IeUZVUG1NMWtCLVdmS3VVM20zT196UzEzZlFwQWxlX3l0VDVueFVR",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPYXdHMW5adkVwdTlCa2M4aHc3T3g3TDR6eVlCY3FOSUlYVTFqai1zeDhRR1pFX1FlWndCMmJ3cUhtRXBnTGFyaG1UUWs1R0NuTU5GZjVrbGpTay1IeUZVUG1NMWtCLVdmS3VVM20zT196UzEzZlFwQWxlX3l0VDVueFVR?oc=5",
+   "headline": "Pedestrian, killed in collision east of Perth",
+   "published": "2026-12-13T00:10:00.000Z",
+   "seenAt": "2026-12-13T04:25:18.928Z",
+   "tokens": [
+    "pedestrian",
+    "killed",
+    "collision",
+    "east",
+    "perth"
+   ],
+   "streets": [],
+   "outlets": [
+    "Yahoo News Canada",
+    "Ottawa Citizen"
    ]
   }
  ],
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-12T17:40:25.091Z"
+   "lastOk": "2026-12-13T04:25:18.928Z"
   },
   "ottawa-sun": {
    "failures": 0,
-   "lastOk": "2026-12-12T17:40:25.091Z"
+   "lastOk": "2026-12-13T04:25:18.928Z"
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-12T17:40:25.091Z"
+   "lastOk": "2026-12-13T04:25:18.928Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-12T17:40:25.091Z"
+   "lastOk": "2026-12-13T04:25:18.928Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2026-12-12T17:40:25.091Z"
+   "lastOk": "2026-12-13T04:25:18.928Z"
   },
   "ottawa-citizen": {
    "failures": 0,
    "lastError": "2026-12-12: HTTP 503",
-   "lastOk": "2026-12-12T17:40:25.091Z"
+   "lastOk": "2026-12-13T04:25:18.928Z"
   },
   "cbc-ottawa": {
    "failures": 0,
    "lastError": "2026-12-12: HTTP 503",
-   "lastOk": "2026-12-12T17:40:25.091Z"
+   "lastOk": "2026-12-13T04:25:18.928Z"
   },
   "google-news-en": {
    "failures": 0,
    "lastError": "2026-12-12: HTTP 503",
-   "lastOk": "2026-12-12T17:40:25.091Z"
+   "lastOk": "2026-12-13T04:25:18.928Z"
   },
   "google-news-fr": {
    "failures": 0,
    "lastError": "2026-12-12: HTTP 503",
-   "lastOk": "2026-12-12T17:40:25.091Z"
+   "lastOk": "2026-12-13T04:25:18.928Z"
   }
  }
 }

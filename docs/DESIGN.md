@@ -332,7 +332,7 @@ Not part of launch. A later option is a small model, such as Claude Haiku, that 
 - **Never recorded:** names, ages, exact addresses, licence plates, precise coordinates, photos. This applies to issues too, since public issues are as permanent as commits.
 - **Coordinates** are rounded to the intersection or block.
 - **Sources:** link to the original and to a Wayback snapshot. Never copy article text or images. Notes are written in our own words.
-- **Voice:** our notes and summaries use the active voice and name the driver as the actor: "a driver struck a pedestrian", "a cube van driver hit an e-bike rider". Never use the passive or shared-blame phrasing common in news coverage ("pedestrian struck by vehicle", "an e-bike and a van collided"). Vehicles don't act on their own; that is the point of the site's name.
+- **Voice:** our notes and summaries use the active voice and name the driver as the actor: "a driver struck a pedestrian", "a cube van driver hit an e-bike rider". Never use the passive or shared-blame phrasing common in news coverage ("pedestrian struck by vehicle", "an e-bike and a van collided"). Vehicles don't act on their own; that is the point of the site's name. We describe the problem as **traffic violence**, never "accidents"; the about page explains the term.
 - **Secrets:** any keys go in Actions secrets. Workflows triggered from forks never receive secrets.
 - **Third-party Actions** are pinned to a full commit SHA.
 - **Approval** is limited to the maintainer: only an `approved` label applied by a repository maintainer triggers a commit.

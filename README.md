@@ -1,6 +1,6 @@
 # Struck by Vehicle
 
-**[struckbyvehicle.ca/ottawa](https://struckbyvehicle.ca/ottawa)** is a public record of people drivers have struck in Ottawa.
+**[struckbyvehicle.ca/ottawa](https://struckbyvehicle.ca/ottawa)** is a public record of traffic violence in Ottawa: the people drivers have struck.
 
 News coverage has reported 2026 as Ottawa's deadliest year, and the City's study of dangerous intersections isn't finished yet. Until there's an official picture, this site keeps a running, sourced count so residents, journalists and councillors can see how often it happens and roughly where.
 
@@ -10,7 +10,7 @@ The site is live. It lists every incident we've documented in Ottawa since Janua
 
 A map of approximate locations is at [struckbyvehicle.ca/ottawa/map](https://struckbyvehicle.ca/ottawa/map/). Nearly every incident is on it. The few without a known location are still listed on the main page.
 
-The [about page](https://struckbyvehicle.ca/ottawa/about/) explains how we count, why the site names the driver, and links to related projects.
+The [about page](https://struckbyvehicle.ca/ottawa/about/) explains how we count, why the site names the driver and calls it traffic violence, and links to related projects.
 
 ## What you'll see
 

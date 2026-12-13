@@ -294,3 +294,9 @@ body.map-page { max-width: 72rem; }
 @media print {
   .skip-link, .show-all, .copy-link { display: none; }
 }
+
+/* About page */
+.about h1 { margin: 1rem 0 0.75rem; font-size: 1.5rem; line-height: 1.25; }
+.about h2 { margin: 1.75rem 0 0.5rem; font-size: 1.25rem; }
+.about ul { padding-left: 1.25rem; }
+.about li { margin-bottom: 0.5rem; }

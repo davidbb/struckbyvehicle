@@ -10,6 +10,8 @@ The site is live. It lists every incident we've documented in Ottawa since Janua
 
 A map of approximate locations is at [struckbyvehicle.ca/ottawa/map](https://struckbyvehicle.ca/ottawa/map/). Nearly every incident is on it. The few without a known location are still listed on the main page.
 
+The [about page](https://struckbyvehicle.ca/ottawa/about/) explains how we count, why the site names the driver, and links to related projects.
+
 ## What you'll see
 
 - **Days since** a driver last struck someone in Ottawa, as far as we've documented.
@@ -49,6 +51,10 @@ We link to original reporting and never copy articles or photos.
 [Open an issue](https://github.com/davidbb/struckbyvehicle/issues/new/choose) using the **Report an incident** form, with a link to a news story, police release or other public source. For a mistake, use **Correct an incident** with the incident ID shown on the site.
 
 Please don't include anyone's name or personal details in an issue. Issues are public and permanent.
+
+## Related projects
+
+Other people are documenting the same problem. The list lives on the [about page](https://struckbyvehicle.ca/ottawa/about/#related), so there's one place to update it.
 
 ## Other cities
 

@@ -63,6 +63,7 @@ Static site on GitHub Pages, custom domain `struckbyvehicle.ca`. Cost is the dom
 |---|---|
 | `index.html` | Redirects `/` to `/ottawa/` |
 | `ottawa/index.html` | Ottawa home page |
+| `ottawa/about/index.html` | Ottawa about page (static, no JavaScript) |
 | `assets/incidents.js` | Pure functions (days since, filtering, sorting, formatting) shared by the page and the tests |
 | `assets/app.js`, `assets/style.css` | Page rendering and styles |
 | `data/ottawa.json` | Ottawa incidents (live, public) |
@@ -89,6 +90,7 @@ City paths use lowercase slugs, not subdomains.
 | `/` | Redirects to `/ottawa` for now. Can become a city picker later. |
 | `/ottawa` | Home page |
 | `/ottawa/map` | Map page |
+| `/ottawa/about` | About: why the site exists, how we count, related projects |
 
 ### Home page
 

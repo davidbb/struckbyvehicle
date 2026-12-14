@@ -176,7 +176,7 @@ export async function run({
   const id = result.incident.id;
   const summary = [result.incident.mode, result.incident.location].filter(Boolean).join(', ');
   await api('PUT', `/contents/${path}`, {
-    message: `${verb} ${id}${summary ? `: ${summary}` : ''}\n\nFrom #${issueNumber}, approved by @${approver}.`,
+    message: `${verb} ${id}${summary ? `: ${summary}` : ''}\n\n${form.note ? `${form.note}\n\n` : ''}From #${issueNumber}, approved by @${approver}.`,
     content: b64(formatData(result.data)),
     sha: current.sha,
     branch,
@@ -186,6 +186,7 @@ export async function run({
     marker,
     `${verb}s \`${id}\` from #${issueNumber}. Built and validated by the approval workflow.`,
     '',
+    ...(form.note ? [`**What changed:** ${form.note}`, ''] : []),
     '```json',
     JSON.stringify(result.incident, null, 2),
     '```',

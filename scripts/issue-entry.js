@@ -151,7 +151,7 @@ export function readForm(fields, kind) {
   const id = (fields['Incident ID'] || '').trim().toLowerCase();
   const note = (fields['What changed'] || '').replace(/\s+/g, ' ');
   if (kind === 'correction' && !id) errors.push('The incident ID is required.');
-  if (kind === 'correction' && !note) errors.push('"What changed" is required: it becomes the public correction note.');
+  if (kind === 'correction' && !note) errors.push('"What changed" is required: it goes in the pull request and commit message.');
 
   return { errors, set, sources, status, clear, id, note };
 }
@@ -242,7 +242,8 @@ export function correctIncident(data, form, { today }) {
   for (const s of form.sources) if (!sources.some((x) => x.url === s.url)) sources.push(s);
   if (sources.length) inc.sources = sources;
 
-  if (form.note) inc.notes = inc.notes ? `${inc.notes} ${form.note}` : form.note;
+  // "What changed" goes only in the pull request and commit message; the site
+  // links to the incident's pull requests for its history.
   inc.updated = today;
 
   const incident = ordered(inc);

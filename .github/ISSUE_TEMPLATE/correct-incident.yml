@@ -21,7 +21,7 @@ body:
     id: correction-note
     attributes:
       label: What changed
-      description: One public sentence in your own words. It is added to the incident's notes.
+      description: A short summary in your own words. It goes in the pull request, which the site links to as the incident's history; it isn't added to the notes.
     validations:
       required: true
   - type: dropdown
@@ -90,7 +90,7 @@ body:
     id: notes
     attributes:
       label: Replace notes
-      description: Replaces the whole public note. The "What changed" sentence is added after it.
+      description: Replaces the whole public note. Leave blank to keep the current note.
   - type: checkboxes
     id: clear
     attributes:

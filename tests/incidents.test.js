@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   todayInTimeZone, publishedIncidents, sortNewestFirst, daysSinceLast, formatDate, isSafeUrl,
-  yearTotals, sameDateLastYear, linkedIncident, hiddenIncidentMessage, incidentPermalink,
+  yearTotals, sameDateLastYear, linkedIncident, hiddenIncidentMessage, incidentPermalink, historyUrl,
 } from '../assets/incidents.js';
 import { validateIncidents } from '../scripts/validate.js';
 
@@ -157,4 +157,10 @@ test('permalinks point at the list page without query or old fragment', () => {
     incidentPermalink('https://struckbyvehicle.ca/ottawa/?x=1#recent', 'ott-2026-11-10-a'),
     'https://struckbyvehicle.ca/ottawa/#ott-2026-11-10-a',
   );
+});
+
+test('the change history link searches pull request titles for the exact id', () => {
+  const url = new URL(historyUrl('ott-2026-12-13-a'));
+  assert.equal(url.origin + url.pathname, 'https://github.com/davidbb/struckbyvehicle/pulls');
+  assert.equal(url.searchParams.get('q'), 'is:pr in:title "ott-2026-12-13-a"');
 });

@@ -35,7 +35,7 @@ Not included: motorcyclists, people inside cars, trucks or buses, and near-misse
 - Every incident links to at least one verified public source (news, police, paramedics or the City) and to an archived copy of that source.
 - Reports that only come from eyewitnesses or social media are held back until a verified source confirms them.
 - Many reports are brief, so many incidents have blank fields. Blank means unknown.
-- Mistakes are corrected in the open. Corrected entries show the date and what changed. Incidents found to be wrong are marked retracted, not deleted.
+- Mistakes are corrected in the open. Corrected entries show the date they were updated, linked to their change history on GitHub. Incidents found to be wrong are marked retracted, not deleted.
 - The data lives in this repository. Its full history is public.
 
 Details are in the [design document](docs/DESIGN.md).

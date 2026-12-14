@@ -133,7 +133,7 @@ test('unverified reports are marked, and duplicate sources are refused', () => {
   assert.match(addIncident(fixture, dup, { prefix: 'ott' }).errors[0], /already a source of ott-2026-01-04-a/);
 });
 
-test('a correction edits in place, appends the note and sets updated', () => {
+test('a correction edits in place and sets updated, leaving "What changed" out of the notes', () => {
   const form = readForm(parseIssueForm(body({ ...CORRECTION, Severity: 'killed', Date: '2026-01-03' })), 'correction');
   const { data, incident } = correctIncident(fixture, form, { today: TODAY });
   assert.equal(data.indexOf(incident), 0);
@@ -141,7 +141,7 @@ test('a correction edits in place, appends the note and sets updated', () => {
   assert.equal(incident.date, '2026-01-03');
   assert.equal(incident.severity, 'killed');
   assert.equal(incident.lat, undefined);
-  assert.equal(incident.notes, 'Severity updated from a police release.');
+  assert.equal(incident.notes, fixture[0].notes);
   assert.equal(incident.updated, TODAY);
   assert.deepEqual(validateIncidents(data, { city: 'ottawa', today: TODAY }), []);
 });
@@ -157,7 +157,7 @@ test('a correction can retract, verify and add sources', () => {
   const { data, incident } = correctIncident(fixture, verify, { today: TODAY });
   assert.equal(incident.status, undefined);
   assert.equal(incident.sources.length, 1);
-  assert.match(incident.notes, /^FAKE EXAMPLE\. .* Severity updated/);
+  assert.doesNotMatch(incident.notes, /Severity updated/);
   assert.deepEqual(validateIncidents(data, { city: 'ottawa', today: TODAY }), []);
 
   const missing = readForm(parseIssueForm(body({ ...CORRECTION, 'Incident ID': 'ott-2026-0001' })), 'correction');
@@ -256,6 +256,22 @@ test('a correction opens a fix branch', async () => {
   const gh = fakeGitHub({ issueBody: body(CORRECTION) });
   const result = await run(runOpts(gh.api));
   assert.equal(result.branch, 'fix/ott-2026-01-04-a-issue-7');
+  // "What changed" goes in the commit and pull request, not the public notes.
+  const put = gh.calls.find((c) => c.method === 'PUT');
+  assert.match(put.payload.message, /^Correct ott-2026-01-04-a.*\n\nSeverity updated from a police release\.\n\nFrom #7/s);
+  const written = JSON.parse(Buffer.from(put.payload.content, 'base64').toString());
+  assert.equal(written[0].notes, undefined);
+  const pr = gh.calls.find((c) => c.method === 'POST' && c.path === '/pulls');
+  assert.equal(pr.payload.title, 'Correct ott-2026-01-04-a');
+  assert.match(pr.payload.body, /\*\*What changed:\*\* Severity updated from a police release\./);
+});
+
+test('a correction replaces the notes when "Replace notes" is filled in', () => {
+  const form = readForm(parseIssueForm(body({
+    ...CORRECTION, 'Incident ID': 'ott-2026-03-20-a', 'Replace notes': 'A driver struck a cyclist.', 'Remove fields': '',
+  })), 'correction');
+  const { incident } = correctIncident(fixture, form, { today: TODAY });
+  assert.equal(incident.notes, 'A driver struck a cyclist.');
 });
 
 test('sites that block archiving are matched by domain and subdomain', () => {

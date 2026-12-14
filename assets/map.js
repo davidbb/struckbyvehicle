@@ -2,7 +2,7 @@ import * as maplibregl from './vendor/maplibre-gl/maplibre-gl.mjs';
 import { layers, namedFlavor } from './vendor/protomaps-basemaps/basemaps.mjs';
 import {
   todayInTimeZone, formatDate, MODE_LABELS, SEVERITY_LABELS, sourceLabel, isSafeUrl,
-  linkedIncident, hiddenIncidentMessage, incidentPermalink,
+  linkedIncident, hiddenIncidentMessage, incidentPermalink, historyUrl,
 } from './incidents.js';
 import {
   ALL, filterIncidents, toGeoJSON, mappedSummary, yearOptions, boundsOf, parseFilters,
@@ -52,6 +52,14 @@ function link(href, text, label) {
   a.rel = 'noopener noreferrer';
   if (label) a.setAttribute('aria-label', label);
   return a;
+}
+
+/** "Updated <date>", linking to the pull requests that changed the incident. */
+function updatedLine(incident) {
+  const p = el('p', 'incident-updated');
+  const text = `Updated ${formatDate(incident.updated)}`;
+  p.append(link(historyUrl(incident.id), text, `${text}: change history on GitHub`));
+  return p;
 }
 
 // ---- Legend ---------------------------------------------------------------
@@ -172,6 +180,7 @@ function incidentDetails(incident, { compact = false } = {}) {
   box.append(el('p', 'incident-mode', count + (MODE_LABELS[incident.mode] || MODE_LABELS.unknown)));
   box.append(el('p', 'incident-location', incident.location || 'Location not reported'));
   if (incident.notes && !compact) box.append(el('p', 'incident-notes', incident.notes));
+  if (incident.updated && !compact) box.append(updatedLine(incident));
 
   const sources = (incident.sources || []).filter((s) => isSafeUrl(s.url));
   if (sources.length) {

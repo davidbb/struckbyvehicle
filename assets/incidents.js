@@ -153,6 +153,16 @@ export function hiddenIncidentMessage({ id, state }) {
   return `There is no incident with the ID ${id}.`;
 }
 
+export const REPO_URL = 'https://github.com/davidbb/struckbyvehicle';
+
+/**
+ * GitHub search for every pull request that added or corrected an incident.
+ * Their titles are "Add <id>" and "Correct <id>".
+ */
+export function historyUrl(id, repoUrl = REPO_URL) {
+  return `${repoUrl}/pulls?q=${encodeURIComponent(`is:pr in:title "${id}"`)}`;
+}
+
 /** Shareable link to one incident on a city's list page, e.g. ".../ottawa/#ott-2026-11-10-a". */
 export function incidentPermalink(listPageUrl, id) {
   const url = new URL(listPageUrl);

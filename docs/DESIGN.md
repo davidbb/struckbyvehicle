@@ -159,8 +159,8 @@ Optional (omit when unknown):
 | `severity` | string | `injured`, `serious` or `killed`. Omit if the report doesn't say. |
 | `count` | integer | People struck, when more than one (2 or more). Missing means one. |
 | `killed` | integer | How many of the people struck died. Only with `count` and `severity: killed`, where it is required. |
-| `notes` | string | Short public note in our own words, in the active voice with the driver as the actor (section 7). Used for corrections. |
-| `updated` | string | `YYYY-MM-DD`. Set only when an entry is edited after publication. |
+| `notes` | string | Short public note in our own words, in the active voice with the driver as the actor (section 7). A correction may replace it; it never collects a running log of changes. |
+| `updated` | string | `YYYY-MM-DD`. Set only when an entry is edited after publication. The site then shows "Updated <date>" linking to the entry's pull requests on GitHub. |
 | `status` | string | `unverified` or `retracted`. Missing means published. |
 
 ### Example
@@ -214,7 +214,7 @@ Reports from eyewitnesses or ordinary social media posts are logged with `status
 
 ### Corrections and retractions
 
-- Corrections edit the entry in place, set `updated`, and add a short public `notes` line saying what changed.
+- Corrections edit the entry in place and set `updated`. The public `notes` show only the current note: a correction may replace it, but never appends to it. What changed and why is recorded in the correction's pull request and commit. Entries with `updated` show "Updated <date>", linking to a GitHub search of pull requests with the id in the title (`is:pr in:title "<id>"`), which lists the original "Add <id>" and every "Correct <id>". Entries without `updated` show no link.
 - An entry that turns out to be wrong (not in Ottawa, not a person struck, a duplicate) gets `status: retracted` and a note. It is never deleted, and its `id` is never reused.
 - Git history keeps every previous version.
 
@@ -321,7 +321,7 @@ The same issue form, opened by hand. Paste a URL, which works from a phone's sha
 
 ### Corrections
 
-The **Correct an incident** form references the incident `id`. Fill in only what changes; blank fields are kept. It can also add a source, change the status (published, unverified, retracted) and remove fields. "What changed" is required and is appended to `notes`. Approval edits the entry in place, sets `updated`, and opens a pull request from branch `fix/<id>-issue-<n>`. The `id` never changes, even when the date does.
+The **Correct an incident** form references the incident `id`. Fill in only what changes; blank fields are kept. It can also add a source, change the status (published, unverified, retracted) and remove fields. "What changed" is required and goes into the pull request body and commit message, not into `notes`; "Replace notes" replaces the public note. Approval edits the entry in place, sets `updated`, and opens a pull request from branch `fix/<id>-issue-<n>`. The `id` never changes, even when the date does.
 
 ### LLM assistance (later, optional)
 

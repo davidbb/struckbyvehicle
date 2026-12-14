@@ -1,7 +1,7 @@
 import {
   todayInTimeZone, publishedIncidents, sortNewestFirst, daysSinceLast,
   formatDate, yearTotals, sameDateLastYear, MODE_LABELS, SEVERITY_LABELS, sourceLabel, isSafeUrl,
-  linkedIncident, hiddenIncidentMessage, incidentPermalink,
+  linkedIncident, hiddenIncidentMessage, incidentPermalink, historyUrl,
 } from './incidents.js';
 
 const INITIAL_LIMIT = 25;
@@ -35,6 +35,14 @@ function link(href, text, label) {
   a.rel = 'noopener noreferrer';
   if (label) a.setAttribute('aria-label', label);
   return a;
+}
+
+/** "Updated <date>", linking to the pull requests that changed the incident. */
+function updatedLine(incident) {
+  const p = el('p', 'incident-updated');
+  const text = `Updated ${formatDate(incident.updated)}`;
+  p.append(link(historyUrl(incident.id), text, `${text}: change history on GitHub`));
+  return p;
 }
 
 function people(n) {
@@ -103,7 +111,7 @@ function renderIncident(incident) {
   li.append(el('p', 'incident-location', incident.location || 'Location not reported'));
 
   if (incident.notes) li.append(el('p', 'incident-notes', incident.notes));
-  if (incident.updated) li.append(el('p', 'incident-updated', `Updated ${formatDate(incident.updated)}`));
+  if (incident.updated) li.append(updatedLine(incident));
 
   const sources = (incident.sources || []).filter((s) => isSafeUrl(s.url));
   if (sources.length) {

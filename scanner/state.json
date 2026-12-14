@@ -27,7 +27,10 @@
   "news.google.com/rss/articles/CBMimAFBVV95cUxQai1uSnRjTF9ja3Jna0xQUm5WM2twaHlrOTNtNjEwS05wb1BPaE02UHNGR3pKLUppOHIwTTd5cU5GRC1RRWs0elJEaFRYR1lsc0E4X2RFZTRKUDdzbmMxaWVMY1liQVZUdTZCeldXaGI0NTY0VXlBQ2d0Ul9rLUludnhHSjdISkQybHJDNUQ2VEhaOVJaY2Vwcg": "2026-12-13",
   "news.google.com/rss/articles/CBMiUEFVX3lxTFBPb3o0ZHdHOGNKU3lNUGN4V0pyZ1FZYmF5bWZ6cXpELUFpYWhnRUV1VGNIRHhZQS1PX1VscjJFRklsNERhM2NQZHRFZ05XYUdk": "2026-12-13",
   "news.google.com/rss/articles/CBMimgFBVV95cUxQc3VUaTBJcTNzcHBDRWJsRTNYSjM5YWQ4TFNkNTE5ajdwLTVqdG53dlhEbnMzZ19XV25vZGJIWXRzX0N0X0dpVWNqdXZ2cnZxTWR1NHZPU1QxRUlmS0ZBNU9mNzBRQTNjYjdQOFQ2NVI0Z1ZOSGhFbW5RQTdWbXhOcUJTZ0gyeGJLWEJUWlBlOVJEMFFpaU9WbkZ3": "2026-12-13",
-  "news.google.com/rss/articles/CBMiyAFBVV95cUxNaDNCaWVfYUIxNGtrcU9kYmhBZmcyVHhPRmx1c2l0aEl5YTMxaHd5cGJfeG5CblNvNktQU3dMQ3dWU2ZqclNLeU5HSjMzMExQUTd2NTZXNm5CZXRQMnpVRVdqdGdoWkR3NnBjcWRwVW1MWWNnZmljVEhDSWwtNnFMSUhUOUhJYzJzX2pvX25JZHRZVEpNOU9wc0kyRHU4UzE3NlY5VF8tUFNaVkhCa2g0Q195eWN6YlNxcm1fd3RPU2JQeDhkRk03YQ": "2026-12-13"
+  "news.google.com/rss/articles/CBMiyAFBVV95cUxNaDNCaWVfYUIxNGtrcU9kYmhBZmcyVHhPRmx1c2l0aEl5YTMxaHd5cGJfeG5CblNvNktQU3dMQ3dWU2ZqclNLeU5HSjMzMExQUTd2NTZXNm5CZXRQMnpVRVdqdGdoWkR3NnBjcWRwVW1MWWNnZmljVEhDSWwtNnFMSUhUOUhJYzJzX2pvX25JZHRZVEpNOU9wc0kyRHU4UzE3NlY5VF8tUFNaVkhCa2g0Q195eWN6YlNxcm1fd3RPU2JQeDhkRk03YQ": "2026-12-13",
+  "news.google.com/rss/articles/CBMibEFVX3lxTE95dENXajd0MTZSZVZJM0luNXEyaE55S05kTkR4VEV1ckJlbnhQSEZpWXhlWkJXT3J6QkFyRnlUMlZ0YTFqZmpCVlRfeVF0eUxiaFhZZDNaUUh2cGU3N0JOZ29VNG82MERJU3lGbA": "2026-12-14",
+  "news.google.com/rss/articles/CBMirwFBVV95cUxQbnBCY1VxWExvWU1haGtJLU1RSWw0QzRjY2cxQVhDM205a3hwN3FiWVVyNDJwY2RyLVFwbUlYLVBrbnczRFVrSkc5VU5jdHlkRjZtejFsUTFKQVBtZ0ZHRXg4TG9leFU4bUwxc1FHMENLVUtuWlBkZFhzbVFBczlZLW14cGdJT1BvYUxzM09idlBzN2RnUzRkLUpxYTFib0Zid2hSNDIxU2pKR3pHOUNZ": "2026-12-14",
+  "news.google.com/rss/articles/CBMiogFBVV95cUxOT3FsSlNieDdCVzBiSVphZERDQ0lVdGZYTHNVdDdDWDExenFEX2tjZzFNMGRoUGFfUzlQdXBBa0FuenhabnFwMDFTQ1d2NU1nbHVmNnFnaHltWUtWclV4ZkR5VjYyV1VnaEtwNEtaRWNTS1Q1MWt0V1JfOFpScnd1MFRubDNpRlpiSnBWTkdYeVl0Vk5pckhLYnNXXzRCYi1KN2fSAaIBQVVfeXFMTk9xbEpTYng3QlcwYklaYWREQ0NJVXRmWExzVXQ3Q1gxMXpxRF9rY2cxTTBkaFBhX1M5UHVwQWtBbnp4Wm5xcDAxU0NXdjVNZ2x1ZjZxZ2h5bVlLVnJVeGZEeVY2MldVZ2hLcDRLWkVjU0tUNTFrdFdSXzhaUnJ3dTBUbmwzaUZaYkpwVk5HWHlZdFZOaXJIS2JzV180QmItSjdn": "2026-12-14"
  },
  "checked": {
   "ottawapolice.ca/en/news/posts/four-arrested-following-attempted-vehicle-thefts-in-south-manotick": "2026-12-12",
@@ -406,7 +409,8 @@
     "CBC",
     "CBC",
     "https://unpublished.ca/"
-   ]
+   ],
+   "open": false
   },
   {
    "issue": 43,
@@ -427,7 +431,8 @@
    "outlets": [
     "Yahoo News Canada",
     "Ottawa Citizen"
-   ]
+   ],
+   "open": false
   },
   {
    "issue": 44,
@@ -450,49 +455,111 @@
    "streets": [],
    "outlets": [
     "CP24"
+   ],
+   "open": false
+  },
+  {
+   "issue": 46,
+   "key": "news.google.com/rss/articles/CBMibEFVX3lxTE95dENXajd0MTZSZVZJM0luNXEyaE55S05kTkR4VEV1ckJlbnhQSEZpWXhlWkJXT3J6QkFyRnlUMlZ0YTFqZmpCVlRfeVF0eUxiaFhZZDNaUUh2cGU3N0JOZ29VNG82MERJU3lGbA",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE95dENXajd0MTZSZVZJM0luNXEyaE55S05kTkR4VEV1ckJlbnhQSEZpWXhlWkJXT3J6QkFyRnlUMlZ0YTFqZmpCVlRfeVF0eUxiaFhZZDNaUUh2cGU3N0JOZ29VNG82MERJU3lGbA?oc=5",
+   "headline": "E-scooter rider killed in Merivale Road crash",
+   "published": "2026-12-13T23:41:16.000Z",
+   "seenAt": "2026-12-14T11:54:56.170Z",
+   "tokens": [
+    "scooter",
+    "rider",
+    "killed",
+    "merivale",
+    "road",
+    "crash"
+   ],
+   "streets": [
+    "merivale rd"
+   ],
+   "outlets": [
+    "CBC"
+   ]
+  },
+  {
+   "issue": 47,
+   "key": "news.google.com/rss/articles/CBMirwFBVV95cUxQbnBCY1VxWExvWU1haGtJLU1RSWw0QzRjY2cxQVhDM205a3hwN3FiWVVyNDJwY2RyLVFwbUlYLVBrbnczRFVrSkc5VU5jdHlkRjZtejFsUTFKQVBtZ0ZHRXg4TG9leFU4bUwxc1FHMENLVUtuWlBkZFhzbVFBczlZLW14cGdJT1BvYUxzM09idlBzN2RnUzRkLUpxYTFib0Zid2hSNDIxU2pKR3pHOUNZ",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQbnBCY1VxWExvWU1haGtJLU1RSWw0QzRjY2cxQVhDM205a3hwN3FiWVVyNDJwY2RyLVFwbUlYLVBrbnczRFVrSkc5VU5jdHlkRjZtejFsUTFKQVBtZ0ZHRXg4TG9leFU4bUwxc1FHMENLVUtuWlBkZFhzbVFBczlZLW14cGdJT1BvYUxzM09idlBzN2RnUzRkLUpxYTFib0Zid2hSNDIxU2pKR3pHOUNZ?oc=5",
+   "headline": "Man killed in collision involving e-scooter in Ottawa’s Carlington neighbourhood",
+   "published": "2026-12-14T04:51:40.000Z",
+   "seenAt": "2026-12-14T11:54:56.170Z",
+   "tokens": [
+    "killed",
+    "collision",
+    "involving",
+    "scooter",
+    "carlington",
+    "neighbourhood"
+   ],
+   "streets": [],
+   "outlets": [
+    "edge injury law"
+   ]
+  },
+  {
+   "issue": 48,
+   "key": "news.google.com/rss/articles/CBMiogFBVV95cUxOT3FsSlNieDdCVzBiSVphZERDQ0lVdGZYTHNVdDdDWDExenFEX2tjZzFNMGRoUGFfUzlQdXBBa0FuenhabnFwMDFTQ1d2NU1nbHVmNnFnaHltWUtWclV4ZkR5VjYyV1VnaEtwNEtaRWNTS1Q1MWt0V1JfOFpScnd1MFRubDNpRlpiSnBWTkdYeVl0Vk5pckhLYnNXXzRCYi1KN2fSAaIBQVVfeXFMTk9xbEpTYng3QlcwYklaYWREQ0NJVXRmWExzVXQ3Q1gxMXpxRF9rY2cxTTBkaFBhX1M5UHVwQWtBbnp4Wm5xcDAxU0NXdjVNZ2x1ZjZxZ2h5bVlLVnJVeGZEeVY2MldVZ2hLcDRLWkVjU0tUNTFrdFdSXzhaUnJ3dTBUbmwzaUZaYkpwVk5HWHlZdFZOaXJIS2JzV180QmItSjdn",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOT3FsSlNieDdCVzBiSVphZERDQ0lVdGZYTHNVdDdDWDExenFEX2tjZzFNMGRoUGFfUzlQdXBBa0FuenhabnFwMDFTQ1d2NU1nbHVmNnFnaHltWUtWclV4ZkR5VjYyV1VnaEtwNEtaRWNTS1Q1MWt0V1JfOFpScnd1MFRubDNpRlpiSnBWTkdYeVl0Vk5pckhLYnNXXzRCYi1KN2fSAaIBQVVfeXFMTk9xbEpTYng3QlcwYklaYWREQ0NJVXRmWExzVXQ3Q1gxMXpxRF9rY2cxTTBkaFBhX1M5UHVwQWtBbnp4Wm5xcDAxU0NXdjVNZ2x1ZjZxZ2h5bVlLVnJVeGZEeVY2MldVZ2hLcDRLWkVjU0tUNTFrdFdSXzhaUnJ3dTBUbmwzaUZaYkpwVk5HWHlZdFZOaXJIS2JzV180QmItSjdn?oc=5",
+   "headline": "Two killed in car-scooter collision in Kannur",
+   "published": "2026-12-14T08:11:35.000Z",
+   "seenAt": "2026-12-14T11:54:56.170Z",
+   "tokens": [
+    "killed",
+    "car",
+    "scooter",
+    "collision",
+    "kannur"
+   ],
+   "streets": [],
+   "outlets": [
+    "Metro Vaartha"
    ]
   }
  ],
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-13T23:47:26.899Z"
+   "lastOk": "2026-12-14T11:54:56.170Z"
   },
   "ottawa-sun": {
    "failures": 0,
-   "lastOk": "2026-12-13T23:47:26.899Z"
+   "lastOk": "2026-12-14T11:54:56.170Z"
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-13T23:47:26.899Z"
+   "lastOk": "2026-12-14T11:54:56.170Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-13T23:47:26.899Z"
+   "lastOk": "2026-12-14T11:54:56.170Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2026-12-13T23:47:26.899Z"
+   "lastOk": "2026-12-14T11:54:56.170Z"
   },
   "ottawa-citizen": {
    "failures": 0,
    "lastError": "2026-12-12: HTTP 503",
-   "lastOk": "2026-12-13T23:47:26.899Z"
+   "lastOk": "2026-12-14T11:54:56.170Z"
   },
   "cbc-ottawa": {
    "failures": 0,
    "lastError": "2026-12-12: HTTP 503",
-   "lastOk": "2026-12-13T23:47:26.899Z"
+   "lastOk": "2026-12-14T11:54:56.170Z"
   },
   "google-news-en": {
    "failures": 0,
    "lastError": "2026-12-12: HTTP 503",
-   "lastOk": "2026-12-13T23:47:26.899Z"
+   "lastOk": "2026-12-14T11:54:56.170Z"
   },
   "google-news-fr": {
    "failures": 0,
    "lastError": "2026-12-12: HTTP 503",
-   "lastOk": "2026-12-13T23:47:26.899Z"
+   "lastOk": "2026-12-14T11:54:56.170Z"
   }
  }
 }

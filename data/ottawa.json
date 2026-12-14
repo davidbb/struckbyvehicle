@@ -881,11 +881,16 @@
     "lat": 45.383,
     "lng": -75.732,
     "severity": "killed",
-    "notes": "A driver killed an adult man riding an e-scooter.",
+    "notes": "A man riding an e-scooter was struck by a driver at 10:35. Life-saving measures were unsuccessful at the site of the crash. The man was pronounced dead at the hospital. Added police coverage, improve note.",
+    "updated": "2026-12-14",
     "sources": [
       {
         "url": "https://www.ctvnews.ca/ottawa/article/man-riding-e-scooter-struck-by-vehicle-in-carlington/",
         "archive": "https://web.archive.org/web/20261214013647/https://www.ctvnews.ca/ottawa/article/man-riding-e-scooter-struck-by-vehicle-in-carlington/"
+      },
+      {
+        "url": "https://www.ottawapolice.ca/en/news/posts/fatal-collision-on-merivale-road/",
+        "archive": "https://web.archive.org/web/20261214155245/https://www.ottawapolice.ca/en/news/posts/fatal-collision-on-merivale-road/"
       }
     ]
   }

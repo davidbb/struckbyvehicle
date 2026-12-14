@@ -872,5 +872,21 @@
         "archive": "https://web.archive.org/web/20261211152802/https://ca.news.yahoo.com/pedestrians-hit-vehicle-charged-jaywalking-184655335.html"
       }
     ]
+  },
+  {
+    "id": "ott-2026-12-13-a",
+    "date": "2026-12-13",
+    "mode": "micromobility",
+    "location": "Merivale Rd. near Coldrey Ave.",
+    "lat": 45.383,
+    "lng": -75.732,
+    "severity": "killed",
+    "notes": "A driver killed an adult man riding an e-scooter.",
+    "sources": [
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/man-riding-e-scooter-struck-by-vehicle-in-carlington/",
+        "archive": "https://web.archive.org/web/20261214013647/https://www.ctvnews.ca/ottawa/article/man-riding-e-scooter-struck-by-vehicle-in-carlington/"
+      }
+    ]
   }
 ]

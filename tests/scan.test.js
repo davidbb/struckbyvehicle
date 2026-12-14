@@ -120,6 +120,18 @@ test('issueBody is a Report an incident form the approval flow can read', () => 
   assert.ok(!form.sources[0].archive, 'Archive URL is left for approval to fill');
   assert.equal(form.status, null);
   assert.ok(!('date' in form.set));
+  assert.ok(body.includes('What goes in each field'), 'has the field guide');
+  assert.ok(!('What goes in each field' in fields), 'the guide is not read as a field');
+});
+
+test('issueBody uses exactly the Report an incident form\'s field labels', () => {
+  const template = readFileSync(new URL('../.github/ISSUE_TEMPLATE/report-incident.yml', import.meta.url), 'utf8');
+  const labels = [...template.matchAll(/^\s+label: (.+)$/gm)].map((m) => m[1].trim());
+  const body = issueBody({
+    url: 'https://news.example/a', headline: 'Pedestrian struck', outlet: 'Example News', published: null,
+    match: { roadUser: ['pedestrian'], vehicle: ['vehicle'] }, feedName: 'Example', feedType: 'rss', aggregator: false,
+  });
+  assert.deepEqual(Object.keys(parseIssueForm(body)), labels);
 });
 
 test('readForm rejects Google News links as sources', () => {

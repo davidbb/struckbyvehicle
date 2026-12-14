@@ -234,6 +234,25 @@ export function findGroup(story, recent, now) {
 const FORM_FIELDS = ['Source URL', 'Archive URL', 'More sources', 'Date', 'Person struck was', 'Location', 'Coordinates',
   'Severity', 'People struck', 'People killed', 'Notes', 'Source type'];
 
+// Short help for editing the body by hand, which shows none of the form's
+// descriptions. It sits above the first heading, so the approval parser skips it.
+const FIELD_GUIDE = [
+  '<details><summary>What goes in each field</summary>',
+  '',
+  '- **Source URL**: the main story, Ottawa Citizen if it has one. Never a news.google.com link.',
+  '- **More sources**: other stories, one link per line.',
+  '- **Date**: when it happened. `2026-12-09`, or `2026-12` if only the month is known.',
+  '- **Person struck was**: pedestrian, cyclist, micromobility (e-scooter, e-bike), mobility device (wheelchair, mobility scooter) or unknown.',
+  '- **Location**: an intersection or landmark, never a house number.',
+  '- **Coordinates**: `45.383, -75.732`. 3 decimals, minus sign on the longitude.',
+  '- **Severity**: injured, serious or killed.',
+  '- **People struck**: blank for one person, else a number.',
+  '- **People killed**: blank unless 2 or more were struck and someone died.',
+  '- **Notes**: optional, public. 1 or 2 sentences naming the driver: "A driver struck and killed..."',
+  '',
+  '</details>',
+];
+
 export function reportLink(repo, url) {
   return `https://github.com/${repo}/issues/new?template=report-incident.yml&source=${encodeURIComponent(url)}`;
 }
@@ -263,6 +282,7 @@ export function issueBody(story, { manualSite = null } = {}) {
     'Source URL': story.url,
     'Source type': 'Verified (news, police, paramedics, City)',
   };
+  lines.push('', ...FIELD_GUIDE);
   lines.push('', ...FORM_FIELDS.flatMap((f) => [`### ${f}`, '', values[f] || '_No response_', '']));
   return lines.join('\n').trimEnd() + '\n';
 }

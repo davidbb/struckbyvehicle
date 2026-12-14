@@ -307,3 +307,20 @@ test('people killed is read from the form for multi-victim entries', () => {
   const bad = readForm(parseIssueForm(body({ ...REPORT, 'People killed': 'one' })), 'report');
   assert.equal(bad.errors.length, 1);
 });
+
+test('a correction that only adds a source passes with dropdowns left unpicked (GitHub writes "None")', () => {
+  const id = fixture[0].id;
+  const fields = parseIssueForm(body({
+    'Incident ID': id, 'What changed': 'Added a second source.', Status: 'None',
+    'Add a source URL': 'https://news.example/second', 'Person struck was': 'None', Severity: 'None',
+  }));
+  const form = readForm(fields, 'correction');
+  assert.deepEqual(form.errors, []);
+  assert.deepEqual(form.set, {});
+  assert.equal(form.status, undefined);
+  form.sources[0].archive = 'https://web.archive.org/web/20261214000000/https://news.example/second';
+  const { incident } = correctIncident(fixture, form, { today: TODAY });
+  assert.equal(incident.mode, fixture[0].mode);
+  assert.equal(incident.severity, fixture[0].severity);
+  assert.equal(incident.sources.at(-1).url, 'https://news.example/second');
+});

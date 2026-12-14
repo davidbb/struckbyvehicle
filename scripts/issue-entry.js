@@ -2,7 +2,8 @@
 // to a city's incidents file. Pure functions only: no network, no file access.
 // scripts/approve-issue.js does the GitHub and Wayback calls around them.
 
-const NO_RESPONSE = '_No response_';
+// What GitHub writes for a blank text field, and for a dropdown left unpicked.
+const NO_RESPONSE = new Set(['_No response_', 'None']);
 
 /** Splits an issue-form body into { "Heading": "value" }. Blank answers become ''. */
 export function parseIssueForm(body) {
@@ -12,7 +13,7 @@ export function parseIssueForm(body) {
     const nl = part.indexOf('\n');
     const label = (nl === -1 ? part : part.slice(0, nl)).trim();
     let value = nl === -1 ? '' : part.slice(nl + 1).trim();
-    if (value === NO_RESPONSE) value = '';
+    if (NO_RESPONSE.has(value)) value = '';
     fields[label] = value;
   }
   return fields;

@@ -905,12 +905,17 @@
     "location": "Gladstone Ave and Rochester St",
     "lat": 45.405,
     "lng": -75.709,
-    "severity": "injured",
-    "notes": "A driver struck an elderly woman at about 5:35 pm. She was taken to hospital in stable condition.",
+    "severity": "serious",
+    "notes": "A driver struck a 73-year-old woman at about 5:35 pm. She was taken to hospital in serious but non-life-threatening condition. Police charged the 52-year-old driver with failing to yield to a pedestrian.",
+    "updated": "2026-12-15",
     "sources": [
       {
         "url": "https://www.ctvnews.ca/ottawa/article/4-pedestrians-hit-by-vehicles-within-15-minutes-in-separate-collisions-ottawa-paramedics-say/",
         "archive": "https://web.archive.org/web/20261215022941/https://www.ctvnews.ca/ottawa/article/4-pedestrians-hit-by-vehicles-within-15-minutes-in-separate-collisions-ottawa-paramedics-say/"
+      },
+      {
+        "url": "https://ca.news.yahoo.com/4-pedestrians-struck-vehicles-within-023000721.html",
+        "archive": "https://web.archive.org/web/20261215221834/https://ca.news.yahoo.com/4-pedestrians-struck-vehicles-within-023000721.html"
       }
     ]
   },
@@ -922,11 +927,16 @@
     "lat": 45.242,
     "lng": -75.729,
     "severity": "injured",
-    "notes": "The driver of an SUV struck a woman at around 5:40pm.",
+    "notes": "The driver of an SUV struck a 61-year-old woman at around 5:40 pm. She was taken to hospital. Police charged the 36-year-old driver with failing to yield to a pedestrian.",
+    "updated": "2026-12-15",
     "sources": [
       {
         "url": "https://www.ctvnews.ca/ottawa/article/4-pedestrians-hit-by-vehicles-within-15-minutes-in-separate-collisions-ottawa-paramedics-say/",
         "archive": "https://web.archive.org/web/20261215022941/https://www.ctvnews.ca/ottawa/article/4-pedestrians-hit-by-vehicles-within-15-minutes-in-separate-collisions-ottawa-paramedics-say/"
+      },
+      {
+        "url": "https://ca.news.yahoo.com/4-pedestrians-struck-vehicles-within-023000721.html",
+        "archive": "https://web.archive.org/web/20261215221834/https://ca.news.yahoo.com/4-pedestrians-struck-vehicles-within-023000721.html"
       }
     ]
   },
@@ -949,6 +959,10 @@
       {
         "url": "https://ca.news.yahoo.com/4-pedestrians-struck-vehicles-within-023000721.html",
         "archive": "https://web.archive.org/web/20261215115938/https://ca.news.yahoo.com/4-pedestrians-struck-vehicles-within-023000721.html"
+      },
+      {
+        "url": "https://ca.news.yahoo.com/4-pedestrians-struck-vehicles-within-023000721.html",
+        "archive": "https://web.archive.org/web/20261215221834/https://ca.news.yahoo.com/4-pedestrians-struck-vehicles-within-023000721.html"
       }
     ]
   },
@@ -960,11 +974,16 @@
     "lat": 45.284,
     "lng": -75.723,
     "severity": "injured",
-    "notes": "A woman was hit by a driver at 5:50pm and was later taken to hospital in stable condition.",
+    "notes": "A 43-year-old woman was hit by a driver at 5:50 pm and was taken to hospital with non-life-threatening injuries. Police laid no charges.",
+    "updated": "2026-12-15",
     "sources": [
       {
         "url": "https://www.ctvnews.ca/ottawa/article/4-pedestrians-hit-by-vehicles-within-15-minutes-in-separate-collisions-ottawa-paramedics-say/",
         "archive": "https://web.archive.org/web/20261215022941/https://www.ctvnews.ca/ottawa/article/4-pedestrians-hit-by-vehicles-within-15-minutes-in-separate-collisions-ottawa-paramedics-say/"
+      },
+      {
+        "url": "https://ca.news.yahoo.com/4-pedestrians-struck-vehicles-within-023000721.html",
+        "archive": "https://web.archive.org/web/20261215221834/https://ca.news.yahoo.com/4-pedestrians-struck-vehicles-within-023000721.html"
       }
     ]
   }

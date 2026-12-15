@@ -8,7 +8,9 @@
 // Unverified and retracted entries are never posted. Old incidents are never
 // posted in bulk: a push with more than MAX_POSTS posts is skipped.
 //
-// Talks to Bluesky through its plain HTTP (XRPC) API with fetch; no packages.
+// Each post carries a link card with the site's preview image (this year's
+// people killed and injured), drawn fresh from the data being posted.
+// Talks to Bluesky through its plain HTTP (XRPC) API with fetch.
 //
 // Env: BLUESKY_HANDLE, BLUESKY_APP_PASSWORD (without them it only prints what it
 // would post), GITHUB_TOKEN, GITHUB_REPOSITORY, BEFORE and AFTER (commit SHAs of
@@ -18,8 +20,10 @@
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { formatDate, incidentPermalink } from '../assets/incidents.js';
-// Only Node built-ins and assets/: the workflow runs without npm install.
+import { formatDate, incidentPermalink, todayInTimeZone } from '../assets/incidents.js';
+// Static imports are Node built-ins and assets/ only. The card image is drawn
+// by ./preview-image.js, loaded only when needed; without it, posts go out
+// with no card.
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const MAX_POSTS = 5;
@@ -135,15 +139,16 @@ export function whatChanged(prBody) {
 
 /** A tiny Bluesky client over XRPC. */
 export async function blueskyLogin({ handle, password, service = 'https://bsky.social', fetchImpl = fetch }) {
-  const call = async (base, method, nsid, { token, query, body } = {}) => {
+  const call = async (base, method, nsid, { token, query, body, bytes, contentType } = {}) => {
     const qs = query ? `?${new URLSearchParams(query)}` : '';
     const res = await fetchImpl(`${base}/xrpc/${nsid}${qs}`, {
       method,
       headers: {
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
         ...(body ? { 'Content-Type': 'application/json' } : {}),
+        ...(bytes ? { 'Content-Type': contentType } : {}),
       },
-      body: body ? JSON.stringify(body) : undefined,
+      body: bytes || (body ? JSON.stringify(body) : undefined),
     });
     const json = await res.json().catch(() => null);
     if (!res.ok) throw new Error(`Bluesky ${nsid}: ${res.status} ${json?.message || json?.error || ''}`);
@@ -173,14 +178,18 @@ export async function blueskyLogin({ handle, password, service = 'https://bsky.s
       }
       return out;
     },
-    async post({ text, facets, reply }) {
+    /** Uploads an image; returns the blob reference a post's embed needs. */
+    async uploadBlob(bytes, contentType = 'image/png') {
+      return (await call(pds, 'POST', 'com.atproto.repo.uploadBlob', { token, bytes, contentType })).blob;
+    },
+    async post({ text, facets, reply, embed }) {
       return call(pds, 'POST', 'com.atproto.repo.createRecord', {
         token,
         body: {
           repo: did,
           collection: 'app.bsky.feed.post',
           record: {
-            $type: 'app.bsky.feed.post', text, facets, langs: ['en'], createdAt: new Date().toISOString(), ...(reply ? { reply } : {}),
+            $type: 'app.bsky.feed.post', text, facets, langs: ['en'], createdAt: new Date().toISOString(), ...(reply ? { reply } : {}), ...(embed ? { embed } : {}),
           },
         },
       });
@@ -188,9 +197,30 @@ export async function blueskyLogin({ handle, password, service = 'https://bsky.s
   };
 }
 
-/** Our posts that link to url, newest first. */
+/** Our posts that link to url (in the text or the card), newest first. */
 export function postsFor(posts, url) {
-  return posts.filter((p) => (p.record?.facets || []).some((f) => (f.features || []).some((x) => x.uri === url)));
+  return posts.filter((p) => p.record?.embed?.external?.uri === url
+    || (p.record?.facets || []).some((f) => (f.features || []).some((x) => x.uri === url)));
+}
+
+/** The link card under a post: the incident's permalink with the preview image. */
+export function linkCard(inc, { url, city = 'ottawa', thumb }) {
+  const name = CITY_NAMES[city] || city;
+  return {
+    $type: 'app.bsky.embed.external',
+    external: {
+      uri: url,
+      title: `Struck by Vehicle: ${name}`,
+      description: [formatDate(inc.date), inc.location].filter(Boolean).join(', '),
+      ...(thumb ? { thumb } : {}),
+    },
+  };
+}
+
+/** The preview image for the data being posted, as PNG bytes. */
+export async function drawCardImage(data, city, today = todayInTimeZone()) {
+  const p = await import('./preview-image.js');
+  return p.renderPng(p.previewSvg(p.previewFacts(data, { city, today })));
 }
 
 /**
@@ -248,6 +278,7 @@ export async function plan({ api, before, after, data, ids, city = 'ottawa' }) {
 
 export async function run({
   api, before, after, ids, city = 'ottawa', dryRun = false, login = null, log = console.log, waitSite = waitForSite,
+  drawImage = drawCardImage,
   readData = () => JSON.parse(readFileSync(join(root, 'data', `${city}.json`), 'utf8')),
 }) {
   const data = readData();
@@ -263,6 +294,15 @@ export async function run({
   const client = dryRun || !login ? null : await login();
   if (client) await waitSite(posts, city, { log });
   const recent = client ? await client.recentPosts() : [];
+  // One image for the whole run; any problem means posts go out without it.
+  let thumb;
+  try {
+    const png = await drawImage(data, city);
+    if (client) thumb = await client.uploadBlob(png, 'image/png');
+    log(`Card image: ${png.length} bytes.`);
+  } catch (err) {
+    log(`::warning::No card image (${err.message}); posting without one.`);
+  }
   const posted = [];
   for (const { incident, kind, note } of posts) {
     const post = buildPost(incident, { kind, note, city });
@@ -275,7 +315,8 @@ export async function run({
     if (kind === 'update') reply = replyRef(earlier) || undefined; // never posted: post on its own
     log(`${dryRun || !client ? '[dry run] ' : ''}${kind} ${incident.id}${reply ? ' (reply)' : ''}:\n${post.text}\n`);
     if (client) {
-      const res = await client.post({ ...post, reply });
+      const embed = linkCard(incident, { url: post.url, city, thumb });
+      const res = await client.post({ ...post, reply, embed });
       // Later posts in this run can reply to this one.
       recent.unshift({ uri: res.uri, cid: res.cid, record: { facets: post.facets, ...(reply ? { reply } : {}) } });
     }

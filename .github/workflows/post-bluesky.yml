@@ -40,7 +40,9 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: 22
-      # No npm install: the script uses only Node's built-ins.
+          cache: npm
+      # For the card image (resvg). Posting itself needs no packages.
+      - run: npm ci --ignore-scripts
       - run: node scripts/post-bluesky.js
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

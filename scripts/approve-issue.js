@@ -21,6 +21,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LABEL = 'approved';
 export const MANUAL_ARCHIVE_LABEL = 'needs-manual-archive';
 const ADD_BRANCH = 'add/'; // add/<incident id>: the branch name reserves the id
+// A merged pull request with this label has its correction posted to Bluesky
+// by scripts/post-bluesky.js. The owner can also add or remove it by hand.
+export const BLUESKY_LABEL = 'post-to-bluesky';
 
 export function makeApi({ token, repo, apiUrl = 'https://api.github.com', fetchImpl = fetch }) {
   return async function api(method, path, body) {
@@ -65,6 +68,14 @@ export async function archiveFor(url, fetchImpl = fetch) {
     if (snap?.available && snap.url) return snap.url.replace(/^http:/, 'https:');
   } catch { /* give up */ }
   return null;
+}
+
+/** What merging the pull request will post to Bluesky, for its description. */
+export function blueskyNote(kind, form, before, after) {
+  if (after.status) return 'It isn\'t shown on the site, so nothing is posted to Bluesky.';
+  if (kind === 'report' || before?.status) return 'Merging also posts it to Bluesky.';
+  if (form.post) return `Merging also posts "What changed" to Bluesky as a reply to the incident's post. Remove the \`${BLUESKY_LABEL}\` label to skip that.`;
+  return `This update won't be posted to Bluesky. Add the \`${BLUESKY_LABEL}\` label before merging to post it.`;
 }
 
 function b64(s) {
@@ -191,6 +202,8 @@ export async function run({
     JSON.stringify(result.incident, null, 2),
     '```',
     '',
+    blueskyNote(kind, form, data.find((d) => d.id === id), result.incident),
+    '',
     `Merging publishes it. To change it, edit #${issueNumber} and add the \`${LABEL}\` label again.`,
     '',
     `Closes #${issueNumber}`,
@@ -201,6 +214,10 @@ export async function run({
     pr = await api('PATCH', `/pulls/${pr.number}`, { title: `${verb} ${id}`, body });
   } else {
     pr = await api('POST', '/pulls', { title: `${verb} ${id}`, head: branch, base, body });
+  }
+  if (kind === 'correction') {
+    if (form.post) await api('POST', `/issues/${pr.number}/labels`, { labels: [BLUESKY_LABEL] });
+    else await api('DELETE', `/issues/${pr.number}/labels/${BLUESKY_LABEL}`).catch(() => {});
   }
   await api('DELETE', `/issues/${issueNumber}/labels/${MANUAL_ARCHIVE_LABEL}`).catch(() => {});
   await comment(`Approved as \`${id}\`: ${pr.html_url}. Merge it to publish.`);

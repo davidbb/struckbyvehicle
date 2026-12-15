@@ -102,3 +102,10 @@ body:
         - label: Severity
         - label: People struck
         - label: Notes
+  - type: checkboxes
+    id: bluesky
+    attributes:
+      label: Bluesky
+      description: New incidents are always posted. Updates are posted only when this is ticked, as a reply to the incident's post, using "What changed" as the text.
+      options:
+        - label: Post this update to Bluesky

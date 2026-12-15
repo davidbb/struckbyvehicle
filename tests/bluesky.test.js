@@ -111,14 +111,20 @@ test('posting skips incidents already posted and replies to the original', async
       { uri: 'at://new', cid: 'cn', record: { facets: already.facets } },
       { uri: 'at://orig', cid: 'co', record: { facets: original.facets } },
     ],
+    uploadBlob: async (bytes, type) => ({ $type: 'blob', ref: { $link: 'img' }, mimeType: type, size: bytes.length }),
     post: async (p) => { sent.push(p); return { uri: 'at://r', cid: 'cr' }; },
   });
   const result = await run({
     api: fakeGitHub({ before, pulls }), before: 'a1', after: 'b2', readData: () => data, login, log: () => {}, waitSite: async () => true,
+    drawImage: async () => Buffer.from('png'),
   });
   assert.deepEqual(result.posted, [{ id: 'ott-2026-03-15-a', kind: 'update', reply: true }]);
   assert.deepEqual(sent[0].reply, { root: { uri: 'at://orig', cid: 'co' }, parent: { uri: 'at://orig', cid: 'co' } });
   assert.match(sent[0].text, /^Update: Serious injuries\./);
+  // The post carries a link card with the uploaded preview image.
+  assert.equal(sent[0].embed.$type, 'app.bsky.embed.external');
+  assert.equal(sent[0].embed.external.uri, 'https://struckbyvehicle.ca/ottawa/#ott-2026-03-15-a');
+  assert.equal(sent[0].embed.external.thumb.ref.$link, 'img');
 });
 
 test('a bulk import posts nothing', async () => {
@@ -173,4 +179,24 @@ test('the posting script runs without npm install (built-ins and assets/ only)',
     env: { PATH: process.env.PATH, IDS: id, DRY_RUN: 'true', NODE_PATH: '/nonexistent' },
   });
   assert.match(out, new RegExp(`\\[dry run\\] new ${id}`));
+});
+
+test('a post still goes out if the card image fails, and cards count as earlier posts', async () => {
+  const data = [inc('ott-2026-03-15-a')];
+  const sent = [];
+  const logs = [];
+  const login = async () => ({
+    recentPosts: async () => [],
+    uploadBlob: async () => { throw new Error('too big'); },
+    post: async (p) => { sent.push(p); return { uri: 'at://r', cid: 'cr' }; },
+  });
+  await run({
+    api: null, ids: 'ott-2026-03-15-a', readData: () => data, login, log: (m) => logs.push(m),
+    waitSite: async () => true, drawImage: async () => Buffer.from('png'),
+  });
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].embed.external.thumb, undefined);
+  assert.ok(logs.some((m) => /No card image \(too big\)/.test(m)));
+  const url = 'https://struckbyvehicle.ca/ottawa/#ott-2026-03-15-a';
+  assert.equal(postsFor([{ record: { embed: { external: { uri: url } } } }], url).length, 1);
 });

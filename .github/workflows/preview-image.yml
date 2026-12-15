@@ -1,0 +1,44 @@
+name: Update link preview
+
+# Redraws assets/og/ottawa.png (the image shown when someone shares a link to
+# the site) with this year's people killed and injured, and updates the og:
+# tags in the pages. Runs when the data lands on main, on January 1 to start
+# the new year at zero, and by hand from the Actions tab.
+on:
+  push:
+    branches: [main]
+    paths: ['data/ottawa.json', 'scripts/preview-image.js', 'scripts/fonts/**', '.github/workflows/preview-image.yml']
+  schedule:
+    - cron: '17 5 1 1 *' # January 1, just after midnight in Ottawa
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: preview-image
+  cancel-in-progress: false
+
+jobs:
+  render:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: node scripts/preview-image.js
+      # Commits made with GITHUB_TOKEN don't start other workflows.
+      - name: Commit if changed
+        run: |
+          git add assets/og '*.html'
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update link preview image"
+          for i in 1 2 3; do git push && exit 0; git pull --rebase && continue; done
+          exit 1

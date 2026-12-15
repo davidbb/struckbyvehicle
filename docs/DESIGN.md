@@ -79,6 +79,7 @@ Static site on GitHub Pages, custom domain `struckbyvehicle.ca`. Cost is the dom
 | `config/scanner.json` | Feeds the scanner reads, and its keyword lists |
 | `.github/workflows/scan-feeds.yml` | Runs `scripts/scan-feeds.js` every 4 hours; it opens a candidate issue for each new matching story |
 | `.github/workflows/post-bluesky.yml` | Runs `scripts/post-bluesky.js` when `data/ottawa.json` changes on `main`; it posts new incidents to Bluesky |
+| `.github/workflows/preview-image.yml` | Runs `scripts/preview-image.js`, which redraws the link preview image `assets/og/ottawa.png` and the pages' `og:` tags, and commits them to `main` |
 
 Relative links are used throughout, so the site also works from a `github.io` project URL before the custom domain is set.
 
@@ -328,15 +329,21 @@ The **Correct an incident** form references the incident `id`. Fill in only what
 
 ### Posting to Bluesky
 
-`.github/workflows/post-bluesky.yml` runs `scripts/post-bluesky.js` whenever a change to `data/ottawa.json` lands on `main`. It compares the file with the version before the push and talks to Bluesky's plain HTTP (XRPC) API with `fetch`, with no extra packages.
+`.github/workflows/post-bluesky.yml` runs `scripts/post-bluesky.js` whenever a change to `data/ottawa.json` lands on `main`. It compares the file with the version before the push and talks to Bluesky's plain HTTP (XRPC) API with `fetch`. Only the card image needs a package (`@resvg/resvg-js`, shared with the link preview).
 
-- **New incidents** are always posted: any entry that newly appears on the site, either added or verified after being unverified. The post is the entry's `notes` (or, without notes, a sentence built from the fields with the driver as the actor), then the date, location and city, then a link to the incident's permalink, `struckbyvehicle.ca/ottawa/#<id>`. Long notes are cut at a sentence end to fit Bluesky's 300-character limit.
+- **New incidents** are always posted: any entry that newly appears on the site, either added or verified after being unverified. The post is the entry's `notes` (or, without notes, a sentence built from the fields with the driver as the actor), then the date, location and city, then a link to the incident's permalink, `struckbyvehicle.ca/ottawa/#<id>`. Every post also carries a link card to the permalink with the site's preview image (see *Link previews*), drawn from the data being posted and uploaded with the post; if drawing or uploading fails, the post goes out without the card. Long notes are cut at a sentence end to fit Bluesky's 300-character limit.
 - **Updates** are posted only on request. The **Correct an incident** form has a "Post this update to Bluesky" checkbox; when it's ticked, the approval pull request gets the `post-to-bluesky` label, and its "What changed" text is posted as `Update: …`, as a reply in the incident's thread (found by the link in the account's recent posts). The label can also be added to or removed from any pull request by hand before merging.
 - Unverified and retracted entries are never posted, and old incidents are never posted in bulk: a push that would make more than 5 posts makes none and leaves a warning in the run. An incident that already has a post is skipped, so a rerun doesn't double-post.
 - Before posting it waits (up to about 10 minutes) until the live site serves the new data, so a link followed right away works.
 - **By hand:** Actions › Post to Bluesky › Run workflow, with comma-separated incident IDs (and an optional dry run), posts those incidents as new.
 
 The login lives in a GitHub Actions environment named `bluesky`, limited to the `main` branch: the app password as the secret `BLUESKY_APP_PASSWORD` and the handle as the variable `BLUESKY_HANDLE`. Without them the workflow only prints what it would post.
+
+### Link previews
+
+When someone shares a link to the site, Bluesky, Mastodon, Signal and others show a card with `assets/og/ottawa.png`: this year's people killed and injured, counted by the same `yearTotals()` as the home page, rather than the "days since" number. `scripts/preview-image.js` draws it as SVG and turns it into a 1200×630 PNG with `@resvg/resvg-js`, using the Inter font in `scripts/fonts/` (SIL Open Font License) so it looks the same on any machine. It also writes the `og:` and `twitter:card` tags in every page's `<head>`, between `<!-- link preview -->` comments. The image URL ends in `?v=<year>-<killed>-<injured>`, so sites that cache previews fetch the new one when the numbers change.
+
+`.github/workflows/preview-image.yml` runs it whenever `data/ottawa.json` changes on `main`, on January 1 to start the new year at zero, and by hand. If anything changed, it commits the image and pages straight to `main`. Approval pull requests don't touch the image, so they never conflict over it.
 
 ### LLM assistance (later, optional)
 

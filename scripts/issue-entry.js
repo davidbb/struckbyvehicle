@@ -150,10 +150,12 @@ export function readForm(fields, kind) {
   const clear = ticked(fields['Remove fields']);
   const id = (fields['Incident ID'] || '').trim().toLowerCase();
   const note = (fields['What changed'] || '').replace(/\s+/g, ' ');
+  // Corrections can opt in to a Bluesky reply; new incidents are always posted.
+  const post = ticked(fields.Bluesky).length > 0;
   if (kind === 'correction' && !id) errors.push('The incident ID is required.');
   if (kind === 'correction' && !note) errors.push('"What changed" is required: it goes in the pull request and commit message.');
 
-  return { errors, set, sources, status, clear, id, note };
+  return { errors, set, sources, status, clear, id, note, post };
 }
 
 /** a, b, ..., z, aa, ab, ... */

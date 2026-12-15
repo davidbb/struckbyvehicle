@@ -1,0 +1,52 @@
+name: Post to Bluesky
+
+# Posts each incident that newly appears on the site to Bluesky when a change to
+# the data file lands on main, and a reply for corrections whose pull request has
+# the post-to-bluesky label. Run it by hand with incident IDs to post them.
+# The login lives in the "bluesky" environment (secret BLUESKY_APP_PASSWORD,
+# variable BLUESKY_HANDLE), which only main can use. Without it, it's a dry run.
+on:
+  push:
+    branches: [main]
+    paths: ['data/ottawa.json']
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: Incident IDs to post as new, comma-separated
+        required: true
+      dry_run:
+        description: Only show what would be posted
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: post-bluesky
+  cancel-in-progress: false
+
+jobs:
+  post:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: bluesky
+    timeout-minutes: 15  # waits up to 10 min for Pages to serve the new data
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 22
+      # No npm install: the script uses only Node's built-ins.
+      - run: node scripts/post-bluesky.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          IDS: ${{ inputs.ids }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          BLUESKY_HANDLE: ${{ vars.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}

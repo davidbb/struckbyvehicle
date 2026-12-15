@@ -1,0 +1,310 @@
+#!/usr/bin/env node
+// Run by .github/workflows/post-bluesky.yml after a change to a city's data file
+// lands on main. Compares the file with the version before the push and posts to
+// Bluesky:
+//   - every incident that newly appears on the site (added, or verified), and
+//   - a reply under the incident's post for a correction whose merged pull
+//     request has the post-to-bluesky label. Other updates post nothing.
+// Unverified and retracted entries are never posted. Old incidents are never
+// posted in bulk: a push with more than MAX_POSTS posts is skipped.
+//
+// Talks to Bluesky through its plain HTTP (XRPC) API with fetch; no packages.
+//
+// Env: BLUESKY_HANDLE, BLUESKY_APP_PASSWORD (without them it only prints what it
+// would post), GITHUB_TOKEN, GITHUB_REPOSITORY, BEFORE and AFTER (commit SHAs of
+// the push), or IDS (comma-separated incident IDs to post as new, for a run by
+// hand). Optional: CITY (default ottawa), DRY_RUN=true, GITHUB_API_URL.
+
+import { readFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { formatDate, incidentPermalink } from '../assets/incidents.js';
+import { makeApi, BLUESKY_LABEL } from './approve-issue.js';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+export const MAX_POSTS = 5;
+const MAX_GRAPHEMES = 300; // Bluesky's limit for a post
+const SITE = 'https://struckbyvehicle.ca';
+const CITY_NAMES = { ottawa: 'Ottawa' };
+
+const shown = (i) => i && !i.status;
+
+/**
+ * Incidents that newly appear on the site (added, or no longer unverified), and
+ * shown incidents whose entry changed in any way.
+ */
+export function diffIncidents(before, after) {
+  const old = new Map((before || []).map((i) => [i.id, i]));
+  const added = [];
+  const updated = [];
+  for (const inc of after || []) {
+    if (!shown(inc)) continue;
+    const prev = old.get(inc.id);
+    if (!shown(prev)) added.push(inc);
+    else if (JSON.stringify(prev) !== JSON.stringify(inc)) updated.push(inc);
+  }
+  return { added, updated };
+}
+
+const NOUNS = {
+  pedestrian: ['a pedestrian', 'pedestrians'],
+  cyclist: ['a cyclist', 'cyclists'],
+  micromobility: ['an e-scooter or e-bike rider', 'e-scooter or e-bike riders'],
+  mobility_device: ['a person using a mobility device', 'people using mobility devices'],
+  unknown: ['a person', 'people'],
+};
+
+/** One sentence with the driver as the actor, from the structured fields. */
+export function describe(inc) {
+  const [one, many] = NOUNS[inc.mode] || NOUNS.unknown;
+  const n = inc.count || 1;
+  if (n === 1) {
+    if (inc.severity === 'killed') return `A driver struck and killed ${one}.`;
+    if (inc.severity === 'serious') return `A driver struck ${one}, who was seriously injured.`;
+    return `A driver struck ${one}.`;
+  }
+  const killed = inc.killed || 0;
+  if (inc.severity === 'killed' && killed >= n) return `A driver struck and killed ${n} ${many}.`;
+  if (inc.severity === 'killed' && killed) return `A driver struck ${n} ${many}, killing ${killed}.`;
+  if (inc.severity === 'serious') return `A driver struck ${n} ${many}, seriously injuring at least one.`;
+  return `A driver struck ${n} ${many}.`;
+}
+
+const segmenter = new Intl.Segmenter('en', { granularity: 'grapheme' });
+export const graphemes = (s) => [...segmenter.segment(s)].length;
+
+/** Shortens text to max graphemes: whole sentences if any fit, else whole words and "…". */
+function clip(text, max) {
+  const parts = [...segmenter.segment(text)].map((x) => x.segment);
+  if (parts.length <= max) return text;
+  const room = parts.slice(0, max - 1).join('');
+  const sentence = room.match(/^.*[.!?](?=\s)/s);
+  if (sentence) return sentence[0];
+  return `${room.replace(/\s+\S*$/, '').trimEnd()}…`;
+}
+
+/**
+ * The post for an incident: { text, facets }. kind is "new" or "update"; an
+ * update uses the correction's "What changed" note when there is one.
+ */
+export function buildPost(inc, { kind = 'new', note = '', city = 'ottawa' } = {}) {
+  const url = incidentPermalink(`${SITE}/${city}/`, inc.id);
+  const shownUrl = url.replace(/^https:\/\//, '');
+  const where = [formatDate(inc.date), inc.location, CITY_NAMES[city] || city].filter(Boolean).join(', ');
+  const body = kind === 'update'
+    ? `Update: ${note || inc.notes || describe(inc)}`
+    : (inc.notes || describe(inc));
+  const tail = `\n\n${where}\n${shownUrl}`;
+  const text = clip(body, MAX_GRAPHEMES - graphemes(tail)) + tail;
+  // Facet offsets are UTF-8 byte positions.
+  const byteStart = Buffer.byteLength(text.slice(0, text.length - shownUrl.length));
+  const facets = [{
+    index: { byteStart, byteEnd: byteStart + Buffer.byteLength(shownUrl) },
+    features: [{ $type: 'app.bsky.richtext.facet#link', uri: url }],
+  }];
+  return { text, facets, url };
+}
+
+/**
+ * Waits until the live site serves the data being posted, so a link followed
+ * right away doesn't land on "no incident with this ID". Gives up after ~10 min
+ * and posts anyway.
+ */
+export async function waitForSite(posts, city, { fetchImpl = fetch, tries = 20, delayMs = 30_000, log = console.log } = {}) {
+  const want = posts.map((p) => JSON.stringify(p.incident));
+  for (let i = 0; i < tries; i++) {
+    try {
+      const res = await fetchImpl(`${SITE}/data/${city}.json`, { cache: 'no-store' });
+      const live = new Set((await res.json()).map((x) => JSON.stringify(x)));
+      if (want.every((w) => live.has(w))) return true;
+    } catch { /* try again */ }
+    if (i < tries - 1) await new Promise((r) => setTimeout(r, delayMs));
+  }
+  log('::warning::The site still serves older data; posting anyway.');
+  return false;
+}
+
+/** The "**What changed:** ..." line an approval pull request carries. */
+export function whatChanged(prBody) {
+  const m = String(prBody || '').match(/^\*\*What changed:\*\* (.+)$/m);
+  return m ? m[1].trim() : '';
+}
+
+/** A tiny Bluesky client over XRPC. */
+export async function blueskyLogin({ handle, password, service = 'https://bsky.social', fetchImpl = fetch }) {
+  const call = async (base, method, nsid, { token, query, body } = {}) => {
+    const qs = query ? `?${new URLSearchParams(query)}` : '';
+    const res = await fetchImpl(`${base}/xrpc/${nsid}${qs}`, {
+      method,
+      headers: {
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...(body ? { 'Content-Type': 'application/json' } : {}),
+      },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    const json = await res.json().catch(() => null);
+    if (!res.ok) throw new Error(`Bluesky ${nsid}: ${res.status} ${json?.message || json?.error || ''}`);
+    return json;
+  };
+  const session = await call(service, 'POST', 'com.atproto.server.createSession', {
+    body: { identifier: handle, password },
+  });
+  const pds = session.didDoc?.service?.find((s) => s.id === '#atproto_pds')?.serviceEndpoint || service;
+  const token = session.accessJwt;
+  const did = session.did;
+  return {
+    did,
+    /** Our own recent posts, newest first: [{ uri, cid, record }]. */
+    async recentPosts(pages = 3) {
+      const out = [];
+      let cursor;
+      for (let i = 0; i < pages; i++) {
+        const res = await call(pds, 'GET', 'app.bsky.feed.getAuthorFeed', {
+          token, query: { actor: did, limit: '100', filter: 'posts_with_replies', ...(cursor ? { cursor } : {}) },
+        });
+        for (const item of res.feed || []) {
+          if (!item.reason && item.post?.author?.did === did) out.push(item.post);
+        }
+        cursor = res.cursor;
+        if (!cursor) break;
+      }
+      return out;
+    },
+    async post({ text, facets, reply }) {
+      return call(pds, 'POST', 'com.atproto.repo.createRecord', {
+        token,
+        body: {
+          repo: did,
+          collection: 'app.bsky.feed.post',
+          record: {
+            $type: 'app.bsky.feed.post', text, facets, langs: ['en'], createdAt: new Date().toISOString(), ...(reply ? { reply } : {}),
+          },
+        },
+      });
+    },
+  };
+}
+
+/** Our posts that link to url, newest first. */
+export function postsFor(posts, url) {
+  return posts.filter((p) => (p.record?.facets || []).some((f) => (f.features || []).some((x) => x.uri === url)));
+}
+
+/**
+ * Where a reply about an incident goes: under its first post (root), after the
+ * newest post about it (parent). Null when it was never posted.
+ */
+export function replyRef(matches) {
+  if (!matches.length) return null;
+  const ref = (p) => ({ uri: p.uri, cid: p.cid });
+  const first = matches[matches.length - 1];
+  const root = first.record?.reply?.root || ref(first);
+  return { root, parent: ref(matches[0]) };
+}
+
+/** Works out the posts for a push. Returns [{ incident, kind, note }]. */
+export async function plan({ api, before, after, data, ids, city = 'ottawa' }) {
+  if (ids) {
+    const want = ids.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
+    return want.map((id) => {
+      const incident = data.find((i) => i.id === id);
+      if (!shown(incident)) throw new Error(`${id} isn't a published incident.`);
+      return { incident, kind: 'new' };
+    });
+  }
+  if (!before || /^0+$/.test(before)) return [];
+  const path = `data/${city}.json`;
+  let old;
+  try {
+    old = await api('GET', `/contents/${path}?ref=${before}`, undefined, { raw: true });
+  } catch (err) {
+    if (err.status === 404) old = [];
+    else throw err;
+  }
+  const { added, updated } = diffIncidents(old, data);
+  const out = added.map((incident) => ({ incident, kind: 'new' }));
+  if (updated.length) {
+    // Pull requests merged in this push that asked for their update to be posted.
+    const { commits = [] } = await api('GET', `/compare/${before}...${after}`);
+    const notes = new Map(); // incident id -> "What changed"
+    for (const c of commits.slice(-30)) {
+      for (const pr of await api('GET', `/commits/${c.sha}/pulls`)) {
+        if (!pr.merged_at || !(pr.labels || []).some((l) => l.name === BLUESKY_LABEL)) continue;
+        const id = (pr.title.match(/^Correct (\S+)/) || [])[1];
+        for (const inc of updated) {
+          if (id ? inc.id === id : true) notes.set(inc.id, whatChanged(pr.body));
+        }
+      }
+    }
+    for (const incident of updated) {
+      if (notes.has(incident.id)) out.push({ incident, kind: 'update', note: notes.get(incident.id) });
+    }
+  }
+  return out;
+}
+
+export async function run({
+  api, before, after, ids, city = 'ottawa', dryRun = false, login = null, log = console.log, waitSite = waitForSite,
+  readData = () => JSON.parse(readFileSync(join(root, 'data', `${city}.json`), 'utf8')),
+}) {
+  const data = readData();
+  const posts = await plan({ api, before, after, data, ids, city });
+  if (!posts.length) {
+    log('Nothing to post.');
+    return { posted: [] };
+  }
+  if (posts.length > MAX_POSTS && !ids) {
+    log(`::warning::${posts.length} posts in one push is more than ${MAX_POSTS}, so none were made (this looks like a bulk import). Post any by hand from the Actions tab with their IDs.`);
+    return { posted: [], skipped: posts.length };
+  }
+  const client = dryRun || !login ? null : await login();
+  if (client) await waitSite(posts, city, { log });
+  const recent = client ? await client.recentPosts() : [];
+  const posted = [];
+  for (const { incident, kind, note } of posts) {
+    const post = buildPost(incident, { kind, note, city });
+    const earlier = postsFor(recent, post.url);
+    let reply;
+    if (kind === 'new' && earlier.length) {
+      log(`${incident.id} was already posted; skipping.`);
+      continue;
+    }
+    if (kind === 'update') reply = replyRef(earlier) || undefined; // never posted: post on its own
+    log(`${dryRun || !client ? '[dry run] ' : ''}${kind} ${incident.id}${reply ? ' (reply)' : ''}:\n${post.text}\n`);
+    if (client) {
+      const res = await client.post({ ...post, reply });
+      // Later posts in this run can reply to this one.
+      recent.unshift({ uri: res.uri, cid: res.cid, record: { facets: post.facets, ...(reply ? { reply } : {}) } });
+    }
+    posted.push({ id: incident.id, kind, reply: Boolean(reply) });
+  }
+  return { posted };
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const env = process.env;
+  const gh = makeApi({ token: env.GITHUB_TOKEN, repo: env.GITHUB_REPOSITORY, apiUrl: env.GITHUB_API_URL });
+  // Fetches a file's raw contents, parsed as JSON, for /contents paths.
+  const api = (method, path, body, { raw } = {}) => (raw
+    ? fetch(`${env.GITHUB_API_URL || 'https://api.github.com'}/repos/${env.GITHUB_REPOSITORY}${path}`, {
+      headers: { Accept: 'application/vnd.github.raw+json', Authorization: `Bearer ${env.GITHUB_TOKEN}` },
+    }).then(async (res) => {
+      if (!res.ok) throw Object.assign(new Error(`GET ${path}: ${res.status}`), { status: res.status });
+      return res.json();
+    })
+    : gh(method, path, body));
+  const haveLogin = Boolean(env.BLUESKY_HANDLE && env.BLUESKY_APP_PASSWORD);
+  if (!haveLogin) console.log('BLUESKY_HANDLE or BLUESKY_APP_PASSWORD is not set, so this is a dry run.');
+  run({
+    api,
+    before: env.BEFORE,
+    after: env.AFTER,
+    ids: env.IDS,
+    city: env.CITY || 'ottawa',
+    dryRun: env.DRY_RUN === 'true' || !haveLogin,
+    login: () => blueskyLogin({ handle: env.BLUESKY_HANDLE.replace(/^@/, ''), password: env.BLUESKY_APP_PASSWORD }),
+  }).catch((err) => {
+    console.error(err);
+    process.exitCode = 1;
+  });
+}

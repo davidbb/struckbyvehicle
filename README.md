@@ -52,6 +52,8 @@ We link to original reporting and never copy articles or photos.
 
 Please don't include anyone's name or personal details in an issue. Issues are public and permanent.
 
+New incidents are also posted to Bluesky automatically when they're published (see [docs/DESIGN.md](docs/DESIGN.md#posting-to-bluesky)).
+
 ## Related projects
 
 Other people are documenting the same problem. The list lives on the [about page](https://struckbyvehicle.ca/ottawa/about/#related), so there's one place to update it.

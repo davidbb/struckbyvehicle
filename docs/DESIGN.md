@@ -78,6 +78,7 @@ Static site on GitHub Pages, custom domain `struckbyvehicle.ca`. Cost is the dom
 | `.github/workflows/archive-sources.yml` | Runs `scripts/archive-sources.js`, which swaps placeholder archive links for real snapshots |
 | `config/scanner.json` | Feeds the scanner reads, and its keyword lists |
 | `.github/workflows/scan-feeds.yml` | Runs `scripts/scan-feeds.js` every 4 hours; it opens a candidate issue for each new matching story |
+| `.github/workflows/post-bluesky.yml` | Runs `scripts/post-bluesky.js` when `data/ottawa.json` changes on `main`; it posts new incidents to Bluesky |
 
 Relative links are used throughout, so the site also works from a `github.io` project URL before the custom domain is set.
 
@@ -324,6 +325,18 @@ The same issue form, opened by hand. Paste a URL, which works from a phone's sha
 ### Corrections
 
 The **Correct an incident** form references the incident `id`. Fill in only what changes; blank fields are kept. It can also add a source, change the status (published, unverified, retracted) and remove fields. "What changed" is required and goes into the pull request body and commit message, not into `notes`; "Replace notes" replaces the public note. Approval edits the entry in place, sets `updated`, and opens a pull request from branch `fix/<id>-issue-<n>`. The `id` never changes, even when the date does.
+
+### Posting to Bluesky
+
+`.github/workflows/post-bluesky.yml` runs `scripts/post-bluesky.js` whenever a change to `data/ottawa.json` lands on `main`. It compares the file with the version before the push and talks to Bluesky's plain HTTP (XRPC) API with `fetch`, with no extra packages.
+
+- **New incidents** are always posted: any entry that newly appears on the site, either added or verified after being unverified. The post is the entry's `notes` (or, without notes, a sentence built from the fields with the driver as the actor), then the date, location and city, then a link to the incident's permalink, `struckbyvehicle.ca/ottawa/#<id>`. Long notes are cut at a sentence end to fit Bluesky's 300-character limit.
+- **Updates** are posted only on request. The **Correct an incident** form has a "Post this update to Bluesky" checkbox; when it's ticked, the approval pull request gets the `post-to-bluesky` label, and its "What changed" text is posted as `Update: …`, as a reply in the incident's thread (found by the link in the account's recent posts). The label can also be added to or removed from any pull request by hand before merging.
+- Unverified and retracted entries are never posted, and old incidents are never posted in bulk: a push that would make more than 5 posts makes none and leaves a warning in the run. An incident that already has a post is skipped, so a rerun doesn't double-post.
+- Before posting it waits (up to about 10 minutes) until the live site serves the new data, so a link followed right away works.
+- **By hand:** Actions › Post to Bluesky › Run workflow, with comma-separated incident IDs (and an optional dry run), posts those incidents as new.
+
+The login lives in a GitHub Actions environment named `bluesky`, limited to the `main` branch: the app password as the secret `BLUESKY_APP_PASSWORD` and the handle as the variable `BLUESKY_HANDLE`. Without them the workflow only prints what it would post.
 
 ### LLM assistance (later, optional)
 

@@ -79,6 +79,7 @@ Static site on GitHub Pages, custom domain `struckbyvehicle.ca`. Cost is the dom
 | `config/scanner.json` | Feeds the scanner reads, and its keyword lists |
 | `.github/workflows/scan-feeds.yml` | Runs `scripts/scan-feeds.js` every 4 hours; it opens a candidate issue for each new matching story |
 | `.github/workflows/post-bluesky.yml` | Runs `scripts/post-bluesky.js` when `data/ottawa.json` changes on `main`; it posts new incidents to Bluesky |
+| `.github/workflows/preview-image.yml` | Runs `scripts/preview-image.js`, which redraws the link preview image `assets/og/ottawa.png` and the pages' `og:` tags, and commits them to `main` |
 
 Relative links are used throughout, so the site also works from a `github.io` project URL before the custom domain is set.
 
@@ -337,6 +338,12 @@ The **Correct an incident** form references the incident `id`. Fill in only what
 - **By hand:** Actions › Post to Bluesky › Run workflow, with comma-separated incident IDs (and an optional dry run), posts those incidents as new.
 
 The login lives in a GitHub Actions environment named `bluesky`, limited to the `main` branch: the app password as the secret `BLUESKY_APP_PASSWORD` and the handle as the variable `BLUESKY_HANDLE`. Without them the workflow only prints what it would post.
+
+### Link previews
+
+When someone shares a link to the site, Bluesky, Mastodon, Signal and others show a card with `assets/og/ottawa.png`: this year's people killed and injured, counted by the same `yearTotals()` as the home page, rather than the "days since" number. `scripts/preview-image.js` draws it as SVG and turns it into a 1200×630 PNG with `@resvg/resvg-js`, using the Inter font in `scripts/fonts/` (SIL Open Font License) so it looks the same on any machine. It also writes the `og:` and `twitter:card` tags in every page's `<head>`, between `<!-- link preview -->` comments. The image URL ends in `?v=<year>-<killed>-<injured>`, so sites that cache previews fetch the new one when the numbers change.
+
+`.github/workflows/preview-image.yml` runs it whenever `data/ottawa.json` changes on `main`, on January 1 to start the new year at zero, and by hand. If anything changed, it commits the image and pages straight to `main`. Approval pull requests don't touch the image, so they never conflict over it.
 
 ### LLM assistance (later, optional)
 

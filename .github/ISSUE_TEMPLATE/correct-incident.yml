@@ -13,7 +13,7 @@ body:
     id: incident-id
     attributes:
       label: Incident ID
-      description: Shown on the site, for example ott-2026-12-09-a.
+      description: Shown on the site, for example ott-2026-12-09-a. You can also paste the incident's link from the site as is.
       placeholder: ott-2026-12-09-a
     validations:
       required: true

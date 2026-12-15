@@ -148,7 +148,7 @@ export function readForm(fields, kind) {
   else if (/^(verified|published)/i.test(statusText)) status = null;
 
   const clear = ticked(fields['Remove fields']);
-  const id = (fields['Incident ID'] || '').trim().toLowerCase();
+  const id = incidentIdFrom(fields['Incident ID']);
   const note = (fields['What changed'] || '').replace(/\s+/g, ' ');
   // Corrections can opt in to a Bluesky reply; new incidents are always posted.
   const post = ticked(fields.Bluesky).length > 0;
@@ -156,6 +156,19 @@ export function readForm(fields, kind) {
   if (kind === 'correction' && !note) errors.push('"What changed" is required: it goes in the pull request and commit message.');
 
   return { errors, set, sources, status, clear, id, note, post };
+}
+
+/**
+ * The incident ID as typed, or pulled from a link copied off the site, such as
+ * https://struckbyvehicle.ca/ottawa/#ott-2026-12-14-c or .../ottawa/map/#ott-...
+ * Anything up to the last "#" is dropped, with stray spaces and slashes.
+ */
+export function incidentIdFrom(text) {
+  let id = (text || '').replace(/\s+/g, '').toLowerCase();
+  const hash = id.lastIndexOf('#');
+  if (hash >= 0) id = id.slice(hash + 1);
+  try { id = decodeURIComponent(id); } catch { /* keep as typed */ }
+  return id.replace(/^\/+|\/+$/g, '');
 }
 
 /** a, b, ..., z, aa, ab, ... */

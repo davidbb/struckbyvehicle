@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   parseIssueForm, formKind, readForm, letterSuffix, manualArchiveSite, nextId, addIncident, correctIncident, parseCoordinates,
+  incidentIdFrom,
 } from '../scripts/issue-entry.js';
 import { run } from '../scripts/approve-issue.js';
 import { validateIncidents } from '../scripts/validate.js';
@@ -175,6 +176,25 @@ test('a correction can retract, verify and add sources', () => {
 
   const missing = readForm(parseIssueForm(body({ ...CORRECTION, 'Incident ID': 'ott-2026-0001' })), 'correction');
   assert.match(correctIncident(fixture, missing, { today: TODAY }).errors[0], /No incident/);
+});
+
+test('a correction accepts the incident link copied from the site', () => {
+  for (const text of [
+    'ott-2026-12-14-c',
+    '  OTT-2026-12-14-C ',
+    'https://struckbyvehicle.ca/ottawa/#ott-2026-12-14-c',
+    'https://struckbyvehicle.ca/ottawa/map/#ott-2026-12-14-c',
+    'struckbyvehicle.ca/ottawa/#ott-2026-12-14-c',
+    'www.struckbyvehicle.ca/ottawa/map#ott-2026-12-14-c/',
+    ' http://struckbyvehicle.ca/ottawa/#ott-2026-12-14-c\n',
+  ]) assert.equal(incidentIdFrom(text), 'ott-2026-12-14-c', text);
+  assert.equal(incidentIdFrom(''), '');
+  assert.equal(incidentIdFrom(undefined), '');
+
+  const form = readForm(parseIssueForm(body({
+    ...CORRECTION, 'Incident ID': 'https://struckbyvehicle.ca/ottawa/map/#ott-2026-01-04-a',
+  })), 'correction');
+  assert.equal(form.id, 'ott-2026-01-04-a');
 });
 
 // A stand-in for the GitHub REST API that records what the workflow would do.

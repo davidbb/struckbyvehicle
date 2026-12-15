@@ -36,7 +36,7 @@ body:
     attributes:
       label: Date
       description: "When the driver struck the person, not when the story ran. `2026-12-09`, or `2026-12` if only the month is known."
-      placeholder: 2026-12-09
+      placeholder: "2026-12-09"
   - type: dropdown
     id: mode
     attributes:

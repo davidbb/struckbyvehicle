@@ -133,6 +133,19 @@ test('unverified reports are marked, and duplicate sources are refused', () => {
   assert.match(addIncident(fixture, dup, { prefix: 'ott' }).errors[0], /already a source of ott-2026-01-04-a/);
 });
 
+test('a roundup story can be the source of separate incidents at different locations', () => {
+  const shared = fixture[0].sources[0].url;
+  const report = (extra) => ARCHIVED(readForm(parseIssueForm(body({ ...REPORT, 'Source URL': shared, ...extra })), 'report'));
+  // Different location: a separate incident, built normally.
+  const other = addIncident(fixture, report({ Location: 'Somewhere Else Rd. and Other St.', Coordinates: '' }), { prefix: 'ott' });
+  assert.equal(other.errors, undefined);
+  assert.equal(other.incident.sources[0].url, shared);
+  // Same location (ignoring case and punctuation), or no location: still a duplicate.
+  const same = fixture[0].location.toUpperCase().replace(/\./g, '');
+  assert.match(addIncident(fixture, report({ Location: same, Coordinates: '' }), { prefix: 'ott' }).errors[0], /already a source/);
+  assert.match(addIncident(fixture, report({ Location: '', Coordinates: '' }), { prefix: 'ott' }).errors[0], /already a source/);
+});
+
 test('a correction edits in place and sets updated, leaving "What changed" out of the notes', () => {
   const form = readForm(parseIssueForm(body({ ...CORRECTION, Severity: 'killed', Date: '2026-01-03' })), 'correction');
   const { data, incident } = correctIncident(fixture, form, { today: TODAY });

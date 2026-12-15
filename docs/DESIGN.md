@@ -202,6 +202,8 @@ The example is illustrative.
 
 One incident with several people struck is one entry with `count: N`. `severity` is the most severe outcome, `killed` says how many died when `severity` is `killed`, and `notes` gives the breakdown (for example, "One killed, one injured."). Revisit with a per-person list only if this becomes common.
 
+A story that describes several separate incidents (a roundup) becomes one entry per incident, each citing the same source. Approval refuses a source that another entry already cites unless both entries have a location and the locations differ, so a reposted story is still caught as a duplicate.
+
 ### Validation
 
 `npm test` runs `scripts/validate.js` on every `data/*.json` file and then the unit tests. Besides the schema it checks: unique ids, the city's id prefix, a real date inside the id, real calendar dates, no dates in the future or before tracking started, `updated` not before `date`, coordinate precision and city bounds. The same check runs as a GitHub Action on every pull request.

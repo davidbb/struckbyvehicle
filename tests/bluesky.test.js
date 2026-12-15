@@ -4,7 +4,9 @@ import { readFileSync } from 'node:fs';
 import {
   diffIncidents, describe, waitForSite, buildPost, graphemes, whatChanged, postsFor, replyRef, plan, run, MAX_POSTS,
 } from '../scripts/post-bluesky.js';
-import { blueskyNote, BLUESKY_LABEL } from '../scripts/approve-issue.js';
+import { blueskyNote } from '../scripts/approve-issue.js';
+import { BLUESKY_LABEL } from '../scripts/post-bluesky.js';
+import { execFileSync } from 'node:child_process';
 import { readForm, parseIssueForm } from '../scripts/issue-entry.js';
 
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/ottawa.example.json', import.meta.url), 'utf8'));
@@ -156,4 +158,19 @@ test('the correction form\'s checkbox opts in, and the PR says what will be post
   assert.match(blueskyNote('correction', { post: false }, { ...a, status: 'unverified' }, a), /also posts it/);
   assert.match(blueskyNote('correction', { post: true }, a, a), /as a reply/);
   assert.match(blueskyNote('correction', { post: false }, a, a), /won't be posted/);
+});
+
+test('the posting script runs without npm install (built-ins and assets/ only)', () => {
+  const src = readFileSync(new URL('../scripts/post-bluesky.js', import.meta.url), 'utf8');
+  const imports = [...src.matchAll(/^import .* from '([^']+)';$/gm)].map((m) => m[1]);
+  assert.ok(imports.length);
+  for (const spec of imports) assert.match(spec, /^(node:|\.\.\/assets\/)/, spec);
+  // And it actually starts: a dry run by hand of a published incident.
+  const data = JSON.parse(readFileSync(new URL('../data/ottawa.json', import.meta.url), 'utf8'));
+  const id = data.find((i) => !i.status).id;
+  const out = execFileSync(process.execPath, ['scripts/post-bluesky.js'], {
+    cwd: new URL('..', import.meta.url), encoding: 'utf8',
+    env: { PATH: process.env.PATH, IDS: id, DRY_RUN: 'true', NODE_PATH: '/nonexistent' },
+  });
+  assert.match(out, new RegExp(`\\[dry run\\] new ${id}`));
 });

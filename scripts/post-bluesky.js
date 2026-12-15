@@ -19,10 +19,13 @@ import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { formatDate, incidentPermalink } from '../assets/incidents.js';
-import { makeApi, BLUESKY_LABEL } from './approve-issue.js';
+// Only Node built-ins and assets/: the workflow runs without npm install.
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const MAX_POSTS = 5;
+// A merged pull request with this label has its correction posted. The approval
+// workflow adds it when the correction form's Bluesky box is ticked.
+export const BLUESKY_LABEL = 'post-to-bluesky';
 const MAX_GRAPHEMES = 300; // Bluesky's limit for a post
 const SITE = 'https://struckbyvehicle.ca';
 const CITY_NAMES = { ottawa: 'Ottawa' };
@@ -283,16 +286,20 @@ export async function run({
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const env = process.env;
-  const gh = makeApi({ token: env.GITHUB_TOKEN, repo: env.GITHUB_REPOSITORY, apiUrl: env.GITHUB_API_URL });
-  // Fetches a file's raw contents, parsed as JSON, for /contents paths.
-  const api = (method, path, body, { raw } = {}) => (raw
-    ? fetch(`${env.GITHUB_API_URL || 'https://api.github.com'}/repos/${env.GITHUB_REPOSITORY}${path}`, {
-      headers: { Accept: 'application/vnd.github.raw+json', Authorization: `Bearer ${env.GITHUB_TOKEN}` },
-    }).then(async (res) => {
-      if (!res.ok) throw Object.assign(new Error(`GET ${path}: ${res.status}`), { status: res.status });
-      return res.json();
-    })
-    : gh(method, path, body));
+  const apiUrl = env.GITHUB_API_URL || 'https://api.github.com';
+  // GET-only GitHub client; raw returns a file's contents parsed as JSON.
+  const api = async (method, path, body, { raw } = {}) => {
+    const res = await fetch(`${apiUrl}/repos/${env.GITHUB_REPOSITORY}${path}`, {
+      method,
+      headers: {
+        Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json',
+        Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+        'X-GitHub-Api-Version': '2022-11-28',
+      },
+    });
+    if (!res.ok) throw Object.assign(new Error(`${method} ${path}: ${res.status}`), { status: res.status });
+    return res.json();
+  };
   const haveLogin = Boolean(env.BLUESKY_HANDLE && env.BLUESKY_APP_PASSWORD);
   if (!haveLogin) console.log('BLUESKY_HANDLE or BLUESKY_APP_PASSWORD is not set, so this is a dry run.');
   run({

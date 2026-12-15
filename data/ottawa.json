@@ -925,5 +925,21 @@
         "archive": "https://web.archive.org/web/20261215022941/https://www.ctvnews.ca/ottawa/article/4-pedestrians-hit-by-vehicles-within-15-minutes-in-separate-collisions-ottawa-paramedics-say/"
       }
     ]
+  },
+  {
+    "id": "ott-2026-12-14-c",
+    "date": "2026-12-14",
+    "mode": "pedestrian",
+    "location": "Donald Street near St. Laurent Boulevard",
+    "lat": 45.428,
+    "lng": -75.64,
+    "severity": "injured",
+    "notes": "A driver struck a male pedestrian in Overbrook. The victim was taken to hospital in stable condition.",
+    "sources": [
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/4-pedestrians-hit-by-vehicles-within-15-minutes-in-separate-collisions-ottawa-paramedics-say/",
+        "archive": "https://web.archive.org/web/20261215022941/https://www.ctvnews.ca/ottawa/article/4-pedestrians-hit-by-vehicles-within-15-minutes-in-separate-collisions-ottawa-paramedics-say/"
+      }
+    ]
   }
 ]

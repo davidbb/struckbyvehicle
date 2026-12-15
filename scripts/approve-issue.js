@@ -16,14 +16,12 @@ import { todayInTimeZone } from '../assets/incidents.js';
 import {
   parseIssueForm, formKind, readForm, addIncident, correctIncident, formatData, manualArchiveSite,
 } from './issue-entry.js';
+import { BLUESKY_LABEL } from './post-bluesky.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LABEL = 'approved';
 export const MANUAL_ARCHIVE_LABEL = 'needs-manual-archive';
 const ADD_BRANCH = 'add/'; // add/<incident id>: the branch name reserves the id
-// A merged pull request with this label has its correction posted to Bluesky
-// by scripts/post-bluesky.js. The owner can also add or remove it by hand.
-export const BLUESKY_LABEL = 'post-to-bluesky';
 
 export function makeApi({ token, repo, apiUrl = 'https://api.github.com', fetchImpl = fetch }) {
   return async function api(method, path, body) {

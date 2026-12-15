@@ -188,8 +188,17 @@ function insertByDate(data, inc) {
   return [...data.slice(0, at), inc, ...data.slice(at)];
 }
 
-function sourceOwner(data, url) {
-  return data.find((d) => (d.sources || []).some((s) => s.url === url));
+const placeKey = (location) => (location || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+/**
+ * The existing incident that the new one duplicates through a shared source, or
+ * undefined. A roundup story can describe several separate incidents, so a shared
+ * source is fine when both entries have a location and the locations differ.
+ */
+function sourceOwner(data, url, set) {
+  return data.find((d) => (d.sources || []).some((s) => s.url === url)
+    && (!placeKey(d.location) || !placeKey(set.location) || placeKey(d.location) === placeKey(set.location)
+      || (set.lat !== undefined && d.lat === set.lat && d.lng === set.lng)));
 }
 
 /**
@@ -200,8 +209,11 @@ export function addIncident(data, form, { prefix, takenIds = [] }) {
   const errors = [];
   if (!form.set.date) errors.push('The date is required before approval. Edit the issue, fill in Date, and add the label again.');
   for (const s of form.sources) {
-    const owner = sourceOwner(data, s.url);
-    if (owner) errors.push(`${s.url} is already a source of ${owner.id}. Close this issue as a duplicate, or use a correction.`);
+    const owner = sourceOwner(data, s.url, form.set);
+    if (owner) {
+      errors.push(`${s.url} is already a source of ${owner.id}${owner.location ? ` (${owner.location})` : ''}. `
+        + 'Close this issue as a duplicate, or use a correction. If the story describes a separate incident, fill in its location (different from the other entry\'s).');
+    }
   }
   if (errors.length) return { errors };
 

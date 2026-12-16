@@ -52,7 +52,7 @@ We link to original reporting and never copy articles or photos.
 
 Please don't include anyone's name or personal details in an issue. Issues are public and permanent.
 
-New incidents are also posted to Bluesky automatically when they're published (see [docs/DESIGN.md](docs/DESIGN.md#posting-to-bluesky)).
+New incidents are also posted to Bluesky automatically when they're published (see [docs/DESIGN.md](docs/DESIGN.md#automated-posting-to-bluesky)).
 
 ## Related projects
 

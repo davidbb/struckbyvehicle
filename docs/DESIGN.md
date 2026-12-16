@@ -327,17 +327,34 @@ The same issue form, opened by hand. Paste a URL, which works from a phone's sha
 
 The **Correct an incident** form references the incident `id`. Fill in only what changes; blank fields are kept. It can also add a source, change the status (published, unverified, retracted) and remove fields. "What changed" is required and goes into the pull request body and commit message, not into `notes`; "Replace notes" replaces the public note. Approval edits the entry in place, sets `updated`, and opens a pull request from branch `fix/<id>-issue-<n>`. The `id` never changes, even when the date does.
 
-### Posting to Bluesky
+### Automated posting to Bluesky
 
 `.github/workflows/post-bluesky.yml` runs `scripts/post-bluesky.js` whenever a change to `data/ottawa.json` lands on `main`. It compares the file with the version before the push and talks to Bluesky's plain HTTP (XRPC) API with `fetch`. Only the card image needs a package (`@resvg/resvg-js`, shared with the link preview).
 
-- **New incidents** are always posted: any entry that newly appears on the site, either added or verified after being unverified. The post is the entry's `notes` (or, without notes, a sentence built from the fields with the driver as the actor), then the date, location and city, then a link to the incident's permalink, `struckbyvehicle.ca/ottawa/#<id>`. Every post also carries a link card to the permalink with the site's preview image (see *Link previews*), drawn from the data being posted and uploaded with the post; if drawing or uploading fails, the post goes out without the card. Long notes are cut at a sentence end to fit Bluesky's 300-character limit.
-- **Updates** are posted only on request. The **Correct an incident** form has a "Post this update to Bluesky" checkbox; when it's ticked, the approval pull request gets the `post-to-bluesky` label, and its "What changed" text is posted as `Update: …`, as a reply in the incident's thread (found by the link in the account's recent posts). The label can also be added to or removed from any pull request by hand before merging.
-- Unverified and retracted entries are never posted, and old incidents are never posted in bulk: a push that would make more than 5 posts makes none and leaves a warning in the run. An incident that already has a post is skipped, so a rerun doesn't double-post.
-- Before posting it waits (up to about 10 minutes) until the live site serves the new data, so a link followed right away works.
-- **By hand:** Actions › Post to Bluesky › Run workflow, with comma-separated incident IDs or links copied from the site (and an optional dry run), posts those incidents as new.
+**What gets posted**
 
-The login lives in a GitHub Actions environment named `bluesky`, limited to the `main` branch: the app password as the secret `BLUESKY_APP_PASSWORD` and the handle as the variable `BLUESKY_HANDLE`. Without them the workflow only prints what it would post.
+- **New incidents** are always posted: any entry that newly appears on the site, either added or verified after being unverified.
+- **Updates** are posted only on request. The **Correct an incident** form has a "Post this update to Bluesky" checkbox; when it's ticked, the approval pull request gets the `post-to-bluesky` label, and its "What changed" text is posted as `Update: …`, as a reply in the incident's thread (found by the link in the account's recent posts), or on its own if the incident was never posted. The label can also be added to or removed from any pull request by hand before merging.
+- **Never posted:** unverified and retracted entries.
+
+**What a post looks like**
+
+1. The entry's `notes`, or, without notes, a sentence built from the fields with the driver as the actor. For an update, `Update: ` and the "What changed" text.
+2. A blank line, then the date, location and city, e.g. "December 14, 2026, Donald Street near St. Laurent Boulevard, Ottawa".
+3. The incident's permalink, `struckbyvehicle.ca/ottawa/#<id>`, as a clickable link.
+4. A link card to the permalink with the site's preview image (see *Link previews*), drawn from the data being posted and uploaded with the post. If drawing or uploading fails, the post goes out without the card.
+
+**Trimming.** Bluesky allows 300 characters per post (counted as graphemes, so an emoji or accented letter counts as one). Lines 2 and 3 are always kept whole, and they usually take 100 to 120 characters, so the note gets what's left, often around 180 to 200. A note that fits is posted as is. A longer note keeps as many whole sentences as fit, with no "…", so later sentences (often the charges) are dropped. Only if not even the first sentence fits is it cut at a word boundary and ended with "…". The full note is always on the incident page the post links to. For example, the 216-character note on `ott-2026-12-14-c` had 186 characters of room, so its last sentence ("Police charged the 27-year-old driver with an unsafe turn.") was left out. To control what's posted, put the most important facts in the note's first sentences.
+
+**Safeguards**
+
+- **Bulk guard:** a push that would make more than 5 posts makes none and leaves a warning in the run, so backfills and bulk imports are never posted. Post any of them by hand if wanted.
+- **No double posts:** an incident whose permalink already appears in the account's recent posts is skipped, so a rerun is safe.
+- **Live site first:** before posting, it waits (up to about 10 minutes) until the live site serves the new data, so a link followed right away works.
+
+**By hand:** Actions › Post to Bluesky › Run workflow. Enter incident IDs or links copied from the list or map page (`struckbyvehicle.ca/ottawa/#<id>` or `/ottawa/map/#<id>`), separated by commas or spaces. Tick "dry run" to see the posts in the run's log without posting. A manual run posts the incidents as new and skips the bulk guard, but not the published-only rule or the double-post check.
+
+**Setup.** The login lives in a GitHub Actions environment named `bluesky`, limited to the `main` branch: the app password as the secret `BLUESKY_APP_PASSWORD` and the handle as the variable `BLUESKY_HANDLE`. Without them the workflow only prints what it would post.
 
 ### Link previews
 

@@ -2,6 +2,10 @@
 // to a city's incidents file. Pure functions only: no network, no file access.
 // scripts/approve-issue.js does the GitHub and Wayback calls around them.
 
+import { incidentIdFrom } from '../assets/incidents.js';
+
+export { incidentIdFrom };
+
 // What GitHub writes for a blank text field, and for a dropdown left unpicked.
 const NO_RESPONSE = new Set(['_No response_', 'None']);
 
@@ -156,19 +160,6 @@ export function readForm(fields, kind) {
   if (kind === 'correction' && !note) errors.push('"What changed" is required: it goes in the pull request and commit message.');
 
   return { errors, set, sources, status, clear, id, note, post };
-}
-
-/**
- * The incident ID as typed, or pulled from a link copied off the site, such as
- * https://struckbyvehicle.ca/ottawa/#ott-2026-12-14-c or .../ottawa/map/#ott-...
- * Anything up to the last "#" is dropped, with stray spaces and slashes.
- */
-export function incidentIdFrom(text) {
-  let id = (text || '').replace(/\s+/g, '').toLowerCase();
-  const hash = id.lastIndexOf('#');
-  if (hash >= 0) id = id.slice(hash + 1);
-  try { id = decodeURIComponent(id); } catch { /* keep as typed */ }
-  return id.replace(/^\/+|\/+$/g, '');
 }
 
 /** a, b, ..., z, aa, ab, ... */

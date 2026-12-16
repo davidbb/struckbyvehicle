@@ -20,7 +20,7 @@
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { formatDate, incidentPermalink, todayInTimeZone } from '../assets/incidents.js';
+import { formatDate, incidentIdsFrom, incidentPermalink, todayInTimeZone } from '../assets/incidents.js';
 // Static imports are Node built-ins and assets/ only. The card image is drawn
 // by ./preview-image.js, loaded only when needed; without it, posts go out
 // with no card.
@@ -238,7 +238,7 @@ export function replyRef(matches) {
 /** Works out the posts for a push. Returns [{ incident, kind, note }]. */
 export async function plan({ api, before, after, data, ids, city = 'ottawa' }) {
   if (ids) {
-    const want = ids.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
+    const want = incidentIdsFrom(ids);
     return want.map((id) => {
       const incident = data.find((i) => i.id === id);
       if (!shown(incident)) throw new Error(`${id} isn't a published incident.`);

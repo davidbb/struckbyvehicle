@@ -96,27 +96,6 @@
    "open": false
   },
   {
-   "issue": 38,
-   "key": "news.google.com/rss/articles/CBMiogFBVV95cUxQNmRTemt6VUJEem9DdlJvYWgydVpUZjRJYWpEVjIwenk0bVJCbGkxUG9ZQjZ1VVMxdHIxZVlkMU1hR2NwcURsdW5UZGRXTnBXYnNJRmFkZjEwODhma3RkWXRpMUFMNy1oaXNqUV95M2xpcFl2RUlnUG9oZEdicWN0SkVvWllwWF8zcXJHVVd6dGduR0JrenhWejNacXZ0VUJ3cGc",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQNmRTemt6VUJEem9DdlJvYWgydVpUZjRJYWpEVjIwenk0bVJCbGkxUG9ZQjZ1VVMxdHIxZVlkMU1hR2NwcURsdW5UZGRXTnBXYnNJRmFkZjEwODhma3RkWXRpMUFMNy1oaXNqUV95M2xpcFl2RUlnUG9oZEdicWN0SkVvWllwWF8zcXJHVVd6dGduR0JrenhWejNacXZ0VUJ3cGc?oc=5",
-   "headline": "Woman, fatally struck by vehicle east of Perth, Ont.",
-   "published": "2026-12-12T16:26:49.000Z",
-   "seenAt": "2026-12-13T04:25:18.928Z",
-   "tokens": [
-    "fatally",
-    "struck",
-    "vehicle",
-    "east",
-    "perth",
-    "ont"
-   ],
-   "streets": [],
-   "outlets": [
-    "CBC"
-   ],
-   "open": false
-  },
-  {
    "issue": 39,
    "key": "news.google.com/rss/articles/CBMiggFBVV95cUxPYXdHMW5adkVwdTlCa2M4aHc3T3g3TDR6eVlCY3FOSUlYVTFqai1zeDhRR1pFX1FlWndCMmJ3cUhtRXBnTGFyaG1UUWs1R0NuTU5GZjVrbGpTay1IeUZVUG1NMWtCLVdmS3VVM20zT196UzEzZlFwQWxlX3l0VDVueFVR",
    "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPYXdHMW5adkVwdTlCa2M4aHc3T3g3TDR6eVlCY3FOSUlYVTFqai1zeDhRR1pFX1FlWndCMmJ3cUhtRXBnTGFyaG1UUWs1R0NuTU5GZjVrbGpTay1IeUZVUG1NMWtCLVdmS3VVM20zT196UzEzZlFwQWxlX3l0VDVueFVR?oc=5",
@@ -685,33 +664,33 @@
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-16T07:42:56.533Z"
+   "lastOk": "2026-12-16T16:45:29.232Z"
   },
   "ottawa-sun": {
    "failures": 0,
-   "lastOk": "2026-12-16T07:42:56.533Z"
+   "lastOk": "2026-12-16T16:45:29.232Z"
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-16T07:42:56.533Z"
+   "lastOk": "2026-12-16T16:45:29.232Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-16T07:42:56.533Z"
+   "lastOk": "2026-12-16T16:45:29.232Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2026-12-16T07:42:56.533Z"
+   "lastOk": "2026-12-16T16:45:29.232Z"
   },
   "ottawa-citizen": {
    "failures": 0,
    "lastError": "2026-12-14: HTTP 429",
-   "lastOk": "2026-12-16T07:42:56.533Z"
+   "lastOk": "2026-12-16T16:45:29.232Z"
   },
   "cbc-ottawa": {
    "failures": 0,
    "lastError": "2026-12-14: HTTP 429",
-   "lastOk": "2026-12-16T07:42:56.533Z"
+   "lastOk": "2026-12-16T16:45:29.232Z"
   },
   "google-news-en": {
    "failures": 0,

@@ -36,11 +36,10 @@
     {
       "id": "cbc-ottawa",
       "name": "CBC Ottawa (via Google News)",
-      "enabled": false,
       "type": "rss",
       "aggregator": true,
       "url": "https://news.google.com/rss/search?q=site:cbc.ca+%22Ottawa%22+(pedestrian+OR+pedestrians+OR+cyclist+OR+scooter+OR+%22e-bike%22+OR+struck+OR+hit+OR+%22run+over%22)+-%22Ottawa+County%22+-Michigan+-Illinois+-Kansas+-Ohio+when:3d&hl=en-CA&gl=CA&ceid=CA:en",
-      "note": "Switched off 2026-12-16 (David): too many issues from unreliable sites that copy police releases. Delete \"enabled\": false to turn it back on. cbc.ca's RSS feed times out from GitHub Actions (dry runs, 2026-12-12). Yahoo News Canada republishes CBC stories; cite the Yahoo copy because cbc.ca can't be archived automatically."
+      "note": "Kept on 2026-12-16 (David) when the other Google News searches were switched off: site:cbc.ca returns only CBC's own stories. cbc.ca's RSS feed times out from GitHub Actions (dry runs, 2026-12-12), and Yahoo News Canada's RSS has been dead since September 2026. Yahoo republishes CBC stories; cite and archive the Yahoo copy because cbc.ca can't be archived automatically."
     },
     {
       "id": "citynews-ottawa",

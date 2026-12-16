@@ -245,20 +245,20 @@ RSS feeds ──► scheduled Action ──► one issue per candidate ──►
 | Feed | How it's read | Notes |
 |---|---|---|
 | CTV News Ottawa | RSS: `ctvnews.ca/arc/outboundfeeds/rss/category/ottawa/` | Source of most backfilled entries. Bell Media: CP24 and CFRA republish some of the same stories. |
-| Ottawa Citizen | Google News search limited to `ottawacitizen.com` | Postmedia. The site no longer serves RSS: every feed URL redirects to the home page. |
+| Ottawa Citizen | Google News search limited to `ottawacitizen.com` | Postmedia. The site no longer serves RSS: every feed URL redirects to the home page. **Switched off** (December 2026): Google News searches opened too many issues, mostly from unreliable sites copying police releases. |
 | Ottawa Sun | RSS: `ottawasun.com/category/news/local-news/feed` | Postmedia; often the same story as the Citizen. |
-| CBC Ottawa | Google News search limited to `cbc.ca` | CBC's RSS feed times out from GitHub Actions. Yahoo News Canada republishes CBC stories, and cbc.ca can't be archived automatically, so the issue links a search for the Yahoo copy. |
+| CBC Ottawa | Google News search limited to `cbc.ca` | CBC's RSS feed times out from GitHub Actions. Yahoo News Canada republishes CBC stories, and cbc.ca can't be archived automatically, so the issue links a search for the Yahoo copy. **Switched off** (December 2026): Google News searches opened too many issues, mostly from unreliable sites copying police releases. |
 | CityNews Ottawa | RSS: `ottawa.citynews.ca/feed/` | Rogers. Also runs Canadian Press copy. |
 | Radio-Canada Ottawa-Gatineau | RSS: `ici.radio-canada.ca/rss/4159` | French. Also covers Gatineau, so some candidates will be outside Ottawa. |
-| Ottawa Police news | The news page `ottawapolice.ca/en/news/` (no RSS) | Each new release is opened once and checked. Matching releases are archived at once, because releases disappear within months. |
-| Google News searches | RSS search for "Ottawa" (quoted, excluding Ottawa County in Michigan and US towns named Ottawa), English and French, last 3 days | Catch-all for outlets not listed (Global, CP24, Yahoo, Le Droit, community papers). Copies from an outlet whose own feed worked that run are skipped (each feed's `googleNames`), which drops other cities' stories from the same chains. Links are Google redirects, so the issue asks for the outlet's own link, and approval rejects Google links. |
+| Ottawa Police news | The news page `ottawapolice.ca/en/news/` (no RSS) | Each new release is opened once and checked. Approve real ones promptly: approval archives them, and releases disappear within months. Issues for police releases get the red `police report` label. |
+| Google News searches | RSS search for "Ottawa" (quoted, excluding Ottawa County in Michigan and US towns named Ottawa), English and French, last 3 days | Catch-all for outlets not listed (Global, CP24, Yahoo, Le Droit, community papers). Copies from an outlet whose own feed worked that run are skipped (each feed's `googleNames`), which drops other cities' stories from the same chains. Links are Google redirects, so the issue asks for the outlet's own link, and approval rejects Google links. **Switched off** (December 2026): too many issues, mostly unreliable sites copying police releases. Each Google feed has `"enabled": false` in `config/scanner.json`; delete that line to turn it back on. |
 
 Not read, and why:
 
 - **Ottawa Paramedic Service** posts on X, which has no feed. Its Bluesky handle has no posts. Paramedic details usually reach CTV and CityNews within hours.
 - **Ottawa Police on Bluesky and Facebook**: the Bluesky account posts safety campaigns, not collision releases, and Facebook can't be read without a login.
 - **City of Ottawa and OC Transpo** news pages don't report collisions; incidents involving a bus show up in the news feeds.
-- **OPP** (highways 417 and 416 inside Ottawa): covered through Google News for now.
+- **OPP** (highways 417 and 416 inside Ottawa): not read (Google News, which covered it, is switched off).
 
 **Keywords.** A story is a candidate when its headline or summary has:
 
@@ -267,7 +267,7 @@ Not read, and why:
 
 French equivalents are included (piéton, cycliste, trottinette, happé, heurté, voiture...). "Collision" or "crash" never matches on its own or with another vehicle word, so crashes between vehicles stay out. Words match whole (with plurals), so "car" doesn't match "card".
 
-**Candidate issues.** Each candidate becomes an issue labelled `incident` and `candidate`, titled "Candidate: <headline>". Ages in headlines are removed. The body is the **Report an incident** form with Source URL already filled in and Archive URL left blank (the scanner never archives: approval saves the snapshot, so irrelevant stories aren't sent to the Wayback Machine), so editing the issue and adding `approved` goes through the normal approval flow. The rest is left blank for David: the article's publication date is shown as a hint, but the incident date is often earlier. Article text is never copied into the issue.
+**Candidate issues.** Each candidate becomes an issue labelled `incident` and `candidate`, titled "Candidate: <headline>". Ages in headlines are removed. The body is the **Report an incident** form with Source URL already filled in and Archive URL left blank (the scanner never archives: approval saves the snapshot, so irrelevant stories aren't sent to the Wayback Machine), so editing the issue and adding `approved` goes through the normal approval flow. The rest is left blank for David: the article's publication date is shown as a hint, but the incident date is often earlier. Article text is never copied into the issue. An issue that links to an Ottawa Police release (`ottawapolice.ca`) gets the red `police report` label: the scanner adds it to its own issues, and `.github/workflows/label-police.yml` adds it when someone opens or edits an issue with such a link.
 
 **Duplicates and syndication.** The same incident usually reaches us several times: CTV and CP24, the Citizen and the Sun, CBC and Yahoo, the police release and every outlet's story about it, and Google News copies of all of them.
 
@@ -317,7 +317,7 @@ Pull requests opened by the workflow's token don't trigger other workflows, so `
 
 Entries added outside the issue flow, such as the 2026 backfill, may use a placeholder archive link: `https://web.archive.org/web/2026/<url>`, which only looks up the nearest capture. Pushing a branch (not `main`) that changes `data/` runs `.github/workflows/archive-sources.yml`, which can also be started by hand from the Actions tab. It asks the Wayback Machine for a snapshot of every source whose archive link has no 14-digit timestamp, runs `npm test`, and commits the real links back to the branch. Sites in `config/manual-archive.json` are skipped. The run summary lists those, and any that Wayback couldn't save, for David to archive by hand.
 
-Repository settings this needs: the `approved`, `incident`, `correction` and `needs-manual-archive` labels (the scanner creates `candidate` and `scanner-problem` itself), and "Allow GitHub Actions to create and approve pull requests" under Settings › Actions › General.
+Repository settings this needs: the `approved`, `incident`, `correction` and `needs-manual-archive` labels (the scanner creates `candidate`, `scanner-problem` and `police report` itself), and "Allow GitHub Actions to create and approve pull requests" under Settings › Actions › General.
 
 ### Manual adds
 

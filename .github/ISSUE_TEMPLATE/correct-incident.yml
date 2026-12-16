@@ -8,7 +8,7 @@ body:
       value: |
         Fill in only what changes. Blank fields are left as they are.
 
-        **Don't include names, ages, addresses or licence plates.** Issues are public and permanent.
+        **Don't include names, exact ages, addresses or licence plates.** A rough age like "in his 50s" is fine. Issues are public and permanent.
   - type: input
     id: incident-id
     attributes:

@@ -21,7 +21,7 @@ Ottawa is the first city. The structure leaves room for others later.
 2. **Maintainable from a phone.** Adding, approving and correcting entries all happen in GitHub issues, which work from a phone browser or share sheet.
 3. **Minimal data.** Most reports carry little detail. The schema has four required fields, and a missing field means unknown.
 4. **Link, don't copy.** We link to the original source and an archived snapshot. We never copy article text or photos.
-5. **Privacy first.** No names, ages, exact addresses or precise coordinates, ever. Git history is permanent, so this is enforced before anything is committed.
+5. **Privacy first.** No names, exact ages, exact addresses or precise coordinates, ever. A rough age as the news reports it ("a man in his 50s", "a teen", "a senior") is fine. Git history is permanent, so this is enforced before anything is committed.
 6. **No hidden state.** No database. The data is a file in the repository, and git history is the audit trail.
 7. **Prefer false alarms over misses.** The scanner is tuned to over-report. Rejecting a candidate costs seconds; a missed incident undermines the count.
 8. **Be a light guest.** This is a volunteer project that runs on the generosity of free, public infrastructure: GitHub Pages and Actions, the Internet Archive's Wayback Machine, news RSS feeds, OpenStreetMap and Protomaps. So we build things that are light, portable and kind to those services. The scanner checks feeds every 4 hours, not every few minutes. Only stories we approve are sent to the Wayback Machine, never every candidate. The map is one small Ottawa-only file we host ourselves, rebuilt once a year instead of pulling tiles from someone else's server. Everything is plain files in one repository, so the site can move to another host if it has to.
@@ -267,7 +267,7 @@ Not read, and why:
 
 French equivalents are included (piéton, cycliste, trottinette, happé, heurté, voiture...). "Collision" or "crash" never matches on its own or with another vehicle word, so crashes between vehicles stay out. Words match whole (with plurals), so "car" doesn't match "card".
 
-**Candidate issues.** Each candidate becomes an issue labelled `incident` and `candidate`, titled "Candidate: <headline>". Ages in headlines are removed. The body is the **Report an incident** form with Source URL already filled in and Archive URL left blank (the scanner never archives: approval saves the snapshot, so irrelevant stories aren't sent to the Wayback Machine), so editing the issue and adding `approved` goes through the normal approval flow. The rest is left blank for David: the article's publication date is shown as a hint, but the incident date is often earlier. Article text is never copied into the issue. An issue that links to an Ottawa Police release (`ottawapolice.ca`) gets the red `police report` label: the scanner adds it to its own issues, and `.github/workflows/label-police.yml` adds it when someone opens or edits an issue with such a link.
+**Candidate issues.** Each candidate becomes an issue labelled `incident` and `candidate`, titled "Candidate: <headline>". Exact ages in headlines ("Woman, 74,") are removed. The body is the **Report an incident** form with Source URL already filled in and Archive URL left blank (the scanner never archives: approval saves the snapshot, so irrelevant stories aren't sent to the Wayback Machine), so editing the issue and adding `approved` goes through the normal approval flow. The rest is left blank for David: the article's publication date is shown as a hint, but the incident date is often earlier. Article text is never copied into the issue. An issue that links to an Ottawa Police release (`ottawapolice.ca`) gets the red `police report` label: the scanner adds it to its own issues, and `.github/workflows/label-police.yml` adds it when someone opens or edits an issue with such a link.
 
 **Duplicates and syndication.** The same incident usually reaches us several times: CTV and CP24, the Citizen and the Sun, CBC and Yahoo, the police release and every outlet's story about it, and Google News copies of all of them.
 
@@ -368,7 +368,8 @@ Not part of launch. A later option is a small model, such as Claude Haiku, that 
 
 ## 7. Privacy, copyright and security
 
-- **Never recorded:** names, ages, exact addresses, licence plates, precise coordinates, photos. This applies to issues too, since public issues are as permanent as commits.
+- **Never recorded:** names, exact ages, exact addresses, licence plates, precise coordinates, photos. This applies to issues too, since public issues are as permanent as commits.
+- **Age:** notes may give a decade range as the source reports it ("in his 50s", "in her 20s") or a broad word such as child, teen or senior. Never an exact age, even when the article prints one: "a 74-year-old woman" becomes "a woman in her 70s".
 - **Coordinates** are rounded to the intersection or block.
 - **Sources:** link to the original and to a Wayback snapshot. Never copy article text or images. Notes are written in our own words.
 - **Voice:** our notes and summaries use the active voice and name the driver as the actor: "a driver struck a pedestrian", "a cube van driver hit an e-bike rider". Never use the passive or shared-blame phrasing common in news coverage ("pedestrian struck by vehicle", "an e-bike and a van collided"). Vehicles don't act on their own; that is the point of the site's name. We describe the problem as **traffic violence**, never "accidents"; the about page explains the term.

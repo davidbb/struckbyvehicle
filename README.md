@@ -42,7 +42,7 @@ Details are in the [design document](docs/DESIGN.md).
 
 ## Privacy and sources
 
-We never record names, ages, exact addresses or precise locations. Map points are rounded to the nearest intersection or block.
+We never record names, exact ages, exact addresses or precise locations. A rough age as reported, like "a man in his 50s", is fine. Map points are rounded to the nearest intersection or block.
 
 We link to original reporting and never copy articles or photos.
 

@@ -192,7 +192,7 @@ export function streetNames(text) {
   return [...out];
 }
 
-/** Drops ages written as "Man, 74," from a headline; the site never records ages, even in issues. */
+/** Drops exact ages written as "Man, 74," from a headline; the site never records exact ages, even in issues. */
 export function redactHeadline(title) {
   return String(title).replace(/,\s*\d{1,3}\s*,/g, ',').replace(/,\s*\d{1,3}\b(?=\s|$)/g, '').replace(/\s+/g, ' ').trim();
 }

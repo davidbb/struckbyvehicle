@@ -8,7 +8,7 @@ body:
       value: |
         Paste a link to a news story, police release or other public source. Everything else is optional: leave a field blank if the source doesn't say.
 
-        **Don't include names, ages, addresses or licence plates.** Issues are public and permanent.
+        **Don't include names, exact ages, addresses or licence plates.** A rough age like "in his 50s" is fine. Issues are public and permanent.
   - type: input
     id: source
     attributes:

@@ -170,3 +170,21 @@ export function incidentPermalink(listPageUrl, id) {
   url.hash = id;
   return url.href;
 }
+
+/**
+ * The incident ID as typed, or pulled from a link copied off the site, such as
+ * https://struckbyvehicle.ca/ottawa/#ott-2026-12-14-c or .../ottawa/map/#ott-...
+ * Anything up to the last "#" is dropped, with stray spaces and slashes.
+ */
+export function incidentIdFrom(text) {
+  let id = (text || '').replace(/\s+/g, '').toLowerCase();
+  const hash = id.lastIndexOf('#');
+  if (hash >= 0) id = id.slice(hash + 1);
+  try { id = decodeURIComponent(id); } catch { /* keep as typed */ }
+  return id.replace(/^\/+|\/+$/g, '');
+}
+
+/** Incident IDs or site links, separated by commas, spaces or new lines. */
+export function incidentIdsFrom(text) {
+  return (text || '').split(/[\s,]+/).map(incidentIdFrom).filter(Boolean);
+}

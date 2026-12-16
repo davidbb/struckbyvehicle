@@ -153,6 +153,16 @@ test('a run by hand posts the given IDs, and a dry run posts nothing', async () 
   await assert.rejects(run({ api: null, ids: 'ott-2026-03-15-b', readData: () => data, dryRun: true, log: () => {} }), /isn't a published/);
 });
 
+test('a run by hand accepts links copied from the list or map page', async () => {
+  const data = [inc('ott-2026-12-14-c'), inc('ott-2026-12-14-b'), inc('ott-2026-03-15-a')];
+  const result = await run({
+    api: null,
+    ids: ' https://struckbyvehicle.ca/ottawa/#ott-2026-12-14-c, https://struckbyvehicle.ca/ottawa/map/#OTT-2026-12-14-B\nott-2026-03-15-a ',
+    readData: () => data, dryRun: true, log: () => {},
+  });
+  assert.deepEqual(result.posted.map((p) => p.id), ['ott-2026-12-14-c', 'ott-2026-12-14-b', 'ott-2026-03-15-a']);
+});
+
 test('the correction form\'s checkbox opts in, and the PR says what will be posted', () => {
   const form = readForm(parseIssueForm('### Incident ID\n\nott-2026-01-04-a\n\n### What changed\n\nX\n\n### Bluesky\n\n- [X] Post this update to Bluesky'), 'correction');
   assert.equal(form.post, true);

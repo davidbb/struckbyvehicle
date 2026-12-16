@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       ids:
-        description: Incident IDs to post as new, comma-separated
+        description: Incident IDs or links copied from the site, comma-separated
         required: true
       dry_run:
         description: Only show what would be posted

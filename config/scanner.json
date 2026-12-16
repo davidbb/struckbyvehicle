@@ -18,11 +18,10 @@
     {
       "id": "ottawa-citizen",
       "name": "Ottawa Citizen (via Google News)",
-      "enabled": false,
       "type": "rss",
       "aggregator": true,
       "url": "https://news.google.com/rss/search?q=site:ottawacitizen.com+(pedestrian+OR+pedestrians+OR+cyclist+OR+scooter+OR+%22e-bike%22+OR+struck+OR+hit+OR+%22run+over%22)+when:3d&hl=en-CA&gl=CA&ceid=CA:en",
-      "note": "Switched off 2026-12-16 (David): too many issues from unreliable sites that copy police releases. Delete \"enabled\": false to turn it back on. ottawacitizen.com no longer serves RSS: every feed URL redirects to the home page (dry runs, 2026-12-12). Links are Google redirects."
+      "note": "Kept on 2026-12-16 (David) when the other Google News searches were switched off: site:ottawacitizen.com returns only the Citizen's own stories, so no copycat sites. ottawacitizen.com no longer serves RSS: every feed URL redirects to the home page (checked again 2026-12-16). Links are Google redirects."
     },
     {
       "id": "ottawa-sun",

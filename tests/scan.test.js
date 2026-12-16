@@ -264,8 +264,10 @@ test('isPoliceUrl matches only the Ottawa Police site', () => {
   assert.ok(!isPoliceUrl('not a url'));
 });
 
-test('config: Google News searches are switched off', () => {
-  for (const f of config.feeds) if (/news\.google\.com/.test(f.url)) assert.equal(f.enabled, false, f.id);
+test('config: Google News searches are off, except the one limited to the Citizen\'s own site', () => {
+  const on = config.feeds.filter((f) => /news\.google\.com/.test(f.url) && f.enabled !== false);
+  assert.deepEqual(on.map((f) => f.id), ['ottawa-citizen']);
+  assert.match(on[0].url, /q=site:ottawacitizen\.com/);
 });
 
 test('pruneState forgets old URLs and old candidates', () => {

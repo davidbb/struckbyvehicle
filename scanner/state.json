@@ -71,7 +71,8 @@
   "ottawapolice.ca/en/news/posts/ottawa-police-service-launches-cruise-light-pilot-program-in-central-district": "2026-12-14",
   "ottawapolice.ca/en/news/posts/ottawa-man-facing-charges-in-voyeurism-investigation-police-believe-there-may-be-additional-victims": "2026-12-15",
   "ottawapolice.ca/en/news/posts/shooting-investigation-on-beausoleil-drive": "2026-12-15",
-  "ottawapolice.ca/en/news/posts/five-pedestrians-struck-within-span-of-11-minutes": "2026-12-15"
+  "ottawapolice.ca/en/news/posts/five-pedestrians-struck-within-span-of-11-minutes": "2026-12-15",
+  "ottawapolice.ca/en/news/posts/multiple-mailbox-break-ins-on-mcwatters-road-police-seek-to-identify-individual": "2026-12-16"
  },
  "recent": [
   {
@@ -664,33 +665,33 @@
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-16T16:45:29.232Z"
+   "lastOk": "2026-12-16T18:56:50.496Z"
   },
   "ottawa-sun": {
    "failures": 0,
-   "lastOk": "2026-12-16T16:45:29.232Z"
+   "lastOk": "2026-12-16T18:56:50.496Z"
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-16T16:45:29.232Z"
+   "lastOk": "2026-12-16T18:56:50.496Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-16T16:45:29.232Z"
+   "lastOk": "2026-12-16T18:56:50.496Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2026-12-16T16:45:29.232Z"
+   "lastOk": "2026-12-16T18:56:50.496Z"
   },
   "ottawa-citizen": {
    "failures": 0,
    "lastError": "2026-12-14: HTTP 429",
-   "lastOk": "2026-12-16T16:45:29.232Z"
+   "lastOk": "2026-12-16T18:56:50.496Z"
   },
   "cbc-ottawa": {
    "failures": 0,
    "lastError": "2026-12-14: HTTP 429",
-   "lastOk": "2026-12-16T16:45:29.232Z"
+   "lastOk": "2026-12-16T18:56:50.496Z"
   },
   "google-news-en": {
    "failures": 0,

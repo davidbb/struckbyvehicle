@@ -297,11 +297,16 @@
     "lat": 45.271,
     "lng": -75.746,
     "severity": "serious",
-    "notes": "A refrigerated cube van driver hit an e-bike rider around 9:30 a.m., causing life-threatening injuries.",
+    "notes": "Around 9:30 a.m. in Barrhaven, the driver of a refrigerated commercial cube van hit a man in his 20s who was riding an e-bike, leaving him with life-threatening injuries.",
+    "updated": "2026-12-16",
     "sources": [
       {
         "url": "https://www.facebook.com/OttawaPoliceService/photos/the-ottawa-police-service-is-seeking-witnesses-to-a-collision-that-occurred-on-t/1447460264079149/",
         "archive": "https://web.archive.org/web/2026/https://www.facebook.com/OttawaPoliceService/photos/the-ottawa-police-service-is-seeking-witnesses-to-a-collision-that-occurred-on-t/1447460264079149/"
+      },
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/driver-of-e-bike-in-critical-condition-following-barrhaven-crash/",
+        "archive": "https://web.archive.org/web/20261216171357/https://www.ctvnews.ca/ottawa/article/driver-of-e-bike-in-critical-condition-following-barrhaven-crash/"
       }
     ]
   },

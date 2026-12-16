@@ -32,6 +32,9 @@ export const STATE_BRANCH = 'scanner-state';
 export const STATE_PATH = 'scanner/state.json';
 export const CANDIDATE_LABEL = 'candidate';
 export const FEED_PROBLEM_LABEL = 'scanner-problem';
+// Red label on issues that link to a police release, so they stand out in the list.
+// .github/workflows/label-police.yml adds it to issues people open.
+export const POLICE_LABEL = 'police report';
 const DAY = 86_400_000;
 const SEEN_DAYS = 180; // longer than any feed keeps an item
 const GROUP_DAYS = 3; // how far back a new story is compared with earlier candidates
@@ -417,6 +420,7 @@ export async function scan({
         candidates.push({
           url: s.link, key: normalizeUrl(s.link), headline, outlet, published: s.published, match,
           feedId: feed.id, feedName: feed.name, feedType: feed.type, aggregator: !!feed.aggregator,
+          police: !!feed.police || isPoliceUrl(s.link),
           tokens: titleTokens(headline), streets: streetNames(`${s.title}\n${s.summary.slice(0, 3000)}`),
         });
       }
@@ -448,6 +452,7 @@ export async function scan({
       const sameOutlet = (o) => o.toLowerCase().startsWith(c.outlet.toLowerCase()) || c.outlet.toLowerCase().startsWith(o.toLowerCase());
       const quiet = group.reason === 'same-story' && (entry.outlets || []).some(sameOutlet);
       if (!quiet && !dryRun) await api('POST', `/issues/${entry.issue}/comments`, { body: groupComment(c, group.reason, repo) });
+      if (c.police && !dryRun) await api('POST', `/issues/${entry.issue}/labels`, { labels: [POLICE_LABEL] }).catch(() => {});
       if (!quiet) (entry.outlets ||= []).push(c.outlet);
       if (!quiet) for (const s of c.streets) if (!entry.streets.includes(s)) entry.streets.push(s);
       seen[c.key] = today;
@@ -463,7 +468,7 @@ export async function scan({
     let issue = { number: 0, html_url: '(dry run)' };
     if (!dryRun) {
       issue = await api('POST', '/issues', {
-        title, body: issueBody(c, { manualSite }), labels: ['incident', CANDIDATE_LABEL],
+        title, body: issueBody(c, { manualSite }), labels: ['incident', CANDIDATE_LABEL, ...(c.police ? [POLICE_LABEL] : [])],
       });
     }
     seen[c.key] = today;
@@ -502,6 +507,16 @@ export async function scan({
 
   if (!dryRun) pruneState(state, now);
   return report;
+}
+
+/** True for a link to the Ottawa Police site (news releases live there). */
+export function isPoliceUrl(url) {
+  try {
+    const host = new URL(url).hostname.toLowerCase();
+    return host === 'ottawapolice.ca' || host.endsWith('.ottawapolice.ca');
+  } catch {
+    return false;
+  }
 }
 
 /** Marks recent candidates whose issue was closed, so "same place" stories open new issues instead of hiding in a closed one. */
@@ -565,6 +580,7 @@ async function ensureLabels(api) {
   const want = [
     { name: CANDIDATE_LABEL, color: 'fbca04', description: 'Found by the feed scanner; not yet confirmed' },
     { name: FEED_PROBLEM_LABEL, color: 'd93f0b', description: 'A feed the scanner reads has stopped working' },
+    { name: POLICE_LABEL, color: 'b60205', description: 'Links to an Ottawa Police release' },
   ];
   for (const l of want) await api('POST', '/labels', l).catch(() => {}); // 422 when it exists
 }

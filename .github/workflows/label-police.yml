@@ -1,0 +1,33 @@
+name: Label police reports
+
+# Adds the red "police report" label to an issue that links to an Ottawa Police
+# release (ottawapolice.ca), so those stand out in the issue list. Issues the
+# feed scanner opens get the label from scripts/scan-feeds.js instead, because
+# issues opened by a workflow don't start other workflows.
+# No checkout and no npm install: one API call when the issue mentions the site.
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  issues: write
+
+jobs:
+  label:
+    if: github.repository_owner == 'davidbb'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Add the label when the issue links to ottawapolice.ca
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
+          BODY: ${{ github.event.issue.body }}
+          HAS_LABEL: ${{ contains(github.event.issue.labels.*.name, 'police report') }}
+        run: |
+          if [ "$HAS_LABEL" = "true" ]; then exit 0; fi
+          if printf '%s' "$BODY" | grep -qiE 'https?://([a-z0-9-]+\.)*ottawapolice\.ca([/:?#[:space:])]|$)'; then
+            gh api "repos/$REPO/issues/$NUMBER/labels" -f 'labels[]=police report' --silent
+            echo "Labelled #$NUMBER: links to an Ottawa Police release."
+          fi

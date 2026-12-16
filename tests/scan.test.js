@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import {
   parseFeed, extractLinks, normalizeUrl, compileKeywords, matchStory, titleTokens, similarity, streetNames,
   redactHeadline, splitAggregatorTitle, findGroup, issueBody, scan, emptyState, pruneState,
+  isPoliceUrl,
 } from '../scripts/scan-feeds.js';
 import { parseIssueForm, formKind, readForm } from '../scripts/issue-entry.js';
 
@@ -161,7 +162,7 @@ const testConfig = (feeds) => ({ ...config, feeds });
 const CTV = { id: 'a', name: 'Outlet A', type: 'rss', url: 'https://a.example/rss' };
 const SUN = { id: 'b', name: 'Outlet B', type: 'rss', url: 'https://b.example/rss' };
 const GOOGLE = { id: 'g', name: 'Google News search', type: 'rss', url: 'https://g.example/rss', aggregator: true };
-const POLICE = { id: 'p', name: 'Police', type: 'links', url: 'https://police.example/en/news/', linkPattern: '/en/news/posts/' };
+const POLICE = { id: 'p', name: 'Police', type: 'links', url: 'https://police.example/en/news/', linkPattern: '/en/news/posts/', police: true };
 
 test('scan opens one issue per story and comments copies onto it', async () => {
   const { api, calls } = fakeApi();
@@ -228,6 +229,7 @@ test('scan reads police release pages once and opens matching ones without archi
   const report = await scan({ config: testConfig([POLICE]), state, api, repo: 'x/y', get, now: NOW, log: () => {} });
   assert.equal(report.opened.length, 1);
   assert.doesNotMatch(calls.find((c) => c.path === '/issues').body.body, /web\.archive\.org/);
+  assert.deepEqual(calls.find((c) => c.path === '/issues').body.labels, ['incident', 'candidate', 'police report']);
   assert.equal(Object.keys(state.checked).length, 2);
 });
 
@@ -252,6 +254,20 @@ test('a feed that keeps failing gets one issue, closed when it recovers', async 
   await scan({ config: cfg, state, api, repo: 'x/y', get: feedsFrom({ [CTV.url]: rss([]) .replace('</channel>', '<item><title>x</title><link>https://a.example/z</link></item></channel>') }), now: NOW, log: () => {} });
   assert.ok(calls.some((c) => c.method === 'PATCH' && c.body.state === 'closed'));
   assert.equal(state.feeds.a.issue, undefined);
+});
+
+test('isPoliceUrl matches only the Ottawa Police site', () => {
+  assert.ok(isPoliceUrl('https://www.ottawapolice.ca/en/news/posts/x/'));
+  assert.ok(isPoliceUrl('https://ottawapolice.ca/en/news/'));
+  assert.ok(!isPoliceUrl('https://notottawapolice.ca/x'));
+  assert.ok(!isPoliceUrl('https://ottawacitizen.com/news/ottawapolice.ca'));
+  assert.ok(!isPoliceUrl('not a url'));
+});
+
+test('config: Google News searches are off, except ones limited to one outlet\'s own site', () => {
+  const on = config.feeds.filter((f) => /news\.google\.com/.test(f.url) && f.enabled !== false);
+  assert.deepEqual(on.map((f) => f.id), ['ottawa-citizen', 'cbc-ottawa']);
+  for (const f of on) assert.match(f.url, /\?q=site:[a-z.]+\+/, f.id);
 });
 
 test('pruneState forgets old URLs and old candidates', () => {

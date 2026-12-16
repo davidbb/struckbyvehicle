@@ -21,7 +21,7 @@
       "type": "rss",
       "aggregator": true,
       "url": "https://news.google.com/rss/search?q=site:ottawacitizen.com+(pedestrian+OR+pedestrians+OR+cyclist+OR+scooter+OR+%22e-bike%22+OR+struck+OR+hit+OR+%22run+over%22)+when:3d&hl=en-CA&gl=CA&ceid=CA:en",
-      "note": "ottawacitizen.com no longer serves RSS: every feed URL redirects to the home page (dry runs, 2026-12-12). Links are Google redirects."
+      "note": "Kept on 2026-12-16 (David) when the other Google News searches were switched off: site:ottawacitizen.com returns only the Citizen's own stories, so no copycat sites. ottawacitizen.com no longer serves RSS: every feed URL redirects to the home page (checked again 2026-12-16). Links are Google redirects."
     },
     {
       "id": "ottawa-sun",
@@ -39,7 +39,7 @@
       "type": "rss",
       "aggregator": true,
       "url": "https://news.google.com/rss/search?q=site:cbc.ca+%22Ottawa%22+(pedestrian+OR+pedestrians+OR+cyclist+OR+scooter+OR+%22e-bike%22+OR+struck+OR+hit+OR+%22run+over%22)+-%22Ottawa+County%22+-Michigan+-Illinois+-Kansas+-Ohio+when:3d&hl=en-CA&gl=CA&ceid=CA:en",
-      "note": "cbc.ca's RSS feed times out from GitHub Actions (dry runs, 2026-12-12). Yahoo News Canada republishes CBC stories; cite the Yahoo copy because cbc.ca can't be archived automatically."
+      "note": "Kept on 2026-12-16 (David) when the other Google News searches were switched off: site:cbc.ca returns only CBC's own stories. cbc.ca's RSS feed times out from GitHub Actions (dry runs, 2026-12-12), and Yahoo News Canada's RSS has been dead since September 2026. Yahoo republishes CBC stories; cite and archive the Yahoo copy because cbc.ca can't be archived automatically."
     },
     {
       "id": "citynews-ottawa",
@@ -70,23 +70,26 @@
       "type": "links",
       "url": "https://www.ottawapolice.ca/en/news/",
       "linkPattern": "/en/news/posts/",
-      "note": "No RSS feed. The scanner reads the news page, opens each new release once. Releases can disappear, so approve real ones promptly: approval archives them."
+      "note": "No RSS feed. The scanner reads the news page, opens each new release once. Releases can disappear, so approve real ones promptly: approval archives them.",
+      "police": true
     },
     {
       "id": "google-news-en",
       "name": "Google News search",
+      "enabled": false,
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Ottawa%22+(pedestrian+OR+cyclist+OR+scooter+OR+%22e-bike%22+OR+wheelchair)+(struck+OR+hit+OR+killed+OR+injured+OR+collision)+-%22Ottawa+County%22+-Michigan+-Illinois+-Kansas+-Ohio+when:3d&hl=en-CA&gl=CA&ceid=CA:en",
       "aggregator": true,
-      "note": "Catches outlets not read directly (Global, CP24, Yahoo, community papers). \"Ottawa\" is quoted so Google doesn't return other cities. Copies from outlets in googleNames are skipped when that outlet's own feed worked. Links are Google redirects. Ottawa County (Michigan) and US towns named Ottawa are excluded."
+      "note": "Switched off 2026-12-16 (David): too many issues from unreliable sites that copy police releases. Delete \"enabled\": false to turn it back on. Catches outlets not read directly (Global, CP24, Yahoo, community papers). \"Ottawa\" is quoted so Google doesn't return other cities. Copies from outlets in googleNames are skipped when that outlet's own feed worked. Links are Google redirects. Ottawa County (Michigan) and US towns named Ottawa are excluded."
     },
     {
       "id": "google-news-fr",
       "name": "Google News search (French)",
+      "enabled": false,
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Ottawa%22+(pi%C3%A9ton+OR+pi%C3%A9tonne+OR+cycliste+OR+trottinette)+(happ%C3%A9+OR+happ%C3%A9e+OR+heurt%C3%A9+OR+heurt%C3%A9e+OR+frapp%C3%A9+OR+frapp%C3%A9e+OR+collision)+when:3d&hl=fr-CA&gl=CA&ceid=CA:fr",
       "aggregator": true,
-      "note": "Le Droit, Radio-Canada and ONFR. Links are Google redirects."
+      "note": "Switched off 2026-12-16 (David): too many issues from unreliable sites that copy police releases. Delete \"enabled\": false to turn it back on. Le Droit, Radio-Canada and ONFR. Links are Google redirects."
     }
   ],
   "keywords": {

@@ -687,9 +687,12 @@
     "id": "ott-2026-10-24-a",
     "date": "2026-10-24",
     "mode": "pedestrian",
-    "location": "Huntmar Dr, Kanata",
+    "location": "Huntmar Dr. near Campeau Dr.",
+    "lat": 45.301,
+    "lng": -75.935,
     "severity": "serious",
-    "notes": "An SUV driver struck a woman about 6:15 p.m., causing life-threatening injuries.",
+    "notes": "An SUV driver struck a 51 year old woman at around 6:17 p.m. causing life-threatening injuries. She was transported to hospital.",
+    "updated": "2026-12-15",
     "sources": [
       {
         "url": "https://www.ottawapolice.ca/en/news/posts/serious-collision-on-huntmar-drive-seeking-witnesses/",

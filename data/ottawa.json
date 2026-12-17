@@ -295,6 +295,22 @@
     ]
   },
   {
+    "id": "ott-2026-06-09-a",
+    "date": "2026-06-09",
+    "mode": "pedestrian",
+    "location": "Southpark Dr. near Innes Rd.",
+    "lat": 45.431,
+    "lng": -75.566,
+    "severity": "injured",
+    "notes": "A driver struck a girl in Blackburn Hamlet in the morning; she was taken to hospital.",
+    "sources": [
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/child-taken-to-hospital-after-being-struck-by-vehicle-in-blackburn-hamlet/",
+        "archive": "https://web.archive.org/web/20261217211409/https://www.ctvnews.ca/ottawa/article/child-taken-to-hospital-after-being-struck-by-vehicle-in-blackburn-hamlet/"
+      }
+    ]
+  },
+  {
     "id": "ott-2026-06-14-a",
     "date": "2026-06-14",
     "mode": "micromobility",

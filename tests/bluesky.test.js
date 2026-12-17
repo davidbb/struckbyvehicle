@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  diffIncidents, describe, waitForSite, buildPost, graphemes, whatChanged, postsFor, replyRef, plan, run, MAX_POSTS,
+  diffIncidents, describe, waitForSite, buildPost, graphemes, whatChanged, postsFor, replyRef, plan, run, MAX_POSTS, MAX_AGE_DAYS, tooOld,
 } from '../scripts/post-bluesky.js';
 import { blueskyNote } from '../scripts/approve-issue.js';
 import { BLUESKY_LABEL } from '../scripts/post-bluesky.js';
@@ -10,6 +10,8 @@ import { execFileSync } from 'node:child_process';
 import { readForm, parseIssueForm } from '../scripts/issue-entry.js';
 
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/ottawa.example.json', import.meta.url), 'utf8'));
+// "Today" for tests, a few days after the fixtures' dates.
+const today = '2026-03-20';
 const inc = (id, extra = {}) => ({ id, date: '2026-03-15', mode: 'pedestrian', sources: [{ url: `https://news.example/${id}` }], ...extra });
 
 test('only incidents new to the site, or changed, are picked up', () => {
@@ -88,12 +90,12 @@ test('updates are posted only when their pull request has the label', async () =
   const pulls = [{
     title: 'Correct ott-2026-03-15-a', merged_at: '2026-12-15', labels: [{ name: BLUESKY_LABEL }], body: '**What changed:** The pedestrian died.',
   }];
-  const posts = await plan({ api: fakeGitHub({ before, pulls }), before: 'a1', after: 'b2', data });
+  const posts = await plan({ api: fakeGitHub({ before, pulls }), before: 'a1', after: 'b2', today, data });
   assert.deepEqual(posts.map((p) => [p.incident.id, p.kind, p.note]), [
     ['ott-2026-03-16-a', 'new', undefined],
     ['ott-2026-03-15-a', 'update', 'The pedestrian died.'],
   ]);
-  const unlabelled = await plan({ api: fakeGitHub({ before, pulls: [{ ...pulls[0], labels: [] }] }), before: 'a1', after: 'b2', data });
+  const unlabelled = await plan({ api: fakeGitHub({ before, pulls: [{ ...pulls[0], labels: [] }] }), before: 'a1', after: 'b2', today, data });
   assert.deepEqual(unlabelled.map((p) => p.kind), ['new']);
   // A new branch push (no previous commit) posts nothing.
   assert.deepEqual(await plan({ api: fakeGitHub({ before }), before: '0'.repeat(64), after: 'b2', data }), []);
@@ -115,7 +117,7 @@ test('posting skips incidents already posted and replies to the original', async
     post: async (p) => { sent.push(p); return { uri: 'at://r', cid: 'cr' }; },
   });
   const result = await run({
-    api: fakeGitHub({ before, pulls }), before: 'a1', after: 'b2', readData: () => data, login, log: () => {}, waitSite: async () => true,
+    api: fakeGitHub({ before, pulls }), before: 'a1', after: 'b2', today, readData: () => data, login, log: () => {}, waitSite: async () => true,
     drawImage: async () => Buffer.from('png'),
   });
   assert.deepEqual(result.posted, [{ id: 'ott-2026-03-15-a', kind: 'update', reply: true }]);
@@ -131,7 +133,7 @@ test('a bulk import posts nothing', async () => {
   const data = Array.from({ length: MAX_POSTS + 1 }, (_, n) => inc(`ott-2026-03-15-${'abcdefgh'[n]}`));
   let loggedIn = false;
   const result = await run({
-    api: fakeGitHub({ before: [] }), before: 'a1', after: 'b2', readData: () => data, login: async () => { loggedIn = true; }, log: () => {},
+    api: fakeGitHub({ before: [] }), before: 'a1', after: 'b2', today, readData: () => data, login: async () => { loggedIn = true; }, log: () => {},
   });
   assert.equal(result.skipped, MAX_POSTS + 1);
   assert.equal(loggedIn, false);
@@ -209,4 +211,19 @@ test('a post still goes out if the card image fails, and cards count as earlier 
   assert.ok(logs.some((m) => /No card image \(too big\)/.test(m)));
   const url = 'https://struckbyvehicle.ca/ottawa/#ott-2026-03-15-a';
   assert.equal(postsFor([{ record: { embed: { external: { uri: url } } } }], url).length, 1);
+});
+
+test('new incidents dated more than a month ago are not posted, but a run by hand still posts them', async () => {
+  assert.equal(MAX_AGE_DAYS, 30);
+  assert.equal(tooOld(inc('x', { date: '2026-02-18' }), today), false); // 30 days before
+  assert.equal(tooOld(inc('x', { date: '2026-02-17' }), today), true);
+  assert.equal(tooOld(inc('x', { date: '2026-02' }), today), false); // month-only: its last day
+  assert.equal(tooOld(inc('x', { date: '2026-01' }), today), true);
+  const data = [inc('ott-2026-01-10-a', { date: '2026-01-10' }), inc('ott-2026-03-15-a')];
+  const logs = [];
+  const posts = await plan({ api: fakeGitHub({ before: [] }), before: 'a1', after: 'b2', today, data, log: (m) => logs.push(m) });
+  assert.deepEqual(posts.map((p) => p.incident.id), ['ott-2026-03-15-a']);
+  assert.match(logs.join('\n'), /ott-2026-01-10-a .*isn't posted/);
+  const byHand = await plan({ data, ids: 'ott-2026-01-10-a' });
+  assert.deepEqual(byHand.map((p) => p.incident.id), ['ott-2026-01-10-a']);
 });

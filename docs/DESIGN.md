@@ -339,7 +339,7 @@ The **Correct an incident** form references the incident `id`. Fill in only what
 
 - **New incidents** are always posted: any entry that newly appears on the site, either added or verified after being unverified.
 - **Updates** are posted only on request. The **Correct an incident** form has a "Post this update to Bluesky" checkbox; when it's ticked, the approval pull request gets the `post-to-bluesky` label, and its "What changed" text is posted as `Update: …`, as a reply in the incident's thread (found by the link in the account's recent posts), or on its own if the incident was never posted. The label can also be added to or removed from any pull request by hand before merging.
-- **Never posted:** unverified and retracted entries.
+- **Never posted:** unverified and retracted entries, and new incidents dated more than 30 days before the day they land on `main` (late finds, such as one spotted in someone else's dataset months later). A month-only date counts as the last day of its month. The run's log names each one skipped; post any of them by hand if wanted.
 
 **What a post looks like**
 
@@ -356,7 +356,7 @@ The **Correct an incident** form references the incident `id`. Fill in only what
 - **No double posts:** an incident whose permalink already appears in the account's recent posts is skipped, so a rerun is safe.
 - **Live site first:** before posting, it waits (up to about 10 minutes) until the live site serves the new data, so a link followed right away works.
 
-**By hand:** Actions › Post to Bluesky › Run workflow. Enter incident IDs or links copied from the list or map page (`struckbyvehicle.ca/ottawa/#<id>` or `/ottawa/map/#<id>`), separated by commas or spaces. Tick "dry run" to see the posts in the run's log without posting. A manual run posts the incidents as new and skips the bulk guard, but not the published-only rule or the double-post check.
+**By hand:** Actions › Post to Bluesky › Run workflow. Enter incident IDs or links copied from the list or map page (`struckbyvehicle.ca/ottawa/#<id>` or `/ottawa/map/#<id>`), separated by commas or spaces. Tick "dry run" to see the posts in the run's log without posting. A manual run posts the incidents as new and skips the bulk guard and the 30-day rule, but not the published-only rule or the double-post check.
 
 **Setup.** The login lives in a GitHub Actions environment named `bluesky`, limited to the `main` branch: the app password as the secret `BLUESKY_APP_PASSWORD` and the handle as the variable `BLUESKY_HANDLE`. Without them the workflow only prints what it would post.
 

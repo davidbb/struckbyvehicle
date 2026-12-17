@@ -642,11 +642,12 @@
     "id": "ott-2026-10-20-a",
     "date": "2026-10-20",
     "mode": "pedestrian",
-    "location": "Riverside Dr north of Heron Rd",
-    "lat": 45.377,
-    "lng": -75.692,
+    "location": "Riverside Dr near Bronson Ave",
+    "lat": 45.382,
+    "lng": -75.688,
     "severity": "serious",
     "notes": "A driver struck a woman about 4:30 a.m., causing life-threatening injuries.",
+    "updated": "2026-12-17",
     "sources": [
       {
         "url": "https://www.ottawapolice.ca/en/news/posts/pedestrian-struck-on-riverside-drive-life-threatening-condition/",

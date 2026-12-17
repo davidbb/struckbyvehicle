@@ -54,7 +54,8 @@
   "news.google.com/rss/articles/CBMiWkFVX3lxTE5jM2Z3djE5YzhWZHhOYjJkUk90cDlGZWF5ZGZWMlN5VXhUaUFtb1RTWjRrZnBKdmNNN0VEUkREQkNoVldVM1RCendHaTRycmsyMXJ0NjJqMTFmQQ": "2026-12-15",
   "news.google.com/rss/articles/CBMiUEFVX3lxTE1WNzBTUVZiQmV6dThQWnk0MHREYmxvRV9EVFB1Tm1qOE9iLWhlSlEySGQ0eGN2VmlxSVRZQ2N6Wm1WbjVvR3F0N3dzTGFYZGha": "2026-12-16",
   "news.google.com/rss/articles/CBMibEFVX3lxTE0zSzN1bjFZdi1aSHBDbHVfZUtkaEIzc3FxWUpVQmtDNmtfNThlMi1teG4yS2xxRUxKTU1GcktHMjUyak02djNxaWlPdGVONGE0THJreUJyRUFVakZ4cEdlSzFEVHBIU0hMWFBUVw": "2026-12-17",
-  "ici.radio-canada.ca/article/info/2307952/conduite-dangereuse-policier-moto-quebec": "2026-12-17"
+  "ici.radio-canada.ca/article/info/2307952/conduite-dangereuse-policier-moto-quebec": "2026-12-17",
+  "news.google.com/rss/articles/CBMiUEFVX3lxTE5FUU9HMU9XZ0ZreC10N3J0bmtwTkdXbno0Y25sZG03aWtSdVdJaUpDNEdVUW5STm1DTmtVc29XeGN2ZVJNaVh3b3ZNY1g3VVVl": "2026-12-17"
  },
  "checked": {
   "ottawapolice.ca/en/news/posts/four-arrested-following-attempted-vehicle-thefts-in-south-manotick": "2026-12-12",
@@ -674,39 +675,67 @@
    "streets": [],
    "outlets": [
     "Radio-Canada Ottawa-Gatineau"
+   ],
+   "open": false
+  },
+  {
+   "issue": 103,
+   "key": "news.google.com/rss/articles/CBMiUEFVX3lxTE5FUU9HMU9XZ0ZreC10N3J0bmtwTkdXbno0Y25sZG03aWtSdVdJaUpDNEdVUW5STm1DTmtVc29XeGN2ZVJNaVh3b3ZNY1g3VVVl",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5FUU9HMU9XZ0ZreC10N3J0bmtwTkdXbno0Y25sZG03aWtSdVdJaUpDNEdVUW5STm1DTmtVc29XeGN2ZVJNaVh3b3ZNY1g3VVVl?oc=5",
+   "headline": "60-year-old man dead after vehicle struck by loose tire on Highway 401: OPP",
+   "published": "2026-12-17T13:41:46.000Z",
+   "seenAt": "2026-12-17T17:55:31.118Z",
+   "tokens": [
+    "60",
+    "year",
+    "old",
+    "dead",
+    "vehicle",
+    "struck",
+    "loose",
+    "tire",
+    "highway",
+    "401",
+    "opp"
+   ],
+   "streets": [
+    "hwy 401"
+   ],
+   "outlets": [
+    "CBC"
    ]
   }
  ],
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-17T17:51:56.018Z"
+   "lastOk": "2026-12-17T17:55:31.118Z"
   },
   "ottawa-sun": {
    "failures": 0,
-   "lastOk": "2026-12-17T17:51:56.018Z"
+   "lastOk": "2026-12-17T17:55:31.118Z"
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-17T17:51:56.018Z"
+   "lastOk": "2026-12-17T17:55:31.118Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-17T17:51:56.018Z"
+   "lastOk": "2026-12-17T17:55:31.118Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2026-12-17T17:51:56.018Z"
+   "lastOk": "2026-12-17T17:55:31.118Z"
   },
   "ottawa-citizen": {
    "failures": 0,
    "lastError": "2026-12-14: HTTP 429",
-   "lastOk": "2026-12-17T17:51:56.018Z"
+   "lastOk": "2026-12-17T17:55:31.118Z"
   },
   "cbc-ottawa": {
-   "failures": 1,
+   "failures": 0,
    "lastError": "2026-12-17: HTTP 429",
-   "lastOk": "2026-12-17T10:57:33.904Z"
+   "lastOk": "2026-12-17T17:55:31.118Z"
   },
   "google-news-en": {
    "failures": 0,

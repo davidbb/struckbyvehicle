@@ -125,8 +125,12 @@ How the pieces fit:
 | `assets/map/ottawa.pmtiles` | The base map file |
 | `assets/map/fonts/`, `assets/map/sprites/` | Label fonts (Latin ranges only) and map icons from [protomaps/basemaps-assets](https://github.com/protomaps/basemaps-assets) |
 | `config/basemap.json` | Area, zoom and size limit of the base map file |
+| `assets/map/ottawa-wards.geojson` | Ottawa's ward boundaries, simplified (City of Ottawa open data) |
+| `config/wards.json` | Where each city's ward boundaries come from |
 
 **Refreshing the base map.** The *Build base map* workflow cuts the area in `config/basemap.json` out of the latest Protomaps daily build of OpenStreetMap and saves `assets/map/ottawa.pmtiles`. It runs every January 15, whenever `config/basemap.json` changes, or by hand from the Actions tab (*Run workflow*). On `main` it opens a pull request with the new file; on any other branch it commits to that branch. The file is about 30 MB at zoom 14 (the map stretches it for closer zooms). The workflow fails if it grows past `maxMegabytes` (90), well under GitHub's 100 MB file limit and Pages' 1 GB site limit. Each refresh adds a new copy to the repository history, which is fine at once a year.
+
+**Wards.** The map has a ward filter when the city has a ward boundaries file. Wards are not stored in the data: the page works out each incident's ward from its `lat`/`lng`, so incidents without coordinates have no ward, and one right on a boundary may land in the ward next door (coordinates are rounded to about 100 m). A city without an entry in `config/wards.json` simply has no ward filter. The *Build ward boundaries* workflow downloads the boundaries named in `config/wards.json` from the city's ArcGIS service, simplified by the server to about 20 m, and saves them under `assets/map/`. It runs when that file or `scripts/build-wards.js` changes, or by hand; on `main` it opens a pull request. Ottawa's current wards (24, in force since the 2022 election) are the City's *Wards 2022-2026* layer. If the City redraws its wards, point `source` at the new layer and update `expectedCount`.
 
 ### Client-side computation
 

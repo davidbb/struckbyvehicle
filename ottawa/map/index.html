@@ -34,7 +34,7 @@
     </nav>
   </header>
 
-  <main id="map-app" data-src="../../data/ottawa.json" data-tiles="../../assets/map/ottawa.pmtiles" data-assets="../../assets/map/" data-tracking-year="2026">
+  <main id="map-app" data-src="../../data/ottawa.json" data-tiles="../../assets/map/ottawa.pmtiles" data-assets="../../assets/map/" data-wards="../../assets/map/ottawa-wards.geojson" data-tracking-year="2026">
     <h1 class="map-title">Where drivers struck people in Ottawa</h1>
 
     <form class="map-filters" id="map-filters" aria-label="Filter incidents">
@@ -60,6 +60,11 @@
           <option value="unknown">Not reported</option>
         </select>
       </label>
+      <label id="ward-filter" hidden>Ward
+        <select name="ward" id="filter-ward">
+          <option value="all">All wards</option>
+        </select>
+      </label>
     </form>
 
     <p class="status map-status" id="map-status" role="status" tabindex="-1">Loading incidents…</p>
@@ -75,7 +80,7 @@
       <h2 id="legend-heading" class="visually-hidden">Legend</h2>
       <ul class="legend-list" id="legend-severity" aria-label="Colour shows the outcome"></ul>
       <ul class="legend-list" id="legend-mode" aria-label="Symbol shows who was struck"></ul>
-      <p class="legend-note">Locations are approximate, rounded to the nearest block or intersection. Numbered circles group nearby incidents; zoom in or tap one to see them. Incidents with no reported location are on the <a href="../">Incidents</a> list but not the map.</p>
+      <p class="legend-note">Locations are approximate, rounded to the nearest block or intersection. Numbered circles group nearby incidents; zoom in or tap one to see them. Incidents with no reported location are on the <a href="../">Incidents</a> list but not the map. Wards are worked out from these approximate locations, so an incident right on a ward boundary may count in the ward next door.</p>
     </section>
     <noscript><p class="status">This map needs JavaScript. The same incidents are listed on the <a href="../">Incidents</a> page.</p></noscript>
   </main>
@@ -83,7 +88,7 @@
   <footer class="site-footer">
     <p><strong>Tracking since January 1, 2026.</strong> Pedestrians, cyclists, e-scooter and e-bike riders, and people using mobility devices. Every incident links to a public source.</p>
     <p><a href="../about/">About and how we count</a> <span aria-hidden="true">·</span> <a href="https://github.com/davidbb/struckbyvehicle#report-an-incident-or-a-correction">Report an incident or a correction</a> <span aria-hidden="true">·</span> <a href="../../data/ottawa.json">Download the data</a></p>
-    <p class="map-credit">Base map: <a href="https://protomaps.com">Protomaps</a>, data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+    <p class="map-credit">Base map: <a href="https://protomaps.com">Protomaps</a>, data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Ward boundaries contain information licensed under the <a href="https://www.ottawa.ca/opendata">Open Government Licence – City of Ottawa</a>.</p>
   </footer>
   <script data-goatcounter="https://struckbyvehicle.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

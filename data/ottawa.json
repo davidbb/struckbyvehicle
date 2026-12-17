@@ -234,6 +234,27 @@
     ]
   },
   {
+    "id": "ott-2026-05-10-a",
+    "date": "2026-05-10",
+    "mode": "pedestrian",
+    "location": "Carling Ave at Preston St",
+    "lat": 45.398,
+    "lng": -75.708,
+    "severity": "injured",
+    "count": 3,
+    "notes": "A motorcycle rider struck three pedestrians in Little Italy around 7:50 p.m. Two men in their 20s and 30s and a woman in her 30s were taken to hospital in stable condition, with non-life-threatening injuries.",
+    "sources": [
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/three-injured-including-pedestrian-in-little-italy-crash-involving-motorcycle/",
+        "archive": "https://web.archive.org/web/20261217202724/https://www.ctvnews.ca/ottawa/article/three-injured-including-pedestrian-in-little-italy-crash-involving-motorcycle/"
+      },
+      {
+        "url": "https://www.edgelegal.ca/news/several-people-injured-in-collision-involving-motorcycle-in-ottawas-little-italy/",
+        "archive": "https://web.archive.org/web/20261217202807/https://www.edgelegal.ca/news/several-people-injured-in-collision-involving-motorcycle-in-ottawas-little-italy/"
+      }
+    ]
+  },
+  {
     "id": "ott-2026-05-11-a",
     "date": "2026-05-11",
     "mode": "pedestrian",

@@ -77,7 +77,8 @@
   "ottawapolice.ca/en/news/posts/shooting-investigation-on-beausoleil-drive": "2026-12-15",
   "ottawapolice.ca/en/news/posts/five-pedestrians-struck-within-span-of-11-minutes": "2026-12-15",
   "ottawapolice.ca/en/news/posts/multiple-mailbox-break-ins-on-mcwatters-road-police-seek-to-identify-individual": "2026-12-16",
-  "ottawapolice.ca/en/news/posts/youth-arrested-in-connection-with-earl-grey-drive-homicide-investigation": "2026-12-17"
+  "ottawapolice.ca/en/news/posts/youth-arrested-in-connection-with-earl-grey-drive-homicide-investigation": "2026-12-17",
+  "ottawapolice.ca/en/news/posts/project-max-follows-operation-grinch-with-22-criminal-charges-one-arrest-and-one-person-wanted": "2026-12-17"
  },
  "recent": [
   {
@@ -105,52 +106,6 @@
     "CBC",
     "CBC",
     "https://unpublished.ca/"
-   ],
-   "open": false
-  },
-  {
-   "issue": 43,
-   "key": "news.google.com/rss/articles/CBMie0FVX3lxTE5fX0JSOWktRnpPeEVsaXhVT1BBMnIzVHY4dXp6ZlBKNHExRjE0U2FWcUNaU1dVRnNxWThSRTQ2dld2RHowai00YjZnTllwU1RyR0NSd09zbmViQ1ZjVC1Jb19Nejk2QmJSSTdUOGlrXy1Gd0ZmbGE1Q3pyMA",
-   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5fX0JSOWktRnpPeEVsaXhVT1BBMnIzVHY4dXp6ZlBKNHExRjE0U2FWcUNaU1dVRnNxWThSRTQ2dld2RHowai00YjZnTllwU1RyR0NSd09zbmViQ1ZjVC1Jb19Nejk2QmJSSTdUOGlrXy1Gd0ZmbGE1Q3pyMA?oc=5",
-   "headline": "E-scooter rider dead after collision at Merivale and Coldrey",
-   "published": "2026-12-13T20:48:25.000Z",
-   "seenAt": "2026-12-13T23:47:26.899Z",
-   "tokens": [
-    "scooter",
-    "rider",
-    "dead",
-    "collision",
-    "merivale",
-    "coldrey"
-   ],
-   "streets": [],
-   "outlets": [
-    "Yahoo News Canada",
-    "Ottawa Citizen"
-   ],
-   "open": false
-  },
-  {
-   "issue": 44,
-   "key": "news.google.com/rss/articles/CBMiyAFBVV95cUxNaDNCaWVfYUIxNGtrcU9kYmhBZmcyVHhPRmx1c2l0aEl5YTMxaHd5cGJfeG5CblNvNktQU3dMQ3dWU2ZqclNLeU5HSjMzMExQUTd2NTZXNm5CZXRQMnpVRVdqdGdoWkR3NnBjcWRwVW1MWWNnZmljVEhDSWwtNnFMSUhUOUhJYzJzX2pvX25JZHRZVEpNOU9wc0kyRHU4UzE3NlY5VF8tUFNaVkhCa2g0Q195eWN6YlNxcm1fd3RPU2JQeDhkRk03YQ",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNaDNCaWVfYUIxNGtrcU9kYmhBZmcyVHhPRmx1c2l0aEl5YTMxaHd5cGJfeG5CblNvNktQU3dMQ3dWU2ZqclNLeU5HSjMzMExQUTd2NTZXNm5CZXRQMnpVRVdqdGdoWkR3NnBjcWRwVW1MWWNnZmljVEhDSWwtNnFMSUhUOUhJYzJzX2pvX25JZHRZVEpNOU9wc0kyRHU4UzE3NlY5VF8tUFNaVkhCa2g0Q195eWN6YlNxcm1fd3RPU2JQeDhkRk03YQ?oc=5",
-   "headline": "Pedestrian seriously injured after being struck by driver of vehicle in North York",
-   "published": "2026-12-13T23:09:27.000Z",
-   "seenAt": "2026-12-13T23:47:26.899Z",
-   "tokens": [
-    "pedestrian",
-    "seriously",
-    "injured",
-    "being",
-    "struck",
-    "driver",
-    "vehicle",
-    "north",
-    "york"
-   ],
-   "streets": [],
-   "outlets": [
-    "CP24"
    ],
    "open": false
   },
@@ -703,39 +658,40 @@
    ],
    "outlets": [
     "CBC"
-   ]
+   ],
+   "open": false
   }
  ],
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-17T17:55:31.118Z"
+   "lastOk": "2026-12-17T23:38:05.523Z"
   },
   "ottawa-sun": {
    "failures": 0,
-   "lastOk": "2026-12-17T17:55:31.118Z"
+   "lastOk": "2026-12-17T23:38:05.523Z"
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-17T17:55:31.118Z"
+   "lastOk": "2026-12-17T23:38:05.523Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-17T17:55:31.118Z"
+   "lastOk": "2026-12-17T23:38:05.523Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2026-12-17T17:55:31.118Z"
+   "lastOk": "2026-12-17T23:38:05.523Z"
   },
   "ottawa-citizen": {
    "failures": 0,
    "lastError": "2026-12-14: HTTP 429",
-   "lastOk": "2026-12-17T17:55:31.118Z"
+   "lastOk": "2026-12-17T23:38:05.523Z"
   },
   "cbc-ottawa": {
    "failures": 0,
    "lastError": "2026-12-17: HTTP 429",
-   "lastOk": "2026-12-17T17:55:31.118Z"
+   "lastOk": "2026-12-17T23:38:05.523Z"
   },
   "google-news-en": {
    "failures": 0,

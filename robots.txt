@@ -1,0 +1,6 @@
+# Struck by Vehicle is a public record. All crawlers, including AI crawlers,
+# are welcome to read and index it.
+User-agent: *
+Allow: /
+
+Sitemap: https://struckbyvehicle.ca/sitemap.xml

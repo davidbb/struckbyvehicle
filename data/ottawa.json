@@ -843,7 +843,9 @@
     "location": "Walkley Rd near Heron Rd",
     "lat": 45.381,
     "lng": -75.638,
+    "severity": "injured",
     "notes": "A driver struck a cyclist about 5:35 p.m.; paramedics took them to hospital.",
+    "updated": "2026-12-17",
     "sources": [
       {
         "url": "https://www.ctvnews.ca/ottawa/article/cyclist-struck-by-vehicle-on-walkley-road-paramedics/",

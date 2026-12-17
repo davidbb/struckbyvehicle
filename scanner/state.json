@@ -51,7 +51,8 @@
   "news.google.com/rss/articles/CBMiekFVX3lxTE9DNFhmZ21iNHdLQXM1NERyWkViQjZKYjZpZTNNSTJiaWlxWkZVMDE5YWF3ZmZjamROeW9DcUtZdktFZTVONW5faV84cFV1NklRRlFFVngzWnlwaWg3RUxVMF83Qm43c2dxaVBNaVBTdlE4QW00RVg2cmtn": "2026-12-15",
   "news.google.com/rss/articles/CBMidkFVX3lxTFBkZ2RscDZMR3hrMTNSeThMTkJHV2l1TFZlNVFjOFJRWnVVcURtM1FUSW5pZE5zaHItZ2c4Z2JhSmhxdk44VXJPMUptX25Kel90NGJHVUNqdXJxX2xjdGFWRnhUSE4xdW12cnZZNTFpbUtBNTR4MFE": "2026-12-15",
   "ottawa.citynews.ca/2026/12/15/2-laguardia-controllers-were-fired-for-leaving-early-on-night-jet-struck-truck-memo-shows": "2026-12-15",
-  "news.google.com/rss/articles/CBMiWkFVX3lxTE5jM2Z3djE5YzhWZHhOYjJkUk90cDlGZWF5ZGZWMlN5VXhUaUFtb1RTWjRrZnBKdmNNN0VEUkREQkNoVldVM1RCendHaTRycmsyMXJ0NjJqMTFmQQ": "2026-12-15"
+  "news.google.com/rss/articles/CBMiWkFVX3lxTE5jM2Z3djE5YzhWZHhOYjJkUk90cDlGZWF5ZGZWMlN5VXhUaUFtb1RTWjRrZnBKdmNNN0VEUkREQkNoVldVM1RCendHaTRycmsyMXJ0NjJqMTFmQQ": "2026-12-15",
+  "news.google.com/rss/articles/CBMiUEFVX3lxTE1WNzBTUVZiQmV6dThQWnk0MHREYmxvRV9EVFB1Tm1qOE9iLWhlSlEySGQ0eGN2VmlxSVRZQ2N6Wm1WbjVvR3F0N3dzTGFYZGha": "2026-12-16"
  },
  "checked": {
   "ottawapolice.ca/en/news/posts/four-arrested-following-attempted-vehicle-thefts-in-south-manotick": "2026-12-12",
@@ -75,48 +76,6 @@
   "ottawapolice.ca/en/news/posts/multiple-mailbox-break-ins-on-mcwatters-road-police-seek-to-identify-individual": "2026-12-16"
  },
  "recent": [
-  {
-   "issue": 21,
-   "key": "ctvnews.ca/ottawa/article/woman-90-dies-after-being-struck-by-vehicle-near-perth-ont",
-   "url": "https://www.ctvnews.ca/ottawa/article/woman-90-dies-after-being-struck-by-vehicle-near-perth-ont/",
-   "headline": "Woman, dies after being struck by vehicle near Perth, Ont.",
-   "published": "2026-12-12T19:44:48.000Z",
-   "seenAt": "2026-12-12T17:40:25.091Z",
-   "tokens": [
-    "dies",
-    "being",
-    "struck",
-    "vehicle",
-    "perth",
-    "ont"
-   ],
-   "streets": [],
-   "outlets": [
-    "CTV News Ottawa"
-   ],
-   "open": false
-  },
-  {
-   "issue": 39,
-   "key": "news.google.com/rss/articles/CBMiggFBVV95cUxPYXdHMW5adkVwdTlCa2M4aHc3T3g3TDR6eVlCY3FOSUlYVTFqai1zeDhRR1pFX1FlWndCMmJ3cUhtRXBnTGFyaG1UUWs1R0NuTU5GZjVrbGpTay1IeUZVUG1NMWtCLVdmS3VVM20zT196UzEzZlFwQWxlX3l0VDVueFVR",
-   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPYXdHMW5adkVwdTlCa2M4aHc3T3g3TDR6eVlCY3FOSUlYVTFqai1zeDhRR1pFX1FlWndCMmJ3cUhtRXBnTGFyaG1UUWs1R0NuTU5GZjVrbGpTay1IeUZVUG1NMWtCLVdmS3VVM20zT196UzEzZlFwQWxlX3l0VDVueFVR?oc=5",
-   "headline": "Pedestrian, killed in collision east of Perth",
-   "published": "2026-12-13T00:10:00.000Z",
-   "seenAt": "2026-12-13T04:25:18.928Z",
-   "tokens": [
-    "pedestrian",
-    "killed",
-    "collision",
-    "east",
-    "perth"
-   ],
-   "streets": [],
-   "outlets": [
-    "Yahoo News Canada",
-    "Ottawa Citizen"
-   ],
-   "open": false
-  },
   {
    "issue": 42,
    "key": "ctvnews.ca/ottawa/article/man-riding-e-scooter-struck-by-vehicle-in-carlington",
@@ -660,38 +619,64 @@
     "CBC"
    ],
    "open": false
+  },
+  {
+   "issue": 99,
+   "key": "news.google.com/rss/articles/CBMiUEFVX3lxTE1WNzBTUVZiQmV6dThQWnk0MHREYmxvRV9EVFB1Tm1qOE9iLWhlSlEySGQ0eGN2VmlxSVRZQ2N6Wm1WbjVvR3F0N3dzTGFYZGha",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1WNzBTUVZiQmV6dThQWnk0MHREYmxvRV9EVFB1Tm1qOE9iLWhlSlEySGQ0eGN2VmlxSVRZQ2N6Wm1WbjVvR3F0N3dzTGFYZGha?oc=5",
+   "headline": "90-year-old pedestrian dies after being hit by bus in Vancouver earlier this month",
+   "published": "2026-12-16T23:25:30.000Z",
+   "seenAt": "2026-12-17T01:25:15.131Z",
+   "tokens": [
+    "90",
+    "year",
+    "old",
+    "pedestrian",
+    "dies",
+    "being",
+    "hit",
+    "bus",
+    "vancouver",
+    "earlier",
+    "this",
+    "month"
+   ],
+   "streets": [],
+   "outlets": [
+    "CBC"
+   ]
   }
  ],
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-16T18:56:50.496Z"
+   "lastOk": "2026-12-17T01:25:15.131Z"
   },
   "ottawa-sun": {
    "failures": 0,
-   "lastOk": "2026-12-16T18:56:50.496Z"
+   "lastOk": "2026-12-17T01:25:15.131Z"
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-16T18:56:50.496Z"
+   "lastOk": "2026-12-17T01:25:15.131Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-16T18:56:50.496Z"
+   "lastOk": "2026-12-17T01:25:15.131Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2026-12-16T18:56:50.496Z"
+   "lastOk": "2026-12-17T01:25:15.131Z"
   },
   "ottawa-citizen": {
    "failures": 0,
    "lastError": "2026-12-14: HTTP 429",
-   "lastOk": "2026-12-16T18:56:50.496Z"
+   "lastOk": "2026-12-17T01:25:15.131Z"
   },
   "cbc-ottawa": {
    "failures": 0,
    "lastError": "2026-12-14: HTTP 429",
-   "lastOk": "2026-12-16T18:56:50.496Z"
+   "lastOk": "2026-12-17T01:25:15.131Z"
   },
   "google-news-en": {
    "failures": 0,

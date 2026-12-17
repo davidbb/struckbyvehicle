@@ -1,0 +1,62 @@
+name: Build ward boundaries
+
+# Downloads each city's ward boundaries (config/wards.json) from the city's
+# open data service and saves a small GeoJSON file for the map's ward filter.
+# Runs when config/wards.json or the script changes, or by hand from the
+# Actions tab. On the default branch it opens a pull request; on any other
+# branch it commits the new file to that branch.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - config/wards.json
+      - scripts/build-wards.js
+      - .github/workflows/build-wards.yml
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: build-wards-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 22
+
+      - name: Download and simplify the boundaries
+        run: node scripts/build-wards.js
+
+      - name: Save the boundary files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add $(jq -r 'to_entries[] | select(.value | type == "object") | .value.output' config/wards.json)
+          if git diff --cached --quiet; then
+            echo "The ward boundaries did not change."
+            exit 0
+          fi
+          msg="Refresh ward boundaries from city open data"
+          if [ "$GITHUB_REF_NAME" = "$DEFAULT_BRANCH" ]; then
+            branch="wards/refresh-$(date -u +%Y%m%d)"
+            git switch -c "$branch"
+            git commit -m "$msg"
+            git push origin "$branch"
+            gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="$msg" -f head="$branch" -f base="$DEFAULT_BRANCH" \
+              -f body="Built by the Build ward boundaries workflow from the sources in config/wards.json. Check the ward filter at /ottawa/map on the preview before merging."
+          else
+            git commit -m "$msg"
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi

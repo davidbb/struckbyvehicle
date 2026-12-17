@@ -1,0 +1,13 @@
+{
+  "comment": "Ward boundaries for the ward filter on each city's map page. Changing this file rebuilds the output files (see .github/workflows/build-wards.yml). A city without an entry just has no ward filter.",
+  "ottawa": {
+    "source": "https://services.arcgis.com/G6F8XLCl5KtAlZ2G/ArcGIS/rest/services/Wards_2022_2026/FeatureServer/0",
+    "sourcePage": "https://www.ottawa.ca/opendata",
+    "licence": "Contains information licensed under the Open Government Licence – City of Ottawa.",
+    "idField": "WARD",
+    "nameField": "NAME",
+    "expectedCount": 24,
+    "simplifyDegrees": 0.0002,
+    "output": "assets/map/ottawa-wards.geojson"
+  }
+}

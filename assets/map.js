@@ -6,7 +6,7 @@ import {
 } from './incidents.js';
 import {
   ALL, filterIncidents, toGeoJSON, mappedSummary, yearOptions, boundsOf, parseFilters,
-  hasCoordinates, incidentYear,
+  hasCoordinates, incidentYear, wardOf, wardOptions, wardBounds,
 } from './map-data.js';
 import {
   SEVERITY_COLORS, SEVERITY_LEGEND, MODE_LEGEND, markerSvg, markerImageData,
@@ -24,6 +24,8 @@ const form = document.getElementById('map-filters');
 const yearSelect = document.getElementById('filter-year');
 const modeSelect = document.getElementById('filter-mode');
 const severitySelect = document.getElementById('filter-severity');
+const wardLabel = document.getElementById('ward-filter');
+const wardSelect = document.getElementById('filter-ward');
 const noticeEl = document.getElementById('map-notice');
 
 const abs = (path) => new URL(path, document.baseURI).href;
@@ -33,6 +35,7 @@ let byId = new Map();
 let map;
 let popup;
 let currentYear;
+let wards = null; // Ward boundaries GeoJSON, when the city has a file.
 
 /** Shareable link to an incident on the Incidents list. */
 function permalink(id) {
@@ -109,7 +112,40 @@ function baseStyle() {
 
 // ---- Incident layers ------------------------------------------------------
 
+/** "Ward 14, Somerset" */
+function wardName(ward) {
+  return `Ward ${ward.id}, ${ward.name}`;
+}
+
+// The selected ward's outline, drawn under the incidents.
+function addWardLayers() {
+  if (!wards || map.getSource('wards')) return;
+  map.addSource('wards', { type: 'geojson', data: wards });
+  map.addLayer({
+    id: 'ward-fill',
+    type: 'fill',
+    source: 'wards',
+    filter: ['==', ['get', 'id'], ''],
+    paint: { 'fill-color': '#1565c0', 'fill-opacity': 0.08 },
+  });
+  map.addLayer({
+    id: 'ward-line',
+    type: 'line',
+    source: 'wards',
+    filter: ['==', ['get', 'id'], ''],
+    paint: { 'line-color': '#1565c0', 'line-width': 2.5, 'line-dasharray': [3, 1.5] },
+  });
+}
+
+function showWard(id) {
+  if (!map?.getLayer('ward-line')) return;
+  const filter = ['==', ['get', 'id'], id === ALL ? '' : id];
+  map.setFilter('ward-fill', filter);
+  map.setFilter('ward-line', filter);
+}
+
 function addIncidentLayers() {
+  addWardLayers();
   if (map.getSource('incidents')) return;
   map.addSource('incidents', {
     type: 'geojson',
@@ -179,6 +215,8 @@ function incidentDetails(incident, { compact = false } = {}) {
   const count = incident.count > 1 ? `${incident.count} people: ` : '';
   box.append(el('p', 'incident-mode', count + (MODE_LABELS[incident.mode] || MODE_LABELS.unknown)));
   box.append(el('p', 'incident-location', incident.location || 'Location not reported'));
+  const ward = wardOf(incident, wards);
+  if (ward) box.append(el('p', 'incident-ward', wardName(ward)));
   if (incident.notes && !compact) box.append(el('p', 'incident-notes', incident.notes));
   if (incident.updated && !compact) box.append(updatedLine(incident));
 
@@ -250,7 +288,8 @@ function onPointClick(e) {
 
 function currentFilters() {
   const year = yearSelect.value === ALL ? ALL : Number(yearSelect.value);
-  return { year, mode: modeSelect.value, severity: severitySelect.value };
+  const ward = wards ? wardSelect.value : ALL;
+  return { year, mode: modeSelect.value, severity: severitySelect.value, ward, wards };
 }
 
 function syncUrl(filters, defaultYear) {
@@ -258,6 +297,7 @@ function syncUrl(filters, defaultYear) {
   if (filters.year !== defaultYear) params.set('year', String(filters.year));
   if (filters.mode !== ALL) params.set('mode', filters.mode);
   if (filters.severity !== ALL) params.set('severity', filters.severity);
+  if (filters.ward !== ALL) params.set('ward', filters.ward);
   const qs = params.toString();
   history.replaceState(null, '', `${qs ? `?${qs}` : window.location.pathname}${window.location.hash}`);
 }
@@ -270,9 +310,10 @@ function update({ fit = false, defaultYear } = {}) {
   const filters = currentFilters();
   const shown = filterIncidents(incidents, filters);
   const summary = mappedSummary(shown);
+  const ward = filters.ward === ALL ? null : wardOptions(wards).find((w) => w.id === filters.ward);
   statusEl.textContent = summary.total === 0
-    ? `No documented incidents match these filters ${describeYear(filters.year)}.`
-    : summary.text;
+    ? `No documented incidents match these filters ${describeYear(filters.year)}${ward ? ` in ${wardName(ward)}` : ''}.`
+    : `${ward ? `${wardName(ward)}: ` : ''}${summary.text}`;
 
   emptyEl.hidden = summary.mapped > 0;
   if (summary.total === 0) emptyEl.textContent = 'No incidents match these filters.';
@@ -282,11 +323,23 @@ function update({ fit = false, defaultYear } = {}) {
   if (!map) return;
   if (popup) popup.remove();
   map.getSource('incidents')?.setData(toGeoJSON(shown));
-  if (fit) {
+  showWard(filters.ward);
+  if (fit && ward) {
+    map.fitBounds(wardBounds(wards, ward.id), { padding: 32, maxZoom: 15, duration: 0 });
+  } else if (fit) {
     const b = boundsOf(shown);
     if (b && summary.mapped > 1) map.fitBounds(b, { padding: 48, maxZoom: 13, duration: 0 });
     else if (b) map.jumpTo({ center: b[0], zoom: 13 });
   }
+}
+
+function fillWards() {
+  for (const w of wardOptions(wards)) {
+    const opt = el('option', null, wardName(w));
+    opt.value = w.id;
+    wardSelect.append(opt);
+  }
+  wardLabel.hidden = false;
 }
 
 function fillYears(years, selected) {
@@ -335,6 +388,7 @@ function goToLinkedIncident() {
     yearSelect.value = String(incidentYear(incident));
     modeSelect.value = ALL;
     severitySelect.value = ALL;
+    wardSelect.value = ALL;
     update({ defaultYear: currentYear });
   }
   if (!map) return;
@@ -380,17 +434,32 @@ function startMap(onReady) {
     map.setStyle(baseStyle(), {
       transformStyle: (prev, next) => ({
         ...next,
-        sources: { ...next.sources, incidents: prev.sources.incidents },
-        layers: [...next.layers, ...prev.layers.filter((l) => l.source === 'incidents')],
+        sources: { ...next.sources, incidents: prev.sources.incidents, ...(prev.sources.wards ? { wards: prev.sources.wards } : {}) },
+        layers: [...next.layers, ...prev.layers.filter((l) => l.source === 'incidents' || l.source === 'wards')],
       }),
     });
   });
+}
+
+async function loadWards(src) {
+  try {
+    const res = await fetch(src);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    return wardOptions(data).length ? data : null;
+  } catch (err) {
+    console.error('Could not load ward boundaries', err);
+    return null;
+  }
 }
 
 async function load() {
   renderLegend();
   const today = todayInTimeZone();
   currentYear = Number(today.slice(0, 4));
+
+  // Ward boundaries are optional: without them there is no ward filter.
+  const wardsLoaded = app.dataset.wards ? loadWards(app.dataset.wards) : Promise.resolve(null);
 
   try {
     const res = await fetch(app.dataset.src, { cache: 'no-cache' });
@@ -405,11 +474,15 @@ async function load() {
     return;
   }
 
+  wards = await wardsLoaded;
+  if (wards) fillWards();
+
   const years = yearOptions(incidents, currentYear, Number(app.dataset.trackingYear));
-  const fromUrl = parseFilters(window.location.search, years);
+  const fromUrl = parseFilters(window.location.search, years, wardOptions(wards).map((w) => w.id));
   fillYears(years, fromUrl.year ?? currentYear);
   if (fromUrl.mode) modeSelect.value = fromUrl.mode;
   if (fromUrl.severity) severitySelect.value = fromUrl.severity;
+  if (fromUrl.ward) wardSelect.value = fromUrl.ward;
 
   form.addEventListener('change', () => update({ fit: true, defaultYear: currentYear }));
   form.addEventListener('submit', (e) => e.preventDefault());

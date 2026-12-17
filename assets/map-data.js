@@ -44,12 +44,79 @@ export function yearOptions(incidents, currentYear, trackingYear) {
  * Published incidents that match the filters. Each filter is a value or ALL.
  * `year` may be a number or a numeric string.
  */
-export function filterIncidents(incidents, { year = ALL, mode = ALL, severity = ALL } = {}) {
+export function filterIncidents(incidents, {
+  year = ALL, mode = ALL, severity = ALL, ward = ALL, wards = null,
+} = {}) {
   return publishedIncidents(incidents).filter((i) => (
     (year === ALL || incidentYear(i) === Number(year))
     && (mode === ALL || modeKey(i) === mode)
     && (severity === ALL || severityKey(i) === severity)
+    && (ward === ALL || (wards !== null && wardOf(i, wards)?.id === ward))
   ));
+}
+
+// ---- Wards ----------------------------------------------------------------
+// A city may have a ward boundaries file (see config/wards.json). Each
+// incident's ward is worked out here from its lat/lng, so the data files
+// never store it. Incidents without coordinates have no ward.
+
+/** Is [x, y] inside the ring? Ray casting; points on an edge may go either way. */
+function inRing([x, y], ring) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i, i += 1) {
+    const [xi, yi] = ring[i];
+    const [xj, yj] = ring[j];
+    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
+/** Polygon rings: the first is the outline, the rest are holes. */
+function inPolygon(point, rings) {
+  return inRing(point, rings[0]) && !rings.slice(1).some((hole) => inRing(point, hole));
+}
+
+export function featureContains(feature, point) {
+  const g = feature.geometry;
+  if (g?.type === 'Polygon') return inPolygon(point, g.coordinates);
+  if (g?.type === 'MultiPolygon') return g.coordinates.some((rings) => inPolygon(point, rings));
+  return false;
+}
+
+/** The ward feature's properties ({ id, name }) for an incident, or null. */
+export function wardOf(incident, wards) {
+  if (!hasCoordinates(incident) || !wards?.features) return null;
+  if (!wardCache.has(wards)) wardCache.set(wards, new Map());
+  const cache = wardCache.get(wards);
+  const key = `${incident.lng},${incident.lat}`;
+  if (!cache.has(key)) {
+    const hit = wards.features.find((f) => featureContains(f, [incident.lng, incident.lat]));
+    cache.set(key, hit ? hit.properties : null);
+  }
+  return cache.get(key);
+}
+const wardCache = new WeakMap();
+
+/** Wards for the filter, in file order: [{ id, name }]. */
+export function wardOptions(wards) {
+  return (wards?.features || [])
+    .map((f) => f.properties)
+    .filter((p) => p && typeof p.id === 'string' && typeof p.name === 'string');
+}
+
+/** [[west, south], [east, north]] around one ward, or null. */
+export function wardBounds(wards, id) {
+  const f = wards?.features?.find((w) => w.properties?.id === id);
+  if (!f) return null;
+  let [w, s, e, n] = [Infinity, Infinity, -Infinity, -Infinity];
+  const walk = (c) => {
+    if (typeof c[0] === 'number') {
+      w = Math.min(w, c[0]); e = Math.max(e, c[0]);
+      s = Math.min(s, c[1]); n = Math.max(n, c[1]);
+    } else c.forEach(walk);
+  };
+  walk(f.geometry.coordinates);
+  return Number.isFinite(w) ? [[w, s], [e, n]] : null;
 }
 
 /** GeoJSON points for the incidents that have coordinates. */
@@ -96,8 +163,9 @@ export function boundsOf(incidents) {
 }
 
 /** Read filters from a query string, ignoring anything unexpected. */
-export function parseFilters(search, years) {
+export function parseFilters(search, years, wardIds = []) {
   const params = new URLSearchParams(search);
+  const ward = params.get('ward');
   const year = params.get('year');
   const mode = params.get('mode');
   const severity = params.get('severity');
@@ -105,5 +173,6 @@ export function parseFilters(search, years) {
     year: year === ALL || years.includes(Number(year)) ? (year === ALL ? ALL : Number(year)) : undefined,
     mode: mode && MODES.includes(mode) ? mode : undefined,
     severity: severity && ['killed', 'serious', 'injured', 'unknown'].includes(severity) ? severity : undefined,
+    ward: ward && wardIds.includes(ward) ? ward : undefined,
   };
 }

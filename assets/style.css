@@ -280,7 +280,8 @@ body.map-page { max-width: 72rem; }
 .popup p { margin: 0; }
 .popup-heading { font-weight: 700; margin-bottom: 0.25rem !important; }
 .popup-incident + .popup-incident { margin-top: 0.625rem; padding-top: 0.625rem; border-top: 1px solid var(--rule); }
-.popup .incident-mode, .popup .incident-location { margin-top: 0.125rem; }
+.popup .incident-mode, .popup .incident-location, .popup .incident-ward { margin-top: 0.125rem; }
+.popup .incident-ward { color: var(--muted); font-size: 0.9em; }
 .popup .incident-notes { margin-top: 0.25rem; }
 
 @media (prefers-color-scheme: dark) {

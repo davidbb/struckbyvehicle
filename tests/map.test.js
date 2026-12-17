@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   ALL, filterIncidents, toGeoJSON, mappedSummary, yearOptions, boundsOf, parseFilters,
-  incidentYear, severityKey,
+  incidentYear, severityKey, wardOf, wardOptions, wardBounds,
 } from '../assets/map-data.js';
+import { queryUrl, tidy } from '../scripts/build-wards.js';
 
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/ottawa.map-example.json', import.meta.url), 'utf8'));
 
@@ -55,7 +56,59 @@ test('year options run from the tracking year to now, newest first', () => {
 });
 
 test('filters from the URL are checked', () => {
-  assert.deepEqual(parseFilters('?year=2026&mode=cyclist&severity=killed', [2026]), { year: 2026, mode: 'cyclist', severity: 'killed' });
+  assert.deepEqual(parseFilters('?year=2026&mode=cyclist&severity=killed', [2026]), { year: 2026, mode: 'cyclist', severity: 'killed', ward: undefined });
   assert.deepEqual(parseFilters('?year=all', [2026]).year, ALL);
-  assert.deepEqual(parseFilters('?year=1999&mode=car&severity=<b>', [2026]), { year: undefined, mode: undefined, severity: undefined });
+  assert.deepEqual(parseFilters('?year=1999&mode=car&severity=<b>', [2026]), { year: undefined, mode: undefined, severity: undefined, ward: undefined });
+  assert.equal(parseFilters('?ward=2', [2026], ['1', '2']).ward, '2');
+  assert.equal(parseFilters('?ward=99', [2026], ['1', '2']).ward, undefined);
+  assert.equal(parseFilters('?ward=2', [2026]).ward, undefined);
+});
+
+// Two made-up wards: ward 1 is a square with a hole, ward 2 is two squares.
+const square = (x, y, size) => [[x, y], [x + size, y], [x + size, y + size], [x, y + size], [x, y]];
+const wards = {
+  type: 'FeatureCollection',
+  features: [
+    { type: 'Feature', properties: { id: '1', name: 'Alpha' }, geometry: { type: 'Polygon', coordinates: [square(-76, 45, 1), square(-75.6, 45.4, 0.2)] } },
+    { type: 'Feature', properties: { id: '2', name: 'Beta' }, geometry: { type: 'MultiPolygon', coordinates: [[square(-75, 45, 1)], [square(-75.6, 45.4, 0.2)]] } },
+  ],
+};
+const at = (id, lat, lng) => ({ id, date: '2026-05-01', mode: 'pedestrian', lat, lng, sources: [{ url: 'https://example.com' }] });
+
+test('each incident gets the ward its coordinates fall in', () => {
+  assert.equal(wardOf(at('a', 45.2, -75.8), wards).name, 'Alpha');
+  assert.equal(wardOf(at('b', 45.5, -75.5), wards).name, 'Beta', 'inside the hole of ward 1 is ward 2');
+  assert.equal(wardOf(at('c', 45.5, -74.5), wards).name, 'Beta');
+  assert.equal(wardOf(at('d', 46.5, -75.5), wards), null, 'outside every ward');
+  assert.equal(wardOf({ id: 'e', date: '2026-05-01', mode: 'cyclist' }, wards), null, 'no coordinates');
+  assert.equal(wardOf(at('a', 45.2, -75.8), null), null, 'no ward file');
+});
+
+test('the ward filter keeps only incidents in that ward', () => {
+  const list = [at('a', 45.2, -75.8), at('b', 45.5, -75.5), { id: 'x', date: '2026-05-01', mode: 'cyclist', sources: [{ url: 'https://example.com' }] }];
+  assert.deepEqual(filterIncidents(list, { ward: '1', wards }).map((i) => i.id), ['a']);
+  assert.deepEqual(filterIncidents(list, { ward: '2', wards }).map((i) => i.id), ['b']);
+  assert.equal(filterIncidents(list, { ward: ALL, wards }).length, 3);
+  assert.deepEqual(wardOptions(wards), [{ id: '1', name: 'Alpha' }, { id: '2', name: 'Beta' }]);
+  assert.deepEqual(wardBounds(wards, '2'), [[-75.6, 45], [-74, 46]]);
+  assert.equal(wardBounds(wards, '9'), null);
+});
+
+test('ward boundaries from the city service are tidied and checked', () => {
+  const city = { idField: 'WARD', nameField: 'NAME', expectedCount: 2, licence: 'L', sourcePage: 'S', source: 'https://example.com/FeatureServer/0', simplifyDegrees: 0.0002 };
+  const raw = {
+    type: 'FeatureCollection',
+    features: [
+      { type: 'Feature', properties: { WARD: 10, NAME: 'Ten ', OTHER: 'x' }, geometry: { type: 'Polygon', coordinates: [[[-75.1234567, 45.1, 1]]] } },
+      { type: 'Feature', properties: { WARD: '2', NAME: 'Two' }, geometry: { type: 'Polygon', coordinates: [[[-75, 45]]] } },
+    ],
+  };
+  const out = tidy(raw, city);
+  assert.deepEqual(out.features.map((f) => f.properties), [{ id: '2', name: 'Two' }, { id: '10', name: 'Ten' }]);
+  assert.deepEqual(out.features[1].geometry.coordinates, [[[-75.12346, 45.1]]]);
+  assert.throws(() => tidy({ ...raw, features: raw.features.slice(1) }, city), /Expected 2 wards/);
+  assert.throws(() => tidy({ error: 'x' }, city), /FeatureCollection/);
+  const url = new URL(queryUrl(city));
+  assert.equal(url.searchParams.get('outSR'), '4326');
+  assert.equal(url.searchParams.get('f'), 'geojson');
 });

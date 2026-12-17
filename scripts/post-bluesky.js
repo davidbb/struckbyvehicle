@@ -6,7 +6,8 @@
 //   - a reply under the incident's post for a correction whose merged pull
 //     request has the post-to-bluesky label. Other updates post nothing.
 // Unverified and retracted entries are never posted. Old incidents are never
-// posted in bulk: a push with more than MAX_POSTS posts is skipped.
+// posted in bulk: a push with more than MAX_POSTS posts is skipped. Incidents
+// dated more than MAX_AGE_DAYS ago (late finds) aren't posted either.
 //
 // Each post carries a link card with the site's preview image (this year's
 // people killed and injured), drawn fresh from the data being posted.
@@ -27,6 +28,9 @@ import { formatDate, incidentIdsFrom, incidentPermalink, todayInTimeZone } from 
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const MAX_POSTS = 5;
+// A new incident dated more than this many days ago is old news and isn't
+// posted. A run by hand can still post it.
+export const MAX_AGE_DAYS = 30;
 // A merged pull request with this label has its correction posted. The approval
 // workflow adds it when the correction form's Bluesky box is ticked.
 export const BLUESKY_LABEL = 'post-to-bluesky';
@@ -235,8 +239,21 @@ export function replyRef(matches) {
   return { root, parent: ref(matches[0]) };
 }
 
+/** The YYYY-MM-DD date `days` days before `today` (also YYYY-MM-DD). */
+export function daysBefore(today, days) {
+  const d = new Date(`${today}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - days);
+  return d.toISOString().slice(0, 10);
+}
+
+/** True when an incident is too old to post as new. A month-only date counts as its last day. */
+export function tooOld(incident, today = todayInTimeZone()) {
+  const date = incident.date.length === 7 ? `${incident.date}-31` : incident.date;
+  return date < daysBefore(today, MAX_AGE_DAYS);
+}
+
 /** Works out the posts for a push. Returns [{ incident, kind, note }]. */
-export async function plan({ api, before, after, data, ids, city = 'ottawa' }) {
+export async function plan({ api, before, after, data, ids, city = 'ottawa', today = todayInTimeZone(), log = () => {} }) {
   if (ids) {
     const want = incidentIdsFrom(ids);
     return want.map((id) => {
@@ -255,7 +272,11 @@ export async function plan({ api, before, after, data, ids, city = 'ottawa' }) {
     else throw err;
   }
   const { added, updated } = diffIncidents(old, data);
-  const out = added.map((incident) => ({ incident, kind: 'new' }));
+  const out = [];
+  for (const incident of added) {
+    if (tooOld(incident, today)) log(`${incident.id} is dated ${incident.date}, more than ${MAX_AGE_DAYS} days ago, so it isn't posted. Post it by hand from the Actions tab if wanted.`);
+    else out.push({ incident, kind: 'new' });
+  }
   if (updated.length) {
     // Pull requests merged in this push that asked for their update to be posted.
     const { commits = [] } = await api('GET', `/compare/${before}...${after}`);
@@ -278,11 +299,12 @@ export async function plan({ api, before, after, data, ids, city = 'ottawa' }) {
 
 export async function run({
   api, before, after, ids, city = 'ottawa', dryRun = false, login = null, log = console.log, waitSite = waitForSite,
+  today = todayInTimeZone(),
   drawImage = drawCardImage,
   readData = () => JSON.parse(readFileSync(join(root, 'data', `${city}.json`), 'utf8')),
 }) {
   const data = readData();
-  const posts = await plan({ api, before, after, data, ids, city });
+  const posts = await plan({ api, before, after, data, ids, city, today, log });
   if (!posts.length) {
     log('Nothing to post.');
     return { posted: [] };

@@ -78,32 +78,10 @@
   "ottawapolice.ca/en/news/posts/five-pedestrians-struck-within-span-of-11-minutes": "2026-12-15",
   "ottawapolice.ca/en/news/posts/multiple-mailbox-break-ins-on-mcwatters-road-police-seek-to-identify-individual": "2026-12-16",
   "ottawapolice.ca/en/news/posts/youth-arrested-in-connection-with-earl-grey-drive-homicide-investigation": "2026-12-17",
-  "ottawapolice.ca/en/news/posts/project-max-follows-operation-grinch-with-22-criminal-charges-one-arrest-and-one-person-wanted": "2026-12-17"
+  "ottawapolice.ca/en/news/posts/project-max-follows-operation-grinch-with-22-criminal-charges-one-arrest-and-one-person-wanted": "2026-12-17",
+  "ottawapolice.ca/en/news/posts/man-charged-in-fatal-september-collision-on-fallowfield-road": "2026-12-18"
  },
  "recent": [
-  {
-   "issue": 53,
-   "key": "ctvnews.ca/ottawa/article/mayor-urges-drivers-pedestrians-to-be-a-lot-more-patient-on-ottawas-roads",
-   "url": "https://www.ctvnews.ca/ottawa/article/mayor-urges-drivers-pedestrians-to-be-a-lot-more-patient-on-ottawas-roads/",
-   "headline": "Mayor urges drivers, pedestrians to ‘be a lot more patient’ on Ottawa’s roads",
-   "published": "2026-12-14T17:02:35.000Z",
-   "seenAt": "2026-12-14T14:01:27.888Z",
-   "tokens": [
-    "mayor",
-    "urges",
-    "drivers",
-    "pedestrians",
-    "lot",
-    "more",
-    "patient",
-    "roads"
-   ],
-   "streets": [],
-   "outlets": [
-    "CTV News Ottawa"
-   ],
-   "open": false
-  },
   {
    "issue": 57,
    "key": "ctvnews.ca/ottawa/article/4-pedestrians-hit-by-vehicles-within-15-minutes-in-separate-collisions-ottawa-paramedics-say",
@@ -126,31 +104,6 @@
    "outlets": [
     "CTV News Ottawa",
     "CBC"
-   ],
-   "open": false
-  },
-  {
-   "issue": 59,
-   "key": "news.google.com/rss/articles/CBMi0AFBVV95cUxQcmEyYlg0WTUxSEJwTnhXNXdYMThnX3dqWHljaDREZ1lkSzVKQmxvNFhpRlBjZEN0VENDalFHM1dpRmNOeEphdDljcGZMME1IVWhpYzBld094aHU1cFFXV25EeWhqYVFsTUxUbkdDWWpoU2JMVjZmeXg5MFpMdW9fX3drSEh5aFBKSjlRXzNCdjVDam5VQXlnNjVOLVNsTE9QSWRkTkdQT0Npa2lwZ2I1cU15ZEh4bW93Qy1GUVNHb0kzcmprUlFmTnZ6M19vbWxT",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQcmEyYlg0WTUxSEJwTnhXNXdYMThnX3dqWHljaDREZ1lkSzVKQmxvNFhpRlBjZEN0VENDalFHM1dpRmNOeEphdDljcGZMME1IVWhpYzBld094aHU1cFFXV25EeWhqYVFsTUxUbkdDWWpoU2JMVjZmeXg5MFpMdW9fX3drSEh5aFBKSjlRXzNCdjVDam5VQXlnNjVOLVNsTE9QSWRkTkdQT0Npa2lwZ2I1cU15ZEh4bW93Qy1GUVNHb0kzcmprUlFmTnZ6M19vbWxT?oc=5",
-   "headline": "Death of a 59-year-old man in an electric scooter and car collision in the Canadian city of Ottawa",
-   "published": "2026-12-14T16:57:52.000Z",
-   "seenAt": "2026-12-15T01:22:40.901Z",
-   "tokens": [
-    "death",
-    "59",
-    "year",
-    "old",
-    "electric",
-    "scooter",
-    "car",
-    "collision",
-    "canadian",
-    "city"
-   ],
-   "streets": [],
-   "outlets": [
-    "arabcanadanews.ca"
    ],
    "open": false
   },
@@ -477,32 +430,32 @@
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-18T15:00:37.108Z"
+   "lastOk": "2026-12-18T20:31:46.341Z"
   },
   "ottawa-sun": {
    "failures": 0,
-   "lastOk": "2026-12-18T15:00:37.108Z"
+   "lastOk": "2026-12-18T20:31:46.341Z"
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-18T15:00:37.108Z"
+   "lastOk": "2026-12-18T20:31:46.341Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-18T15:00:37.108Z"
+   "lastOk": "2026-12-18T20:31:46.341Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2026-12-18T15:00:37.108Z"
+   "lastOk": "2026-12-18T20:31:46.341Z"
   },
   "ottawa-citizen": {
    "failures": 0,
    "lastError": "2026-12-18: HTTP 429",
-   "lastOk": "2026-12-18T15:00:37.108Z"
+   "lastOk": "2026-12-18T20:31:46.341Z"
   },
   "cbc-ottawa": {
-   "failures": 0,
-   "lastError": "2026-12-17: HTTP 429",
+   "failures": 1,
+   "lastError": "2026-12-18: HTTP 429",
    "lastOk": "2026-12-18T15:00:37.108Z"
   },
   "google-news-en": {

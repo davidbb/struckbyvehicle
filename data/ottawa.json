@@ -396,6 +396,22 @@
     ]
   },
   {
+    "id": "ott-2026-07-25-a",
+    "date": "2026-07-25",
+    "mode": "micromobility",
+    "location": "Strandherd Dr at Dealership Dr, Barrhaven",
+    "lat": 45.265,
+    "lng": -75.778,
+    "severity": "injured",
+    "notes": "A driver struck a teenage e-bike rider on Saturday evening. Police said the rider had minor injuries.",
+    "sources": [
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/16-year-old-on-e-bike-suffers-minor-injuries-in-collision-in-barrhaven/",
+        "archive": "https://web.archive.org/web/20260727084417/https://www.ctvnews.ca/ottawa/article/16-year-old-on-e-bike-suffers-minor-injuries-in-collision-in-barrhaven/"
+      }
+    ]
+  },
+  {
     "id": "ott-2026-07-30-a",
     "date": "2026-07-30",
     "mode": "pedestrian",

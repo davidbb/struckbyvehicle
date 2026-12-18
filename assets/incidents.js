@@ -64,15 +64,25 @@ export function yearTotals(incidents, year, through) {
       const inRange = FULL_DATE.test(i.date) ? i.date <= through : i.date < through.slice(0, 7);
       if (!inRange) continue;
     }
-    const people = Number.isInteger(i.count) && i.count > 1 ? i.count : 1;
-    let died = 0;
-    if (i.severity === 'killed') {
-      died = Number.isInteger(i.killed) ? Math.min(Math.max(i.killed, 1), people) : 1;
-    }
-    killed += died;
-    injured += people - died;
+    const people = peopleStruck(i);
+    killed += people.killed;
+    injured += people.injured;
   }
   return { killed, injured };
+}
+
+/**
+ * How many people one incident counts: killed is `killed` (or 1 when severity
+ * is killed and one person was struck); injured is everyone else struck,
+ * whatever the reported severity, including none.
+ */
+export function peopleStruck(incident) {
+  const people = Number.isInteger(incident.count) && incident.count > 1 ? incident.count : 1;
+  let killed = 0;
+  if (incident.severity === 'killed') {
+    killed = Number.isInteger(incident.killed) ? Math.min(Math.max(incident.killed, 1), people) : 1;
+  }
+  return { people, killed, injured: people - killed };
 }
 
 /** The same calendar date one year earlier (Feb 29 becomes Feb 28). */

@@ -67,6 +67,7 @@ Static site on GitHub Pages, custom domain `struckbyvehicle.ca`. Cost is the dom
 | `assets/incidents.js` | Pure functions (days since, filtering, sorting, formatting) shared by the page and the tests |
 | `assets/app.js`, `assets/style.css` | Page rendering and styles |
 | `data/ottawa.json` | Ottawa incidents (live, public) |
+| `data/ottawa.geojson` | GeoJSON copy of the mapped Ottawa incidents, built from `data/ottawa.json`; never edited by hand |
 | `schema/incidents.schema.json` | JSON Schema for a city's incidents file |
 | `scripts/validate.js` | Schema check plus rules a schema can't express |
 | `tests/` | Node tests; `tests/fixtures/` holds clearly fake example data that is never published |
@@ -80,6 +81,7 @@ Static site on GitHub Pages, custom domain `struckbyvehicle.ca`. Cost is the dom
 | `.github/workflows/scan-feeds.yml` | Runs `scripts/scan-feeds.js` every 4 hours; it opens a candidate issue for each new matching story |
 | `.github/workflows/post-bluesky.yml` | Runs `scripts/post-bluesky.js` when `data/ottawa.json` changes on `main`; it posts new incidents to Bluesky |
 | `.github/workflows/preview-image.yml` | Runs `scripts/preview-image.js`, which redraws the link preview image `assets/og/ottawa.png` and the pages' `og:` tags, and commits them to `main` |
+| `.github/workflows/geojson.yml` | Runs `scripts/build-geojson.js`, which rebuilds `data/ottawa.geojson`, and commits it to `main` |
 
 Relative links are used throughout, so the site also works from a `github.io` project URL before the custom domain is set.
 
@@ -365,6 +367,16 @@ The **Correct an incident** form references the incident `id`. Fill in only what
 When someone shares a link to the site, Bluesky, Mastodon, Signal and others show a card with `assets/og/ottawa.png`: this year's people killed and injured, counted by the same `yearTotals()` as the home page, rather than the "days since" number. `scripts/preview-image.js` draws it as SVG and turns it into a 1200×630 PNG with `@resvg/resvg-js`, using the Inter font in `scripts/fonts/` (SIL Open Font License) so it looks the same on any machine. It also writes the `og:` and `twitter:card` tags in every page's `<head>`, between `<!-- link preview -->` comments. The image URL ends in `?v=<year>-<killed>-<injured>`, so sites that cache previews fetch the new one when the numbers change.
 
 `.github/workflows/preview-image.yml` runs it whenever `data/ottawa.json` changes on `main`, on January 1 to start the new year at zero, and by hand. If anything changed, it commits the image and pages straight to `main`. Approval pull requests don't touch the image, so they never conflict over it.
+
+### GeoJSON export
+
+`data/ottawa.geojson` offers the data in GeoJSON (RFC 7946), the format map tools such as QGIS, uMap, Felt and geojson.io open directly. `data/ottawa.json` stays the master copy; the GeoJSON is rebuilt from it by `scripts/build-geojson.js` and never edited by hand.
+
+- It holds the same incidents as the map: published (not unverified or retracted) and with coordinates. Each is a `Point` feature, with coordinates in GeoJSON's `[lng, lat]` order and the incident `id` as the feature id.
+- Every feature has the same properties, `null` when unknown: `id`, `date`, `mode`, `severity`, `people`, `killed`, `injured`, `location`, `notes`, `updated`, `source` (the first source's link) and `permalink` (the incident on the site, which lists every source and archived copy). `people`, `killed` and `injured` are counted per person as on the home page, so they always hold a number.
+- One feature per line, so changes show up as small diffs.
+
+`.github/workflows/geojson.yml` runs it whenever `data/ottawa.json` changes on `main`, and by hand, and commits the file straight to `main` if it changed. Like the link preview, approval pull requests don't touch it. The about page links both files.
 
 ### LLM assistance (later, optional)
 

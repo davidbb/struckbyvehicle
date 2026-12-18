@@ -82,79 +82,6 @@
  },
  "recent": [
   {
-   "issue": 42,
-   "key": "ctvnews.ca/ottawa/article/man-riding-e-scooter-struck-by-vehicle-in-carlington",
-   "url": "https://www.ctvnews.ca/ottawa/article/man-riding-e-scooter-struck-by-vehicle-in-carlington/",
-   "headline": "Man riding e-scooter dies after being struck by vehicle on Merivale Road",
-   "published": "2026-12-14T00:36:01.000Z",
-   "seenAt": "2026-12-13T23:47:26.899Z",
-   "tokens": [
-    "riding",
-    "scooter",
-    "dies",
-    "being",
-    "struck",
-    "vehicle",
-    "merivale",
-    "road"
-   ],
-   "streets": [
-    "merivale rd"
-   ],
-   "outlets": [
-    "CTV News Ottawa",
-    "CBC",
-    "CBC",
-    "https://unpublished.ca/"
-   ],
-   "open": false
-  },
-  {
-   "issue": 46,
-   "key": "news.google.com/rss/articles/CBMibEFVX3lxTE95dENXajd0MTZSZVZJM0luNXEyaE55S05kTkR4VEV1ckJlbnhQSEZpWXhlWkJXT3J6QkFyRnlUMlZ0YTFqZmpCVlRfeVF0eUxiaFhZZDNaUUh2cGU3N0JOZ29VNG82MERJU3lGbA",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE95dENXajd0MTZSZVZJM0luNXEyaE55S05kTkR4VEV1ckJlbnhQSEZpWXhlWkJXT3J6QkFyRnlUMlZ0YTFqZmpCVlRfeVF0eUxiaFhZZDNaUUh2cGU3N0JOZ29VNG82MERJU3lGbA?oc=5",
-   "headline": "E-scooter rider killed in Merivale Road crash",
-   "published": "2026-12-13T23:41:16.000Z",
-   "seenAt": "2026-12-14T11:54:56.170Z",
-   "tokens": [
-    "scooter",
-    "rider",
-    "killed",
-    "merivale",
-    "road",
-    "crash"
-   ],
-   "streets": [
-    "merivale rd"
-   ],
-   "outlets": [
-    "CBC",
-    "unpublished.ca"
-   ],
-   "open": false
-  },
-  {
-   "issue": 47,
-   "key": "news.google.com/rss/articles/CBMirwFBVV95cUxQbnBCY1VxWExvWU1haGtJLU1RSWw0QzRjY2cxQVhDM205a3hwN3FiWVVyNDJwY2RyLVFwbUlYLVBrbnczRFVrSkc5VU5jdHlkRjZtejFsUTFKQVBtZ0ZHRXg4TG9leFU4bUwxc1FHMENLVUtuWlBkZFhzbVFBczlZLW14cGdJT1BvYUxzM09idlBzN2RnUzRkLUpxYTFib0Zid2hSNDIxU2pKR3pHOUNZ",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQbnBCY1VxWExvWU1haGtJLU1RSWw0QzRjY2cxQVhDM205a3hwN3FiWVVyNDJwY2RyLVFwbUlYLVBrbnczRFVrSkc5VU5jdHlkRjZtejFsUTFKQVBtZ0ZHRXg4TG9leFU4bUwxc1FHMENLVUtuWlBkZFhzbVFBczlZLW14cGdJT1BvYUxzM09idlBzN2RnUzRkLUpxYTFib0Zid2hSNDIxU2pKR3pHOUNZ?oc=5",
-   "headline": "Man killed in collision involving e-scooter in Ottawa’s Carlington neighbourhood",
-   "published": "2026-12-14T04:51:40.000Z",
-   "seenAt": "2026-12-14T11:54:56.170Z",
-   "tokens": [
-    "killed",
-    "collision",
-    "involving",
-    "scooter",
-    "carlington",
-    "neighbourhood"
-   ],
-   "streets": [],
-   "outlets": [
-    "edge injury law"
-   ],
-   "open": false
-  },
-  {
    "issue": 48,
    "key": "news.google.com/rss/articles/CBMiogFBVV95cUxOT3FsSlNieDdCVzBiSVphZERDQ0lVdGZYTHNVdDdDWDExenFEX2tjZzFNMGRoUGFfUzlQdXBBa0FuenhabnFwMDFTQ1d2NU1nbHVmNnFnaHltWUtWclV4ZkR5VjYyV1VnaEtwNEtaRWNTS1Q1MWt0V1JfOFpScnd1MFRubDNpRlpiSnBWTkdYeVl0Vk5pckhLYnNXXzRCYi1KN2fSAaIBQVVfeXFMTk9xbEpTYng3QlcwYklaYWREQ0NJVXRmWExzVXQ3Q1gxMXpxRF9rY2cxTTBkaFBhX1M5UHVwQWtBbnp4Wm5xcDAxU0NXdjVNZ2x1ZjZxZ2h5bVlLVnJVeGZEeVY2MldVZ2hLcDRLWkVjU0tUNTFrdFdSXzhaUnJ3dTBUbmwzaUZaYkpwVk5HWHlZdFZOaXJIS2JzV180QmItSjdn",
    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOT3FsSlNieDdCVzBiSVphZERDQ0lVdGZYTHNVdDdDWDExenFEX2tjZzFNMGRoUGFfUzlQdXBBa0FuenhabnFwMDFTQ1d2NU1nbHVmNnFnaHltWUtWclV4ZkR5VjYyV1VnaEtwNEtaRWNTS1Q1MWt0V1JfOFpScnd1MFRubDNpRlpiSnBWTkdYeVl0Vk5pckhLYnNXXzRCYi1KN2fSAaIBQVVfeXFMTk9xbEpTYng3QlcwYklaYWREQ0NJVXRmWExzVXQ3Q1gxMXpxRF9rY2cxTTBkaFBhX1M5UHVwQWtBbnp4Wm5xcDAxU0NXdjVNZ2x1ZjZxZ2h5bVlLVnJVeGZEeVY2MldVZ2hLcDRLWkVjU0tUNTFrdFdSXzhaUnJ3dTBUbmwzaUZaYkpwVk5HWHlZdFZOaXJIS2JzV180QmItSjdn?oc=5",
@@ -665,33 +592,33 @@
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-17T23:38:05.523Z"
+   "lastOk": "2026-12-18T05:21:05.271Z"
   },
   "ottawa-sun": {
    "failures": 0,
-   "lastOk": "2026-12-17T23:38:05.523Z"
+   "lastOk": "2026-12-18T05:21:05.271Z"
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-17T23:38:05.523Z"
+   "lastOk": "2026-12-18T05:21:05.271Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-17T23:38:05.523Z"
+   "lastOk": "2026-12-18T05:21:05.271Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2026-12-17T23:38:05.523Z"
+   "lastOk": "2026-12-18T05:21:05.271Z"
   },
   "ottawa-citizen": {
-   "failures": 0,
-   "lastError": "2026-12-14: HTTP 429",
+   "failures": 1,
+   "lastError": "2026-12-18: HTTP 429",
    "lastOk": "2026-12-17T23:38:05.523Z"
   },
   "cbc-ottawa": {
    "failures": 0,
    "lastError": "2026-12-17: HTTP 429",
-   "lastOk": "2026-12-17T23:38:05.523Z"
+   "lastOk": "2026-12-18T05:21:05.271Z"
   },
   "google-news-en": {
    "failures": 0,

@@ -199,9 +199,9 @@
     "location": "Meadowlands Dr E at Merivale Rd",
     "lat": 45.351,
     "lng": -75.733,
-    "severity": "injured",
+    "severity": "serious",
     "notes": "A driver struck a pedestrian crossing Meadowlands about 3:10 p.m. and fled in a dark sedan. The pedestrian was treated in hospital.",
-    "updated": "2026-12-16",
+    "updated": "2026-12-17",
     "sources": [
       {
         "url": "https://www.facebook.com/OttawaPoliceService/photos/the-ottawa-police-service-is-seeking-witnesses-to-a-collision-involving-a-pedest/1411376721020837/",
@@ -240,9 +240,10 @@
     "location": "Carling Ave at Preston St",
     "lat": 45.398,
     "lng": -75.708,
-    "severity": "injured",
+    "severity": "serious",
     "count": 3,
     "notes": "A motorcycle rider struck three pedestrians in Little Italy around 7:50 p.m. Two men in their 20s and 30s and a woman in her 30s were taken to hospital in stable condition, with non-life-threatening injuries.",
+    "updated": "2026-12-17",
     "sources": [
       {
         "url": "https://www.ctvnews.ca/ottawa/article/three-injured-including-pedestrian-in-little-italy-crash-involving-motorcycle/",
@@ -301,8 +302,9 @@
     "location": "Southpark Dr. near Innes Rd.",
     "lat": 45.431,
     "lng": -75.566,
-    "severity": "injured",
+    "severity": "serious",
     "notes": "A driver struck a girl in Blackburn Hamlet in the morning; she was taken to hospital.",
+    "updated": "2026-12-17",
     "sources": [
       {
         "url": "https://www.ctvnews.ca/ottawa/article/child-taken-to-hospital-after-being-struck-by-vehicle-in-blackburn-hamlet/",
@@ -354,8 +356,9 @@
     "location": "Hwy 417 eastbound near Riverside Dr",
     "lat": 45.417,
     "lng": -75.657,
-    "severity": "injured",
-    "notes": "A driver struck a pedestrian on the highway in the afternoon, causing non-life-threatening injuries.",
+    "severity": "serious",
+    "notes": "A driver struck a pedestrian on the highway in the afternoon; they were taken to hospital with non-life-threatening injuries.",
+    "updated": "2026-12-17",
     "sources": [
       {
         "url": "https://www.ctvnews.ca/ottawa/article/pedestrian-suffers-non-life-threatening-injuries-in-hwy-417-collision-eastbound-lanes-near-riverside-drive-reopened/",
@@ -370,8 +373,9 @@
     "location": "Strandherd Dr at Greenbank Rd",
     "lat": 45.271,
     "lng": -75.746,
-    "severity": "injured",
-    "notes": "A driver struck a teen cyclist about 4:50 p.m., injuring their arm.",
+    "severity": "serious",
+    "notes": "A driver struck a teen cyclist about 4:50 p.m., injuring their arm; they were taken to hospital.",
+    "updated": "2026-12-17",
     "sources": [
       {
         "url": "https://www.ctvnews.ca/ottawa/article/teen-cyclist-hit-by-vehicle-in-barrhaven-sent-to-hospital-with-injured-arm/",
@@ -552,8 +556,9 @@
     "location": "Innes Rd at Bearbrook Rd",
     "lat": 45.432,
     "lng": -75.565,
-    "severity": "injured",
-    "notes": "A driver struck a cyclist about 8:15 a.m., causing non-life-threatening injuries.",
+    "severity": "serious",
+    "notes": "A driver struck a cyclist about 8:15 a.m.; they were taken to hospital with non-life-threatening injuries.",
+    "updated": "2026-12-17",
     "sources": [
       {
         "url": "https://www.ctvnews.ca/ottawa/article/non-life-threatening-injuries-to-cyclist-struck-by-vehicle-in-blackburn-hamlet/",
@@ -843,7 +848,7 @@
     "location": "Walkley Rd near Heron Rd",
     "lat": 45.381,
     "lng": -75.638,
-    "severity": "injured",
+    "severity": "serious",
     "notes": "A driver struck a cyclist about 5:35 p.m.; paramedics took them to hospital.",
     "updated": "2026-12-17",
     "sources": [
@@ -896,8 +901,9 @@
     "location": "Innes Rd, Blackburn Hamlet",
     "lat": 45.431,
     "lng": -75.567,
-    "severity": "injured",
-    "notes": "A driver struck a pedestrian in the morning, causing minor injuries.",
+    "severity": "serious",
+    "notes": "A driver struck a pedestrian in the morning; they were taken to hospital with minor injuries.",
+    "updated": "2026-12-17",
     "sources": [
       {
         "url": "https://www.ctvnews.ca/ottawa/article/pedestrian-taken-to-hospital-with-minor-injuries-after-being-struck-by-vehicle-in-blackburn-hamlet/",
@@ -912,9 +918,10 @@
     "location": "Elgin St near Frank St",
     "lat": 45.415,
     "lng": -75.688,
-    "severity": "injured",
+    "severity": "serious",
     "count": 2,
     "notes": "A driver struck two people crossing on foot at night; both were taken to hospital in stable condition. Police charged both pedestrians with not using a marked crossing.",
+    "updated": "2026-12-17",
     "sources": [
       {
         "url": "https://ottawacitizen.com/news/two-pedestrians-charged-after-being-struck-by-vehicle-on-elgin-street/",
@@ -983,9 +990,9 @@
     "location": "Greenbank Road and Kilbirnie Drive",
     "lat": 45.242,
     "lng": -75.729,
-    "severity": "injured",
+    "severity": "serious",
     "notes": "The driver of an SUV struck a woman in her 60s at around 5:40 pm. She was taken to hospital. Police charged the driver, in their 30s, with failing to yield to a pedestrian.",
-    "updated": "2026-12-15",
+    "updated": "2026-12-17",
     "sources": [
       {
         "url": "https://www.ottawapolice.ca/en/news/posts/five-pedestrians-struck-within-span-of-11-minutes/",
@@ -1008,10 +1015,10 @@
     "location": "Donald Street near St. Laurent Boulevard",
     "lat": 45.428,
     "lng": -75.64,
-    "severity": "injured",
+    "severity": "serious",
     "count": 2,
     "notes": "A driver making a turn struck two pedestrians in their 40s in Overbrook at about 5:42 pm. Both were taken to hospital with non-life-threatening injuries. Police charged the driver, in their 20s, with an unsafe turn.",
-    "updated": "2026-12-15",
+    "updated": "2026-12-17",
     "sources": [
       {
         "url": "https://www.ottawapolice.ca/en/news/posts/five-pedestrians-struck-within-span-of-11-minutes/",
@@ -1038,9 +1045,9 @@
     "location": "Woodroffe Avenue and Rideaucrest Drive",
     "lat": 45.284,
     "lng": -75.723,
-    "severity": "injured",
+    "severity": "serious",
     "notes": "A woman in her 40s was hit by a driver at 5:50 pm and was taken to hospital with non-life-threatening injuries. Police laid no charges.",
-    "updated": "2026-12-15",
+    "updated": "2026-12-17",
     "sources": [
       {
         "url": "https://www.ottawapolice.ca/en/news/posts/five-pedestrians-struck-within-span-of-11-minutes/",

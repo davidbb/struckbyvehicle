@@ -638,6 +638,22 @@
     ]
   },
   {
+    "id": "ott-2026-10-16-a",
+    "date": "2026-10-16",
+    "mode": "mobility_device",
+    "location": "Merivale Rd at Viewmount Dr",
+    "lat": 45.344,
+    "lng": -75.729,
+    "severity": "serious",
+    "notes": "A driver struck a senior using a motorized wheelchair on Merivale Road. He was treated for serious but non-life-threatening injuries.",
+    "sources": [
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/man-in-motorized-wheelchair-struck-by-a-car-in-ottawas-west-end/",
+        "archive": "https://web.archive.org/web/20261218194357/https://www.ctvnews.ca/ottawa/article/man-in-motorized-wheelchair-struck-by-a-car-in-ottawas-west-end/"
+      }
+    ]
+  },
+  {
     "id": "ott-2026-10-18-a",
     "date": "2026-10-18",
     "mode": "pedestrian",

@@ -193,6 +193,22 @@
     ]
   },
   {
+    "id": "ott-2026-04-04-a",
+    "date": "2026-04-04",
+    "mode": "micromobility",
+    "location": "Maxwell Bridge Rd at March Rd",
+    "lat": 45.358,
+    "lng": -75.937,
+    "severity": "serious",
+    "notes": "A driver struck a teenage boy riding an e-scooter in Kanata. Paramedics took him to CHEO with serious injuries.",
+    "sources": [
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/14-year-old-boy-suffers-serious-injuries-after-being-struck-by-vehicle-in-kanata",
+        "archive": "https://web.archive.org/web/20261218215722/https://www.ctvnews.ca/ottawa/article/14-year-old-boy-suffers-serious-injuries-after-being-struck-by-vehicle-in-kanata/"
+      }
+    ]
+  },
+  {
     "id": "ott-2026-05-01-a",
     "date": "2026-05-01",
     "mode": "pedestrian",

@@ -380,6 +380,22 @@
     ]
   },
   {
+    "id": "ott-2026-06-16-b",
+    "date": "2026-06-16",
+    "mode": "pedestrian",
+    "location": "Pagé Rd at Innes Rd",
+    "lat": 45.447,
+    "lng": -75.527,
+    "severity": "serious",
+    "notes": "A driver backed a car into the Chapel Hill Retirement Residence in Orléans in the afternoon, hitting a resident. She was seriously injured and taken to hospital.",
+    "sources": [
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/woman-injured-after-driver-backs-into-retirement-home-in-orleans/",
+        "archive": "https://web.archive.org/web/20261218234628/https://www.ctvnews.ca/ottawa/article/woman-injured-after-driver-backs-into-retirement-home-in-orleans/"
+      }
+    ]
+  },
+  {
     "id": "ott-2026-07-30-a",
     "date": "2026-07-30",
     "mode": "pedestrian",

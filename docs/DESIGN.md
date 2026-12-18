@@ -185,7 +185,7 @@ Optional (omit when unknown):
 |---|---|---|
 | `location` | string | Plain text, such as an intersection or "Bank St near Gladstone Ave". Never a house number, so it can't start with a digit (write "Hwy 417"). |
 | `lat`, `lng` | number | Rounded to the intersection or block: at most 3 decimals (about 100 m). Both or neither. Must fall inside the city. |
-| `severity` | string | `injured`, `serious` or `killed`. Omit if the report doesn't say. |
+| `severity` | string | `injured`, `serious` or `killed`, picked by the rule under *Severity*. Omit if the report doesn't say. |
 | `count` | integer | People struck, when more than one (2 or more). Missing means one. |
 | `killed` | integer | How many of the people struck died. Only with `count` and `severity: killed`, where it is required. |
 | `notes` | string | Short public note in our own words, in the active voice with the driver as the actor (section 7). A correction may replace it; it never collects a running log of changes. |
@@ -226,6 +226,17 @@ Optional (omit when unknown):
 ```
 
 The example is illustrative.
+
+### Severity
+
+`severity` is the worst outcome reported, picked by one rule:
+
+- `killed`: someone died, including later in hospital.
+- `serious`: anyone was **taken to hospital**, whatever their condition ("stable", "non-life-threatening" and "minor" included). Also `serious` without hospital when the report calls the injuries serious, critical or life-threatening.
+- `injured`: hurt, but not taken to hospital and not described as serious. "Treated for injuries" with no mention of hospital stays `injured`.
+- Omitted: the report doesn't say whether anyone was hurt or how.
+
+There is no separate "critical" level. Decided by David on 2026-12-18; it replaced the earlier practice of logging "taken to hospital in stable condition" as `injured`.
 
 ### Multiple people struck
 

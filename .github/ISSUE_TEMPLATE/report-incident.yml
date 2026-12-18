@@ -64,7 +64,7 @@ body:
     id: severity
     attributes:
       label: Severity
-      description: "Worst outcome reported. **injured**: hurt, minor or not stated. **serious**: serious or life-threatening injuries. **killed**: someone died."
+      description: "Worst outcome reported. **killed**: someone died. **serious**: anyone taken to hospital (even stable or minor), or injuries reported as serious, critical or life-threatening. **injured**: hurt, but no hospital and nothing serious reported. Leave blank if the report doesn't say."
       options:
         - injured
         - serious

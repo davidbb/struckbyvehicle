@@ -248,7 +248,7 @@ const FIELD_GUIDE = [
   '- **Person struck was**: pedestrian, cyclist, micromobility (e-scooter, e-bike), mobility device (wheelchair, mobility scooter) or unknown.',
   '- **Location**: an intersection or landmark, never a house number.',
   '- **Coordinates**: `45.383, -75.732`. 3 decimals, minus sign on the longitude.',
-  '- **Severity**: injured, serious or killed.',
+  '- **Severity**: killed; serious if taken to hospital (even stable) or reported as serious/critical; else injured.',
   '- **People struck**: blank for one person, else a number.',
   '- **People killed**: blank unless 2 or more were struck and someone died.',
   '- **Notes**: optional, public. 1 or 2 sentences naming the driver: "A driver struck and killed..."',

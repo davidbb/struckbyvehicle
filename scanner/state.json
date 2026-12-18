@@ -82,50 +82,6 @@
  },
  "recent": [
   {
-   "issue": 48,
-   "key": "news.google.com/rss/articles/CBMiogFBVV95cUxOT3FsSlNieDdCVzBiSVphZERDQ0lVdGZYTHNVdDdDWDExenFEX2tjZzFNMGRoUGFfUzlQdXBBa0FuenhabnFwMDFTQ1d2NU1nbHVmNnFnaHltWUtWclV4ZkR5VjYyV1VnaEtwNEtaRWNTS1Q1MWt0V1JfOFpScnd1MFRubDNpRlpiSnBWTkdYeVl0Vk5pckhLYnNXXzRCYi1KN2fSAaIBQVVfeXFMTk9xbEpTYng3QlcwYklaYWREQ0NJVXRmWExzVXQ3Q1gxMXpxRF9rY2cxTTBkaFBhX1M5UHVwQWtBbnp4Wm5xcDAxU0NXdjVNZ2x1ZjZxZ2h5bVlLVnJVeGZEeVY2MldVZ2hLcDRLWkVjU0tUNTFrdFdSXzhaUnJ3dTBUbmwzaUZaYkpwVk5HWHlZdFZOaXJIS2JzV180QmItSjdn",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOT3FsSlNieDdCVzBiSVphZERDQ0lVdGZYTHNVdDdDWDExenFEX2tjZzFNMGRoUGFfUzlQdXBBa0FuenhabnFwMDFTQ1d2NU1nbHVmNnFnaHltWUtWclV4ZkR5VjYyV1VnaEtwNEtaRWNTS1Q1MWt0V1JfOFpScnd1MFRubDNpRlpiSnBWTkdYeVl0Vk5pckhLYnNXXzRCYi1KN2fSAaIBQVVfeXFMTk9xbEpTYng3QlcwYklaYWREQ0NJVXRmWExzVXQ3Q1gxMXpxRF9rY2cxTTBkaFBhX1M5UHVwQWtBbnp4Wm5xcDAxU0NXdjVNZ2x1ZjZxZ2h5bVlLVnJVeGZEeVY2MldVZ2hLcDRLWkVjU0tUNTFrdFdSXzhaUnJ3dTBUbmwzaUZaYkpwVk5HWHlZdFZOaXJIS2JzV180QmItSjdn?oc=5",
-   "headline": "Two killed in car-scooter collision in Kannur",
-   "published": "2026-12-14T08:11:35.000Z",
-   "seenAt": "2026-12-14T11:54:56.170Z",
-   "tokens": [
-    "killed",
-    "car",
-    "scooter",
-    "collision",
-    "kannur"
-   ],
-   "streets": [],
-   "outlets": [
-    "Metro Vaartha"
-   ],
-   "open": false
-  },
-  {
-   "issue": 52,
-   "key": "ottawapolice.ca/en/news/posts/fatal-collision-on-merivale-road",
-   "url": "https://www.ottawapolice.ca/en/news/posts/fatal-collision-on-merivale-road/",
-   "headline": "Fatal collision on Merivale Road",
-   "published": null,
-   "seenAt": "2026-12-14T14:01:27.888Z",
-   "tokens": [
-    "fatal",
-    "collision",
-    "merivale",
-    "road"
-   ],
-   "streets": [
-    "merivale rd",
-    "crime prevention rd",
-    "operations centre rd",
-    "coldrey ave"
-   ],
-   "outlets": [
-    "Ottawa Police news"
-   ],
-   "open": false
-  },
-  {
    "issue": 53,
    "key": "ctvnews.ca/ottawa/article/mayor-urges-drivers-pedestrians-to-be-a-lot-more-patient-on-ottawas-roads",
    "url": "https://www.ctvnews.ca/ottawa/article/mayor-urges-drivers-pedestrians-to-be-a-lot-more-patient-on-ottawas-roads/",
@@ -145,30 +101,6 @@
    "streets": [],
    "outlets": [
     "CTV News Ottawa"
-   ],
-   "open": false
-  },
-  {
-   "issue": 56,
-   "key": "ottawa.citynews.ca/2026/12/14/e-scooter-collision-leaves-one-person-dead-on-merivale-road",
-   "url": "https://ottawa.citynews.ca/2026/12/14/e-scooter-collision-leaves-one-person-dead-on-merivale-road/",
-   "headline": "E-scooter collision leaves one person dead on Merivale Road",
-   "published": "2026-12-14T14:49:32.000Z",
-   "seenAt": "2026-12-15T01:22:40.901Z",
-   "tokens": [
-    "scooter",
-    "collision",
-    "leaves",
-    "dead",
-    "merivale",
-    "road"
-   ],
-   "streets": [
-    "merivale rd",
-    "coldrey ave"
-   ],
-   "outlets": [
-    "CityNews Ottawa"
    ],
    "open": false
   },
@@ -198,31 +130,6 @@
    "open": false
   },
   {
-   "issue": 58,
-   "key": "news.google.com/rss/articles/CBMieEFVX3lxTE84SHJ1ZHFFVDREb3hfVHdCRU9ZdUlzMVRmRWF2R3ZIQTVqWEEtUzhDaURCNEYzcExaTXBfdl9fNlI0VWhjUU5IXzdCZVFBeXA2aWIwWHpZMUZMVmRQYWhnMjZtVC1mZ0JOcnlNalAxQlR1OER3QXFYQQ",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE84SHJ1ZHFFVDREb3hfVHdCRU9ZdUlzMVRmRWF2R3ZIQTVqWEEtUzhDaURCNEYzcExaTXBfdl9fNlI0VWhjUU5IXzdCZVFBeXA2aWIwWHpZMUZMVmRQYWhnMjZtVC1mZ0JOcnlNalAxQlR1OER3QXFYQQ?oc=5",
-   "headline": "80-year-old pedestrian dies after being struck by vehicle in Quebec City",
-   "published": "2026-12-14T13:11:42.000Z",
-   "seenAt": "2026-12-15T01:22:40.901Z",
-   "tokens": [
-    "80",
-    "year",
-    "old",
-    "pedestrian",
-    "dies",
-    "being",
-    "struck",
-    "vehicle",
-    "quebec",
-    "city"
-   ],
-   "streets": [],
-   "outlets": [
-    "Yahoo News Canada"
-   ],
-   "open": false
-  },
-  {
    "issue": 59,
    "key": "news.google.com/rss/articles/CBMi0AFBVV95cUxQcmEyYlg0WTUxSEJwTnhXNXdYMThnX3dqWHljaDREZ1lkSzVKQmxvNFhpRlBjZEN0VENDalFHM1dpRmNOeEphdDljcGZMME1IVWhpYzBld094aHU1cFFXV25EeWhqYVFsTUxUbkdDWWpoU2JMVjZmeXg5MFpMdW9fX3drSEh5aFBKSjlRXzNCdjVDam5VQXlnNjVOLVNsTE9QSWRkTkdQT0Npa2lwZ2I1cU15ZEh4bW93Qy1GUVNHb0kzcmprUlFmTnZ6M19vbWxT",
    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQcmEyYlg0WTUxSEJwTnhXNXdYMThnX3dqWHljaDREZ1lkSzVKQmxvNFhpRlBjZEN0VENDalFHM1dpRmNOeEphdDljcGZMME1IVWhpYzBld094aHU1cFFXV25EeWhqYVFsTUxUbkdDWWpoU2JMVjZmeXg5MFpMdW9fX3drSEh5aFBKSjlRXzNCdjVDam5VQXlnNjVOLVNsTE9QSWRkTkdQT0Npa2lwZ2I1cU15ZEh4bW93Qy1GUVNHb0kzcmprUlFmTnZ6M19vbWxT?oc=5",
@@ -244,28 +151,6 @@
    "streets": [],
    "outlets": [
     "arabcanadanews.ca"
-   ],
-   "open": false
-  },
-  {
-   "issue": 72,
-   "key": "news.google.com/rss/articles/CBMijwFBVV95cUxQdG5JVlJuSDBOSEdYWS13VUNTQ05uYWpJUHYzdk1uMnBPNnJtOUxsVEdaNHA5VDY1SmYxTW5KMVp6OHU5eUhRb1loWWxITHNaOWd6QklOUHdNbE9COVM4WVNVdXctSVNuM3lUTHhLYUVYeHdWQm5ZckZabjU4QnBFbE40clJxbXBPZjFTeUNLWQ",
-   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQdG5JVlJuSDBOSEdYWS13VUNTQ05uYWpJUHYzdk1uMnBPNnJtOUxsVEdaNHA5VDY1SmYxTW5KMVp6OHU5eUhRb1loWWxITHNaOWd6QklOUHdNbE9COVM4WVNVdXctSVNuM3lUTHhLYUVYeHdWQm5ZckZabjU4QnBFbE40clJxbXBPZjFTeUNLWQ?oc=5",
-   "headline": "5 pedestrians struck within 15 minutes in Ottawa Monday evening",
-   "published": "2026-12-14T08:00:00.000Z",
-   "seenAt": "2026-12-15T12:40:37.247Z",
-   "tokens": [
-    "pedestrians",
-    "struck",
-    "within",
-    "15",
-    "minutes",
-    "monday",
-    "evening"
-   ],
-   "streets": [],
-   "outlets": [
-    "CBC"
    ],
    "open": false
   },
@@ -592,33 +477,33 @@
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-18T05:21:05.271Z"
+   "lastOk": "2026-12-18T15:00:37.108Z"
   },
   "ottawa-sun": {
    "failures": 0,
-   "lastOk": "2026-12-18T05:21:05.271Z"
+   "lastOk": "2026-12-18T15:00:37.108Z"
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-18T05:21:05.271Z"
+   "lastOk": "2026-12-18T15:00:37.108Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-18T05:21:05.271Z"
+   "lastOk": "2026-12-18T15:00:37.108Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2026-12-18T05:21:05.271Z"
+   "lastOk": "2026-12-18T15:00:37.108Z"
   },
   "ottawa-citizen": {
-   "failures": 1,
+   "failures": 0,
    "lastError": "2026-12-18: HTTP 429",
-   "lastOk": "2026-12-17T23:38:05.523Z"
+   "lastOk": "2026-12-18T15:00:37.108Z"
   },
   "cbc-ottawa": {
    "failures": 0,
    "lastError": "2026-12-17: HTTP 429",
-   "lastOk": "2026-12-18T05:21:05.271Z"
+   "lastOk": "2026-12-18T15:00:37.108Z"
   },
   "google-news-en": {
    "failures": 0,

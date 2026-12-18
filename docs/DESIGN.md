@@ -1,6 +1,6 @@
 # struckbyvehicle.ca — Design
 
-Status: v1 design, agreed December 2026. Phase 1 (data file, schema, validation and the `/ottawa` home page) is built, and so are the issue forms, the approval workflow the feed scanner and the `/ottawa/map` page.
+Status: v1 design, agreed December 2026, and live at struckbyvehicle.ca since December 11, 2026. Everything described here is built: the data file, schema and validation, the home, map and about pages, the issue forms and approval workflow, the feed scanner, Bluesky posting, link previews and the GeoJSON export. Last checked against the site on December 18, 2026.
 
 This document describes what the site does, the data it publishes, and how incidents get from a news story into the dataset. The [README](../README.md) is the short public version.
 
@@ -34,11 +34,11 @@ An incident is logged when a vehicle strikes a person who is **not inside a moto
 |---|---|
 | `pedestrian` | Walking, running, standing, in a crosswalk or not |
 | `cyclist` | Bicycle riders |
-| `micromobility` | E-scooters, e-bikes, skateboards, similar |
+| `micromobility` | E-scooters, e-bikes (including moped-style e-bikes), mopeds and Vespa-style scooters, skateboards, similar |
 | `mobility_device` | Wheelchairs, mobility scooters |
 | `unknown` | The report doesn't say |
 
-Excluded: motorcyclists, and occupants of cars, trucks or buses. Near-misses with no contact are excluded.
+Excluded: motorcyclists, and occupants of cars, trucks or buses. People inside a building when a driver crashes into it are included, as `pedestrian`. Near-misses with no contact are excluded.
 
 Every documented incident counts, at any location (road, parking lot, driveway, transit platform), with or without a reported injury. "Vehicle" includes cars, trucks, buses and trains.
 
@@ -53,8 +53,8 @@ Static site on GitHub Pages, custom domain `struckbyvehicle.ca`. Cost is the dom
 ### Stack
 
 - Plain HTML, CSS and vanilla JavaScript (ES modules). No framework, no bundler, no build step: GitHub Pages serves the repository as-is (`.nojekyll` turns off Jekyll).
-- The map page will use MapLibre GL JS with a PMTiles file.
-- Scripts and automation are Node.js only (no Python), with as few dependencies as possible. GitHub Actions use `actions/github-script` where a script is needed.
+- The map page uses MapLibre GL JS with a PMTiles file. Browser libraries are copied into `assets/vendor/`, not loaded from a CDN.
+- Scripts and automation are Node.js only (no Python, Node 22 or later), with as few dependencies as possible: `ajv` for the schema and `@resvg/resvg-js` for images, both dev dependencies. Each workflow checks out the repository and runs `node scripts/<name>.js`; scripts call the GitHub API with `fetch` and the workflow's token.
 - Data is one JSON file per city, validated against a JSON Schema.
 
 ### Repository layout
@@ -62,8 +62,11 @@ Static site on GitHub Pages, custom domain `struckbyvehicle.ca`. Cost is the dom
 | Path | Content |
 |---|---|
 | `index.html` | Redirects `/` to `/ottawa/` |
+| `CNAME`, `.nojekyll` | Custom domain for Pages; turns off Jekyll |
+| `robots.txt`, `sitemap.xml` | Crawler rules and the list of pages (see *Search engines and analytics*) |
 | `ottawa/index.html` | Ottawa home page |
-| `ottawa/about/index.html` | Ottawa about page (static, no JavaScript) |
+| `ottawa/map/index.html` | Ottawa map page (its files are listed under *Map page*) |
+| `ottawa/about/index.html` | Ottawa about page (static, no JavaScript apart from the visitor counter) |
 | `assets/incidents.js` | Pure functions (days since, filtering, sorting, formatting) shared by the page and the tests |
 | `assets/app.js`, `assets/style.css` | Page rendering and styles |
 | `data/ottawa.json` | Ottawa incidents (live, public) |
@@ -78,10 +81,12 @@ Static site on GitHub Pages, custom domain `struckbyvehicle.ca`. Cost is the dom
 | `config/manual-archive.json` | Sites that block automatic Wayback snapshots; their archive links are made by hand |
 | `.github/workflows/archive-sources.yml` | Runs `scripts/archive-sources.js`, which swaps placeholder archive links for real snapshots |
 | `config/scanner.json` | Feeds the scanner reads, and its keyword lists |
+| `.github/workflows/label-police.yml` | Adds the `police report` label to issues that link to an Ottawa Police release |
 | `.github/workflows/scan-feeds.yml` | Runs `scripts/scan-feeds.js` every 4 hours; it opens a candidate issue for each new matching story |
 | `.github/workflows/post-bluesky.yml` | Runs `scripts/post-bluesky.js` when `data/ottawa.json` changes on `main`; it posts new incidents to Bluesky |
-| `.github/workflows/preview-image.yml` | Runs `scripts/preview-image.js`, which redraws the link preview image `assets/og/ottawa.png` and the pages' `og:` tags, and commits them to `main` |
+| `.github/workflows/preview-image.yml` | Runs `scripts/preview-image.js`, which redraws the link preview image `assets/og/ottawa.png` and the pages' `og:` tags, and commits them to `main`. The image's font is in `scripts/fonts/` |
 | `.github/workflows/geojson.yml` | Runs `scripts/build-geojson.js`, which rebuilds `data/ottawa.geojson`, and commits it to `main` |
+| `.github/workflows/build-basemap.yml`, `.github/workflows/build-wards.yml` | Rebuild the map's base map file and ward boundaries (see *Map page*) |
 
 Relative links are used throughout, so the site also works from a `github.io` project URL before the custom domain is set.
 
@@ -94,13 +99,21 @@ City paths use lowercase slugs, not subdomains.
 | `/` | Redirects to `/ottawa` for now. Can become a city picker later. |
 | `/ottawa` | Home page |
 | `/ottawa/map` | Map page |
-| `/ottawa/about` | About: why the site exists, how we count, related projects |
+| `/ottawa/about` | About: why the name, why "traffic violence", how we count, how to report, related projects |
+| `/ottawa/#<id>` | One incident on the list, e.g. `/ottawa/#ott-2026-12-09-a` |
+| `/ottawa/map/#<id>` | One incident on the map, with its popup open |
+| `/data/ottawa.json`, `/data/ottawa.geojson` | The data, for download (the about page links both) |
+
+Incident links are the permalinks used everywhere: on the site, in Bluesky posts and in the GeoJSON. Because they use `#`, they work on a static host with no server-side routing.
 
 ### Home page
 
-- A large number: **days since the last documented person struck**.
-- A list of recent incidents: date, mode, approximate location if known, severity if known, and links to sources.
-- "Tracking since January 1, 2026" and a link to how the data works.
+- A large number: **days since the last documented person struck**, and the date of the most recent one. No tagline (a deliberate choice).
+- **This year's totals:** people killed and people injured so far this year, counted as described under *Client-side computation*, with a short note on who is counted.
+- **Recent incidents**, newest first: date, who was struck (with "N people" when more than one), severity if known, location (or "Location not reported"), notes, "Updated <date>" when corrected, and each source with its archived copy. The 25 most recent are shown, with a "Show all" button.
+- Each incident shows its ID as a permalink and a **Copy link** button. Opening `/ottawa/#<id>` scrolls to and highlights that incident (showing the full list if needed). A link to an unverified, retracted or unknown ID shows a short notice instead.
+- Footer: "Tracking since January 1, 2026", who is counted, and links to the about page, to reporting an incident or a correction (the README section), and to download the data.
+- Without JavaScript, the page says so and links the raw data.
 
 ### Map page
 
@@ -109,10 +122,12 @@ Approximate incident locations. Incidents without coordinates appear in the list
 The base map uses [Protomaps](https://protomaps.com/): a single map file covering only the Ottawa area, self-hosted on Pages, refreshed about once a year. No third-party tile service or API key.
 
 - **Markers:** colour shows the outcome (killed, serious injuries, injured, not reported) and the symbol shows who was struck (pedestrian, cyclist, e-scooter or e-bike rider, mobility device user, not reported).
-- **Filters:** year (this year by default, or all years), who was struck, and outcome. Filters are kept in the address (`?year=all&mode=cyclist`) so a filtered map can be shared. Month-only dates show under their year.
+- **Filters:** year (this year by default, or all years), who was struck, outcome, and ward (see *Wards*). Filters are kept in the address (`?year=all&mode=cyclist&severity=killed&ward=12`) so a filtered map can be shared. Choosing a ward outlines it and zooms to it. Month-only dates show under their year.
 - **Clusters:** nearby markers group into a numbered circle when zoomed out and split apart as you zoom in. Incidents at the same spot never split, so tapping them lists them all.
-- **Popup:** tapping a marker shows the date, outcome, who was struck, location, notes, source links and the incident ID, which links to the entry on the list.
+- **Popup:** tapping a marker shows the date, outcome, who was struck, location, ward, notes, source links and the incident ID, which links to the entry on the list. A popup for one incident puts its ID in the address (`/ottawa/map/#<id>`), so it can be shared. Opening such a link widens the filters if they hide the incident, zooms to it and opens its popup; an incident without coordinates gets a notice linking to the list instead.
+- **Light and dark:** the base map follows the device's light or dark setting.
 - **Status line:** "N of M matching incidents are on the map", so incidents without coordinates aren't silently missing.
+- **Credits:** OpenStreetMap and Protomaps, and the Open Government Licence – City of Ottawa line for the ward boundaries.
 - No heatmap for now.
 
 How the pieces fit:
@@ -142,6 +157,12 @@ The page loads one events file and computes everything in the browser:
 - Entries with `status: unverified` or `status: retracted` are excluded from the list, the map and days-since.
 - Counts (for example, incidents this year) are computed from the same filtered set.
 - **Yearly counters** count people, not incidents: people killed and people injured this year so far. Killed is `killed` (or 1 when `severity` is `killed` and one person was struck); injured is everyone else struck, whatever the reported severity, including none. Month-only dates count toward their year. From the second tracked year on, each number also shows the total up to the same date last year (Feb 29 compares with Feb 28; month-only dates count once their month has ended), plus last year's full totals.
+
+### Search engines and analytics
+
+- `robots.txt` welcomes all crawlers, AI crawlers included: the site is a public record and should be easy to find and cite. It points to `sitemap.xml`, which lists the three Ottawa pages. Add a city's pages to the sitemap when the city is added.
+- Each page has a `<link rel="canonical">` to its `struckbyvehicle.ca` address and a meta description that uses the term "traffic violence".
+- Page views are counted with [GoatCounter](https://www.goatcounter.com/), a free, open-source service with no cookies, so there's no cookie banner. Every content page loads its script just before `</body>`; a new page needs the same tag. The root `index.html` only redirects, so it has none. The about page's privacy note mentions it.
 
 ## 5. Data
 
@@ -246,7 +267,7 @@ RSS feeds ──► scheduled Action ──► one issue per candidate ──►
 
 ### Discovery
 
-`.github/workflows/scan-feeds.yml` runs `scripts/scan-feeds.js` every 4 hours (and by hand from the Actions tab, with a dry-run option that only lists what it would open). The feeds and keywords are in `config/scanner.json`, so changing them doesn't need code.
+`.github/workflows/scan-feeds.yml` runs `scripts/scan-feeds.js` every 4 hours, at 17 minutes past (and by hand from the Actions tab, with a dry-run option that only lists what it would open). GitHub starts scheduled runs late or skips them when it's busy, and in practice it skips many of these. If that becomes a problem, a cron job on another machine can start the workflow through the API with a token limited to this repository (issue #18, closed for now). The feeds and keywords are in `config/scanner.json`, so changing them doesn't need code.
 
 | Feed | How it's read | Notes |
 |---|---|---|
@@ -303,6 +324,7 @@ David opens a candidate issue, reads the source, and either closes it (not an in
 | Location, Severity, Notes | same | |
 | Coordinates | `lat`, `lng` | "45.4153, -75.6881" or a map link containing the pair. Rounded to 3 decimals. |
 | People struck | `count` | Only stored when 2 or more. |
+| People killed | `killed` | Only with 2 or more people struck and severity "killed". |
 | Source type | `status` | "Unverified" sets `status: unverified`. |
 
 ### Approval
@@ -317,13 +339,13 @@ Adding the `approved` label runs `.github/workflows/approve-issue.yml`. It does 
 
 If anything is wrong (bad date, a house number in the location, a source already used by another entry, Wayback failing), the workflow comments on the issue saying what to fix and removes the label. Archive problems also add the `needs-manual-archive` label, so issues waiting on a hand-made snapshot can be filtered; a successful approval removes it. Edit the issue and add the label again. Approving the same issue again rebuilds its pull request from the latest `main`, which is also how to fix a pull request that conflicts after another one merged.
 
-Pull requests opened by the workflow's token don't trigger other workflows, so `validate.yml` doesn't run on them; the approval workflow runs the same validator before opening them.
+The approval workflow runs the same validator before opening its pull request. Because the pull request is opened by the workflow's bot account, GitHub holds `validate.yml` on it until the owner clicks "Approve workflows to run" on the pull request. That is GitHub's rule for bot-opened pull requests, not a misconfiguration; opening them with a GitHub App token would avoid it.
 
 ### Archiving sources in bulk
 
 Entries added outside the issue flow, such as the 2026 backfill, may use a placeholder archive link: `https://web.archive.org/web/2026/<url>`, which only looks up the nearest capture. Pushing a branch (not `main`) that changes `data/` runs `.github/workflows/archive-sources.yml`, which can also be started by hand from the Actions tab. It asks the Wayback Machine for a snapshot of every source whose archive link has no 14-digit timestamp, runs `npm test`, and commits the real links back to the branch. Sites in `config/manual-archive.json` are skipped. The run summary lists those, and any that Wayback couldn't save, for David to archive by hand.
 
-Repository settings this needs: the `approved`, `incident`, `correction` and `needs-manual-archive` labels (the scanner creates `candidate`, `scanner-problem` and `police report` itself), and "Allow GitHub Actions to create and approve pull requests" under Settings › Actions › General.
+Repository settings this needs: the `approved`, `incident`, `correction` and `needs-manual-archive` labels (the scanner creates `candidate`, `scanner-problem` and `police report` itself, and approval adds `post-to-bluesky` to correction pull requests), and "Allow GitHub Actions to create and approve pull requests" under Settings › Actions › General.
 
 ### Manual adds
 
@@ -388,14 +410,17 @@ Not part of launch. A later option is a small model, such as Claude Haiku, that 
 - **Age:** notes may give a decade range as the source reports it ("in his 50s", "in her 20s") or a broad word such as child, teen or senior. Never an exact age, even when the article prints one: "a 74-year-old woman" becomes "a woman in her 70s".
 - **Coordinates** are rounded to the intersection or block.
 - **Sources:** link to the original and to a Wayback snapshot. Never copy article text or images. Notes are written in our own words.
-- **Voice:** our notes and summaries use the active voice and name the driver as the actor: "a driver struck a pedestrian", "a cube van driver hit an e-bike rider". Never use the passive or shared-blame phrasing common in news coverage ("pedestrian struck by vehicle", "an e-bike and a van collided"). Vehicles don't act on their own; that is the point of the site's name. We describe the problem as **traffic violence**, never "accidents"; the about page explains the term.
+- **Voice:** our notes and summaries name the driver as the actor: "a driver struck a pedestrian", "a cube van driver hit an e-bike rider". The passive is fine when it names the driver ("a woman was hit by a driver"). Never make the vehicle the actor or use the shared-blame phrasing common in news coverage ("pedestrian struck by vehicle", "an e-bike and a van collided"). Vehicles don't act on their own; that is the point of the site's name. We describe the problem as **traffic violence**, never "accidents"; the about page explains the term.
 - **Secrets:** any keys go in Actions secrets. Workflows triggered from forks never receive secrets.
 - **Third-party Actions** are pinned to a full commit SHA.
-- **Approval** is limited to the maintainer: only an `approved` label applied by a repository maintainer triggers a commit.
+- **Approval** is limited to the owner: only an `approved` label added by the repository owner opens a pull request, and nothing reaches `main` until the owner merges it.
+- **Visitors:** page views are counted with GoatCounter (see *Search engines and analytics*), which uses no cookies and doesn't follow people across sites. The about page says so.
 
 ## 8. Backfill
 
-Incidents from January 1, 2026 onward are entered through the same issue flow. Published 2026 counts from news coverage are used as a cross-check: if the dataset's count for a period is below the reported figure, there are missed incidents to find.
+The 2026 backfill (47 incidents from January 1 to the launch) was researched in batches, reviewed by David and added in one pull request (#5) at launch, with placeholder archive links that *Archiving sources in bulk* then replaced. Coordinates were added afterwards in separate pull requests. Incidents found later, including ones spotted in other people's datasets, go through the normal issue flow; new incidents dated more than 30 days back aren't posted to Bluesky.
+
+Published 2026 counts from news coverage and the police are used as a cross-check: if the dataset's count for a period is below the reported figure, there are missed incidents to find. The about page lists related projects that track the same thing.
 
 ## 9. Future
 
@@ -404,5 +429,6 @@ Incidents from January 1, 2026 onward are entered through the same issue flow. P
 
 ## 10. Open items for build time
 
-- Confirm on the first run that each feed URL in `config/scanner.json` works from GitHub Actions.
+- Feed URLs were checked with dry runs in December 2026; the Citizen and CBC feeds were replaced by single-site Google News searches as a result (see *Discovery*).
 - Optional: a feed for OPP highway releases.
+- Optional: an external trigger for the scanner if GitHub keeps skipping scheduled runs (issue #18).

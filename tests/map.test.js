@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   ALL, filterIncidents, toGeoJSON, mappedSummary, yearOptions, boundsOf, parseFilters,
-  incidentYear, severityKey, wardOf, wardOptions, wardBounds,
+  incidentYear, severityKey, wardOf, wardsOf, wardOptions, wardBounds,
 } from '../assets/map-data.js';
 import { queryUrl, tidy } from '../scripts/build-wards.js';
 
@@ -92,6 +92,22 @@ test('the ward filter keeps only incidents in that ward', () => {
   assert.deepEqual(wardOptions(wards), [{ id: '1', name: 'Alpha' }, { id: '2', name: 'Beta' }]);
   assert.deepEqual(wardBounds(wards, '2'), [[-75.6, 45], [-74, 46]]);
   assert.equal(wardBounds(wards, '9'), null);
+});
+
+test('an incident near a ward boundary counts for both wards', () => {
+  // Ward 1's east edge is at lng -75; 0.001 deg of lng is about 79 m here.
+  const border = at('f', 45.5, -75.001);
+  assert.deepEqual(wardsOf(border, wards).map((w) => w.id), ['1', '2'], 'its own ward first');
+  assert.equal(wardOf(border, wards).id, '1');
+  const across = at('g', 45.5, -74.999);
+  assert.deepEqual(wardsOf(across, wards).map((w) => w.id), ['2', '1']);
+  assert.deepEqual(wardsOf(at('h', 45.5, -75.003), wards).map((w) => w.id), ['1'], 'about 240 m away is not on the border');
+  assert.deepEqual(wardsOf(at('i', 45.5, -73.999), wards).map((w) => w.id), ['2'], 'just outside every ward still gets the nearest');
+  assert.deepEqual(wardsOf(at('a', 45.2, -75.8), wards).map((w) => w.id), ['1']);
+  assert.deepEqual(wardsOf({ id: 'e', date: '2026-05-01', mode: 'cyclist' }, wards), []);
+  const list = [border, across, at('h', 45.5, -75.003)];
+  assert.deepEqual(filterIncidents(list, { ward: '1', wards }).map((i) => i.id), ['f', 'g', 'h']);
+  assert.deepEqual(filterIncidents(list, { ward: '2', wards }).map((i) => i.id), ['f', 'g']);
 });
 
 test('ward boundaries from the city service are tidied and checked', () => {

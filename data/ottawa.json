@@ -532,6 +532,22 @@
     ]
   },
   {
+    "id": "ott-2026-08-27-a",
+    "date": "2026-08-27",
+    "mode": "micromobility",
+    "location": "Clarence St at Dalhousie St, ByWard Market",
+    "lat": 45.43,
+    "lng": -75.692,
+    "severity": "serious",
+    "notes": "A driver struck a teenage boy riding an e-scooter in the ByWard Market. Paramedics took him to hospital in stable condition with non-life-threatening injuries.",
+    "sources": [
+      {
+        "url": "https://www.ctvnews.ca/ottawa/article/man-in-stable-condition-after-e-scooter-collision-in-byward-market/",
+        "archive": "https://web.archive.org/web/20261219040904/https://www.ctvnews.ca/ottawa/article/man-in-stable-condition-after-e-scooter-collision-in-byward-market/"
+      }
+    ]
+  },
+  {
     "id": "ott-2026-09-02-a",
     "date": "2026-09-02",
     "mode": "pedestrian",

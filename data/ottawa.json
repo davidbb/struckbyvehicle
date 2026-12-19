@@ -343,6 +343,22 @@
     ]
   },
   {
+    "id": "ott-2026-06-06-a",
+    "date": "2026-06-06",
+    "mode": "pedestrian",
+    "location": "Montreal Rd near Bradley Ave, Vanier",
+    "lat": 45.437,
+    "lng": -75.658,
+    "severity": "injured",
+    "notes": "A driver struck a woman in her 50s in Vanier shortly after 9 p.m. Paramedics took her to hospital in stable condition as a precaution.",
+    "sources": [
+      {
+        "url": "https://www.edgelegal.ca/news/woman-struck-by-vehicle-in-ottawas-vanier-neighbourhood/",
+        "archive": "https://web.archive.org/web/20261219041829/https://www.edgelegal.ca/news/woman-struck-by-vehicle-in-ottawas-vanier-neighbourhood/"
+      }
+    ]
+  },
+  {
     "id": "ott-2026-06-09-a",
     "date": "2026-06-09",
     "mode": "pedestrian",

@@ -79,7 +79,8 @@
   "ottawapolice.ca/en/news/posts/multiple-mailbox-break-ins-on-mcwatters-road-police-seek-to-identify-individual": "2026-12-16",
   "ottawapolice.ca/en/news/posts/youth-arrested-in-connection-with-earl-grey-drive-homicide-investigation": "2026-12-17",
   "ottawapolice.ca/en/news/posts/project-max-follows-operation-grinch-with-22-criminal-charges-one-arrest-and-one-person-wanted": "2026-12-17",
-  "ottawapolice.ca/en/news/posts/man-charged-in-fatal-september-collision-on-fallowfield-road": "2026-12-18"
+  "ottawapolice.ca/en/news/posts/man-charged-in-fatal-september-collision-on-fallowfield-road": "2026-12-18",
+  "ottawapolice.ca/en/news/posts/additional-charges-laid-in-finlayson-crescent-hostage-taking": "2026-12-18"
  },
  "recent": [
   {
@@ -430,33 +431,33 @@
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-18T20:31:46.341Z"
+   "lastOk": "2026-12-19T01:03:13.153Z"
   },
   "ottawa-sun": {
    "failures": 0,
-   "lastOk": "2026-12-18T20:31:46.341Z"
+   "lastOk": "2026-12-19T01:03:13.153Z"
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-18T20:31:46.341Z"
+   "lastOk": "2026-12-19T01:03:13.153Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-18T20:31:46.341Z"
+   "lastOk": "2026-12-19T01:03:13.153Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2026-12-18T20:31:46.341Z"
+   "lastOk": "2026-12-19T01:03:13.153Z"
   },
   "ottawa-citizen": {
    "failures": 0,
    "lastError": "2026-12-18: HTTP 429",
-   "lastOk": "2026-12-18T20:31:46.341Z"
+   "lastOk": "2026-12-19T01:03:13.153Z"
   },
   "cbc-ottawa": {
-   "failures": 1,
+   "failures": 0,
    "lastError": "2026-12-18: HTTP 429",
-   "lastOk": "2026-12-18T15:00:37.108Z"
+   "lastOk": "2026-12-19T01:03:13.153Z"
   },
   "google-news-en": {
    "failures": 0,

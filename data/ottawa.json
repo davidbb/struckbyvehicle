@@ -890,8 +890,9 @@
     "location": "Cummings Ave at Eady Court",
     "lat": 45.428,
     "lng": -75.633,
-    "severity": "serious",
+    "severity": "injured",
     "notes": "A driver struck a boy with their car's side mirror in east Ottawa. Paramedics took him to hospital in stable condition with non-life-threatening injuries.",
+    "updated": "2026-12-19",
     "sources": [
       {
         "url": "https://www.ctvnews.ca/ottawa/article/boy-in-stable-condition-after-being-struck-by-car-mirror-in-east-ottawa/",

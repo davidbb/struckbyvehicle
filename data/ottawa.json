@@ -1124,6 +1124,16 @@
     ]
   },
   {
+    "id": "ott-2026-12-13-b",
+    "date": "2026-12-13",
+    "mode": "cyclist",
+    "location": "Woodroffe Ave at Baseline Rd",
+    "lat": 45.352,
+    "lng": -75.763,
+    "notes": "A driver struck a cyclist; the person was put on a stretcher while witnesses were questioned. Reported first-hand on social media; no news or police source found yet.",
+    "status": "unverified"
+  },
+  {
     "id": "ott-2026-12-14-a",
     "date": "2026-12-14",
     "mode": "pedestrian",

@@ -1088,6 +1088,17 @@
     ]
   },
   {
+    "id": "ott-2026-12-11-a",
+    "date": "2026-12-11",
+    "mode": "pedestrian",
+    "location": "Merivale Rd near Viewmount Dr",
+    "lat": 45.344,
+    "lng": -75.729,
+    "count": 2,
+    "notes": "A driver struck two pedestrians and injured them in what was described as a major collision. Reported first-hand on social media, which named the cross street as \"Viewpoint\"; Viewmount Dr is the likely match. No news or police source found yet.",
+    "status": "unverified"
+  },
+  {
     "id": "ott-2026-12-13-a",
     "date": "2026-12-13",
     "mode": "micromobility",

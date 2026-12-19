@@ -9,7 +9,7 @@ import {
   hasCoordinates, incidentYear, wardOf, wardOptions, wardBounds,
 } from './map-data.js';
 import {
-  SEVERITY_COLORS, SEVERITY_LEGEND, MODE_LEGEND, markerSvg, markerImageData,
+  SEVERITY_COLORS, SEVERITY_LEGEND, MODE_LEGEND, symbolSvg, markerImageData,
 } from './map-icons.js';
 
 const MAX_BOUNDS = [[-76.9, 44.6], [-74.7, 45.9]];
@@ -80,7 +80,7 @@ function renderLegend() {
   for (const [key, label] of Object.entries(MODE_LEGEND)) {
     const li = el('li');
     const icon = el('span', 'legend-icon');
-    icon.innerHTML = markerSvg(key, 'unknown', 22); // fixed markup from map-icons.js
+    icon.innerHTML = symbolSvg(key, 22); // fixed markup from map-icons.js
     li.append(icon, label);
     modes.append(li);
   }

@@ -140,7 +140,9 @@
     "location": "Main Halyard Lane at Flagstaff Dr",
     "lat": 45.248,
     "lng": -75.759,
-    "notes": "A driver struck a child near St. Juan Diego School, per paramedics.",
+    "severity": "serious",
+    "notes": "A driver struck a child near St. Juan Diego School about 3:40 p.m. Paramedics took the child to CHEO in stable but serious condition.",
+    "updated": "2026-12-19",
     "sources": [
       {
         "url": "https://www.ctvnews.ca/ottawa/article/child-struck-by-vehicle-outside-ottawa-elementary-school/",

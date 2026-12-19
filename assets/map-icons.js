@@ -44,13 +44,11 @@ export const MODE_PATHS = {
 
 export const MARKER_SIZE = 28; // CSS pixels
 
-/** Inline SVG markup for the legend: a coloured disc with a white symbol. */
-export function markerSvg(mode, severity, size = MARKER_SIZE) {
+/** Inline SVG of the mode symbol alone, in the text colour, for the mode legend. */
+export function symbolSvg(mode, size = 20) {
   const paths = (MODE_PATHS[mode] || MODE_PATHS.unknown).map((d) => `<path d="${d}"/>`).join('');
-  const fill = SEVERITY_COLORS[severity] || SEVERITY_COLORS.unknown;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 28 28" aria-hidden="true">`
-    + `<circle cx="14" cy="14" r="12.5" fill="${fill}" stroke="#fff" stroke-width="2"/>`
-    + `<g transform="translate(6 6) scale(0.6667)" fill="#fff">${paths}</g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true">`
+    + `<g fill="currentColor">${paths}</g></svg>`;
 }
 
 /** Marker image drawn on a canvas, as MapLibre's addImage expects. */

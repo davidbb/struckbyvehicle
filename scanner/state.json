@@ -109,27 +109,6 @@
    "open": false
   },
   {
-   "issue": 73,
-   "key": "news.google.com/rss/articles/CBMioAFBVV95cUxQcGxHdWdrYlBJZUFmRW01NFJ5bFN2eWhUNF8yM0l2cW9QWnJMRTlIcnBEZmRRVW53SDNuQmNuTjJ4THNlVjBKd1JXM0NFOVBlV2xBcEFncy0zR3VMdFFtRXBUQkgyU1QyQzZac1Y5alA4SzFCYVBCNWl5bkMzZWNJeU9zRUJxVDEwaDQ1STU0cGVWckF3Vk91STFyemRKczdC",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQcGxHdWdrYlBJZUFmRW01NFJ5bFN2eWhUNF8yM0l2cW9QWnJMRTlIcnBEZmRRVW53SDNuQmNuTjJ4THNlVjBKd1JXM0NFOVBlV2xBcEFncy0zR3VMdFFtRXBUQkgyU1QyQzZac1Y5alA4SzFCYVBCNWl5bkMzZWNJeU9zRUJxVDEwaDQ1STU0cGVWckF3Vk91STFyemRKczdC?oc=5",
-   "headline": "Several pedestrians injured in separate evening collisions in Ottawa",
-   "published": "2026-12-15T04:57:54.000Z",
-   "seenAt": "2026-12-15T12:40:37.247Z",
-   "tokens": [
-    "several",
-    "pedestrians",
-    "injured",
-    "separate",
-    "evening",
-    "collisions"
-   ],
-   "streets": [],
-   "outlets": [
-    "edge injury law"
-   ],
-   "open": false
-  },
-  {
    "issue": 74,
    "key": "news.google.com/rss/articles/CBMiaEFVX3lxTFB6a3d1U0RwMWVPcXE2em4tX2hXWUtCcHdhekN5MU5xUmdIYTVQVlM0d1RaaE91WkNBOHFKRE1NT2V2d1FOVy1WQmhDbUdqaE90RUV2bU9zRS02YzJZSzJWUHhaQmlTRkE0",
    "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB6a3d1U0RwMWVPcXE2em4tX2hXWUtCcHdhekN5MU5xUmdIYTVQVlM0d1RaaE91WkNBOHFKRE1NT2V2d1FOVy1WQmhDbUdqaE90RUV2bU9zRS02YzJZSzJWUHhaQmlTRkE0?oc=5",
@@ -431,33 +410,33 @@
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-19T01:03:13.153Z"
+   "lastOk": "2026-12-19T05:10:08.946Z"
   },
   "ottawa-sun": {
    "failures": 0,
-   "lastOk": "2026-12-19T01:03:13.153Z"
+   "lastOk": "2026-12-19T05:10:08.946Z"
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-19T01:03:13.153Z"
+   "lastOk": "2026-12-19T05:10:08.946Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-19T01:03:13.153Z"
+   "lastOk": "2026-12-19T05:10:08.946Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2026-12-19T01:03:13.153Z"
+   "lastOk": "2026-12-19T05:10:08.946Z"
   },
   "ottawa-citizen": {
    "failures": 0,
    "lastError": "2026-12-18: HTTP 429",
-   "lastOk": "2026-12-19T01:03:13.153Z"
+   "lastOk": "2026-12-19T05:10:08.946Z"
   },
   "cbc-ottawa": {
    "failures": 0,
    "lastError": "2026-12-18: HTTP 429",
-   "lastOk": "2026-12-19T01:03:13.153Z"
+   "lastOk": "2026-12-19T05:10:08.946Z"
   },
   "google-news-en": {
    "failures": 0,

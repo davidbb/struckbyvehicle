@@ -84,56 +84,6 @@
  },
  "recent": [
   {
-   "issue": 57,
-   "key": "ctvnews.ca/ottawa/article/4-pedestrians-hit-by-vehicles-within-15-minutes-in-separate-collisions-ottawa-paramedics-say",
-   "url": "https://www.ctvnews.ca/ottawa/article/4-pedestrians-hit-by-vehicles-within-15-minutes-in-separate-collisions-ottawa-paramedics-say/",
-   "headline": "4 pedestrians hit by vehicles within 15 minutes in separate collisions, Ottawa paramedics say",
-   "published": "2026-12-15T05:13:22.000Z",
-   "seenAt": "2026-12-15T01:22:40.901Z",
-   "tokens": [
-    "pedestrians",
-    "hit",
-    "vehicles",
-    "within",
-    "15",
-    "minutes",
-    "separate",
-    "collisions",
-    "paramedics"
-   ],
-   "streets": [],
-   "outlets": [
-    "CTV News Ottawa",
-    "CBC"
-   ],
-   "open": false
-  },
-  {
-   "issue": 74,
-   "key": "news.google.com/rss/articles/CBMiaEFVX3lxTFB6a3d1U0RwMWVPcXE2em4tX2hXWUtCcHdhekN5MU5xUmdIYTVQVlM0d1RaaE91WkNBOHFKRE1NT2V2d1FOVy1WQmhDbUdqaE90RUV2bU9zRS02YzJZSzJWUHhaQmlTRkE0",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB6a3d1U0RwMWVPcXE2em4tX2hXWUtCcHdhekN5MU5xUmdIYTVQVlM0d1RaaE91WkNBOHFKRE1NT2V2d1FOVy1WQmhDbUdqaE90RUV2bU9zRS02YzJZSzJWUHhaQmlTRkE0?oc=5",
-   "headline": "Fatal E-Scooter Crash on Merivale Road: Families' Rights in Ontario",
-   "published": "2026-12-15T11:50:00.000Z",
-   "seenAt": "2026-12-15T12:40:37.247Z",
-   "tokens": [
-    "fatal",
-    "scooter",
-    "crash",
-    "merivale",
-    "road",
-    "families",
-    "rights",
-    "ontario"
-   ],
-   "streets": [
-    "merivale rd"
-   ],
-   "outlets": [
-    "UL Lawyers"
-   ],
-   "open": false
-  },
-  {
    "issue": 79,
    "key": "ottawa.citynews.ca/2026/12/15/five-people-hit-by-vehicles-in-11-minutes-across-ottawa-police-say",
    "url": "https://ottawa.citynews.ca/2026/12/15/five-people-hit-by-vehicles-in-11-minutes-across-ottawa-police-say/",
@@ -410,33 +360,34 @@
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-19T05:10:08.946Z"
+   "lastOk": "2026-12-19T12:50:38.558Z"
   },
   "ottawa-sun": {
-   "failures": 0,
-   "lastOk": "2026-12-19T05:10:08.946Z"
+   "failures": 1,
+   "lastOk": "2026-12-19T05:10:08.946Z",
+   "lastError": "2026-12-19: no items (not an RSS or Atom feed? It starts: \"Latest News and Headlines on the Ottawa Sun Skip to content Sections Ottawa News\")"
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-19T05:10:08.946Z"
+   "lastOk": "2026-12-19T12:50:38.558Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-19T05:10:08.946Z"
+   "lastOk": "2026-12-19T12:50:38.558Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2026-12-19T05:10:08.946Z"
+   "lastOk": "2026-12-19T12:50:38.558Z"
   },
   "ottawa-citizen": {
    "failures": 0,
    "lastError": "2026-12-18: HTTP 429",
-   "lastOk": "2026-12-19T05:10:08.946Z"
+   "lastOk": "2026-12-19T12:50:38.558Z"
   },
   "cbc-ottawa": {
    "failures": 0,
    "lastError": "2026-12-18: HTTP 429",
-   "lastOk": "2026-12-19T05:10:08.946Z"
+   "lastOk": "2026-12-19T12:50:38.558Z"
   },
   "google-news-en": {
    "failures": 0,

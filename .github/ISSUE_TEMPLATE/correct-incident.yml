@@ -72,6 +72,7 @@ body:
     id: severity
     attributes:
       label: Severity
+      description: "Worst outcome reported, going by the wording, not by whether they went to hospital. **killed**: someone died. **serious**: serious, critical or life-threatening injuries. **injured**: minor, non-life-threatening, stable or no detail (including taken to hospital). See the Severity table in docs/DESIGN.md."
       options:
         - injured
         - serious

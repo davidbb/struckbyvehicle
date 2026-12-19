@@ -319,8 +319,9 @@
     "location": "George St near William St",
     "lat": 45.427,
     "lng": -75.692,
-    "severity": "serious",
+    "severity": "injured",
     "notes": "A driver struck a man in his 50s in the ByWard Market around 8 p.m. He was taken to hospital with non-life-threatening injuries. Police charged the driver, a man in his 30s, with failing to yield to a pedestrian.",
+    "updated": "2026-12-19",
     "sources": [
       {
         "url": "https://www.ctvnews.ca/ottawa/article/driver-charged-with-failing-to-yield-after-pedestrian-struck-in-byward-market/",

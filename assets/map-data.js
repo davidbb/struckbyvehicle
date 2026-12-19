@@ -51,7 +51,7 @@ export function filterIncidents(incidents, {
     (year === ALL || incidentYear(i) === Number(year))
     && (mode === ALL || modeKey(i) === mode)
     && (severity === ALL || severityKey(i) === severity)
-    && (ward === ALL || (wards !== null && wardOf(i, wards)?.id === ward))
+    && (ward === ALL || wardsOf(i, wards).some((w) => w.id === ward))
   ));
 }
 
@@ -83,19 +83,70 @@ export function featureContains(feature, point) {
   return false;
 }
 
-/** The ward feature's properties ({ id, name }) for an incident, or null. */
-export function wardOf(incident, wards) {
-  if (!hasCoordinates(incident) || !wards?.features) return null;
+/**
+ * How close, in metres, an incident can be to a neighbouring ward and still
+ * count for it. Many incidents are mapped at an intersection whose streets
+ * are the boundary, coordinates are rounded to 3 decimals (up to ~70 m off)
+ * and the boundaries are simplified to ~20 m, so a strict test can put an
+ * incident on either side. Within this distance it counts for both wards.
+ * In the 2026 data, the incidents at boundary streets are all within 50 m
+ * of the next ward and the rest are more than 130 m away.
+ */
+export const WARD_BUFFER_METRES = 100;
+
+/** Distance in metres from point p to segment a-b, all [lng, lat]. */
+function segmentMetres(p, a, b) {
+  const ky = 111320;
+  const kx = ky * Math.cos((p[1] * Math.PI) / 180);
+  const ax = (a[0] - p[0]) * kx;
+  const ay = (a[1] - p[1]) * ky;
+  const dx = (b[0] - a[0]) * kx;
+  const dy = (b[1] - a[1]) * ky;
+  const len = dx * dx + dy * dy;
+  const t = len ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len)) : 0;
+  return Math.hypot(ax + t * dx, ay + t * dy);
+}
+
+/** Distance in metres from a point to the nearest edge of a ward. */
+function edgeMetres(feature, point) {
+  const g = feature.geometry;
+  const polygons = g?.type === 'Polygon' ? [g.coordinates] : (g?.type === 'MultiPolygon' ? g.coordinates : []);
+  let best = Infinity;
+  for (const ring of polygons.flat()) {
+    for (let i = 1; i < ring.length; i += 1) best = Math.min(best, segmentMetres(point, ring[i - 1], ring[i]));
+  }
+  return best;
+}
+
+/**
+ * The wards an incident counts for, as feature properties ({ id, name }):
+ * the ward its coordinates fall in first, then any other ward within
+ * WARD_BUFFER_METRES, nearest first. Empty without coordinates.
+ */
+export function wardsOf(incident, wards) {
+  if (!hasCoordinates(incident) || !wards?.features) return [];
   if (!wardCache.has(wards)) wardCache.set(wards, new Map());
   const cache = wardCache.get(wards);
   const key = `${incident.lng},${incident.lat}`;
   if (!cache.has(key)) {
-    const hit = wards.features.find((f) => featureContains(f, [incident.lng, incident.lat]));
-    cache.set(key, hit ? hit.properties : null);
+    const point = [incident.lng, incident.lat];
+    const inside = wards.features.find((f) => featureContains(f, point));
+    const near = wards.features
+      .filter((f) => f !== inside)
+      .map((f) => [edgeMetres(f, point), f])
+      .filter(([m]) => m <= WARD_BUFFER_METRES)
+      .sort((a, b) => a[0] - b[0])
+      .map(([, f]) => f);
+    cache.set(key, (inside ? [inside, ...near] : near).map((f) => f.properties));
   }
   return cache.get(key);
 }
 const wardCache = new WeakMap();
+
+/** The ward an incident falls in (else the nearest one within the buffer), or null. */
+export function wardOf(incident, wards) {
+  return wardsOf(incident, wards)[0] || null;
+}
 
 /** Wards for the filter, in file order: [{ id, name }]. */
 export function wardOptions(wards) {

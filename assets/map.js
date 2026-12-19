@@ -6,7 +6,7 @@ import {
 } from './incidents.js';
 import {
   ALL, filterIncidents, toGeoJSON, mappedSummary, yearOptions, boundsOf, parseFilters,
-  hasCoordinates, incidentYear, wardOf, wardOptions, wardBounds,
+  hasCoordinates, incidentYear, wardsOf, wardOptions, wardBounds,
 } from './map-data.js';
 import {
   SEVERITY_COLORS, SEVERITY_LEGEND, MODE_LEGEND, markerSvg, markerImageData,
@@ -215,8 +215,11 @@ function incidentDetails(incident, { compact = false } = {}) {
   const count = incident.count > 1 ? `${incident.count} people: ` : '';
   box.append(el('p', 'incident-mode', count + (MODE_LABELS[incident.mode] || MODE_LABELS.unknown)));
   box.append(el('p', 'incident-location', incident.location || 'Location not reported'));
-  const ward = wardOf(incident, wards);
-  if (ward) box.append(el('p', 'incident-ward', wardName(ward)));
+  const [ward, ...nextDoor] = wardsOf(incident, wards);
+  if (ward) {
+    const border = nextDoor.length ? ` (on the border with ${nextDoor.map(wardName).join(' and ')})` : '';
+    box.append(el('p', 'incident-ward', wardName(ward) + border));
+  }
   if (incident.notes && !compact) box.append(el('p', 'incident-notes', incident.notes));
   if (incident.updated && !compact) box.append(updatedLine(incident));
 

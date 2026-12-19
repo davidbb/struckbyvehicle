@@ -132,30 +132,6 @@
    "open": false
   },
   {
-   "issue": 81,
-   "key": "news.google.com/rss/articles/CBMivwFBVV95cUxONzhqTHlFZ0E2elA1MVoxQm5rV0hvOXBseEF2WG8xQnhieTNSVjNXWEhObHlTbUVSUWxkOU9FVHB4MmhaYXl0ZTRwekdLUTB5dm45aC0zeFhMN1J3RkREdEpoU2dHV2UxQzVndThBRUc2RU03WENZS2RROWQ5UUhKbEFwZ1ZBTWpUM2ZNU2NLWVVlN2NuZmpuX2c0cmtOdWc1MzBjQ3MxcTZGcGwwb3lpeUR2NnZsZ2pBU1cyemZwQQ",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxONzhqTHlFZ0E2elA1MVoxQm5rV0hvOXBseEF2WG8xQnhieTNSVjNXWEhObHlTbUVSUWxkOU9FVHB4MmhaYXl0ZTRwekdLUTB5dm45aC0zeFhMN1J3RkREdEpoU2dHV2UxQzVndThBRUc2RU03WENZS2RROWQ5UUhKbEFwZ1ZBTWpUM2ZNU2NLWVVlN2NuZmpuX2c0cmtOdWc1MzBjQ3MxcTZGcGwwb3lpeUR2NnZsZ2pBU1cyemZwQQ?oc=5",
-   "headline": "5 pedestrians injured in 4 separate hit-and-run incidents in Ottawa within 15 minutes",
-   "published": "2026-12-15T13:21:43.000Z",
-   "seenAt": "2026-12-15T22:12:18.508Z",
-   "tokens": [
-    "pedestrians",
-    "injured",
-    "separate",
-    "hit",
-    "run",
-    "incidents",
-    "within",
-    "15",
-    "minutes"
-   ],
-   "streets": [],
-   "outlets": [
-    "arabcanadanews.ca"
-   ],
-   "open": false
-  },
-  {
    "issue": 82,
    "key": "news.google.com/rss/articles/CBMigwFBVV95cUxNcDRtMllqRTYtcmVESjdMOFJzb1lIZzFvUEd4Z25HZ1VxMGlEaDVFbDlkWTB2c19MYmZSY21KaGV6NmQyTGhVYjVKQ0NkTEVMOFZfbzNsZ2hrR3FlOFpmTFhOaWRhc3FfQkJPdVd4Z0hxdWt1UlBwNzBfN0dsdUh2cjRwbw",
    "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNcDRtMllqRTYtcmVESjdMOFJzb1lIZzFvUEd4Z25HZ1VxMGlEaDVFbDlkWTB2c19MYmZSY21KaGV6NmQyTGhVYjVKQ0NkTEVMOFZfbzNsZ2hrR3FlOFpmTFhOaWRhc3FfQkJPdVd4Z0hxdWt1UlBwNzBfN0dsdUh2cjRwbw?oc=5",
@@ -360,34 +336,34 @@
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-19T12:50:38.558Z"
+   "lastOk": "2026-12-19T14:09:11.536Z"
   },
   "ottawa-sun": {
-   "failures": 1,
+   "failures": 2,
    "lastOk": "2026-12-19T05:10:08.946Z",
    "lastError": "2026-12-19: no items (not an RSS or Atom feed? It starts: \"Latest News and Headlines on the Ottawa Sun Skip to content Sections Ottawa News\")"
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-19T12:50:38.558Z"
+   "lastOk": "2026-12-19T14:09:11.536Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-19T12:50:38.558Z"
+   "lastOk": "2026-12-19T14:09:11.536Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2026-12-19T12:50:38.558Z"
+   "lastOk": "2026-12-19T14:09:11.536Z"
   },
   "ottawa-citizen": {
    "failures": 0,
    "lastError": "2026-12-18: HTTP 429",
-   "lastOk": "2026-12-19T12:50:38.558Z"
+   "lastOk": "2026-12-19T14:09:11.536Z"
   },
   "cbc-ottawa": {
    "failures": 0,
    "lastError": "2026-12-18: HTTP 429",
-   "lastOk": "2026-12-19T12:50:38.558Z"
+   "lastOk": "2026-12-19T14:09:11.536Z"
   },
   "google-news-en": {
    "failures": 0,

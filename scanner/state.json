@@ -84,53 +84,6 @@
  },
  "recent": [
   {
-   "issue": 80,
-   "key": "ottawapolice.ca/en/news/posts/five-pedestrians-struck-within-span-of-11-minutes",
-   "url": "https://www.ottawapolice.ca/en/news/posts/five-pedestrians-struck-within-span-of-11-minutes/",
-   "headline": "Five pedestrians struck within span of 11 minutes",
-   "published": null,
-   "seenAt": "2026-12-15T22:12:18.508Z",
-   "tokens": [
-    "five",
-    "pedestrians",
-    "struck",
-    "within",
-    "span",
-    "11",
-    "minutes"
-   ],
-   "streets": [
-    "crime prevention rd",
-    "operations centre rd",
-    "gladstone st",
-    "preston st"
-   ],
-   "outlets": [
-    "Ottawa Police news"
-   ],
-   "open": false
-  },
-  {
-   "issue": 84,
-   "key": "news.google.com/rss/articles/CBMidkFVX3lxTFBkZ2RscDZMR3hrMTNSeThMTkJHV2l1TFZlNVFjOFJRWnVVcURtM1FUSW5pZE5zaHItZ2c4Z2JhSmhxdk44VXJPMUptX25Kel90NGJHVUNqdXJxX2xjdGFWRnhUSE4xdW12cnZZNTFpbUtBNTR4MFE",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBkZ2RscDZMR3hrMTNSeThMTkJHV2l1TFZlNVFjOFJRWnVVcURtM1FUSW5pZE5zaHItZ2c4Z2JhSmhxdk44VXJPMUptX25Kel90NGJHVUNqdXJxX2xjdGFWRnhUSE4xdW12cnZZNTFpbUtBNTR4MFE?oc=5",
-   "headline": "Cinq piétons heurtés en 11 minutes à Ottawa",
-   "published": "2026-12-15T20:49:57.000Z",
-   "seenAt": "2026-12-15T22:12:18.508Z",
-   "tokens": [
-    "cinq",
-    "pietons",
-    "heurtes",
-    "11",
-    "minutes"
-   ],
-   "streets": [],
-   "outlets": [
-    "TVA Gatineau"
-   ],
-   "open": false
-  },
-  {
    "issue": 90,
    "key": "ottawa.citynews.ca/2026/12/15/2-laguardia-controllers-were-fired-for-leaving-early-on-night-jet-struck-truck-memo-shows",
    "url": "https://ottawa.citynews.ca/2026/12/15/2-laguardia-controllers-were-fired-for-leaving-early-on-night-jet-struck-truck-memo-shows/",
@@ -264,35 +217,35 @@
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-19T19:50:12.902Z"
+   "lastOk": "2026-12-19T23:00:36.941Z"
   },
   "ottawa-sun": {
-   "failures": 3,
+   "failures": 4,
    "lastOk": "2026-12-19T05:10:08.946Z",
    "lastError": "2026-12-19: no items (not an RSS or Atom feed? It starts: \"Latest News and Headlines on the Ottawa Sun Skip to content Sections Ottawa News\")",
    "issue": 142
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-19T19:50:12.902Z"
+   "lastOk": "2026-12-19T23:00:36.941Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-19T19:50:12.902Z"
+   "lastOk": "2026-12-19T23:00:36.941Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2026-12-19T19:50:12.902Z"
+   "lastOk": "2026-12-19T23:00:36.941Z"
   },
   "ottawa-citizen": {
    "failures": 0,
    "lastError": "2026-12-18: HTTP 429",
-   "lastOk": "2026-12-19T19:50:12.902Z"
+   "lastOk": "2026-12-19T23:00:36.941Z"
   },
   "cbc-ottawa": {
    "failures": 0,
    "lastError": "2026-12-18: HTTP 429",
-   "lastOk": "2026-12-19T19:50:12.902Z"
+   "lastOk": "2026-12-19T23:00:36.941Z"
   },
   "google-news-en": {
    "failures": 0,

@@ -84,27 +84,6 @@
  },
  "recent": [
   {
-   "issue": 79,
-   "key": "ottawa.citynews.ca/2026/12/15/five-people-hit-by-vehicles-in-11-minutes-across-ottawa-police-say",
-   "url": "https://ottawa.citynews.ca/2026/12/15/five-people-hit-by-vehicles-in-11-minutes-across-ottawa-police-say/",
-   "headline": "Five people hit by vehicles in 11 minutes across Ottawa, police say",
-   "published": "2026-12-15T17:36:11.000Z",
-   "seenAt": "2026-12-15T22:12:18.508Z",
-   "tokens": [
-    "five",
-    "hit",
-    "vehicles",
-    "11",
-    "minutes",
-    "across"
-   ],
-   "streets": [],
-   "outlets": [
-    "CityNews Ottawa"
-   ],
-   "open": false
-  },
-  {
    "issue": 80,
    "key": "ottawapolice.ca/en/news/posts/five-pedestrians-struck-within-span-of-11-minutes",
    "url": "https://www.ottawapolice.ca/en/news/posts/five-pedestrians-struck-within-span-of-11-minutes/",
@@ -128,57 +107,6 @@
    ],
    "outlets": [
     "Ottawa Police news"
-   ],
-   "open": false
-  },
-  {
-   "issue": 82,
-   "key": "news.google.com/rss/articles/CBMigwFBVV95cUxNcDRtMllqRTYtcmVESjdMOFJzb1lIZzFvUEd4Z25HZ1VxMGlEaDVFbDlkWTB2c19MYmZSY21KaGV6NmQyTGhVYjVKQ0NkTEVMOFZfbzNsZ2hrR3FlOFpmTFhOaWRhc3FfQkJPdVd4Z0hxdWt1UlBwNzBfN0dsdUh2cjRwbw",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNcDRtMllqRTYtcmVESjdMOFJzb1lIZzFvUEd4Z25HZ1VxMGlEaDVFbDlkWTB2c19MYmZSY21KaGV6NmQyTGhVYjVKQ0NkTEVMOFZfbzNsZ2hrR3FlOFpmTFhOaWRhc3FfQkJPdVd4Z0hxdWt1UlBwNzBfN0dsdUh2cjRwbw?oc=5",
-   "headline": "Five Ottawa pedestrians hit by vehicles in the span of 15 minutes",
-   "published": "2026-12-15T17:12:34.000Z",
-   "seenAt": "2026-12-15T22:12:18.508Z",
-   "tokens": [
-    "five",
-    "pedestrians",
-    "hit",
-    "vehicles",
-    "span",
-    "15",
-    "minutes"
-   ],
-   "streets": [],
-   "outlets": [
-    "Yahoo News Canada",
-    "Ottawa Citizen"
-   ],
-   "open": false
-  },
-  {
-   "issue": 83,
-   "key": "news.google.com/rss/articles/CBMizwFBVV95cUxOZGp0eGNTZVdwQnJkdzJFaVJ6Y2lCRWpFOVA3U2x0R2s0bmthbEw5WnMwdDZqbURXaXBxLTYzTlNITko2dTZFNTJFTFpiT0JUNnVLTnUxd1BqV3FiN0lxV3g2TG10eXBZLXM0UnJiLU5jNElwaS1XbGItMkRJdVN3bldkWllJYjZYZmkteDhSZkNBc1hjUTBIRFpjeGlyNmR1UGNYNEYwTE9YU2JLRnVRSVl6TFp5M0E4MnZlbjFhMUVrTm13OVJtSDY1Q3NCQm8",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOZGp0eGNTZVdwQnJkdzJFaVJ6Y2lCRWpFOVA3U2x0R2s0bmthbEw5WnMwdDZqbURXaXBxLTYzTlNITko2dTZFNTJFTFpiT0JUNnVLTnUxd1BqV3FiN0lxV3g2TG10eXBZLXM0UnJiLU5jNElwaS1XbGItMkRJdVN3bldkWllJYjZYZmkteDhSZkNBc1hjUTBIRFpjeGlyNmR1UGNYNEYwTE9YU2JLRnVRSVl6TFp5M0E4MnZlbjFhMUVrTm13OVJtSDY1Q3NCQm8?oc=5",
-   "headline": "Police briefs: Five pedestrians hit in 11 minutes, Impaired in Lanark County, Cruise Lights pilot program",
-   "published": "2026-12-15T18:50:44.000Z",
-   "seenAt": "2026-12-15T22:12:18.508Z",
-   "tokens": [
-    "briefs",
-    "five",
-    "pedestrians",
-    "hit",
-    "11",
-    "minutes",
-    "impaired",
-    "lanark",
-    "county",
-    "cruise",
-    "lights",
-    "pilot",
-    "program"
-   ],
-   "streets": [],
-   "outlets": [
-    "West Carleton Online"
    ],
    "open": false
   },
@@ -336,34 +264,35 @@
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-19T14:09:11.536Z"
+   "lastOk": "2026-12-19T19:50:12.902Z"
   },
   "ottawa-sun": {
-   "failures": 2,
+   "failures": 3,
    "lastOk": "2026-12-19T05:10:08.946Z",
-   "lastError": "2026-12-19: no items (not an RSS or Atom feed? It starts: \"Latest News and Headlines on the Ottawa Sun Skip to content Sections Ottawa News\")"
+   "lastError": "2026-12-19: no items (not an RSS or Atom feed? It starts: \"Latest News and Headlines on the Ottawa Sun Skip to content Sections Ottawa News\")",
+   "issue": 142
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-19T14:09:11.536Z"
+   "lastOk": "2026-12-19T19:50:12.902Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-19T14:09:11.536Z"
+   "lastOk": "2026-12-19T19:50:12.902Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2026-12-19T14:09:11.536Z"
+   "lastOk": "2026-12-19T19:50:12.902Z"
   },
   "ottawa-citizen": {
    "failures": 0,
    "lastError": "2026-12-18: HTTP 429",
-   "lastOk": "2026-12-19T14:09:11.536Z"
+   "lastOk": "2026-12-19T19:50:12.902Z"
   },
   "cbc-ottawa": {
    "failures": 0,
    "lastError": "2026-12-18: HTTP 429",
-   "lastOk": "2026-12-19T14:09:11.536Z"
+   "lastOk": "2026-12-19T19:50:12.902Z"
   },
   "google-news-en": {
    "failures": 0,

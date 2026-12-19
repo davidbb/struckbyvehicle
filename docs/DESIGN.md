@@ -185,7 +185,7 @@ Optional (omit when unknown):
 |---|---|---|
 | `location` | string | Plain text, such as an intersection or "Bank St near Gladstone Ave". Never a house number, so it can't start with a digit (write "Hwy 417"). |
 | `lat`, `lng` | number | Rounded to the intersection or block: at most 3 decimals (about 100 m). Both or neither. Must fall inside the city. |
-| `severity` | string | `injured`, `serious` or `killed`. Omit if the report doesn't say. |
+| `severity` | string | `injured`, `serious` or `killed`, picked by the table under *Severity*. Omit if the report doesn't say. |
 | `count` | integer | People struck, when more than one (2 or more). Missing means one. |
 | `killed` | integer | How many of the people struck died. Only with `count` and `severity: killed`, where it is required. |
 | `notes` | string | Short public note in our own words, in the active voice with the driver as the actor (section 7). A correction may replace it; it never collects a running log of changes. |
@@ -226,6 +226,19 @@ Optional (omit when unknown):
 ```
 
 The example is illustrative.
+
+### Severity
+
+`severity` is the worst outcome the sources report, judged by their wording, not by where the person was taken. A hospital trip alone doesn't make an injury serious: most people struck are taken to hospital, and reports still call many of those injuries minor or non-life-threatening. When a report mixes words ("stable but serious condition"), any of serious, critical or life-threatening wins. "Trauma centre" counts as serious.
+
+| Tag | Use when the report says | Example wording from sources |
+|---|---|---|
+| `killed` | Someone died, at the scene or later | "Pedestrian dies after being struck by a vehicle in Sandy Hill"; "1 dead, 1 injured after vehicle strikes Vanier barber shop" |
+| `serious` | Serious, critical or life-threatening injuries, or taken to a trauma centre | "transported to hospital with serious but non-life-threatening injuries"; "life-threatening injuries"; "critical condition"; "in stable but serious condition"; "taken to trauma centre" |
+| `injured` | Hurt, with minor, non-life-threatening or stable injuries, or no detail at all | "transported to hospital with non-life-threatening injuries"; "taken to hospital in stable condition"; "being treated for non-life-threatening injuries"; "suffered minor injuries and did not require being transported to hospital"; "two people, including a child, were injured" |
+| (blank) | Nothing about whether anyone was hurt | A report that only says someone was struck, with no word on injuries |
+
+Decided by David on 2026-12-19, after trying and dropping a rule that tagged every hospital trip as serious.
 
 ### Multiple people struck
 

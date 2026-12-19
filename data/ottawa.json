@@ -151,6 +151,17 @@
     ]
   },
   {
+    "id": "ott-2026-03-14-a",
+    "date": "2026-03-14",
+    "mode": "unknown",
+    "location": "Merkley Dr at Wilkie Dr, Orléans",
+    "lat": 45.473,
+    "lng": -75.488,
+    "severity": "injured",
+    "notes": "A driver struck a person aged 55 to 60 at the western intersection of Merkley Drive and Wilkie Drive around 4 p.m., injuring their knees. Reported first-hand on social media; no news or police source found yet.",
+    "status": "unverified"
+  },
+  {
     "id": "ott-2026-03-23-a",
     "date": "2026-03-23",
     "mode": "pedestrian",

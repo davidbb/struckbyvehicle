@@ -85,60 +85,6 @@
  },
  "recent": [
   {
-   "issue": 99,
-   "key": "news.google.com/rss/articles/CBMiUEFVX3lxTE1WNzBTUVZiQmV6dThQWnk0MHREYmxvRV9EVFB1Tm1qOE9iLWhlSlEySGQ0eGN2VmlxSVRZQ2N6Wm1WbjVvR3F0N3dzTGFYZGha",
-   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1WNzBTUVZiQmV6dThQWnk0MHREYmxvRV9EVFB1Tm1qOE9iLWhlSlEySGQ0eGN2VmlxSVRZQ2N6Wm1WbjVvR3F0N3dzTGFYZGha?oc=5",
-   "headline": "90-year-old pedestrian dies after being hit by bus in Vancouver earlier this month",
-   "published": "2026-12-16T23:25:30.000Z",
-   "seenAt": "2026-12-17T01:25:15.131Z",
-   "tokens": [
-    "90",
-    "year",
-    "old",
-    "pedestrian",
-    "dies",
-    "being",
-    "hit",
-    "bus",
-    "vancouver",
-    "earlier",
-    "this",
-    "month"
-   ],
-   "streets": [],
-   "outlets": [
-    "CBC"
-   ],
-   "open": false
-  },
-  {
-   "issue": 102,
-   "key": "ici.radio-canada.ca/article/info/2307952/conduite-dangereuse-policier-moto-quebec",
-   "url": "https://ici.radio-canada.ca/article/info/2307952/conduite-dangereuse-policier-moto-quebec",
-   "headline": "Policier happé : 45 mois de prison pour un chauffard qui a tenté 141 fois son examen",
-   "published": "2026-12-16T23:15:37.000Z",
-   "seenAt": "2026-12-17T17:51:56.018Z",
-   "tokens": [
-    "policier",
-    "happe",
-    "45",
-    "mois",
-    "prison",
-    "chauffard",
-    "qui",
-    "tente",
-    "141",
-    "fois",
-    "son",
-    "examen"
-   ],
-   "streets": [],
-   "outlets": [
-    "Radio-Canada Ottawa-Gatineau"
-   ],
-   "open": false
-  },
-  {
    "issue": 103,
    "key": "news.google.com/rss/articles/CBMiUEFVX3lxTE5FUU9HMU9XZ0ZreC10N3J0bmtwTkdXbno0Y25sZG03aWtSdVdJaUpDNEdVUW5STm1DTmtVc29XeGN2ZVJNaVh3b3ZNY1g3VVVl",
    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5FUU9HMU9XZ0ZreC10N3J0bmtwTkdXbno0Y25sZG03aWtSdVdJaUpDNEdVUW5STm1DTmtVc29XeGN2ZVJNaVh3b3ZNY1g3VVVl?oc=5",
@@ -187,41 +133,42 @@
    "streets": [],
    "outlets": [
     "CBC"
-   ]
+   ],
+   "open": true
   }
  ],
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-20T20:03:57.958Z"
+   "lastOk": "2026-12-20T23:33:28.225Z"
   },
   "ottawa-sun": {
-   "failures": 7,
+   "failures": 8,
    "lastOk": "2026-12-19T05:10:08.946Z",
    "lastError": "2026-12-20: no items (not an RSS or Atom feed? It starts: \"Latest News and Headlines on the Ottawa Sun Skip to content Sections Ottawa News\")",
    "issue": 142
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-20T20:03:57.958Z"
+   "lastOk": "2026-12-20T23:33:28.225Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-20T20:03:57.958Z"
+   "lastOk": "2026-12-20T23:33:28.225Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2026-12-20T20:03:57.958Z"
+   "lastOk": "2026-12-20T23:33:28.225Z"
   },
   "ottawa-citizen": {
    "failures": 0,
    "lastError": "2026-12-18: HTTP 429",
-   "lastOk": "2026-12-20T20:03:57.958Z"
+   "lastOk": "2026-12-20T23:33:28.225Z"
   },
   "cbc-ottawa": {
    "failures": 0,
    "lastError": "2026-12-18: HTTP 429",
-   "lastOk": "2026-12-20T20:03:57.958Z"
+   "lastOk": "2026-12-20T23:33:28.225Z"
   },
   "google-news-en": {
    "failures": 0,

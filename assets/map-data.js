@@ -41,6 +41,19 @@ export function yearOptions(incidents, currentYear, trackingYear) {
 }
 
 /**
+ * The year the map opens on: the current year once it has an incident on the
+ * map. Until then (every January 1, for a start) it opens on last year, if
+ * last year was tracked, so the map isn't empty.
+ */
+export function defaultYear(incidents, currentYear, trackingYear) {
+  const mappedThisYear = publishedIncidents(incidents)
+    .some((i) => incidentYear(i) === currentYear && hasCoordinates(i));
+  if (mappedThisYear) return currentYear;
+  const last = currentYear - 1;
+  return Number.isInteger(trackingYear) && last >= trackingYear ? last : currentYear;
+}
+
+/**
  * Published incidents that match the filters. Each filter is a value or ALL.
  * `year` may be a number or a numeric string.
  */

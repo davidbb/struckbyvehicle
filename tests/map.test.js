@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  ALL, filterIncidents, toGeoJSON, mappedSummary, yearOptions, boundsOf, parseFilters,
+  ALL, filterIncidents, toGeoJSON, mappedSummary, yearOptions, defaultYear, boundsOf, parseFilters,
   incidentYear, severityKey, wardOf, wardsOf, wardOptions, wardBounds,
 } from '../assets/map-data.js';
 import { queryUrl, tidy } from '../scripts/build-wards.js';
@@ -53,6 +53,19 @@ test('summary says how many incidents are mapped', () => {
 test('year options run from the tracking year to now, newest first', () => {
   assert.deepEqual(yearOptions([], 2028, 2026), [2028, 2027, 2026]);
   assert.deepEqual(yearOptions(fixture, 2026, 2026), [2026]);
+});
+
+test('the map opens on last year until the new year has an incident on the map', () => {
+  const at = (date, extra = {}) => ({ id: `ott-${date}-a`, date, mode: 'pedestrian', sources: [], ...extra });
+  const old = [at('2026-12-14', { lat: 45.4, lng: -75.7 })];
+  assert.equal(defaultYear(old, 2026, 2026), 2026);
+  assert.equal(defaultYear(old, 2027, 2026), 2026);
+  // Not yet: unmapped, unverified or retracted entries don't count.
+  assert.equal(defaultYear([...old, at('2027-01-02')], 2027, 2026), 2026);
+  assert.equal(defaultYear([...old, at('2027-01-02', { lat: 45.4, lng: -75.7, status: 'unverified' })], 2027, 2026), 2026);
+  assert.equal(defaultYear([...old, at('2027-01-02', { lat: 45.4, lng: -75.7 })], 2027, 2026), 2027);
+  // The first tracked year has nothing earlier to fall back on.
+  assert.equal(defaultYear([], 2026, 2026), 2026);
 });
 
 test('filters from the URL are checked', () => {

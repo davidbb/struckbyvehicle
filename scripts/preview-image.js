@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Draws the link preview image (what Bluesky, Mastodon, Signal and others show
 // when someone shares a link to the site): this year's people killed and
-// injured, from the same yearTotals() the home page uses. It also stamps the
+// injured, from the same yearTotals() the home page uses. Until the new year
+// has anyone documented (every January 1, for a start), it shows all of last
+// year instead of two zeros. It also stamps the
 // image's version and alt text into the pages' og: meta tags, so sites that
 // cache previews by URL fetch the new image.
 //
@@ -20,7 +22,7 @@ const FONTS = ['Inter-Bold.otf', 'Inter-Regular.otf'].map((f) => join(root, 'scr
 
 // Pages that carry the preview tags, per city.
 export const CITY_PAGES = {
-  ottawa: { name: 'Ottawa', image: 'assets/og/ottawa.png', pages: ['index.html', 'ottawa/index.html', 'ottawa/map/index.html', 'ottawa/about/index.html'] },
+  ottawa: { name: 'Ottawa', trackingYear: 2026, image: 'assets/og/ottawa.png', pages: ['index.html', 'ottawa/index.html', 'ottawa/map/index.html', 'ottawa/about/index.html'] },
 };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -28,16 +30,21 @@ const plural = (n, one, many) => (n === 1 ? one : many);
 
 /** The numbers and wording on the image. */
 export function previewFacts(incidents, { city = 'ottawa', today }) {
-  const year = today.slice(0, 4);
-  const { killed, injured } = yearTotals(incidents, year, today);
-  const name = CITY_PAGES[city].name;
-  return {
-    year,
-    killed,
-    injured,
-    name,
-    alt: `Struck by Vehicle, ${name}: in ${year} so far, drivers have killed ${killed} ${plural(killed, 'person', 'people')} and injured ${injured} outside a vehicle. struckbyvehicle.ca`,
-  };
+  const { name, trackingYear } = CITY_PAGES[city];
+  const thisYear = Number(today.slice(0, 4));
+  let year = thisYear;
+  let { killed, injured } = yearTotals(incidents, thisYear, today);
+  let full = false;
+  // Nobody documented yet this year: show last year in full, if it was tracked.
+  if (killed + injured === 0 && thisYear - 1 >= trackingYear) {
+    year = thisYear - 1;
+    ({ killed, injured } = yearTotals(incidents, year));
+    full = true;
+  }
+  const alt = full
+    ? `Struck by Vehicle, ${name}: in ${year}, drivers killed ${killed} ${plural(killed, 'person', 'people')} and injured ${injured} outside a vehicle. struckbyvehicle.ca`
+    : `Struck by Vehicle, ${name}: in ${year} so far, drivers have killed ${killed} ${plural(killed, 'person', 'people')} and injured ${injured} outside a vehicle. struckbyvehicle.ca`;
+  return { year: String(year), full, killed, injured, name, alt };
 }
 
 /** The image as SVG text. Colours match the site's light theme. */
@@ -52,7 +59,7 @@ export function previewSvg(f) {
   <rect width="100%" height="100%" fill="#ffffff"/>
   <rect width="100%" height="14" fill="${accent}"/>
   <text x="80" y="110" font-family="Inter" font-weight="700" font-size="44" fill="${fg}">Struck by Vehicle · ${esc(f.name)}</text>
-  <text x="80" y="165" font-family="Inter" font-weight="400" font-size="34" fill="${muted}">Traffic violence in ${esc(f.year)}, so far</text>
+  <text x="80" y="165" font-family="Inter" font-weight="400" font-size="34" fill="${muted}">Traffic violence in ${esc(f.year)}${f.full ? '' : ', so far'}</text>
   ${stat(330, f.killed, `${plural(f.killed, 'person', 'people')} killed by drivers`, accent)}
   ${stat(870, f.injured, `${plural(f.injured, 'person', 'people')} injured by drivers`, fg)}
   <line x1="600" y1="230" x2="600" y2="440" stroke="#dddddd" stroke-width="3"/>

@@ -15,10 +15,18 @@ test('the preview counts this year\'s people, like the home page', () => {
   const f = previewFacts(data, { today: '2026-12-15' });
   assert.deepEqual([f.year, f.killed, f.injured], ['2026', 2, 2]);
   assert.match(f.alt, /drivers have killed 2 people and injured 2/);
-  // On January 1 the new year starts at zero.
+  assert.match(previewSvg(f), /Traffic violence in 2026, so far/);
+  // Until someone is documented in the new year, the preview shows all of last year.
   const jan = previewFacts(data, { today: '2027-01-01' });
-  assert.deepEqual([jan.year, jan.killed, jan.injured], ['2027', 0, 0]);
-  assert.match(previewSvg(jan), /0<\/text>[\s\S]*people killed by drivers/);
+  assert.deepEqual([jan.year, jan.full, jan.killed, jan.injured], ['2026', true, 2, 2]);
+  assert.match(jan.alt, /in 2026, drivers killed 2 people and injured 2/);
+  assert.match(previewSvg(jan), /Traffic violence in 2026<\/text>/);
+  const feb = previewFacts([...data, inc('2027-01-20')], { today: '2027-02-01' });
+  assert.deepEqual([feb.year, feb.full, feb.killed, feb.injured], ['2027', false, 0, 1]);
+  // In the first tracked year there's no earlier year to fall back on.
+  const first = previewFacts([], { today: '2026-01-01' });
+  assert.deepEqual([first.year, first.killed, first.injured], ['2026', 0, 0]);
+  assert.match(previewSvg(first), /0<\/text>[\s\S]*people killed by drivers/);
   assert.match(previewSvg(previewFacts([inc('2026-01-01', { severity: 'killed' })], { today: '2026-01-02' })), /person killed by drivers/);
 });
 

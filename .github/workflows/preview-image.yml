@@ -1,9 +1,11 @@
 name: Update link preview
 
 # Redraws assets/og/ottawa.png (the image shown when someone shares a link to
-# the site) with this year's people killed and injured, and updates the og:
-# tags in the pages. Runs when the data lands on main, on January 1 to start
-# the new year at zero, and by hand from the Actions tab.
+# the site) with this year's people killed and injured (all of last year until
+# someone is documented in the new year), and updates the og: tags in the
+# pages. Runs when the data lands on main, on January 1 to drop "so far" from
+# last year's totals, and by hand from the Actions tab. If the January 1 run
+# doesn't fire, the next data change catches up.
 on:
   push:
     branches: [main]

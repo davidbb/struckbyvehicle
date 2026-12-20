@@ -6,7 +6,7 @@ import {
 } from './incidents.js';
 import {
   ALL, filterIncidents, toGeoJSON, mappedSummary, yearOptions, boundsOf, parseFilters,
-  hasCoordinates, incidentYear, wardsOf, wardOptions, wardBounds,
+  hasCoordinates, incidentYear, defaultYear, wardsOf, wardOptions, wardBounds,
 } from './map-data.js';
 import {
   SEVERITY_COLORS, SEVERITY_LEGEND, MODE_LEGEND, symbolSvg, markerImageData,
@@ -34,7 +34,7 @@ let incidents = [];
 let byId = new Map();
 let map;
 let popup;
-let currentYear;
+let startYear; // the year shown when the address names none
 let wards = null; // Ward boundaries GeoJSON, when the city has a file.
 
 /** Shareable link to an incident on the Incidents list. */
@@ -392,7 +392,7 @@ function goToLinkedIncident() {
     modeSelect.value = ALL;
     severitySelect.value = ALL;
     wardSelect.value = ALL;
-    update({ defaultYear: currentYear });
+    update({ defaultYear: startYear });
   }
   if (!map) return;
   const at = [incident.lng, incident.lat];
@@ -459,7 +459,7 @@ async function loadWards(src) {
 async function load() {
   renderLegend();
   const today = todayInTimeZone();
-  currentYear = Number(today.slice(0, 4));
+  const currentYear = Number(today.slice(0, 4));
 
   // Ward boundaries are optional: without them there is no ward filter.
   const wardsLoaded = app.dataset.wards ? loadWards(app.dataset.wards) : Promise.resolve(null);
@@ -480,14 +480,16 @@ async function load() {
   wards = await wardsLoaded;
   if (wards) fillWards();
 
-  const years = yearOptions(incidents, currentYear, Number(app.dataset.trackingYear));
+  const trackingYear = Number(app.dataset.trackingYear);
+  const years = yearOptions(incidents, currentYear, trackingYear);
+  startYear = defaultYear(incidents, currentYear, trackingYear);
   const fromUrl = parseFilters(window.location.search, years, wardOptions(wards).map((w) => w.id));
-  fillYears(years, fromUrl.year ?? currentYear);
+  fillYears(years, fromUrl.year ?? startYear);
   if (fromUrl.mode) modeSelect.value = fromUrl.mode;
   if (fromUrl.severity) severitySelect.value = fromUrl.severity;
   if (fromUrl.ward) wardSelect.value = fromUrl.ward;
 
-  form.addEventListener('change', () => update({ fit: true, defaultYear: currentYear }));
+  form.addEventListener('change', () => update({ fit: true, defaultYear: startYear }));
   form.addEventListener('submit', (e) => e.preventDefault());
 
   update();

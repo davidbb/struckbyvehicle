@@ -55,7 +55,8 @@
   "news.google.com/rss/articles/CBMiUEFVX3lxTE1WNzBTUVZiQmV6dThQWnk0MHREYmxvRV9EVFB1Tm1qOE9iLWhlSlEySGQ0eGN2VmlxSVRZQ2N6Wm1WbjVvR3F0N3dzTGFYZGha": "2026-12-16",
   "news.google.com/rss/articles/CBMibEFVX3lxTE0zSzN1bjFZdi1aSHBDbHVfZUtkaEIzc3FxWUpVQmtDNmtfNThlMi1teG4yS2xxRUxKTU1GcktHMjUyak02djNxaWlPdGVONGE0THJreUJyRUFVakZ4cEdlSzFEVHBIU0hMWFBUVw": "2026-12-17",
   "ici.radio-canada.ca/article/info/2307952/conduite-dangereuse-policier-moto-quebec": "2026-12-17",
-  "news.google.com/rss/articles/CBMiUEFVX3lxTE5FUU9HMU9XZ0ZreC10N3J0bmtwTkdXbno0Y25sZG03aWtSdVdJaUpDNEdVUW5STm1DTmtVc29XeGN2ZVJNaVh3b3ZNY1g3VVVl": "2026-12-17"
+  "news.google.com/rss/articles/CBMiUEFVX3lxTE5FUU9HMU9XZ0ZreC10N3J0bmtwTkdXbno0Y25sZG03aWtSdVdJaUpDNEdVUW5STm1DTmtVc29XeGN2ZVJNaVh3b3ZNY1g3VVVl": "2026-12-17",
+  "news.google.com/rss/articles/CBMiWkFVX3lxTE1MaEh3bXM5YVJHbzlRbGM0TWQ3RXo3a3pYcnRaN0FkWUZOY1J3X3VjREh6anRrRC1EQWc3aENMZDZIbDdIWXNhY2Z5UTdKcFZmRWVDcERPQmo3UQ": "2026-12-20"
  },
  "checked": {
   "ottawapolice.ca/en/news/posts/four-arrested-following-attempted-vehicle-thefts-in-south-manotick": "2026-12-12",
@@ -164,40 +165,63 @@
     "CBC"
    ],
    "open": false
+  },
+  {
+   "issue": 149,
+   "key": "news.google.com/rss/articles/CBMiWkFVX3lxTE1MaEh3bXM5YVJHbzlRbGM0TWQ3RXo3a3pYcnRaN0FkWUZOY1J3X3VjREh6anRrRC1EQWc3aENMZDZIbDdIWXNhY2Z5UTdKcFZmRWVDcERPQmo3UQ",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1MaEh3bXM5YVJHbzlRbGM0TWQ3RXo3a3pYcnRaN0FkWUZOY1J3X3VjREh6anRrRC1EQWc3aENMZDZIbDdIWXNhY2Z5UTdKcFZmRWVDcERPQmo3UQ?oc=5",
+   "headline": "Train in southern Manitoba hits semi trailer stuck on black ice",
+   "published": "2026-12-20T15:28:14.000Z",
+   "seenAt": "2026-12-20T20:03:57.958Z",
+   "tokens": [
+    "train",
+    "southern",
+    "manitoba",
+    "hits",
+    "semi",
+    "trailer",
+    "stuck",
+    "black",
+    "ice"
+   ],
+   "streets": [],
+   "outlets": [
+    "CBC"
+   ]
   }
  ],
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-20T14:32:29.182Z"
+   "lastOk": "2026-12-20T20:03:57.958Z"
   },
   "ottawa-sun": {
-   "failures": 6,
+   "failures": 7,
    "lastOk": "2026-12-19T05:10:08.946Z",
    "lastError": "2026-12-20: no items (not an RSS or Atom feed? It starts: \"Latest News and Headlines on the Ottawa Sun Skip to content Sections Ottawa News\")",
    "issue": 142
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-20T14:32:29.182Z"
+   "lastOk": "2026-12-20T20:03:57.958Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-20T14:32:29.182Z"
+   "lastOk": "2026-12-20T20:03:57.958Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2026-12-20T14:32:29.182Z"
+   "lastOk": "2026-12-20T20:03:57.958Z"
   },
   "ottawa-citizen": {
    "failures": 0,
    "lastError": "2026-12-18: HTTP 429",
-   "lastOk": "2026-12-20T14:32:29.182Z"
+   "lastOk": "2026-12-20T20:03:57.958Z"
   },
   "cbc-ottawa": {
    "failures": 0,
    "lastError": "2026-12-18: HTTP 429",
-   "lastOk": "2026-12-20T14:32:29.182Z"
+   "lastOk": "2026-12-20T20:03:57.958Z"
   },
   "google-news-en": {
    "failures": 0,

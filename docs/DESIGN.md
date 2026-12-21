@@ -421,6 +421,8 @@ When someone shares a link to the site, Bluesky, Mastodon, Signal and others sho
 
 The Data page at `/ottawa/data/`, linked as "Data" in the top navigation, offers all three files and explains every field. Update it whenever the schema or an export changes.
 
+The data is licensed CC BY 4.0 (David, December 21, 2026), credited as "Data: Struck by Vehicle (struckbyvehicle.ca), CC BY 4.0". The licence covers the compiled record only, not the linked sources. `data/LICENSE.md` states it, and the Data page and README repeat it.
+
 ### LLM assistance (later, optional)
 
 Not part of launch. A later option is a small model, such as Claude Haiku, that reads the candidate article and **comments** suggested field values on the issue. It never edits data or applies labels. Its API key lives in Actions secrets with a spending cap.

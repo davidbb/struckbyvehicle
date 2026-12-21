@@ -45,6 +45,9 @@
     </ul>
     <p>The GeoJSON and CSV are made from the JSON automatically and hold only published incidents: the ones the site lists and counts.</p>
 
+    <h2 id="licence">Licence</h2>
+    <p>The data is free to use, share and adapt under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 (CC BY 4.0)</a> licence, as long as you credit it. Please credit it as: <strong>&ldquo;Data: Struck by Vehicle (struckbyvehicle.ca), CC BY 4.0&rdquo;</strong>. The licence covers our compiled record only, not the news stories and other sources it links to, which belong to their publishers.</p>
+
     <h2 id="json">The JSON file</h2>
     <p><code>ottawa.json</code> is a list of incidents, oldest first. Most news reports carry little detail, so many fields are often missing. <strong>A missing field means unknown</strong>, not &ldquo;none&rdquo;. Only <code>id</code>, <code>date</code> and <code>mode</code> are always there. The file is checked against a <a href="https://github.com/davidbb/struckbyvehicle/blob/main/schema/incidents.schema.json">JSON Schema</a> before every change.</p>
     <dl class="fields">
@@ -126,7 +129,7 @@
     <ul>
       <li><strong>Check the date range.</strong> Tracking began on January 1, 2026; earlier incidents aren't included. Read the <a href="../about/#how-we-count">methodology</a> for who is counted and who isn't.</li>
       <li><strong>It's a record of what was reported.</strong> Incidents the news, police, paramedics or the City never reported publicly can't be here, so the true numbers are higher.</li>
-      <li><strong>Please link back</strong> to struckbyvehicle.ca, or to the incident's <code>permalink</code>, so others can find the sources and later corrections.</li>
+      <li><strong>Link back</strong> to struckbyvehicle.ca, or to the incident's <code>permalink</code>, when you can, so others can find the sources and later corrections.</li>
       <li><strong>Spot a mistake?</strong> <a href="https://github.com/davidbb/struckbyvehicle/issues/new/choose">Open an issue</a> with a link to a public source.</li>
     </ul>
   </main>

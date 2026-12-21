@@ -301,3 +301,11 @@ body.map-page { max-width: 72rem; }
 .about h2 { margin: 1.75rem 0 0.5rem; font-size: 1.25rem; }
 .about ul { padding-left: 1.25rem; }
 .about li { margin-bottom: 0.5rem; }
+
+/* Data page */
+.data-page code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; overflow-wrap: anywhere; }
+.data-page pre { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 0.75rem; overflow-x: auto; font-size: 0.85rem; line-height: 1.4; }
+.data-page pre code { font-size: inherit; overflow-wrap: normal; }
+.data-page .downloads li { margin-bottom: 0.75rem; }
+.data-page .fields dt { margin-top: 0.875rem; font-weight: 600; }
+.data-page .fields dd { margin: 0.25rem 0 0 1.25rem; }

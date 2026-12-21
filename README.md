@@ -12,6 +12,8 @@ A map of approximate locations is at [struckbyvehicle.ca/ottawa/map](https://str
 
 The [about page](https://struckbyvehicle.ca/ottawa/about/) explains why the site exists, why we call it traffic violence, our methodology, and links to related projects.
 
+The [Data page](https://struckbyvehicle.ca/ottawa/data/) has the data as JSON, GeoJSON and CSV, with every field explained. The data is licensed [CC BY 4.0](data/LICENSE.md): credit it as "Data: Struck by Vehicle (struckbyvehicle.ca), CC BY 4.0".
+
 ## What you'll see
 
 - **Days since** a driver last struck someone in Ottawa, as far as we've documented.

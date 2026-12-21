@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data: Struck by Vehicle, Ottawa</title>
+  <meta name="description" content="Download every documented incident of traffic violence against people outside vehicles in Ottawa, as JSON, GeoJSON or CSV, with every field explained.">
+  <link rel="canonical" href="https://struckbyvehicle.ca/ottawa/data/">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <!-- link preview: written by scripts/preview-image.js -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Struck by Vehicle">
+  <meta property="og:title" content="Data: Struck by Vehicle, Ottawa">
+  <meta property="og:description" content="Download every documented incident of traffic violence against people outside vehicles in Ottawa, as JSON, GeoJSON or CSV, with every field explained.">
+  <meta property="og:url" content="https://struckbyvehicle.ca/ottawa/data/">
+  <meta property="og:image" content="https://struckbyvehicle.ca/assets/og/ottawa.png?v=2026-15-60">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Struck by Vehicle, Ottawa: in 2026 so far, drivers have killed 15 people and injured 60 outside a vehicle. struckbyvehicle.ca">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- end link preview -->
+</head>
+<body>
+  <a class="skip-link" href="#data">Skip to content</a>
+
+  <header class="site-header">
+    <p class="site-name">Struck by Vehicle <span aria-hidden="true">·</span> Ottawa</p>
+    <nav class="site-nav" aria-label="Pages">
+      <a href="../">Incidents</a>
+      <a href="../map/">Map</a>
+      <a href="./" aria-current="page">Data</a>
+    </nav>
+  </header>
+
+  <main id="data" class="about data-page">
+    <h1>Data</h1>
+
+    <p>Everything on this site comes from one data file, and you're welcome to use it. The files below update within minutes of each change to the site. Each incident's <code>id</code> never changes, so you can match incidents across downloads.</p>
+
+    <h2 id="downloads">Downloads</h2>
+    <ul class="downloads">
+      <li><a href="../../data/ottawa.json" download><strong>ottawa.json</strong></a> (JSON): the master copy, with every incident and every field, including all sources and their archived copies. It also holds unconfirmed and retracted entries, marked with <code>status</code>. Best for programmers. <a href="#json">Fields explained below.</a></li>
+      <li><a href="../../data/ottawa.geojson" download><strong>ottawa.geojson</strong></a> (GeoJSON): the incidents on the <a href="../map/">map</a>, as points, for map tools such as QGIS, uMap, Felt or geojson.io. <a href="#geojson">Fields explained below.</a></li>
+      <li><a href="../../data/ottawa.csv" download><strong>ottawa.csv</strong></a> (CSV): the published incidents, one row each, for Excel, Google Sheets, LibreOffice, R or pandas. <a href="#csv">Columns explained below.</a></li>
+    </ul>
+    <p>The GeoJSON and CSV are made from the JSON automatically and hold only published incidents: the ones the site lists and counts.</p>
+
+    <h2 id="licence">Licence</h2>
+    <p>The data is free to use, share and adapt under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 (CC BY 4.0)</a> licence, as long as you credit it. Please credit it as: <strong>&ldquo;Data: Struck by Vehicle (struckbyvehicle.ca), CC BY 4.0&rdquo;</strong>. The licence covers our compiled record only, not the news stories and other sources it links to, which belong to their publishers.</p>
+
+    <h2 id="json">The JSON file</h2>
+    <p><code>ottawa.json</code> is a list of incidents, oldest first. Most news reports carry little detail, so many fields are often missing. <strong>A missing field means unknown</strong>, not &ldquo;none&rdquo;. Only <code>id</code>, <code>date</code> and <code>mode</code> are always there. The file is checked against a <a href="https://github.com/davidbb/struckbyvehicle/blob/main/schema/incidents.schema.json">JSON Schema</a> before every change.</p>
+    <dl class="fields">
+      <dt><code>id</code></dt>
+      <dd>A stable identifier such as <code>ott-2026-12-09-a</code>: the city, the incident date as first recorded, and a letter for each incident that day. It is never changed or reused, even if the date is later corrected. Each incident has a link of the form <code>https://struckbyvehicle.ca/ottawa/#ott-2026-12-09-a</code>.</dd>
+
+      <dt><code>date</code></dt>
+      <dd>The date of the incident, not of the report: <code>YYYY-MM-DD</code>, or <code>YYYY-MM</code> when only the month is known.</dd>
+
+      <dt><code>mode</code></dt>
+      <dd>How the person struck was travelling: <code>pedestrian</code>, <code>cyclist</code>, <code>micromobility</code> (e-scooter or e-bike), <code>mobility_device</code> (wheelchair or mobility scooter) or <code>unknown</code>.</dd>
+
+      <dt><code>severity</code></dt>
+      <dd>The worst outcome reported: <code>injured</code>, <code>serious</code> (serious, critical or life-threatening injuries) or <code>killed</code>. Missing when the report doesn't say whether anyone was hurt.</dd>
+
+      <dt><code>count</code></dt>
+      <dd>How many people the driver struck, when more than one. Missing means one.</dd>
+
+      <dt><code>killed</code></dt>
+      <dd>How many of those people died, on incidents with a <code>count</code> and a <code>severity</code> of <code>killed</code>. A single person with <code>severity</code> <code>killed</code> has no <code>killed</code> field.</dd>
+
+      <dt><code>location</code></dt>
+      <dd>Where it happened in plain words, such as &ldquo;Bank St near Gladstone Ave&rdquo;. Never a house number.</dd>
+
+      <dt><code>lat</code>, <code>lng</code></dt>
+      <dd>Approximate latitude and longitude, rounded to the nearest intersection or block (three decimals, about 100&nbsp;m). Placed by hand from the details in the sources.</dd>
+
+      <dt><code>notes</code></dt>
+      <dd>A short summary in our own words.</dd>
+
+      <dt><code>sources</code></dt>
+      <dd>The public reports: news, police, paramedics or the City. Each has a <code>url</code> (the original) and an <code>archive</code> (a copy saved on the Wayback Machine, as it read when we logged it). Unconfirmed entries have none.</dd>
+
+      <dt><code>updated</code></dt>
+      <dd>The date of the last correction, <code>YYYY-MM-DD</code>. Missing if the entry was never changed after it was published. The <a href="https://github.com/davidbb/struckbyvehicle/commits/main/data/ottawa.json">change history</a> shows exactly what changed.</dd>
+
+      <dt><code>status</code></dt>
+      <dd>Missing on published incidents. <code>unverified</code> means only an eyewitness or social media reported it, so it is left out of the site and the counts until a public source confirms it. <code>retracted</code> means it turned out to be wrong; it stays in the file so its <code>id</code> is never reused. <strong>To match the site, skip every entry that has a <code>status</code>.</strong></dd>
+    </dl>
+    <p>An example:</p>
+<pre><code>{
+  "id": "ott-2026-01-03-a",
+  "date": "2026-01-03",
+  "mode": "pedestrian",
+  "location": "Laurier Ave E at Nicholas St",
+  "lat": 45.423,
+  "lng": -75.687,
+  "severity": "injured",
+  "notes": "A driver struck a pedestrian in the evening, causing non-life-threatening injuries.",
+  "sources": [
+    {
+      "url": "https://www.ctvnews.ca/ottawa/article/…",
+      "archive": "https://web.archive.org/web/20261211221847/https://www.ctvnews.ca/ottawa/article/…"
+    }
+  ]
+}</code></pre>
+
+    <h2 id="counting">Counting people</h2>
+    <p>The site counts people, not incidents. An incident counts <code>count</code> people (one if missing). Of those, <code>killed</code> died (or one, when a single person was struck and <code>severity</code> is <code>killed</code>), and everyone else counts as injured, even when the report didn't describe an injury. The GeoJSON and CSV include these numbers ready-made as <code>people</code>, <code>killed</code> and <code>injured</code>.</p>
+
+    <h2 id="geojson">The GeoJSON file</h2>
+    <p><code>ottawa.geojson</code> is a standard GeoJSON FeatureCollection (RFC 7946) of points, with coordinates in longitude, latitude order. It holds the same incidents as the map. Each point's properties are:</p>
+    <dl class="fields">
+      <dt><code>id</code>, <code>date</code>, <code>mode</code>, <code>severity</code>, <code>location</code>, <code>notes</code>, <code>updated</code></dt>
+      <dd>As in the JSON file above.</dd>
+      <dt><code>people</code>, <code>killed</code>, <code>injured</code></dt>
+      <dd>How many people were struck, killed and injured, counted as explained above.</dd>
+      <dt><code>source</code></dt>
+      <dd>The first source's link. The others are in the JSON file.</dd>
+      <dt><code>permalink</code></dt>
+      <dd>The incident's link on this site.</dd>
+    </dl>
+    <p>Every point has every property, with <code>null</code> for unknown, so the columns line up in map tools.</p>
+
+    <h2 id="csv">The CSV file</h2>
+    <p><code>ottawa.csv</code> has one row per published incident, oldest first, in UTF-8. An empty cell means unknown. The columns are <code>id</code>, <code>date</code>, <code>mode</code>, <code>severity</code>, <code>people</code>, <code>killed</code>, <code>injured</code>, <code>location</code>, <code>lat</code>, <code>lng</code>, <code>notes</code>, <code>updated</code>, <code>sources</code>, <code>archives</code> and <code>permalink</code>, as described above. When an incident has more than one source, <code>sources</code> and <code>archives</code> list them all, separated by spaces.</p>
+
+    <h2 id="using">Using the data</h2>
+    <ul>
+      <li><strong>Check the date range.</strong> Tracking began on January 1, 2026; earlier incidents aren't included. Read the <a href="../about/#how-we-count">methodology</a> for who is counted and who isn't.</li>
+      <li><strong>It's a record of what was reported.</strong> Incidents the news, police, paramedics or the City never reported publicly can't be here, so the true numbers are higher.</li>
+      <li><strong>Link back</strong> to struckbyvehicle.ca, or to the incident's <code>permalink</code>, when you can, so others can find the sources and later corrections.</li>
+      <li><strong>Spot a mistake?</strong> <a href="https://github.com/davidbb/struckbyvehicle/issues/new/choose">Open an issue</a> with a link to a public source.</li>
+    </ul>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Tracking since January 1, 2026.</strong> Pedestrians, cyclists, e-scooter and e-bike riders, and people using mobility devices. Every incident links to a public source.</p>
+    <p><a href="../">Incidents</a> <span aria-hidden="true">·</span> <a href="../map/">Map</a> <span aria-hidden="true">·</span> <a href="../about/">About and how we count</a></p>
+  </footer>
+  <script data-goatcounter="https://struckbyvehicle.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

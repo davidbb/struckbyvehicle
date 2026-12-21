@@ -1,6 +1,6 @@
 # struckbyvehicle.ca — Design
 
-Status: v1 design, agreed December 2026, and live at struckbyvehicle.ca since December 11, 2026. Everything described here is built: the data file, schema and validation, the home, map and about pages, the issue forms and approval workflow, the feed scanner, Bluesky posting, link previews and the GeoJSON export. Last checked against the site on December 18, 2026.
+Status: v1 design, agreed December 2026, and live at struckbyvehicle.ca since December 11, 2026. Everything described here is built: the data file, schema and validation, the home, map and about pages, the issue forms and approval workflow, the feed scanner, Bluesky posting, link previews, the GeoJSON and CSV exports, and the RSS feed. Last checked against the site on December 18, 2026.
 
 This document describes what the site does, the data it publishes, and how incidents get from a news story into the dataset. The [README](../README.md) is the short public version.
 
@@ -72,6 +72,7 @@ Static site on GitHub Pages, custom domain `struckbyvehicle.ca`. Cost is the dom
 | `data/ottawa.json` | Ottawa incidents (live, public) |
 | `data/ottawa.geojson` | GeoJSON copy of the mapped Ottawa incidents, built from `data/ottawa.json`; never edited by hand |
 | `data/ottawa.csv` | CSV copy of the published Ottawa incidents, built from `data/ottawa.json`; never edited by hand |
+| `ottawa/feed.xml` | RSS feed of the 50 newest published Ottawa incidents, built from `data/ottawa.json`; never edited by hand |
 | `schema/incidents.schema.json` | JSON Schema for a city's incidents file |
 | `scripts/validate.js` | Schema check plus rules a schema can't express |
 | `tests/` | Node tests; `tests/fixtures/` holds clearly fake example data that is never published |
@@ -86,7 +87,7 @@ Static site on GitHub Pages, custom domain `struckbyvehicle.ca`. Cost is the dom
 | `.github/workflows/scan-feeds.yml` | Runs `scripts/scan-feeds.js` every 4 hours; it opens a candidate issue for each new matching story |
 | `.github/workflows/post-bluesky.yml` | Runs `scripts/post-bluesky.js` when `data/ottawa.json` changes on `main`; it posts new incidents to Bluesky |
 | `.github/workflows/preview-image.yml` | Runs `scripts/preview-image.js`, which redraws the link preview image `assets/og/ottawa.png` and the pages' `og:` tags, and commits them to `main`. The image's font is in `scripts/fonts/` |
-| `.github/workflows/geojson.yml` | Runs `scripts/build-geojson.js` and `scripts/build-csv.js`, which rebuild `data/ottawa.geojson` and `data/ottawa.csv`, and commits them to `main` |
+| `.github/workflows/geojson.yml` | Runs `scripts/build-geojson.js`, `scripts/build-csv.js` and `scripts/build-feed.js`, which rebuild `data/ottawa.geojson`, `data/ottawa.csv` and `ottawa/feed.xml`, and commits them to `main` |
 | `.github/workflows/build-basemap.yml`, `.github/workflows/build-wards.yml` | Rebuild the map's base map file and ward boundaries (see *Map page*) |
 
 Relative links are used throughout, so the site also works from a `github.io` project URL before the custom domain is set.
@@ -105,6 +106,7 @@ City paths use lowercase slugs, not subdomains.
 | `/ottawa/map/#<id>` | One incident on the map, with its popup open |
 | `/ottawa/data/` | Data page: downloads and an explanation of every field |
 | `/data/ottawa.json`, `/data/ottawa.geojson`, `/data/ottawa.csv` | The data, for download (linked from the Data page) |
+| `/ottawa/feed.xml` | RSS feed of new incidents (linked from the Data page, and from every page's `<head>` for feed readers to find) |
 
 Incident links are the permalinks used everywhere: on the site, in Bluesky posts and in the GeoJSON. Because they use `#`, they work on a static host with no server-side routing.
 
@@ -419,7 +421,15 @@ When someone shares a link to the site, Bluesky, Mastodon, Signal and others sho
 
 `data/ottawa.csv` holds the published incidents (with or without coordinates), one row each, oldest first, for spreadsheets. `scripts/build-csv.js` writes it in the same workflow as the GeoJSON. Columns match the GeoJSON properties plus `lat`, `lng`, and all `sources` and `archives` (space-separated). It is UTF-8 with a byte order mark, so Excel shows accents correctly, and CRLF line ends (RFC 4180).
 
-The Data page at `/ottawa/data/`, linked as "Data" in the top navigation, offers all three files and explains every field. Update it whenever the schema or an export changes.
+The Data page at `/ottawa/data/`, linked as "Data" in the top navigation, offers all three files and the RSS feed, and explains every field. Update it whenever the schema or an export changes.
+
+### RSS feed
+
+`ottawa/feed.xml` is an RSS 2.0 feed of the 50 newest published incidents, newest first, for people who follow the site in a feed reader. `scripts/build-feed.js` writes it in the same workflow as the GeoJSON and CSV.
+
+- Each item is one incident. Its title is the same driver-as-actor sentence the Bluesky posts use when there are no notes ("A driver struck and killed a pedestrian"), with the location in brackets. Its body has our notes, the date and place, and every source with its archived copy. Its link and `guid` are the incident's permalink, so a correction changes the item without making it new.
+- `pubDate` is the incident date (noon UTC, the 1st for month-only dates), and `lastBuildDate` is the newest incident or correction date. Nothing depends on the clock, so the same data always gives the same file and the workflow commits only real changes.
+- Every page's `<head>` has a `<link rel="alternate" type="application/rss+xml">`, so readers find the feed from any page's address.
 
 The data is licensed CC BY 4.0 (David, December 21, 2026), credited as "Data: Struck by Vehicle (struckbyvehicle.ca), CC BY 4.0". The licence covers the compiled record only, not the linked sources. `data/LICENSE.md` states it, and the Data page and README repeat it.
 

@@ -10,7 +10,7 @@ The site is live. It lists every incident we've documented in Ottawa since Janua
 
 A map of approximate locations is at [struckbyvehicle.ca/ottawa/map](https://struckbyvehicle.ca/ottawa/map/). Nearly every incident is on it. The few without a known location are still listed on the main page.
 
-The [about page](https://struckbyvehicle.ca/ottawa/about/) explains how we count, why the site names the driver and calls it traffic violence, and links to related projects.
+The [about page](https://struckbyvehicle.ca/ottawa/about/) explains why the site exists, why we call it traffic violence, our methodology, and links to related projects.
 
 ## What you'll see
 

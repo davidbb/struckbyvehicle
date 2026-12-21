@@ -22,7 +22,7 @@ const FONTS = ['Inter-Bold.otf', 'Inter-Regular.otf'].map((f) => join(root, 'scr
 
 // Pages that carry the preview tags, per city.
 export const CITY_PAGES = {
-  ottawa: { name: 'Ottawa', trackingYear: 2026, image: 'assets/og/ottawa.png', pages: ['index.html', 'ottawa/index.html', 'ottawa/map/index.html', 'ottawa/about/index.html'] },
+  ottawa: { name: 'Ottawa', trackingYear: 2026, image: 'assets/og/ottawa.png', pages: ['index.html', 'ottawa/index.html', 'ottawa/map/index.html', 'ottawa/about/index.html', 'ottawa/data/index.html'] },
 };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

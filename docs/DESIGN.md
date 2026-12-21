@@ -71,6 +71,7 @@ Static site on GitHub Pages, custom domain `struckbyvehicle.ca`. Cost is the dom
 | `assets/app.js`, `assets/style.css` | Page rendering and styles |
 | `data/ottawa.json` | Ottawa incidents (live, public) |
 | `data/ottawa.geojson` | GeoJSON copy of the mapped Ottawa incidents, built from `data/ottawa.json`; never edited by hand |
+| `data/ottawa.csv` | CSV copy of the published Ottawa incidents, built from `data/ottawa.json`; never edited by hand |
 | `schema/incidents.schema.json` | JSON Schema for a city's incidents file |
 | `scripts/validate.js` | Schema check plus rules a schema can't express |
 | `tests/` | Node tests; `tests/fixtures/` holds clearly fake example data that is never published |
@@ -85,7 +86,7 @@ Static site on GitHub Pages, custom domain `struckbyvehicle.ca`. Cost is the dom
 | `.github/workflows/scan-feeds.yml` | Runs `scripts/scan-feeds.js` every 4 hours; it opens a candidate issue for each new matching story |
 | `.github/workflows/post-bluesky.yml` | Runs `scripts/post-bluesky.js` when `data/ottawa.json` changes on `main`; it posts new incidents to Bluesky |
 | `.github/workflows/preview-image.yml` | Runs `scripts/preview-image.js`, which redraws the link preview image `assets/og/ottawa.png` and the pages' `og:` tags, and commits them to `main`. The image's font is in `scripts/fonts/` |
-| `.github/workflows/geojson.yml` | Runs `scripts/build-geojson.js`, which rebuilds `data/ottawa.geojson`, and commits it to `main` |
+| `.github/workflows/geojson.yml` | Runs `scripts/build-geojson.js` and `scripts/build-csv.js`, which rebuild `data/ottawa.geojson` and `data/ottawa.csv`, and commits them to `main` |
 | `.github/workflows/build-basemap.yml`, `.github/workflows/build-wards.yml` | Rebuild the map's base map file and ward boundaries (see *Map page*) |
 
 Relative links are used throughout, so the site also works from a `github.io` project URL before the custom domain is set.
@@ -102,7 +103,8 @@ City paths use lowercase slugs, not subdomains.
 | `/ottawa/about` | About: why the name, why "traffic violence", how we count, how to report, related projects |
 | `/ottawa/#<id>` | One incident on the list, e.g. `/ottawa/#ott-2026-12-09-a` |
 | `/ottawa/map/#<id>` | One incident on the map, with its popup open |
-| `/data/ottawa.json`, `/data/ottawa.geojson` | The data, for download (the about page links both) |
+| `/ottawa/data/` | Data page: downloads and an explanation of every field |
+| `/data/ottawa.json`, `/data/ottawa.geojson`, `/data/ottawa.csv` | The data, for download (linked from the Data page) |
 
 Incident links are the permalinks used everywhere: on the site, in Bluesky posts and in the GeoJSON. Because they use `#`, they work on a static host with no server-side routing.
 
@@ -411,7 +413,13 @@ When someone shares a link to the site, Bluesky, Mastodon, Signal and others sho
 - Every feature has the same properties, `null` when unknown: `id`, `date`, `mode`, `severity`, `people`, `killed`, `injured`, `location`, `notes`, `updated`, `source` (the first source's link) and `permalink` (the incident on the site, which lists every source and archived copy). `people`, `killed` and `injured` are counted per person as on the home page, so they always hold a number.
 - One feature per line, so changes show up as small diffs.
 
-`.github/workflows/geojson.yml` runs it whenever `data/ottawa.json` changes on `main`, and by hand, and commits the file straight to `main` if it changed. Like the link preview, approval pull requests don't touch it. The about page links both files.
+`.github/workflows/geojson.yml` runs it whenever `data/ottawa.json` changes on `main`, and by hand, and commits the file straight to `main` if it changed. Like the link preview, approval pull requests don't touch it.
+
+### CSV export and Data page
+
+`data/ottawa.csv` holds the published incidents (with or without coordinates), one row each, oldest first, for spreadsheets. `scripts/build-csv.js` writes it in the same workflow as the GeoJSON. Columns match the GeoJSON properties plus `lat`, `lng`, and all `sources` and `archives` (space-separated). It is UTF-8 with a byte order mark, so Excel shows accents correctly, and CRLF line ends (RFC 4180).
+
+The Data page at `/ottawa/data/`, linked as "Data" in the top navigation, offers all three files and explains every field. Update it whenever the schema or an export changes.
 
 ### LLM assistance (later, optional)
 

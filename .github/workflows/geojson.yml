@@ -1,13 +1,13 @@
-name: Update GeoJSON
+name: Update GeoJSON and CSV
 
-# Rebuilds data/ottawa.geojson (the incidents in GeoJSON, for map tools) from
-# data/ottawa.json. Runs when the data lands on main, and by hand from the
-# Actions tab. Approval pull requests don't touch the GeoJSON, so they never
+# Rebuilds data/ottawa.geojson (the incidents in GeoJSON, for map tools) and
+# data/ottawa.csv (for spreadsheets) from data/ottawa.json. Runs when the data lands on main, and by hand from the
+# Actions tab. Approval pull requests don't touch either file, so they never
 # conflict over it.
 on:
   push:
     branches: [main]
-    paths: ['data/ottawa.json', 'scripts/build-geojson.js', 'assets/incidents.js', '.github/workflows/geojson.yml']
+    paths: ['data/ottawa.json', 'scripts/build-geojson.js', 'scripts/build-csv.js', 'assets/incidents.js', '.github/workflows/geojson.yml']
   workflow_dispatch:
 
 permissions:
@@ -29,13 +29,14 @@ jobs:
           node-version: 22
       # No packages needed: the script uses only Node built-ins and assets/.
       - run: node scripts/build-geojson.js
+      - run: node scripts/build-csv.js
       # Commits made with GITHUB_TOKEN don't start other workflows.
       - name: Commit if changed
         run: |
-          git add 'data/*.geojson'
+          git add 'data/*.geojson' 'data/*.csv'
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update GeoJSON"
+          git commit -m "Update GeoJSON and CSV"
           for i in 1 2 3; do git push && exit 0; git pull --rebase && continue; done
           exit 1

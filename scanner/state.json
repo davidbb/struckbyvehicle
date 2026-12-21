@@ -134,41 +134,41 @@
    "outlets": [
     "CBC"
    ],
-   "open": true
+   "open": false
   }
  ],
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-20T23:33:28.225Z"
+   "lastOk": "2026-12-21T05:38:49.269Z"
   },
   "ottawa-sun": {
-   "failures": 8,
+   "failures": 9,
    "lastOk": "2026-12-19T05:10:08.946Z",
-   "lastError": "2026-12-20: no items (not an RSS or Atom feed? It starts: \"Latest News and Headlines on the Ottawa Sun Skip to content Sections Ottawa News\")",
+   "lastError": "2026-12-21: no items (not an RSS or Atom feed? It starts: \"Latest News and Headlines on the Ottawa Sun Skip to content Sections Ottawa News\")",
    "issue": 142
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-20T23:33:28.225Z"
+   "lastOk": "2026-12-21T05:38:49.269Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-20T23:33:28.225Z"
+   "lastOk": "2026-12-21T05:38:49.269Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2026-12-20T23:33:28.225Z"
+   "lastOk": "2026-12-21T05:38:49.269Z"
   },
   "ottawa-citizen": {
    "failures": 0,
    "lastError": "2026-12-18: HTTP 429",
-   "lastOk": "2026-12-20T23:33:28.225Z"
+   "lastOk": "2026-12-21T05:38:49.269Z"
   },
   "cbc-ottawa": {
    "failures": 0,
    "lastError": "2026-12-18: HTTP 429",
-   "lastOk": "2026-12-20T23:33:28.225Z"
+   "lastOk": "2026-12-21T05:38:49.269Z"
   },
   "google-news-en": {
    "failures": 0,

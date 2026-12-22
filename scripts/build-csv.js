@@ -2,7 +2,7 @@
 // Writes data/<city>.csv, a spreadsheet copy of data/<city>.json for Excel,
 // Google Sheets, LibreOffice, R or pandas. It holds the incidents the site
 // lists: published (not unverified or retracted), with or without coordinates.
-// data/<city>.json stays the master copy; never edit the CSV by hand.
+// data/<city>.json stays the main copy; never edit the CSV by hand.
 //
 // Run by .github/workflows/geojson.yml when the data changes on main.
 // Locally: node scripts/build-csv.js

@@ -165,35 +165,35 @@
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-22T11:24:41.248Z"
+   "lastOk": "2026-12-22T11:35:30.508Z"
   },
   "ottawa-sun": {
-   "failures": 12,
+   "failures": 13,
    "lastOk": "2026-12-19T05:10:08.946Z",
    "lastError": "2026-12-22: no items (not an RSS or Atom feed? It starts: \"Latest News and Headlines on the Ottawa Sun Skip to content Sections Ottawa News\")",
    "issue": 142
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-22T11:24:41.248Z"
+   "lastOk": "2026-12-22T11:35:30.508Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-22T11:24:41.248Z"
+   "lastOk": "2026-12-22T11:35:30.508Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2026-12-22T11:24:41.248Z"
+   "lastOk": "2026-12-22T11:35:30.508Z"
   },
   "ottawa-citizen": {
    "failures": 0,
    "lastError": "2026-12-18: HTTP 429",
-   "lastOk": "2026-12-22T11:24:41.248Z"
+   "lastOk": "2026-12-22T11:35:30.508Z"
   },
   "cbc-ottawa": {
    "failures": 0,
    "lastError": "2026-12-18: HTTP 429",
-   "lastOk": "2026-12-22T11:24:41.248Z"
+   "lastOk": "2026-12-22T11:35:30.508Z"
   },
   "google-news-en": {
    "failures": 0,

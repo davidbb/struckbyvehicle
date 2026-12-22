@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Writes <city>/feed.xml, an RSS 2.0 feed of the newest published incidents
 // (not unverified or retracted), for feed readers. Each item links to the
-// incident's permalink on the site. data/<city>.json stays the master copy;
+// incident's permalink on the site. data/<city>.json stays the main copy;
 // never edit the feed by hand.
 //
 // The file depends only on the data, never on the clock, so rebuilding it

@@ -409,7 +409,7 @@ When someone shares a link to the site, Bluesky, Mastodon, Signal and others sho
 
 ### GeoJSON export
 
-`data/ottawa.geojson` offers the data in GeoJSON (RFC 7946), the format map tools such as QGIS, uMap, Felt and geojson.io open directly. `data/ottawa.json` stays the master copy; the GeoJSON is rebuilt from it by `scripts/build-geojson.js` and never edited by hand.
+`data/ottawa.geojson` offers the data in GeoJSON (RFC 7946), the format map tools such as QGIS, uMap, Felt and geojson.io open directly. `data/ottawa.json` stays the main copy; the GeoJSON is rebuilt from it by `scripts/build-geojson.js` and never edited by hand.
 
 - It holds the same incidents as the map: published (not unverified or retracted) and with coordinates. Each is a `Point` feature, with coordinates in GeoJSON's `[lng, lat]` order and the incident `id` as the feature id.
 - Every feature has the same properties, `null` when unknown: `id`, `date`, `mode`, `severity`, `people`, `killed`, `injured`, `location`, `notes`, `updated`, `source` (the first source's link) and `permalink` (the incident on the site, which lists every source and archived copy). `people`, `killed` and `injured` are counted per person as on the home page, so they always hold a number.

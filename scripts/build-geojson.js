@@ -2,7 +2,7 @@
 // Writes data/<city>.geojson, a GeoJSON (RFC 7946) copy of data/<city>.json
 // for map tools such as QGIS, uMap, Felt or geojson.io. It holds the incidents
 // the map shows: published (not unverified or retracted) and with coordinates.
-// data/<city>.json stays the master copy; never edit the GeoJSON by hand.
+// data/<city>.json stays the main copy; never edit the GeoJSON by hand.
 //
 // Run by .github/workflows/geojson.yml when the data changes on main.
 // Locally: node scripts/build-geojson.js

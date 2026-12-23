@@ -2,10 +2,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { articleFromHtml, articlePrompt, extractIncidents, fetchArticle, claudeClient, PrefillError } from '../scripts/read-article.js';
-import { findIntersection, streetPattern } from '../scripts/find-intersection.js';
+import { findIntersection, intersectionQuery, streetVariants } from '../scripts/find-intersection.js';
 import { run, plain, formAnswers, fillBlankFields, alreadyLogged, copiesArticle, reportBody } from '../scripts/prefill-issue.js';
-import { compare, bestMatch, check, reportMarkdown } from '../scripts/check-prefill.js';
-import { parseIssueForm, readForm } from '../scripts/issue-entry.js';
+import { compare, bestMatch, check, checkCoordinates, reportMarkdown, streetsIn } from '../scripts/check-prefill.js';
+import { addIncident, parseIssueForm, readForm } from '../scripts/issue-entry.js';
+import { validateIncidents } from '../scripts/validate.js';
 import { issueBody } from '../scripts/scan-feeds.js';
 
 const TODAY = '2026-12-23';
@@ -58,6 +59,38 @@ test('a candidate issue gets its blank fields filled in, ready for approval', as
   assert.match(gh.issue.body, /What goes in each field/); // the part above the form is kept
   assert.match(gh.comments()[0], /check on a map/);
   assert.ok(!gh.calls.some((c) => /approved/.test(JSON.stringify(c.payload?.labels || ''))));
+});
+
+test('a failed coordinate lookup is written in the field, and approval treats it as blank', async () => {
+  const cases = [
+    [{ locate: async () => { throw new Error('HTTP 504'); } }, incident(), /Lookup failed: the OpenStreetMap servers were busy/],
+    [{ locate: async () => null }, incident(), /Lookup failed: OpenStreetMap has no single place/],
+    [{ locate: () => assert.fail('nothing to look up') }, incident({ cross_streets: [] }), /Lookup failed: the location isn't given/],
+  ];
+  for (const [over, inc, message] of cases) {
+    const gh = fakeGitHub();
+    const result = await run(opts(gh, [inc], over));
+    assert.ok(!result.filled.includes('Coordinates'));
+    assert.match(gh.issue.body, message);
+    assert.match(gh.comments()[0], message);
+    assert.match(gh.comments()[0], /Still blank:\*\* Coordinates/);
+    const form = readForm(parseIssueForm(gh.issue.body), 'report');
+    assert.deepEqual(form.errors, []);
+    assert.equal(form.set.lat, undefined);
+
+    // The rest of the approval: a valid entry, without coordinates.
+    form.sources[0].archive = `https://web.archive.org/web/20261221000000/${URL1}`;
+    const { data, incident: entry } = addIncident([], form, { prefix: 'ott' });
+    assert.deepEqual(validateIncidents(data, { city: 'ottawa', today: TODAY }), []);
+    assert.ok(!('lat' in entry) && !JSON.stringify(entry).includes('Lookup failed'));
+
+    // Coordinates typed beside the message are used, and another run replaces the message.
+    const typed = gh.issue.body.replace(/(Lookup failed.*)/, '$1\n45.4, -75.7');
+    assert.equal(readForm(parseIssueForm(typed), 'report').set.lat, 45.4);
+    await run(opts(gh, [incident()]));
+    assert.equal(parseIssueForm(gh.issue.body).Coordinates, '45.421, -75.697');
+    assert.ok(!gh.issue.body.includes('Lookup failed'));
+  }
 });
 
 test('typed answers are never replaced', () => {
@@ -135,7 +168,9 @@ test('answers are checked before they reach the issue', () => {
   assert.equal(at({ date: '2026-02-30' }).answers.Date, undefined);
   assert.equal(at({ date: '2026-02' }).answers.Date, '2026-02');
   assert.equal(at({ location: '123 Bank St' }).answers.Location, undefined);
-  assert.equal(at({ notes: 'A driver struck a 74-year-old woman.' }).answers.Notes, undefined);
+  assert.equal(at({ notes: 'A driver struck a 74-year-old woman. The 27-year-old driver was charged.' }).answers.Notes, 'A driver struck a woman in her 70s. The driver in their 20s was charged.');
+  assert.equal(at({ notes: 'A driver struck an 8-year-old girl.' }).answers.Notes, 'A driver struck a child.');
+  assert.equal(at({ notes: 'A driver struck a woman, 74, at night.' }).answers.Notes, undefined);
   assert.equal(at({ notes: 'A driver struck a woman in her 70s.' }).warnings.length, 0);
   assert.match(at({ notes: 'A person was struck by a vehicle.' }).warnings[0], /driver/);
   assert.equal(at({ mode: 'unknown' }).answers['Person struck was'], undefined);
@@ -151,8 +186,8 @@ test('text from the model can\'t add headings, links, mentions or HTML', () => {
 });
 
 test('copied wording is spotted', () => {
-  const article = 'The man was taken to hospital in stable condition after the crash on Monday evening, police said.';
-  assert.equal(copiesArticle('A man was taken to hospital in stable condition after the crash on Monday evening.', article), true);
+  const article = 'The man was taken to hospital in stable condition after the crash on Monday evening near the park, police said.';
+  assert.equal(copiesArticle('A man was taken to hospital in stable condition after the crash on Monday evening near the park.', article), true);
   assert.equal(copiesArticle('A driver struck a man, who went to hospital.', article), false);
 });
 
@@ -208,11 +243,10 @@ test('model answers must be complete and fit the form', async () => {
 });
 
 test('intersections come from OpenStreetMap, or not at all', async () => {
-  assert.equal(streetPattern('Merivale Rd.'), '^M(e|é|è)rival(e|é|è) road( (North|South|East|West))?$');
-  assert.ok(new RegExp(streetPattern('St. Laurent Blvd'), 'i').test('St. Laurent Boulevard'));
-  assert.ok(new RegExp(streetPattern('Page Road'), 'i').test('Pagé Road'));
-  assert.equal(streetPattern('Bank"](1);out;// Street'), null);
-  assert.equal(streetPattern('Downtown'), null);
+  assert.deepEqual(streetVariants('Laurier Ave. E').slice(0, 2), ['Laurier Avenue', 'Laurier Avenue North']);
+  assert.ok(streetVariants('St. Laurent Blvd').includes('Saint Laurent Boulevard'));
+  assert.deepEqual(streetVariants('Bank"](1);out;// Street'), []);
+  assert.deepEqual(streetVariants('Downtown'), []);
 
   const bounds = { minLat: 44.9, maxLat: 45.6, minLng: -76.4, maxLng: -75.2 };
   const answer = (elements) => async () => new Response(JSON.stringify({ elements }));
@@ -220,7 +254,18 @@ test('intersections come from OpenStreetMap, or not at all', async () => {
   assert.deepEqual(await ask([{ lat: 45.4101, lon: -75.6951 }, { lat: 45.4103, lon: -75.6953 }]), { lat: 45.41, lng: -75.695 });
   assert.equal(await ask([{ lat: 45.41, lon: -75.69 }, { lat: 45.42, lon: -75.69 }]), null);
   assert.equal(await ask([]), null);
+  // Shared points win over nearby ones; nearby ones are used when nothing is shared.
+  const near = { lat: 45.42, lon: -75.7 };
+  assert.deepEqual(await ask([{ lat: 45.41, lon: -75.69 }, { type: 'count' }, near]), { lat: 45.41, lng: -75.69 });
+  assert.deepEqual(await ask([{ type: 'count' }, near]), { lat: 45.42, lng: -75.7 });
   assert.equal(await findIntersection(['Bank Street'], bounds, () => assert.fail('no request')), null);
+  assert.match(intersectionQuery(['Bank Street'], ['Gladstone Avenue'], bounds), /way\["name"="Bank Street"\]/);
+
+  // Busy servers get three tries in all; then it gives up.
+  const asked = [];
+  const busy = async (url) => { asked.push(url); return new Response('', { status: 502 }); };
+  await assert.rejects(findIntersection(['Bank Street', 'Gladstone Avenue'], bounds, busy, async () => {}), /HTTP 502/);
+  assert.equal(asked.length, 3);
 });
 
 test('the accuracy check compares like with like', async () => {
@@ -230,12 +275,14 @@ test('the accuracy check compares like with like', async () => {
   assert.equal(bestMatch(entry, [incident({ location: 'Other Rd' }), incident()]).location, 'Example St at Sample Ave');
   const logged = { ...entry, lat: 45.42, lng: -75.697, sources: [{ url: URL1 }] };
   const report = await check([logged], {
-    config: CONFIG, today: TODAY, log: () => {}, readArticle: async ({ url }) => ({ url, text: LONG }), locate: async () => ({ lat: 45.421, lng: -75.697 }),
+    config: CONFIG, today: TODAY, log: () => {}, readArticle: async ({ url }) => ({ url, text: LONG }),
     extract: async () => ({ result: { relevant: true, reason: '', incidents: [incident({ severity: 'serious' })] }, usage: { input_tokens: 5, output_tokens: 2 } }),
   });
   const md = reportMarkdown(report, CONFIG);
   assert.match(md, /severity \| 0 of 1/);
-  assert.match(md, /found for 1 of 1; 1 within 300 m/);
+  assert.deepEqual(streetsIn('Donald Street near St. Laurent Boulevard'), ['Donald Street', 'St. Laurent Boulevard']);
+  assert.deepEqual(streetsIn('Laurier Ave E at Nicholas St'), ['Laurier Ave', 'Nicholas St']);
+  assert.match(await checkCoordinates([logged], { pause: 0, locate: async () => null }), /left blank/);
 });
 
 test('issue bodies list the same labels the workflow and docs use', () => {

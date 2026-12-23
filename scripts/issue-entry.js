@@ -9,7 +9,10 @@ export { incidentIdFrom };
 // What GitHub writes for a blank text field, and for a dropdown left unpicked.
 const NO_RESPONSE = new Set(['_No response_', 'None']);
 
-/** Splits an issue-form body into { "Heading": "value" }. Blank answers become ''. */
+// How scripts/prefill-issue.js starts the Coordinates field when it couldn't find them.
+export const LOOKUP_FAILED = 'Lookup failed';
+
+/** Splits an issue-form body into { "Heading": "value" }. Blank answers and failed coordinate lookups become ''. */
 export function parseIssueForm(body) {
   const fields = {};
   const parts = String(body || '').replace(/\r\n/g, '\n').split(/^### /m).slice(1);
@@ -18,6 +21,8 @@ export function parseIssueForm(body) {
     const label = (nl === -1 ? part : part.slice(0, nl)).trim();
     let value = nl === -1 ? '' : part.slice(nl + 1).trim();
     if (NO_RESPONSE.has(value)) value = '';
+    // Still counts as blank, unless coordinates were typed next to it.
+    if (label === 'Coordinates' && value.startsWith(LOOKUP_FAILED) && !parseCoordinates(value)) value = '';
     fields[label] = value;
   }
   return fields;

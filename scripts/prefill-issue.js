@@ -1,0 +1,316 @@
+#!/usr/bin/env node
+// Run by .github/workflows/prefill-issue.yml when the repository owner adds the
+// `llm` label to a "Report an incident" issue. Reads the story behind Source URL,
+// has Claude pick out the details, and fills in the issue's BLANK fields. It never
+// touches data/, never overwrites what's typed in, and never approves: the issue
+// still goes through David and scripts/approve-issue.js.
+//
+// Env: GITHUB_TOKEN, GITHUB_REPOSITORY, ISSUE_NUMBER, LABELER, the
+// ids read by federationFromEnv(), and optionally CITY (default ottawa),
+// GITHUB_API_URL. Settings: config/prefill.json.
+
+import { readFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { makeApi } from './approve-issue.js';
+import { parseIssueForm, formKind, readForm } from './issue-entry.js';
+import { normalizeUrl, streetNames, isPoliceUrl, FORM_FIELDS, POLICE_LABEL } from './scan-feeds.js';
+import { CITIES } from './validate.js';
+import { PrefillError, fetchArticle, extractIncidents, claudeClient, federationFromEnv, isSetUp } from './read-article.js';
+import { findIntersection } from './find-intersection.js';
+import { todayInTimeZone } from '../assets/incidents.js';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+export const LLM_LABEL = 'llm';
+const EXTRAS_MARKER = '<!-- prefill: extra issues opened -->';
+
+// Dropdown answers as the form writes them.
+const MODE_ANSWERS = {
+  pedestrian: 'pedestrian',
+  cyclist: 'cyclist',
+  micromobility: 'micromobility (e-scooter, e-bike, skateboard)',
+  mobility_device: 'mobility device (wheelchair, mobility scooter)',
+};
+
+/** One line of plain text: nothing that GitHub would turn into a link, mention, heading or HTML. */
+export function plain(text, max = 300) {
+  const s = String(text ?? '')
+    .replace(/https?:\/\/\S+|www\.\S+/gi, '')
+    .replace(/[<>@`*_[\]|\\]/g, '')
+    .replace(/#(?=\w)/g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/^[#\s-]+/, '')
+    .trim();
+  return s.length > max ? `${s.slice(0, max).replace(/\s+\S*$/, '')}…` : s;
+}
+
+const EXACT_AGE = /\b(?:\d{1,3}[- ]years?[- ]old|aged? \d{1,3})\b|,\s*\d{1,3},/i;
+
+/** True when `text` repeats ten or more words in a row from the article. */
+export function copiesArticle(text, article, run = 10) {
+  const words = (s) => String(s).toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
+  const w = words(text);
+  const source = ` ${words(article).join(' ')} `;
+  for (let i = 0; i + run <= w.length; i++) if (source.includes(` ${w.slice(i, i + run).join(' ')} `)) return true;
+  return false;
+}
+
+/** Form answers for one incident from the model, plus warnings for the reviewer. */
+export function formAnswers(inc, { today, trackingSince, articleText = '' }) {
+  const answers = {};
+  const warnings = inc.uncertain.map((u) => plain(u)).filter((u) => u && !EXACT_AGE.test(u)).slice(0, 5);
+
+  if (inc.date) {
+    const date = inc.date.trim();
+    const real = /^\d{4}-\d{2}(-\d{2})?$/.test(date) && !Number.isNaN(Date.parse(date)) && new Date(date).toISOString().startsWith(date);
+    if (!real || date > today || date < trackingSince.slice(0, date.length)) warnings.push(`Date left blank: the model's answer (${plain(date, 20)}) can't be right.`);
+    else answers.Date = date;
+  }
+  if (MODE_ANSWERS[inc.mode]) answers['Person struck was'] = MODE_ANSWERS[inc.mode];
+
+  const location = plain(inc.location, 200);
+  if (/^\d/.test(location)) warnings.push('Location left blank: the model\'s answer started with a number.');
+  else if (location) answers.Location = location;
+
+  if (inc.severity) answers.Severity = inc.severity;
+  if (inc.people_struck > 1) {
+    answers['People struck'] = String(inc.people_struck);
+    if (inc.severity === 'killed') {
+      if (inc.people_killed >= 1 && inc.people_killed <= inc.people_struck) answers['People killed'] = String(inc.people_killed);
+      else warnings.push('Fill in People killed: the model didn\'t give a usable number.');
+    }
+  }
+
+  const notes = plain(inc.notes, 450);
+  if (EXACT_AGE.test(notes)) warnings.push('Notes left blank: the model gave an exact age.');
+  else if (notes) {
+    answers.Notes = notes;
+    if (copiesArticle(notes, articleText)) warnings.push('Notes repeat the article\'s wording. Rephrase them.');
+    if (/\b(?:accident|collided|(?:struck|hit) by an? (?:\w+ )?(?:vehicle|car|truck|bus|suv|van|train))\b(?! driver)/i.test(notes)) {
+      warnings.push('Notes may not name the driver as the one who acted.');
+    }
+  }
+  return { answers, warnings };
+}
+
+/** Puts answers into the blank fields of an issue body. Returns { body, filled } and leaves the rest untouched. */
+export function fillBlankFields(body, answers) {
+  const current = parseIssueForm(body);
+  const filled = [];
+  const parts = String(body).replace(/\r\n/g, '\n').split(/^(?=### )/m);
+  const next = parts.map((part, i) => {
+    const label = part.match(/^### (.*)/)?.[1].trim();
+    if (label === undefined || !answers[label] || current[label]) return part;
+    filled.push(label);
+    return `### ${label}\n\n${answers[label]}\n${i < parts.length - 1 ? '\n' : ''}`;
+  });
+  return { body: next.join(''), filled };
+}
+
+/** A complete report form with these answers, for a further incident in the same story. */
+export function reportBody(answers, intro) {
+  return `${intro}\n\n${FORM_FIELDS.map((f) => `### ${f}\n\n${answers[f] || '_No response_'}`).join('\n\n')}\n`;
+}
+
+const sharedStreets = (a, b) => {
+  const other = streetNames(b || '');
+  return streetNames(a || '').filter((s) => other.includes(s)).length;
+};
+
+function datesClose(a, b) {
+  if (!a || !b) return false;
+  if (a.length < 10 || b.length < 10) return a.slice(0, 7) === b.slice(0, 7);
+  return Math.abs(Date.parse(a) - Date.parse(b)) <= 86_400_000;
+}
+
+/**
+ * The entry that already records this incident: { entry, sure }. "Sure" needs the
+ * same source or both streets to match; one shared street is only worth a warning.
+ */
+export function alreadyLogged(data, { date, location, urls }) {
+  const keys = new Set(urls.map(normalizeUrl));
+  let maybe = null;
+  for (const entry of data) {
+    if (entry.status === 'retracted' || !datesClose(entry.date, date)) continue;
+    const shared = sharedStreets(entry.location, location);
+    if (!shared) continue;
+    const sameSource = (entry.sources || []).some((s) => keys.has(normalizeUrl(s.url)));
+    if (shared >= 2 || sameSource) return { entry, sure: true };
+    maybe ||= { entry, sure: false };
+  }
+  return maybe;
+}
+
+const describe = (inc) => [plain(inc.location, 200) || 'location not reported', /^[\d-]+$/.test(inc.date || '') && inc.date].filter(Boolean).join(', ');
+
+export async function run({
+  api, issueNumber, labeler, owner, config, city = 'ottawa',
+  readData = () => JSON.parse(readFileSync(join(root, 'data', `${city}.json`), 'utf8')),
+  readArticle = fetchArticle, extract = extractIncidents, locate = findIntersection,
+  today = todayInTimeZone(), log = console.log,
+}) {
+  if (labeler !== owner) {
+    log(`Ignored: label added by ${labeler}, not ${owner}.`);
+    return { ok: false, ignored: true };
+  }
+  const comment = (body) => api('POST', `/issues/${issueNumber}/comments`, { body });
+  // The label comes off when nothing was filled in, so adding it again retries.
+  const stop = async (message) => {
+    await comment(message);
+    await api('DELETE', `/issues/${issueNumber}/labels/${LLM_LABEL}`).catch(() => {});
+    log(`Nothing filled in on #${issueNumber}.`);
+    return { ok: false };
+  };
+  const again = `then add the \`${LLM_LABEL}\` label again`;
+
+  const issue = await api('GET', `/issues/${issueNumber}`);
+  if (issue.pull_request || issue.state !== 'open') return { ok: false, ignored: true };
+  const fields = parseIssueForm(issue.body);
+  if (formKind(fields) !== 'report') return stop('I can only fill in issues made with the "Report an incident" form.');
+  if (!isSetUp(config)) return stop('The Claude sign-in isn\'t set up yet: the `ANTHROPIC_FEDERATION_RULE_ID`, `ANTHROPIC_SERVICE_ACCOUNT_ID` and `ANTHROPIC_ORGANIZATION_ID` repository secrets are needed.');
+
+  const { sources, errors } = readForm(fields, 'report');
+  const sourceProblem = errors.find((e) => /google\.com|source URL/i.test(e));
+  if (sourceProblem) return stop(`I couldn't read the story: ${sourceProblem} Fix it, ${again}.`);
+
+  const articles = [];
+  const unread = [];
+  for (const s of sources.slice(0, config.maxSources)) {
+    try {
+      articles.push(await readArticle(s));
+    } catch (err) {
+      if (!(err instanceof PrefillError)) throw err;
+      unread.push(`${s.url} (${plain(err.message)})`);
+    }
+  }
+  if (!articles.length) {
+    return stop(`I couldn't read the story:\n\n${unread.map((u) => `- ${u}`).join('\n')}\n\nFill in the form by hand, or put another outlet's link in Source URL, ${again}.`);
+  }
+  // The feed's date, when the page itself doesn't give one.
+  const feedDate = issue.body.match(/^- Published: (\d{4}-\d{2}-\d{2})/m)?.[1];
+  if (!articles[0].published && feedDate) articles[0].published = feedDate;
+
+  let extraction;
+  try {
+    extraction = await extract(articles, { ...config, client: claudeClient(config) });
+  } catch (err) {
+    if (!(err instanceof PrefillError)) throw err;
+    return stop(`I couldn't fill this in: ${err.message}`);
+  }
+  const { result, usage } = extraction;
+  log(`${config.model}: ${usage?.input_tokens} tokens in, ${usage?.output_tokens} out, ${result.incidents.length} incident(s).`);
+  if (!result.relevant || !result.incidents.length) {
+    return stop(`This doesn't look like a driver striking someone in Ottawa, so I filled in nothing.${result.reason ? ` ${plain(result.reason)}` : ''}\n\nClose the issue if you agree.`);
+  }
+
+  const cfg = CITIES[city];
+  const data = readData();
+  const urls = sources.map((s) => s.url);
+  const articleText = articles.map((a) => a.text).join(' ');
+  const logged = [];
+  const fresh = [];
+  for (const inc of result.incidents) {
+    const match = alreadyLogged(data, { date: inc.date, location: inc.location, urls });
+    if (match?.sure) logged.push(`${describe(inc)}: \`${match.entry.id}\``);
+    else fresh.push({ inc, similar: match?.entry.id });
+  }
+  if (!fresh.length) {
+    return stop(`This looks already logged, so I filled in nothing:\n\n${logged.map((l) => `- ${l}`).join('\n')}\n\nClose the issue if you agree. To add this story as a source, use the **Correct an incident** form.`);
+  }
+
+  // A typed location says which of several incidents this issue is about.
+  let main = fresh[0];
+  let extras = fresh.slice(1);
+  if (extras.length && fields.Location) {
+    main = fresh.find((f) => sharedStreets(f.inc.location, fields.Location));
+    if (!main) return stop(`The story describes several incidents, and none clearly matches "${plain(fields.Location, 200)}":\n\n${fresh.map((f) => `- ${describe(f.inc)}`).join('\n')}\n\nCorrect Location or clear it, ${again}.`);
+    extras = [];
+  }
+
+  const prepare = async ({ inc, similar }, { wantCoordinates = true } = {}) => {
+    const { answers, warnings } = formAnswers(inc, { today, trackingSince: cfg.trackingSince, articleText });
+    if (similar) warnings.unshift(`Possibly already logged as \`${similar}\` (same street, about the same day).`);
+    let map = null;
+    if (wantCoordinates) {
+      const point = await locate(inc.cross_streets, cfg.bounds).catch((err) => { log(err.message); return null; });
+      if (point) {
+        answers.Coordinates = `${point.lat}, ${point.lng}`;
+        map = `https://www.openstreetmap.org/?mlat=${point.lat}&mlon=${point.lng}#map=17/${point.lat}/${point.lng}`;
+      }
+    }
+    return { answers, warnings, map };
+  };
+
+  const { answers, warnings, map } = await prepare(main, { wantCoordinates: !fields.Coordinates });
+  // Read the issue again just before saving, in case it was edited meanwhile.
+  const latest = await api('GET', `/issues/${issueNumber}`);
+  const { body, filled } = fillBlankFields(latest.body, answers);
+  const update = {};
+  if (filled.length) update.body = body;
+  if (/^Incident:?\s*$/i.test(latest.title) && answers.Location) update.title = `Incident: ${answers.Location}`;
+  if (Object.keys(update).length) await api('PATCH', `/issues/${issueNumber}`, update);
+
+  // One pre-filled issue per further incident, once per story.
+  const opened = [];
+  if (extras.length) {
+    const comments = await api('GET', `/issues/${issueNumber}/comments?per_page=100`);
+    if (comments.some((c) => c.user?.type === 'Bot' && c.body?.includes(EXTRAS_MARKER))) extras = [];
+  }
+  for (const extra of extras.slice(0, config.maxExtraIssues)) {
+    const e = await prepare(extra);
+    const more = sources.slice(1).map((s) => [s.url, s.archive].filter(Boolean).join(' ')).join('\n');
+    const intro = [
+      `**From the same story as #${issueNumber}**, which describes more than one incident. Claude filled this in from the article. Check it against the source, then add the \`approved\` label.`,
+      ...(e.warnings.length || e.map ? [''] : []),
+      ...(e.map ? [`- [Check the coordinates on a map](${e.map})`] : []),
+      ...e.warnings.map((w) => `- ${w}`),
+    ].join('\n');
+    const created = await api('POST', '/issues', {
+      title: `Incident: ${e.answers.Location || 'location not reported'}`,
+      body: reportBody({
+        ...e.answers, 'Source URL': sources[0].url, 'Archive URL': sources[0].archive, 'More sources': more, 'Source type': fields['Source type'],
+      }, intro),
+      labels: ['incident', ...(urls.some(isPoliceUrl) ? [POLICE_LABEL] : [])],
+    });
+    opened.push(`#${created.number}: ${describe(extra.inc)}`);
+  }
+
+  const values = parseIssueForm(body);
+  const blank = ['Date', 'Person struck was', 'Location', 'Coordinates', 'Severity', 'Notes'].filter((f) => !values[f]);
+  const section = (title, items) => (items.length ? ['', `**${title}**`, '', ...items.map((i) => `- ${i}`)] : []);
+  const lines = [
+    filled.length
+      ? `**Claude filled in the blank fields.** Check them against [the story](${sources[0].url}), then add the \`approved\` label.`
+      : '**There was nothing to add.** Every field the story covers was already filled in.',
+    ...section('Filled in', filled.map((f) => `${f}: ${answers[f]}${f === 'Coordinates' ? ` ([check on a map](${map}))` : ''}`)),
+    ...section('Please check', warnings),
+    ...(blank.length ? ['', `**Still blank:** ${blank.join(', ')}`] : []),
+    ...section('Couldn\'t read', unread),
+    ...section('Also in this story, already logged', logged),
+    ...section('Also in this story, opened as separate issues', opened),
+    ...(opened.length ? ['', EXTRAS_MARKER] : []),
+  ];
+  await comment(lines.join('\n'));
+  log(`Filled in #${issueNumber}: ${filled.join(', ') || 'nothing'}. Opened ${opened.length} more.`);
+  return { ok: true, filled, opened: opened.length };
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const env = process.env;
+  const repo = env.GITHUB_REPOSITORY;
+  const api = makeApi({ token: env.GITHUB_TOKEN, repo, apiUrl: env.GITHUB_API_URL });
+  const issueNumber = Number(env.ISSUE_NUMBER);
+  run({
+    api,
+    issueNumber,
+    labeler: env.LABELER,
+    owner: repo.split('/')[0],
+    city: env.CITY || 'ottawa',
+    config: { ...JSON.parse(readFileSync(join(root, 'config', 'prefill.json'), 'utf8')), federation: federationFromEnv(env) },
+  }).catch(async (err) => {
+    console.error(err);
+    process.exitCode = 1;
+    await api('POST', `/issues/${issueNumber}/comments`, { body: `Filling this in failed unexpectedly. The [run's log](https://github.com/${repo}/actions/runs/${env.GITHUB_RUN_ID}) has the details.` }).catch(() => {});
+    await api('DELETE', `/issues/${issueNumber}/labels/${LLM_LABEL}`).catch(() => {});
+  });
+}

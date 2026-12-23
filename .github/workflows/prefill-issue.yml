@@ -1,0 +1,42 @@
+name: Pre-fill issue
+
+# When the repository owner adds the "llm" label to an incident report, read the
+# linked story with Claude and fill in the issue's blank fields for review.
+# Only the owner's label counts, so nobody else can spend the API credit.
+# It can't write to the repository: approval stays with approve-issue.yml.
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: read
+  issues: write
+  id-token: write # signs in to the Claude API without a stored key
+
+jobs:
+  prefill:
+    if: >-
+      github.event.label.name == 'llm' &&
+      github.event.sender.login == github.repository_owner &&
+      github.event.issue.state == 'open'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: prefill-${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: node scripts/prefill-issue.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ANTHROPIC_FEDERATION_RULE_ID: ${{ secrets.ANTHROPIC_FEDERATION_RULE_ID }}
+          ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ secrets.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          ANTHROPIC_ORGANIZATION_ID: ${{ secrets.ANTHROPIC_ORGANIZATION_ID }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          LABELER: ${{ github.event.sender.login }}

@@ -662,8 +662,9 @@
     "location": "Innes Rd at Bearbrook Rd",
     "lat": 45.432,
     "lng": -75.565,
-    "severity": "injured",
+    "severity": "serious",
     "notes": "A driver struck a cyclist about 8:15 a.m., causing non-life-threatening injuries.",
+    "updated": "2026-12-23",
     "sources": [
       {
         "url": "https://www.ctvnews.ca/ottawa/article/non-life-threatening-injuries-to-cyclist-struck-by-vehicle-in-blackburn-hamlet/",

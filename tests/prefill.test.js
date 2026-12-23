@@ -60,6 +60,13 @@ test('a candidate issue gets its blank fields filled in, ready for approval', as
   assert.ok(!gh.calls.some((c) => /approved/.test(JSON.stringify(c.payload?.labels || ''))));
 });
 
+test('a failed map lookup is mentioned and the rest is still filled in', async () => {
+  const gh = fakeGitHub();
+  assert.equal((await run(opts(gh, [incident()], { locate: async () => { throw new Error('HTTP 504'); } }))).ok, true);
+  assert.match(gh.comments()[0], /map lookup was busy/);
+  assert.equal(parseIssueForm(gh.issue.body).Coordinates, '');
+});
+
 test('typed answers are never replaced', () => {
   const body = reportBody({ 'Source URL': URL1, Date: '2026-12-19', Severity: 'None' }, 'Intro');
   const out = fillBlankFields(body, { Date: '2026-12-20', Severity: 'serious', Location: 'Bank St at $& Ave' });
@@ -135,7 +142,9 @@ test('answers are checked before they reach the issue', () => {
   assert.equal(at({ date: '2026-02-30' }).answers.Date, undefined);
   assert.equal(at({ date: '2026-02' }).answers.Date, '2026-02');
   assert.equal(at({ location: '123 Bank St' }).answers.Location, undefined);
-  assert.equal(at({ notes: 'A driver struck a 74-year-old woman.' }).answers.Notes, undefined);
+  assert.equal(at({ notes: 'A driver struck a 74-year-old woman. The 27-year-old driver was charged.' }).answers.Notes, 'A driver struck a woman in her 70s. The driver in their 20s was charged.');
+  assert.equal(at({ notes: 'A driver struck an 8-year-old girl.' }).answers.Notes, 'A driver struck a child.');
+  assert.equal(at({ notes: 'A driver struck a woman, 74, at night.' }).answers.Notes, undefined);
   assert.equal(at({ notes: 'A driver struck a woman in her 70s.' }).warnings.length, 0);
   assert.match(at({ notes: 'A person was struck by a vehicle.' }).warnings[0], /driver/);
   assert.equal(at({ mode: 'unknown' }).answers['Person struck was'], undefined);
@@ -151,8 +160,8 @@ test('text from the model can\'t add headings, links, mentions or HTML', () => {
 });
 
 test('copied wording is spotted', () => {
-  const article = 'The man was taken to hospital in stable condition after the crash on Monday evening, police said.';
-  assert.equal(copiesArticle('A man was taken to hospital in stable condition after the crash on Monday evening.', article), true);
+  const article = 'The man was taken to hospital in stable condition after the crash on Monday evening near the park, police said.';
+  assert.equal(copiesArticle('A man was taken to hospital in stable condition after the crash on Monday evening near the park.', article), true);
   assert.equal(copiesArticle('A driver struck a man, who went to hospital.', article), false);
 });
 
@@ -240,12 +249,11 @@ test('the accuracy check compares like with like', async () => {
   assert.equal(bestMatch(entry, [incident({ location: 'Other Rd' }), incident()]).location, 'Example St at Sample Ave');
   const logged = { ...entry, lat: 45.42, lng: -75.697, sources: [{ url: URL1 }] };
   const report = await check([logged], {
-    config: CONFIG, today: TODAY, log: () => {}, readArticle: async ({ url }) => ({ url, text: LONG }), locate: async () => ({ lat: 45.421, lng: -75.697 }),
+    config: CONFIG, today: TODAY, log: () => {}, readArticle: async ({ url }) => ({ url, text: LONG }),
     extract: async () => ({ result: { relevant: true, reason: '', incidents: [incident({ severity: 'serious' })] }, usage: { input_tokens: 5, output_tokens: 2 } }),
   });
   const md = reportMarkdown(report, CONFIG);
   assert.match(md, /severity \| 0 of 1/);
-  assert.match(md, /found for 1 of 1; 1 within 300 m/);
   assert.deepEqual(streetsIn('Donald Street near St. Laurent Boulevard'), ['Donald Street', 'St. Laurent Boulevard']);
   assert.deepEqual(streetsIn('Laurier Ave E at Nicholas St'), ['Laurier Ave', 'Nicholas St']);
   assert.match(await checkCoordinates([logged], { pause: 0, locate: async () => null }), /left blank/);

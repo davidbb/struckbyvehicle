@@ -44,7 +44,7 @@ export function bestMatch(entry, incidents) {
   return [...incidents].sort((a, b) => score(b) - score(a))[0];
 }
 
-export async function check(entries, { config, today, readArticle = fetchArticle, extract = extractIncidents, locate = findIntersection, log = console.log }) {
+export async function check(entries, { config, today, readArticle = fetchArticle, extract = extractIncidents, log = console.log }) {
   const rows = [];
   const usage = { input: 0, output: 0 };
   for (const entry of entries) {
@@ -63,10 +63,6 @@ export async function check(entries, { config, today, readArticle = fetchArticle
       row.inc = result.relevant ? bestMatch(entry, result.incidents) : undefined;
       if (!row.inc) { row.missed = plain(result.reason) || 'no incident found'; continue; }
       row.same = compare(entry, row.inc);
-      if (entry.lat !== undefined) {
-        const point = await locate(row.inc.cross_streets, CITIES.ottawa.bounds).catch((err) => { log(err.message); return null; });
-        row.metres = point && metresApart(point, entry);
-      }
       Object.assign(row, formAnswers(row.inc, { today, trackingSince: CITIES.ottawa.trackingSince, articleText: articles.map((a) => a.text).join(' ') }));
     } catch (err) {
       if (!(err instanceof PrefillError)) throw err;
@@ -79,7 +75,6 @@ export async function check(entries, { config, today, readArticle = fetchArticle
 
 export function reportMarkdown({ rows, usage }, config) {
   const read = rows.filter((r) => r.same);
-  const placed = read.filter((r) => typeof r.metres === 'number');
   const cell = (v) => String(v ?? 'blank').replace(/\|/g, '/');
   const lines = [
     `## Pre-fill check: ${config.model}, ${config.effort} effort`, '',
@@ -87,8 +82,6 @@ export function reportMarkdown({ rows, usage }, config) {
     '| Field | Agrees |', '|---|---|',
     ...FIELDS.map((f) => `| ${f} | ${read.filter((r) => r.same[f]).length} of ${read.length} |`),
     `| every field | ${read.filter((r) => FIELDS.every((f) => r.same[f])).length} of ${read.length} |`,
-    '', `Coordinates found for ${placed.length} of ${read.filter((r) => r.metres !== undefined).length}; ${placed.filter((r) => r.metres <= 300).length} within 300 m of ours.`,
-    ...placed.filter((r) => r.metres > 300).map((r) => `- ${r.entry.id}: ${r.metres} m apart (${plain(r.inc.location)})`),
     '', '### Differences', '', '| Incident | Field | We logged | Claude said |', '|---|---|---|---|',
   ];
   const ours = (e) => ({ ...e, count: e.count ?? 1 });
@@ -113,7 +106,7 @@ export function streetsIn(location) {
 
 const metresApart = (p, q) => Math.round(Math.hypot(p.lat - q.lat, (p.lng - q.lng) * 0.7) * 111_200);
 
-export async function checkCoordinates(entries, { locate = findIntersection, pause = 2000 } = {}) {
+export async function checkCoordinates(entries, { locate = findIntersection, pause = 5000 } = {}) {
   const lines = ['## Coordinate lookup check', '', '| Incident | Location | Result |', '|---|---|---|'];
   for (const e of entries) {
     const result = await locate(streetsIn(e.location), CITIES.ottawa.bounds)

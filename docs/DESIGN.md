@@ -440,7 +440,7 @@ Typing an entry on a phone is slow, so David can add the `llm` label to an incid
 1. Fetches the stories in Source URL and More sources (up to 4), and tries an Archive URL if the site refuses.
 2. Sends their text to Claude with the instructions in `scripts/read-article.js`. The instructions repeat the rules in this document for what counts, severity, ages, wording and privacy.
 3. Stops with a comment, filling in nothing, if the story isn't about a driver striking someone in Ottawa, or the incident is already logged (about the same day, and either both streets or one street and a source match). A weaker match is only a warning.
-4. Looks up the coordinates when the location is an intersection, with one request to OpenStreetMap's Overpass API. The model never supplies coordinates. If the streets don't meet at exactly one place, the field stays blank.
+4. Looks up the coordinates when the location is an intersection, with a request to OpenStreetMap's free Overpass API (up to three tries on two servers when they're busy). The model never supplies coordinates. If the streets don't meet at exactly one place, the field stays blank.
 5. Fills in the **blank** fields of the issue. What David typed is never replaced, and anything the story doesn't say stays blank.
 6. Comments with what it filled in, a map link, and what to check. If the story describes several incidents, it opens one pre-filled issue for each of the others. If Location was already typed, it fills in only the matching incident and opens nothing.
 
@@ -456,7 +456,7 @@ David then checks the issue against the story and adds `approved`, as for any ot
 
 **Model and cost.** The model and effort are in `config/prefill.json`, currently Claude Haiku 5.5, at an estimated tenth of a US cent per story. API use is prepaid; with auto-reload off in the Console, the credit bought is the spending cap.
 
-**Checking accuracy.** Actions › Check pre-fill accuracy runs it on incidents already logged and compares the answers with ours, changing nothing. Run it after changing the model or the instructions.
+**Checking accuracy.** Actions › Check pre-fill accuracy runs it on incidents already logged and compares the answers with ours, changing nothing. Run it after changing the model or the instructions. Its "coordinates only" option tests just the map lookup, without calling Claude; keep it to about 10 at a time, because the free servers limit bursts. In the first run (Claude Haiku 5.5, 30 incidents, December 2026), date and counts agreed on all 29 compared, mode on 28, severity on 26 and location on 25.
 
 **Limits.** Google News links (Citizen and CBC candidates) have to be replaced with the outlet's own link first. Some sites may block the fetch, and the comment then says so. To retry, add the label again; it comes off by itself when nothing was filled in.
 

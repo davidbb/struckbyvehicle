@@ -44,10 +44,23 @@ export function plain(text, max = 300) {
   return s.length > max ? `${s.slice(0, max).replace(/\s+\S*$/, '')}…` : s;
 }
 
+/** "a 74-year-old woman" becomes "a woman in her 70s": the site never gives exact ages. */
+export function roundAges(text) {
+  return String(text).replace(/\b(an?|the) (\d{1,3})[- ]years?[- ]old (\w+)/gi, (_, article, n, who) => {
+    const age = Number(n);
+    const capital = (s) => (/^[A-Z]/.test(article) ? s[0].toUpperCase() + s.slice(1) : s);
+    if (age < 13) return capital(`${/^the$/i.test(article) ? 'the' : 'a'} child`);
+    if (age < 20) return capital(`${/^the$/i.test(article) ? 'the' : 'a'} teen`);
+    const whose = /^(woman|female|lady)$/i.test(who) ? 'her' : /^(man|male)$/i.test(who) ? 'his' : 'their';
+    const a = /^the$/i.test(article) ? 'the' : /^[aeiou]/i.test(who) ? 'an' : 'a';
+    return `${capital(a)} ${who} in ${whose} ${Math.floor(age / 10) * 10}s`;
+  });
+}
+
 const EXACT_AGE = /\b(?:\d{1,3}[- ]years?[- ]old|aged? \d{1,3})\b|,\s*\d{1,3},/i;
 
-/** True when `text` repeats ten or more words in a row from the article. */
-export function copiesArticle(text, article, run = 10) {
+/** True when `text` repeats a long run of words from the article. Shorter runs are mostly stock phrases. */
+export function copiesArticle(text, article, run = 14) {
   const words = (s) => String(s).toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
   const w = words(text);
   const source = ` ${words(article).join(' ')} `;
@@ -58,7 +71,7 @@ export function copiesArticle(text, article, run = 10) {
 /** Form answers for one incident from the model, plus warnings for the reviewer. */
 export function formAnswers(inc, { today, trackingSince, articleText = '' }) {
   const answers = {};
-  const warnings = inc.uncertain.map((u) => plain(u)).filter((u) => u && !EXACT_AGE.test(u)).slice(0, 5);
+  const warnings = inc.uncertain.map((u) => plain(u)).filter((u) => u && !EXACT_AGE.test(u)).slice(0, 3);
 
   if (inc.date) {
     const date = inc.date.trim();
@@ -81,7 +94,7 @@ export function formAnswers(inc, { today, trackingSince, articleText = '' }) {
     }
   }
 
-  const notes = plain(inc.notes, 450);
+  const notes = roundAges(plain(inc.notes, 450));
   if (EXACT_AGE.test(notes)) warnings.push('Notes left blank: the model gave an exact age.');
   else if (notes) {
     answers.Notes = notes;
@@ -232,7 +245,11 @@ export async function run({
     if (similar) warnings.unshift(`Possibly already logged as \`${similar}\` (same street, about the same day).`);
     let map = null;
     if (wantCoordinates) {
-      const point = await locate(inc.cross_streets, cfg.bounds).catch((err) => { log(err.message); return null; });
+      const point = await locate(inc.cross_streets, cfg.bounds).catch((err) => {
+        log(err.message);
+        warnings.push(`Coordinates are blank because the map lookup was busy. Remove the \`${LLM_LABEL}\` label and add it again to retry.`);
+        return null;
+      });
       if (point) {
         answers.Coordinates = `${point.lat}, ${point.lng}`;
         map = `https://www.openstreetmap.org/?mlat=${point.lat}&mlon=${point.lng}#map=17/${point.lat}/${point.lng}`;

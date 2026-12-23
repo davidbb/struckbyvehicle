@@ -440,7 +440,7 @@ Typing an entry on a phone is slow, so David can add the `llm` label to an incid
 1. Fetches the stories in Source URL and More sources (up to 4), and tries an Archive URL if the site refuses.
 2. Sends their text to Claude with the instructions in `scripts/read-article.js`. The instructions repeat the rules in this document for what counts, severity, ages, wording and privacy.
 3. Stops with a comment, filling in nothing, if the story isn't about a driver striking someone in Ottawa, or the incident is already logged (about the same day, and either both streets or one street and a source match). A weaker match is only a warning.
-4. Looks up the coordinates when the location is an intersection, with a request to OpenStreetMap's free Overpass API (up to three tries on two servers when they're busy). The model never supplies coordinates. If the streets don't meet at exactly one place, the field stays blank.
+4. Looks up the coordinates when the location is an intersection, with a request to OpenStreetMap's free Overpass API (up to three tries on two servers when they're busy). The model never supplies coordinates. If the streets don't meet at exactly one place, or the servers don't answer, the field says "Lookup failed" and why. Approval reads that as blank, so the entry just has no coordinates.
 5. Fills in the **blank** fields of the issue. What David typed is never replaced, and anything the story doesn't say stays blank.
 6. Comments with what it filled in, a map link, and what to check. If the story describes several incidents, it opens one pre-filled issue for each of the others. If Location was already typed, it fills in only the matching incident and opens nothing.
 

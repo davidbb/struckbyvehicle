@@ -13,7 +13,7 @@ import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { makeApi } from './approve-issue.js';
-import { parseIssueForm, formKind, readForm } from './issue-entry.js';
+import { parseIssueForm, formKind, readForm, LOOKUP_FAILED } from './issue-entry.js';
 import { normalizeUrl, streetNames, isPoliceUrl, FORM_FIELDS, POLICE_LABEL } from './scan-feeds.js';
 import { CITIES } from './validate.js';
 import { PrefillError, fetchArticle, extractIncidents, claudeClient, federationFromEnv, isSetUp } from './read-article.js';
@@ -245,14 +245,23 @@ export async function run({
     if (similar) warnings.unshift(`Possibly already logged as \`${similar}\` (same street, about the same day).`);
     let map = null;
     if (wantCoordinates) {
-      const point = await locate(inc.cross_streets, cfg.bounds).catch((err) => {
-        log(err.message);
-        warnings.push(`Coordinates are blank because the map lookup was busy. Remove the \`${LLM_LABEL}\` label and add it again to retry.`);
-        return null;
-      });
-      if (point) {
-        answers.Coordinates = `${point.lat}, ${point.lng}`;
-        map = `https://www.openstreetmap.org/?mlat=${point.lat}&mlon=${point.lng}#map=17/${point.lat}/${point.lng}`;
+      // A failed lookup is written in the field itself; approval reads that as blank.
+      const failed = (why) => { answers.Coordinates = `${LOOKUP_FAILED}: ${why}`; };
+      if (inc.cross_streets.length !== 2) {
+        failed('the location isn\'t given as two streets that meet.');
+      } else {
+        try {
+          const point = await locate(inc.cross_streets, cfg.bounds);
+          if (point) {
+            answers.Coordinates = `${point.lat}, ${point.lng}`;
+            map = `https://www.openstreetmap.org/?mlat=${point.lat}&mlon=${point.lng}#map=17/${point.lat}/${point.lng}`;
+          } else {
+            failed('OpenStreetMap has no single place where these streets meet.');
+          }
+        } catch (err) {
+          log(err.message);
+          failed(`the OpenStreetMap servers were busy. Remove the ${LLM_LABEL} label and add it again to retry.`);
+        }
       }
     }
     return { answers, warnings, map };
@@ -292,15 +301,17 @@ export async function run({
     opened.push(`#${created.number}: ${describe(extra.inc)}`);
   }
 
-  const values = parseIssueForm(body);
+  const values = parseIssueForm(body); // a failed lookup reads as blank here
+  const found = filled.filter((f) => values[f]);
+  const lookupProblem = filled.includes('Coordinates') && !values.Coordinates ? [`Coordinates: ${answers.Coordinates}`] : [];
   const blank = ['Date', 'Person struck was', 'Location', 'Coordinates', 'Severity', 'Notes'].filter((f) => !values[f]);
   const section = (title, items) => (items.length ? ['', `**${title}**`, '', ...items.map((i) => `- ${i}`)] : []);
   const lines = [
-    filled.length
+    found.length
       ? `**Claude filled in the blank fields.** Check them against [the story](${sources[0].url}), then add the \`approved\` label.`
       : '**There was nothing to add.** Every field the story covers was already filled in.',
-    ...section('Filled in', filled.map((f) => `${f}: ${answers[f]}${f === 'Coordinates' ? ` ([check on a map](${map}))` : ''}`)),
-    ...section('Please check', warnings),
+    ...section('Filled in', found.map((f) => `${f}: ${answers[f]}${f === 'Coordinates' ? ` ([check on a map](${map}))` : ''}`)),
+    ...section('Please check', [...warnings, ...lookupProblem]),
     ...(blank.length ? ['', `**Still blank:** ${blank.join(', ')}`] : []),
     ...section('Couldn\'t read', unread),
     ...section('Also in this story, already logged', logged),
@@ -308,8 +319,8 @@ export async function run({
     ...(opened.length ? ['', EXTRAS_MARKER] : []),
   ];
   await comment(lines.join('\n'));
-  log(`Filled in #${issueNumber}: ${filled.join(', ') || 'nothing'}. Opened ${opened.length} more.`);
-  return { ok: true, filled, opened: opened.length };
+  log(`Filled in #${issueNumber}: ${found.join(', ') || 'nothing'}. Opened ${opened.length} more.`);
+  return { ok: true, filled: found, opened: opened.length };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

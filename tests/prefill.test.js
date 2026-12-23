@@ -5,7 +5,8 @@ import { articleFromHtml, articlePrompt, extractIncidents, fetchArticle, claudeC
 import { findIntersection, intersectionQuery, streetVariants } from '../scripts/find-intersection.js';
 import { run, plain, formAnswers, fillBlankFields, alreadyLogged, copiesArticle, reportBody } from '../scripts/prefill-issue.js';
 import { compare, bestMatch, check, checkCoordinates, reportMarkdown, streetsIn } from '../scripts/check-prefill.js';
-import { parseIssueForm, readForm } from '../scripts/issue-entry.js';
+import { addIncident, parseIssueForm, readForm } from '../scripts/issue-entry.js';
+import { validateIncidents } from '../scripts/validate.js';
 import { issueBody } from '../scripts/scan-feeds.js';
 
 const TODAY = '2026-12-23';
@@ -60,11 +61,36 @@ test('a candidate issue gets its blank fields filled in, ready for approval', as
   assert.ok(!gh.calls.some((c) => /approved/.test(JSON.stringify(c.payload?.labels || ''))));
 });
 
-test('a failed map lookup is mentioned and the rest is still filled in', async () => {
-  const gh = fakeGitHub();
-  assert.equal((await run(opts(gh, [incident()], { locate: async () => { throw new Error('HTTP 504'); } }))).ok, true);
-  assert.match(gh.comments()[0], /map lookup was busy/);
-  assert.equal(parseIssueForm(gh.issue.body).Coordinates, '');
+test('a failed coordinate lookup is written in the field, and approval treats it as blank', async () => {
+  const cases = [
+    [{ locate: async () => { throw new Error('HTTP 504'); } }, incident(), /Lookup failed: the OpenStreetMap servers were busy/],
+    [{ locate: async () => null }, incident(), /Lookup failed: OpenStreetMap has no single place/],
+    [{ locate: () => assert.fail('nothing to look up') }, incident({ cross_streets: [] }), /Lookup failed: the location isn't given/],
+  ];
+  for (const [over, inc, message] of cases) {
+    const gh = fakeGitHub();
+    const result = await run(opts(gh, [inc], over));
+    assert.ok(!result.filled.includes('Coordinates'));
+    assert.match(gh.issue.body, message);
+    assert.match(gh.comments()[0], message);
+    assert.match(gh.comments()[0], /Still blank:\*\* Coordinates/);
+    const form = readForm(parseIssueForm(gh.issue.body), 'report');
+    assert.deepEqual(form.errors, []);
+    assert.equal(form.set.lat, undefined);
+
+    // The rest of the approval: a valid entry, without coordinates.
+    form.sources[0].archive = `https://web.archive.org/web/20261221000000/${URL1}`;
+    const { data, incident: entry } = addIncident([], form, { prefix: 'ott' });
+    assert.deepEqual(validateIncidents(data, { city: 'ottawa', today: TODAY }), []);
+    assert.ok(!('lat' in entry) && !JSON.stringify(entry).includes('Lookup failed'));
+
+    // Coordinates typed beside the message are used, and another run replaces the message.
+    const typed = gh.issue.body.replace(/(Lookup failed.*)/, '$1\n45.4, -75.7');
+    assert.equal(readForm(parseIssueForm(typed), 'report').set.lat, 45.4);
+    await run(opts(gh, [incident()]));
+    assert.equal(parseIssueForm(gh.issue.body).Coordinates, '45.421, -75.697');
+    assert.ok(!gh.issue.body.includes('Lookup failed'));
+  }
 });
 
 test('typed answers are never replaced', () => {

@@ -2,9 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { articleFromHtml, articlePrompt, extractIncidents, fetchArticle, claudeClient, PrefillError } from '../scripts/read-article.js';
-import { findIntersection, streetPattern } from '../scripts/find-intersection.js';
+import { findIntersection, intersectionQuery, streetVariants } from '../scripts/find-intersection.js';
 import { run, plain, formAnswers, fillBlankFields, alreadyLogged, copiesArticle, reportBody } from '../scripts/prefill-issue.js';
-import { compare, bestMatch, check, reportMarkdown } from '../scripts/check-prefill.js';
+import { compare, bestMatch, check, checkCoordinates, reportMarkdown, streetsIn } from '../scripts/check-prefill.js';
 import { parseIssueForm, readForm } from '../scripts/issue-entry.js';
 import { issueBody } from '../scripts/scan-feeds.js';
 
@@ -208,11 +208,10 @@ test('model answers must be complete and fit the form', async () => {
 });
 
 test('intersections come from OpenStreetMap, or not at all', async () => {
-  assert.equal(streetPattern('Merivale Rd.'), '^M(e|é|è)rival(e|é|è) road( (North|South|East|West))?$');
-  assert.ok(new RegExp(streetPattern('St. Laurent Blvd'), 'i').test('St. Laurent Boulevard'));
-  assert.ok(new RegExp(streetPattern('Page Road'), 'i').test('Pagé Road'));
-  assert.equal(streetPattern('Bank"](1);out;// Street'), null);
-  assert.equal(streetPattern('Downtown'), null);
+  assert.deepEqual(streetVariants('Laurier Ave. E').slice(0, 2), ['Laurier Avenue', 'Laurier Avenue North']);
+  assert.ok(streetVariants('St. Laurent Blvd').includes('Saint Laurent Boulevard'));
+  assert.deepEqual(streetVariants('Bank"](1);out;// Street'), []);
+  assert.deepEqual(streetVariants('Downtown'), []);
 
   const bounds = { minLat: 44.9, maxLat: 45.6, minLng: -76.4, maxLng: -75.2 };
   const answer = (elements) => async () => new Response(JSON.stringify({ elements }));
@@ -221,6 +220,13 @@ test('intersections come from OpenStreetMap, or not at all', async () => {
   assert.equal(await ask([{ lat: 45.41, lon: -75.69 }, { lat: 45.42, lon: -75.69 }]), null);
   assert.equal(await ask([]), null);
   assert.equal(await findIntersection(['Bank Street'], bounds, () => assert.fail('no request')), null);
+  assert.match(intersectionQuery(['Bank Street'], ['Gladstone Avenue'], bounds), /way\["name"="Bank Street"\]/);
+
+  // A busy server is followed by one try at the other; then it gives up.
+  const asked = [];
+  const busy = async (url) => { asked.push(url); return new Response('', { status: 502 }); };
+  await assert.rejects(findIntersection(['Bank Street', 'Gladstone Avenue'], bounds, busy), /HTTP 502/);
+  assert.equal(asked.length, 2);
 });
 
 test('the accuracy check compares like with like', async () => {
@@ -236,6 +242,9 @@ test('the accuracy check compares like with like', async () => {
   const md = reportMarkdown(report, CONFIG);
   assert.match(md, /severity \| 0 of 1/);
   assert.match(md, /found for 1 of 1; 1 within 300 m/);
+  assert.deepEqual(streetsIn('Donald Street near St. Laurent Boulevard'), ['Donald Street', 'St. Laurent Boulevard']);
+  assert.deepEqual(streetsIn('Laurier Ave E at Nicholas St'), ['Laurier Ave', 'Nicholas St']);
+  assert.match(await checkCoordinates([logged], { pause: 0, locate: async () => null }), /left blank/);
 });
 
 test('issue bodies list the same labels the workflow and docs use', () => {

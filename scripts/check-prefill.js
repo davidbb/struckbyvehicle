@@ -5,7 +5,8 @@
 // model or the instructions.
 //
 // Env: the ids read by federationFromEnv(), and optionally MODEL, EFFORT (default: config/prefill.json),
-// LIMIT (default 30, newest first), GITHUB_STEP_SUMMARY.
+// LIMIT (default 30, newest first), GITHUB_STEP_SUMMARY. COORDINATES_ONLY=true tests
+// just the OpenStreetMap lookup, on the locations we logged, without calling Claude.
 
 import { readFileSync, appendFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -64,7 +65,7 @@ export async function check(entries, { config, today, readArticle = fetchArticle
       row.same = compare(entry, row.inc);
       if (entry.lat !== undefined) {
         const point = await locate(row.inc.cross_streets, CITIES.ottawa.bounds).catch((err) => { log(err.message); return null; });
-        row.metres = point && Math.round(Math.hypot(point.lat - entry.lat, (point.lng - entry.lng) * 0.7) * 111_200);
+        row.metres = point && metresApart(point, entry);
       }
       Object.assign(row, formAnswers(row.inc, { today, trackingSince: CITIES.ottawa.trackingSince, articleText: articles.map((a) => a.text).join(' ') }));
     } catch (err) {
@@ -104,16 +105,41 @@ export function reportMarkdown({ rows, usage }, config) {
   return `${lines.join('\n')}\n`;
 }
 
+/** The first two street names in a location, as written there. */
+export function streetsIn(location) {
+  const re = /((?:[A-Z][\p{L}'’.-]*\s+){1,3}(?:Road|Rd|Street|St|Avenue|Ave|Drive|Dr|Boulevard|Blvd|Crescent|Cres|Lane|Court|Place)(?![\p{L}]))/gu;
+  return [...String(location || '').matchAll(re)].map((m) => m[1]).slice(0, 2);
+}
+
+const metresApart = (p, q) => Math.round(Math.hypot(p.lat - q.lat, (p.lng - q.lng) * 0.7) * 111_200);
+
+export async function checkCoordinates(entries, { locate = findIntersection, pause = 2000 } = {}) {
+  const lines = ['## Coordinate lookup check', '', '| Incident | Location | Result |', '|---|---|---|'];
+  for (const e of entries) {
+    const result = await locate(streetsIn(e.location), CITIES.ottawa.bounds)
+      .then((p) => (p ? `${metresApart(p, e)} m from ours` : 'left blank'), (err) => plain(err.message));
+    lines.push(`| ${e.id} | ${e.location} | ${result} |`);
+    await new Promise((done) => { setTimeout(done, pause); }); // go easy on a free public server
+  }
+  return `${lines.join('\n')}\n`;
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const root = join(dirname(fileURLToPath(import.meta.url)), '..');
   const env = process.env;
   const defaults = JSON.parse(readFileSync(join(root, 'config', 'prefill.json'), 'utf8'));
   const config = { ...defaults, model: env.MODEL || defaults.model, effort: env.EFFORT || defaults.effort, federation: federationFromEnv(env) };
-  if (!isSetUp(config)) throw new Error('The ANTHROPIC_ repository secrets for the Claude sign-in are missing.');
-  config.client = claudeClient(config); // one sign-in for the whole run, renewed as needed
   const data = JSON.parse(readFileSync(join(root, 'data', 'ottawa.json'), 'utf8'));
-  const entries = sortNewestFirst(publishedIncidents(data)).slice(0, Number(env.LIMIT) || 30);
-  const md = reportMarkdown(await check(entries, { config, today: todayInTimeZone() }), config);
+  const newest = sortNewestFirst(publishedIncidents(data));
+  const limit = Number(env.LIMIT) || 30;
+  let md;
+  if (env.COORDINATES_ONLY === 'true') {
+    md = await checkCoordinates(newest.filter((e) => e.lat !== undefined && streetsIn(e.location).length === 2).slice(0, limit));
+  } else {
+    if (!isSetUp(config)) throw new Error('The ANTHROPIC_ repository secrets for the Claude sign-in are missing.');
+    config.client = claudeClient(config); // one sign-in for the whole run, renewed as needed
+    md = reportMarkdown(await check(newest.slice(0, limit), { config, today: todayInTimeZone() }), config);
+  }
   console.log(md);
   if (env.GITHUB_STEP_SUMMARY) appendFileSync(env.GITHUB_STEP_SUMMARY, md);
 }

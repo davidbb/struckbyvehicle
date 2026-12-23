@@ -970,10 +970,10 @@
     "location": "Ogilvie Rd at Jasmine Cres",
     "lat": 45.443,
     "lng": -75.597,
-    "severity": "injured",
+    "severity": "serious",
     "count": 2,
     "notes": "A driver struck two pedestrians, one of them a child, in Beacon Hill, according to Ottawa paramedics.",
-    "updated": "2026-12-19",
+    "updated": "2026-12-23",
     "sources": [
       {
         "url": "https://www.ctvnews.ca/ottawa/article/2-pedestrians-including-child-struck-by-vehicle-in-beacon-hill/",

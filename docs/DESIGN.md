@@ -452,7 +452,7 @@ David then checks the issue against the story and adds `approved`, as for any ot
 
 **Who can run it.** Only a label added by the repository owner counts, so nobody else can spend the credit.
 
-**Signing in.** No API key is stored. GitHub vouches for each run and the Claude API swaps that for a token that lasts minutes (workload identity federation). The federation rule in the Claude Console accepts only this repository's `main` branch, with the subject `repo:davidbb@202203/struckbyvehicle@1491994377:ref:refs/heads/main`. Its ids are in `config/prefill.json` and aren't secrets.
+**Signing in.** No API key is stored. GitHub vouches for each run and the Claude API swaps that for a token that lasts minutes (workload identity federation). The federation rule in the Claude Console accepts only this repository's `main` branch, with the subject `repo:davidbb@202203/struckbyvehicle@1491994377:ref:refs/heads/main`. The rule, service account and organization ids can't be used on their own, but David prefers them private, so they are repository secrets: `ANTHROPIC_FEDERATION_RULE_ID`, `ANTHROPIC_SERVICE_ACCOUNT_ID` and `ANTHROPIC_ORGANIZATION_ID`.
 
 **Model and cost.** The model and effort are in `config/prefill.json`, currently Claude Haiku 5.5, at an estimated tenth of a US cent per story. API use is prepaid; with auto-reload off in the Console, the credit bought is the spending cap.
 

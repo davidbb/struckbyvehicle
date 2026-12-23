@@ -4,13 +4,13 @@
 // nothing. Run by .github/workflows/check-prefill.yml, by hand, after changing the
 // model or the instructions.
 //
-// Env: optionally MODEL, EFFORT (default: config/prefill.json),
+// Env: the ids read by federationFromEnv(), and optionally MODEL, EFFORT (default: config/prefill.json),
 // LIMIT (default 30, newest first), GITHUB_STEP_SUMMARY.
 
 import { readFileSync, appendFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { fetchArticle, extractIncidents, claudeClient, PrefillError } from './read-article.js';
+import { fetchArticle, extractIncidents, claudeClient, federationFromEnv, isSetUp, PrefillError } from './read-article.js';
 import { formAnswers, plain } from './prefill-issue.js';
 import { findIntersection } from './find-intersection.js';
 import { streetNames } from './scan-feeds.js';
@@ -108,7 +108,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const root = join(dirname(fileURLToPath(import.meta.url)), '..');
   const env = process.env;
   const defaults = JSON.parse(readFileSync(join(root, 'config', 'prefill.json'), 'utf8'));
-  const config = { ...defaults, model: env.MODEL || defaults.model, effort: env.EFFORT || defaults.effort };
+  const config = { ...defaults, model: env.MODEL || defaults.model, effort: env.EFFORT || defaults.effort, federation: federationFromEnv(env) };
+  if (!isSetUp(config)) throw new Error('The ANTHROPIC_ repository secrets for the Claude sign-in are missing.');
   config.client = claudeClient(config); // one sign-in for the whole run, renewed as needed
   const data = JSON.parse(readFileSync(join(root, 'data', 'ottawa.json'), 'utf8'));
   const entries = sortNewestFirst(publishedIncidents(data)).slice(0, Number(env.LIMIT) || 30);

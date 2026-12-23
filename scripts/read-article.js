@@ -90,8 +90,9 @@ export async function fetchArticle({ url, archive }, get = fetchText) {
 // ---------------------------------------------------------------------------
 // Signing in. There's no API key: GitHub vouches for the workflow run and the
 // Claude API swaps that for a short-lived token (workload identity federation).
-// The ids in config/prefill.json aren't secrets. The federation rule in the Claude
-// Console accepts only this repository's main branch.
+// The federation rule in the Claude Console accepts only this repository's main
+// branch. Its ids can't be used on their own, but they're kept in Actions secrets so
+// they stay out of the repository and are masked in logs.
 
 const CLAUDE_API = 'https://api.anthropic.com';
 
@@ -106,7 +107,16 @@ export async function githubIdentity(env = process.env, fetchImpl = fetch) {
   return (await res.json()).value;
 }
 
-/** True once the ids from the Claude Console are in config/prefill.json. */
+/** The ids from the Claude Console, from the Actions secrets the workflows pass in. */
+export function federationFromEnv(env = process.env) {
+  return {
+    rule: env.ANTHROPIC_FEDERATION_RULE_ID,
+    organization: env.ANTHROPIC_ORGANIZATION_ID,
+    serviceAccount: env.ANTHROPIC_SERVICE_ACCOUNT_ID,
+  };
+}
+
+/** True when all three ids are there. */
 export function isSetUp({ federation } = {}) {
   return !!(federation?.rule && federation.organization && federation.serviceAccount);
 }
@@ -121,7 +131,6 @@ export function claudeClient({ federation }, { identity = githubIdentity, fetchI
       federationRuleId: federation.rule,
       organizationId: federation.organization,
       serviceAccountId: federation.serviceAccount,
-      workspaceId: federation.workspace || undefined,
       baseURL: CLAUDE_API,
       fetch: fetchImpl,
     }),
@@ -215,7 +224,7 @@ export async function extractIncidents(articles, { model, effort, client }) {
     if (err instanceof PrefillError) throw err;
     if (err instanceof WorkloadIdentityError || err instanceof Anthropic.AuthenticationError || err instanceof Anthropic.PermissionDeniedError) {
       console.error(err.message);
-      throw new PrefillError('the Claude API refused the sign-in. Check the federation rule in the Claude Console against `config/prefill.json`.');
+      throw new PrefillError('the Claude API refused the sign-in. Check the federation rule in the Claude Console and the three `ANTHROPIC_` repository secrets.');
     }
     if (err instanceof Anthropic.RateLimitError) throw new PrefillError('the Claude API is limiting requests. Try again in a few minutes.');
     if (err instanceof Anthropic.APIConnectionError) throw new PrefillError('the Claude API couldn\'t be reached. Try again in a few minutes.');

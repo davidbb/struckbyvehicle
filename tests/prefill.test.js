@@ -9,7 +9,7 @@ import { parseIssueForm, readForm } from '../scripts/issue-entry.js';
 import { issueBody } from '../scripts/scan-feeds.js';
 
 const TODAY = '2026-12-23';
-const CONFIG = { model: 'test-model', effort: 'medium', maxSources: 4, maxExtraIssues: 8, federation: { rule: 'fdrl_x', organization: 'org', serviceAccount: 'svac_x', workspace: 'wrkspc_x' } };
+const CONFIG = { model: 'test-model', effort: 'medium', maxSources: 4, maxExtraIssues: 8, federation: { rule: 'fdrl_x', organization: 'org', serviceAccount: 'svac_x' } };
 const URL1 = 'https://news.example/story';
 const LONG = 'Example sentence about an incident on a road. '.repeat(10);
 

@@ -5,8 +5,9 @@
 // touches data/, never overwrites what's typed in, and never approves: the issue
 // still goes through David and scripts/approve-issue.js.
 //
-// Env: GITHUB_TOKEN, GITHUB_REPOSITORY, ISSUE_NUMBER, LABELER, and
-// optionally CITY (default ottawa), GITHUB_API_URL. Settings: config/prefill.json.
+// Env: GITHUB_TOKEN, GITHUB_REPOSITORY, ISSUE_NUMBER, LABELER, the
+// ids read by federationFromEnv(), and optionally CITY (default ottawa),
+// GITHUB_API_URL. Settings: config/prefill.json.
 
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -15,7 +16,7 @@ import { makeApi } from './approve-issue.js';
 import { parseIssueForm, formKind, readForm } from './issue-entry.js';
 import { normalizeUrl, streetNames, isPoliceUrl, FORM_FIELDS, POLICE_LABEL } from './scan-feeds.js';
 import { CITIES } from './validate.js';
-import { PrefillError, fetchArticle, extractIncidents, claudeClient, isSetUp } from './read-article.js';
+import { PrefillError, fetchArticle, extractIncidents, claudeClient, federationFromEnv, isSetUp } from './read-article.js';
 import { findIntersection } from './find-intersection.js';
 import { todayInTimeZone } from '../assets/incidents.js';
 
@@ -166,7 +167,7 @@ export async function run({
   if (issue.pull_request || issue.state !== 'open') return { ok: false, ignored: true };
   const fields = parseIssueForm(issue.body);
   if (formKind(fields) !== 'report') return stop('I can only fill in issues made with the "Report an incident" form.');
-  if (!isSetUp(config)) return stop('The Claude sign-in isn\'t set up yet: `config/prefill.json` is missing the ids from the Claude Console.');
+  if (!isSetUp(config)) return stop('The Claude sign-in isn\'t set up yet: the `ANTHROPIC_FEDERATION_RULE_ID`, `ANTHROPIC_SERVICE_ACCOUNT_ID` and `ANTHROPIC_ORGANIZATION_ID` repository secrets are needed.');
 
   const { sources, errors } = readForm(fields, 'report');
   const sourceProblem = errors.find((e) => /google\.com|source URL/i.test(e));
@@ -305,7 +306,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     labeler: env.LABELER,
     owner: repo.split('/')[0],
     city: env.CITY || 'ottawa',
-    config: JSON.parse(readFileSync(join(root, 'config', 'prefill.json'), 'utf8')),
+    config: { ...JSON.parse(readFileSync(join(root, 'config', 'prefill.json'), 'utf8')), federation: federationFromEnv(env) },
   }).catch(async (err) => {
     console.error(err);
     process.exitCode = 1;

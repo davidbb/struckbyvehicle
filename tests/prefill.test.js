@@ -219,14 +219,18 @@ test('intersections come from OpenStreetMap, or not at all', async () => {
   assert.deepEqual(await ask([{ lat: 45.4101, lon: -75.6951 }, { lat: 45.4103, lon: -75.6953 }]), { lat: 45.41, lng: -75.695 });
   assert.equal(await ask([{ lat: 45.41, lon: -75.69 }, { lat: 45.42, lon: -75.69 }]), null);
   assert.equal(await ask([]), null);
+  // Shared points win over nearby ones; nearby ones are used when nothing is shared.
+  const near = { lat: 45.42, lon: -75.7 };
+  assert.deepEqual(await ask([{ lat: 45.41, lon: -75.69 }, { type: 'count' }, near]), { lat: 45.41, lng: -75.69 });
+  assert.deepEqual(await ask([{ type: 'count' }, near]), { lat: 45.42, lng: -75.7 });
   assert.equal(await findIntersection(['Bank Street'], bounds, () => assert.fail('no request')), null);
   assert.match(intersectionQuery(['Bank Street'], ['Gladstone Avenue'], bounds), /way\["name"="Bank Street"\]/);
 
-  // A busy server is followed by one try at the other; then it gives up.
+  // Busy servers get three tries in all; then it gives up.
   const asked = [];
   const busy = async (url) => { asked.push(url); return new Response('', { status: 502 }); };
-  await assert.rejects(findIntersection(['Bank Street', 'Gladstone Avenue'], bounds, busy), /HTTP 502/);
-  assert.equal(asked.length, 2);
+  await assert.rejects(findIntersection(['Bank Street', 'Gladstone Avenue'], bounds, busy, async () => {}), /HTTP 502/);
+  assert.equal(asked.length, 3);
 });
 
 test('the accuracy check compares like with like', async () => {

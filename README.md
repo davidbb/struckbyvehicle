@@ -33,6 +33,7 @@ Not included: motorcyclists, people inside cars, trucks or buses, and near-misse
 ## How the data works
 
 - Every 4 hours, a scanner reads local news and police feeds and opens an issue for each story that might be a new incident. **A person checks every one** before anything is published.
+- To save typing, Claude (an AI model) can read a story and pre-fill the issue's blank fields. It can't publish anything, and a person checks its answers against the source.
 - Approving an issue opens a pull request that adds the incident and saves an archived copy of each source on the Wayback Machine.
 - Every incident links to at least one verified public source (news, police, paramedics or the City) and to an archived copy of that source.
 - Reports that only come from eyewitnesses or social media are held back until a verified source confirms them.

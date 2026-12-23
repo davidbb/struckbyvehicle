@@ -234,7 +234,7 @@ export function findGroup(story, recent, now) {
 // Issue text. Bodies use the "Report an incident" form's headings, so the
 // approval workflow reads them exactly like a form filled in by hand.
 
-const FORM_FIELDS = ['Source URL', 'Archive URL', 'More sources', 'Date', 'Person struck was', 'Location', 'Coordinates',
+export const FORM_FIELDS = ['Source URL', 'Archive URL', 'More sources', 'Date', 'Person struck was', 'Location', 'Coordinates',
   'Severity', 'People struck', 'People killed', 'Notes', 'Source type'];
 
 // Short help for editing the body by hand, which shows none of the form's

@@ -1,0 +1,247 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { articleFromHtml, articlePrompt, extractIncidents, fetchArticle, claudeClient, PrefillError } from '../scripts/read-article.js';
+import { findIntersection, streetPattern } from '../scripts/find-intersection.js';
+import { run, plain, formAnswers, fillBlankFields, alreadyLogged, copiesArticle, reportBody } from '../scripts/prefill-issue.js';
+import { compare, bestMatch, check, reportMarkdown } from '../scripts/check-prefill.js';
+import { parseIssueForm, readForm } from '../scripts/issue-entry.js';
+import { issueBody } from '../scripts/scan-feeds.js';
+
+const TODAY = '2026-12-23';
+const CONFIG = { model: 'test-model', effort: 'medium', maxSources: 4, maxExtraIssues: 8, federation: { rule: 'fdrl_x', organization: 'org', serviceAccount: 'svac_x', workspace: 'wrkspc_x' } };
+const URL1 = 'https://news.example/story';
+const LONG = 'Example sentence about an incident on a road. '.repeat(10);
+
+const incident = (over = {}) => ({
+  date: '2026-12-20', mode: 'pedestrian', location: 'Example St at Sample Ave', cross_streets: ['Example Street', 'Sample Avenue'],
+  severity: 'injured', people_struck: 1, people_killed: 0, notes: 'A driver struck a person at about 6 pm.', uncertain: [], ...over,
+});
+
+const candidate = (over = {}) => issueBody({
+  headline: 'Pedestrian struck', outlet: 'Example News', published: '2026-12-21T01:00:00Z', match: { roadUser: ['pedestrian'], vehicle: [] }, url: URL1, ...over,
+});
+
+function fakeGitHub({ body = candidate(), title = 'Candidate: Pedestrian struck', comments = [] } = {}) {
+  const calls = [];
+  let created = 100;
+  const issue = { number: 7, state: 'open', title, body };
+  const api = async (method, path, payload) => {
+    calls.push({ method, path, payload });
+    if (method === 'GET' && path === '/issues/7') return { ...issue };
+    if (method === 'GET' && path.startsWith('/issues/7/comments')) return comments;
+    if (method === 'PATCH' && path === '/issues/7') return Object.assign(issue, payload);
+    if (method === 'POST' && path === '/issues') return { number: ++created };
+    return {};
+  };
+  return { api, calls, issue, comments: () => calls.filter((c) => c.method === 'POST' && c.path === '/issues/7/comments').map((c) => c.payload.body) };
+}
+
+const opts = (gh, incidents, over = {}) => ({
+  api: gh.api, issueNumber: 7, labeler: 'owner', owner: 'owner', config: CONFIG, today: TODAY, log: () => {},
+  readData: () => [], readArticle: async ({ url }) => ({ url, title: 'T', published: '2026-12-20', text: LONG }),
+  extract: async () => ({ result: { relevant: incidents.length > 0, reason: incidents.length ? '' : 'It happened in Vancouver.', incidents }, usage: {} }),
+  locate: async () => ({ lat: 45.421, lng: -75.697 }), ...over,
+});
+
+test('a candidate issue gets its blank fields filled in, ready for approval', async () => {
+  const gh = fakeGitHub();
+  const result = await run(opts(gh, [incident()]));
+  assert.equal(result.ok, true);
+  const form = readForm(parseIssueForm(gh.issue.body), 'report');
+  assert.deepEqual(form.errors, []);
+  assert.deepEqual(form.set, {
+    date: '2026-12-20', mode: 'pedestrian', location: 'Example St at Sample Ave', lat: 45.421, lng: -75.697, severity: 'injured',
+    notes: 'A driver struck a person at about 6 pm.',
+  });
+  assert.equal(form.sources[0].url, URL1);
+  assert.match(gh.issue.body, /What goes in each field/); // the part above the form is kept
+  assert.match(gh.comments()[0], /check on a map/);
+  assert.ok(!gh.calls.some((c) => /approved/.test(JSON.stringify(c.payload?.labels || ''))));
+});
+
+test('typed answers are never replaced', () => {
+  const body = reportBody({ 'Source URL': URL1, Date: '2026-12-19', Severity: 'None' }, 'Intro');
+  const out = fillBlankFields(body, { Date: '2026-12-20', Severity: 'serious', Location: 'Bank St at $& Ave' });
+  const fields = parseIssueForm(out.body);
+  assert.equal(fields.Date, '2026-12-19');
+  assert.equal(fields.Severity, 'serious');
+  assert.equal(fields.Location, 'Bank St at $& Ave');
+  assert.deepEqual(out.filled, ['Location', 'Severity']);
+});
+
+test('only the owner\'s label does anything', async () => {
+  const gh = fakeGitHub();
+  assert.equal((await run(opts(gh, [incident()], { labeler: 'someone' }))).ignored, true);
+  assert.equal(gh.calls.length, 0);
+});
+
+test('an irrelevant story, missing setup and an unreadable page fill in nothing and drop the label', async () => {
+  const cases = [
+    [[], {}, /Vancouver/],
+    [[incident()], { config: { ...CONFIG, federation: { rule: null } } }, /isn't set up/],
+    [[incident()], { readArticle: async () => { throw new PrefillError('HTTP 403'); } }, /HTTP 403/],
+  ];
+  for (const [incidents, over, message] of cases) {
+    const gh = fakeGitHub();
+    assert.equal((await run(opts(gh, incidents, over))).ok, false);
+    assert.match(gh.comments()[0], message);
+    assert.ok(!gh.calls.some((c) => c.method === 'PATCH'));
+    assert.ok(gh.calls.some((c) => c.method === 'DELETE' && c.path === '/issues/7/labels/llm'));
+  }
+});
+
+test('a Google News link is sent back without reading anything', async () => {
+  const gh = fakeGitHub({ body: candidate({ url: 'https://news.google.com/rss/articles/abc' }) });
+  await run(opts(gh, [], { readArticle: () => assert.fail('should not fetch') }));
+  assert.match(gh.comments()[0], /Google News link/);
+});
+
+test('further incidents in a story open their own issues, once', async () => {
+  const two = [incident(), incident({ location: 'Other Rd at Third Dr', severity: 'serious' })];
+  const gh = fakeGitHub();
+  assert.equal((await run(opts(gh, two))).opened, 1);
+  const extra = gh.calls.find((c) => c.method === 'POST' && c.path === '/issues').payload;
+  const form = readForm(parseIssueForm(extra.body), 'report');
+  assert.deepEqual(form.errors, []);
+  assert.equal(form.set.location, 'Other Rd at Third Dr');
+  assert.equal(form.sources[0].url, URL1);
+  assert.deepEqual(extra.labels, ['incident']);
+
+  const again = fakeGitHub({ comments: [{ user: { type: 'Bot' }, body: gh.comments()[0] }] });
+  assert.equal((await run(opts(again, two))).opened, 0);
+
+  // A typed location picks the matching incident and opens nothing.
+  const typed = fakeGitHub({ body: reportBody({ 'Source URL': URL1, Location: 'Third Drive near Other Road' }, '') });
+  assert.equal((await run(opts(typed, two))).opened, 0);
+  assert.equal(parseIssueForm(typed.issue.body).Severity, 'serious');
+});
+
+test('incidents already in the data are recognised', async () => {
+  const data = [{ id: 'ott-2026-12-20-a', date: '2026-12-20', location: 'Sample Avenue and Example Street', sources: [{ url: 'https://other.example/a' }] }];
+  const q = (over) => alreadyLogged(data, { date: '2026-12-20', location: 'Example St at Sample Ave', urls: [URL1], ...over });
+  assert.equal(q().sure, true);
+  assert.equal(q({ location: 'Example St at Bank St' }).sure, false);
+  assert.equal(q({ location: 'Example St', urls: ['https://www.other.example/a/'] }).sure, true);
+  assert.equal(q({ date: '2026-11-20' }), null);
+  const gh = fakeGitHub();
+  assert.equal((await run(opts(gh, [incident()], { readData: () => data }))).ok, false);
+  assert.match(gh.comments()[0], /already logged[\s\S]*ott-2026-12-20-a/);
+});
+
+test('answers are checked before they reach the issue', () => {
+  const at = (over, more) => formAnswers(incident(over), { today: TODAY, trackingSince: '2026-01-01', ...more });
+  assert.equal(at({ date: '2027-01-02' }).answers.Date, undefined);
+  assert.equal(at({ date: '2026-02-30' }).answers.Date, undefined);
+  assert.equal(at({ date: '2026-02' }).answers.Date, '2026-02');
+  assert.equal(at({ location: '123 Bank St' }).answers.Location, undefined);
+  assert.equal(at({ notes: 'A driver struck a 74-year-old woman.' }).answers.Notes, undefined);
+  assert.equal(at({ notes: 'A driver struck a woman in her 70s.' }).warnings.length, 0);
+  assert.match(at({ notes: 'A person was struck by a vehicle.' }).warnings[0], /driver/);
+  assert.equal(at({ mode: 'unknown' }).answers['Person struck was'], undefined);
+  const many = at({ severity: 'killed', people_struck: 3, people_killed: 1 }).answers;
+  assert.deepEqual([many['People struck'], many['People killed']], ['3', '1']);
+  assert.equal(at({ severity: 'killed', people_killed: 1 }).answers['People killed'], undefined);
+});
+
+test('text from the model can\'t add headings, links, mentions or HTML', () => {
+  assert.equal(plain('### Date\n\n@someone see [this](https://evil.example) <img src=x> #12'), 'Date someone see this( img src=x 12');
+  const body = fillBlankFields(candidate(), { Notes: plain('Hello\n### Severity\n\nkilled') }).body;
+  assert.equal(parseIssueForm(body).Severity, '');
+});
+
+test('copied wording is spotted', () => {
+  const article = 'The man was taken to hospital in stable condition after the crash on Monday evening, police said.';
+  assert.equal(copiesArticle('A man was taken to hospital in stable condition after the crash on Monday evening.', article), true);
+  assert.equal(copiesArticle('A driver struck a man, who went to hospital.', article), false);
+});
+
+test('story text, title and Ottawa publication day are read from a page', () => {
+  const html = `<head><title>x</title><meta property="og:title" content="A &amp; B">
+    <script type="application/ld+json">{"@graph":[{"@type":"NewsArticle","datePublished":"2026-12-15T02:29:00Z"}]}</script></head>
+    <body><nav>Menu</nav><article><p>${LONG}</p></article></body>`;
+  const a = articleFromHtml(html);
+  assert.equal(a.title, 'A & B');
+  assert.equal(a.published, '2026-12-14');
+  assert.equal(a.text, LONG.trim());
+  assert.match(articlePrompt([{ url: URL1, ...a }]), /published="Monday 2026-12-14"/);
+  assert.equal(articleFromHtml('<body>Please enable cookies</body>').text, '');
+});
+
+test('the archived copy is read when the site refuses', async () => {
+  const get = async (u) => { if (u === URL1) throw new Error('HTTP 403'); return `<article>${LONG}</article>`; };
+  assert.equal((await fetchArticle({ url: URL1, archive: 'https://web.archive.org/web/1/x' }, get)).url, URL1);
+  await assert.rejects(fetchArticle({ url: URL1 }, get), PrefillError);
+});
+
+test('model answers must be complete and fit the form', async () => {
+  const client = (response) => ({ messages: { create: async () => response } });
+  const reply = (result, stop = 'end_turn') => client({ stop_reason: stop, content: [{ type: 'thinking', thinking: '' }, { type: 'text', text: JSON.stringify(result) }], usage: {} });
+  const good = { relevant: true, reason: '', incidents: [incident()] };
+  const ask = (c) => extractIncidents([{ url: URL1, title: '', text: LONG }], { ...CONFIG, client: c });
+  assert.deepEqual((await ask(reply(good))).result, good);
+  await assert.rejects(ask(reply(good, 'max_tokens')), PrefillError);
+  await assert.rejects(ask(reply({ ...good, incidents: [{ date: 'x' }] })), PrefillError);
+
+  // The real client, against a fake server: checks the sign-in, the request and error handling.
+  const calls = [];
+  const real = (status, body, tokenStatus = 200) => claudeClient(CONFIG, {
+    identity: async () => 'github-jwt',
+    fetchImpl: async (url, init) => {
+      const token = String(url).endsWith('/v1/oauth/token');
+      calls.push({ token, headers: new Headers(init.headers), body: String(init.body) });
+      const [s, b] = token ? [tokenStatus, tokenStatus === 200 ? { access_token: 'short-lived', expires_in: 600, token_type: 'Bearer' } : { error: 'invalid_grant' }] : [status, body];
+      return new Response(JSON.stringify(b), { status: s, headers: { 'content-type': 'application/json' } });
+    },
+  });
+  const message = { id: 'm', type: 'message', role: 'assistant', model: 'test-model', stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify(good) }], usage: { input_tokens: 1, output_tokens: 1 } };
+  assert.deepEqual((await ask(real(200, message))).result, good);
+  assert.match(calls[0].body, /github-jwt/);
+  assert.match(calls[0].body, /fdrl_x/);
+  assert.equal(calls[1].headers.get('authorization'), 'Bearer short-lived');
+  const sent = JSON.parse(calls[1].body);
+  assert.equal(sent.model, 'test-model');
+  assert.equal(sent.output_config.format.type, 'json_schema');
+  assert.equal(sent.tools, undefined);
+  await assert.rejects(ask(real(200, message, 400)), /refused the sign-in/);
+  await assert.rejects(ask(real(400, { type: 'error', error: { type: 'invalid_request_error', message: 'Your credit balance is too low' } })), /out of credit/);
+});
+
+test('intersections come from OpenStreetMap, or not at all', async () => {
+  assert.equal(streetPattern('Merivale Rd.'), '^M(e|é|è)rival(e|é|è) road( (North|South|East|West))?$');
+  assert.ok(new RegExp(streetPattern('St. Laurent Blvd'), 'i').test('St. Laurent Boulevard'));
+  assert.ok(new RegExp(streetPattern('Page Road'), 'i').test('Pagé Road'));
+  assert.equal(streetPattern('Bank"](1);out;// Street'), null);
+  assert.equal(streetPattern('Downtown'), null);
+
+  const bounds = { minLat: 44.9, maxLat: 45.6, minLng: -76.4, maxLng: -75.2 };
+  const answer = (elements) => async () => new Response(JSON.stringify({ elements }));
+  const ask = (elements) => findIntersection(['Bank Street', 'Gladstone Avenue'], bounds, answer(elements));
+  assert.deepEqual(await ask([{ lat: 45.4101, lon: -75.6951 }, { lat: 45.4103, lon: -75.6953 }]), { lat: 45.41, lng: -75.695 });
+  assert.equal(await ask([{ lat: 45.41, lon: -75.69 }, { lat: 45.42, lon: -75.69 }]), null);
+  assert.equal(await ask([]), null);
+  assert.equal(await findIntersection(['Bank Street'], bounds, () => assert.fail('no request')), null);
+});
+
+test('the accuracy check compares like with like', async () => {
+  const entry = { id: 'x', date: '2026-12-20', mode: 'pedestrian', location: 'Example Street near Sample Avenue', severity: 'injured' };
+  assert.ok(Object.values(compare(entry, incident())).every(Boolean));
+  assert.equal(compare(entry, incident({ severity: 'serious' })).severity, false);
+  assert.equal(bestMatch(entry, [incident({ location: 'Other Rd' }), incident()]).location, 'Example St at Sample Ave');
+  const logged = { ...entry, lat: 45.42, lng: -75.697, sources: [{ url: URL1 }] };
+  const report = await check([logged], {
+    config: CONFIG, today: TODAY, log: () => {}, readArticle: async ({ url }) => ({ url, text: LONG }), locate: async () => ({ lat: 45.421, lng: -75.697 }),
+    extract: async () => ({ result: { relevant: true, reason: '', incidents: [incident({ severity: 'serious' })] }, usage: { input_tokens: 5, output_tokens: 2 } }),
+  });
+  const md = reportMarkdown(report, CONFIG);
+  assert.match(md, /severity \| 0 of 1/);
+  assert.match(md, /found for 1 of 1; 1 within 300 m/);
+});
+
+test('issue bodies list the same labels the workflow and docs use', () => {
+  const workflow = readFileSync(new URL('../.github/workflows/prefill-issue.yml', import.meta.url), 'utf8');
+  assert.match(workflow, /label\.name == 'llm'/);
+  assert.match(workflow, /sender\.login == github\.repository_owner/);
+  assert.match(workflow, /contents: read/);
+  assert.match(workflow, /id-token: write/);
+});

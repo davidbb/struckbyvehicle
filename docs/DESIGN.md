@@ -17,7 +17,7 @@ Ottawa is the first city. The structure leaves room for others later.
 
 ## 2. Principles
 
-1. **A person decides.** Software finds candidate stories. A human confirms every entry. An earlier fully automated attempt (Python, an LLM and a database) failed because news reports vary too much in how they describe location, victims and multiple injuries, and every run needed manual fixes.
+1. **A person decides.** Software finds candidate stories. A human confirms every entry, including any that Claude pre-filled (section 6). An earlier fully automated attempt (Python, an LLM and a database) failed because news reports vary too much in how they describe location, victims and multiple injuries, and every run needed manual fixes.
 2. **Maintainable from a phone.** Adding, approving and correcting entries all happen in GitHub issues, which work from a phone browser or share sheet.
 3. **Minimal data.** Most reports carry little detail. The schema has four required fields, and a missing field means unknown.
 4. **Link, don't copy.** We link to the original source and an archived snapshot. We never copy article text or photos.
@@ -362,7 +362,7 @@ The approval workflow runs the same validator before opening its pull request. B
 
 Entries added outside the issue flow, such as the 2026 backfill, may use a placeholder archive link: `https://web.archive.org/web/2026/<url>`, which only looks up the nearest capture. Pushing a branch (not `main`) that changes `data/` runs `.github/workflows/archive-sources.yml`, which can also be started by hand from the Actions tab. It asks the Wayback Machine for a snapshot of every source whose archive link has no 14-digit timestamp, runs `npm test`, and commits the real links back to the branch. Sites in `config/manual-archive.json` are skipped. The run summary lists those, and any that Wayback couldn't save, for David to archive by hand.
 
-Repository settings this needs: the `approved`, `incident`, `correction` and `needs-manual-archive` labels (the scanner creates `candidate`, `scanner-problem` and `police report` itself, and approval adds `post-to-bluesky` to correction pull requests), and "Allow GitHub Actions to create and approve pull requests" under Settings › Actions › General.
+Repository settings this needs: the `approved`, `incident`, `correction` and `needs-manual-archive` labels (plus `llm` for pre-filling; the scanner creates `candidate`, `scanner-problem` and `police report` itself, and approval adds `post-to-bluesky` to correction pull requests), and "Allow GitHub Actions to create and approve pull requests" under Settings › Actions › General.
 
 ### Manual adds
 
@@ -433,9 +433,32 @@ The Data page at `/ottawa/data/`, linked as "Data" in the top navigation, offers
 
 The data is licensed CC BY 4.0 (David, December 21, 2026), credited as "Data: Struck by Vehicle (struckbyvehicle.ca), CC BY 4.0". The licence covers the compiled record only, not the linked sources. `data/LICENSE.md` states it, and the Data page and README repeat it.
 
-### LLM assistance (later, optional)
+### Pre-filling an issue with Claude
 
-Not part of launch. A later option is a small model, such as Claude Haiku, that reads the candidate article and **comments** suggested field values on the issue. It never edits data or applies labels. Its API key lives in Actions secrets with a spending cap.
+Typing an entry on a phone is slow, so David can add the `llm` label to an incident report and have its blank fields filled in. It works on scanner candidates and on reports opened by hand with only a link. `.github/workflows/prefill-issue.yml` runs `scripts/prefill-issue.js`, which:
+
+1. Fetches the stories in Source URL and More sources (up to 4), and tries an Archive URL if the site refuses.
+2. Sends their text to Claude with the instructions in `scripts/read-article.js`. The instructions repeat the rules in this document for what counts, severity, ages, wording and privacy.
+3. Stops with a comment, filling in nothing, if the story isn't about a driver striking someone in Ottawa, or the incident is already logged (about the same day, and either both streets or one street and a source match). A weaker match is only a warning.
+4. Looks up the coordinates when the location is an intersection, with one request to OpenStreetMap's Overpass API. The model never supplies coordinates. If the streets don't meet at exactly one place, the field stays blank.
+5. Fills in the **blank** fields of the issue. What David typed is never replaced, and anything the story doesn't say stays blank.
+6. Comments with what it filled in, a map link, and what to check. If the story describes several incidents, it opens one pre-filled issue for each of the others. If Location was already typed, it fills in only the matching incident and opens nothing.
+
+David then checks the issue against the story and adds `approved`, as for any other report.
+
+**What it can't do.** It never edits `data/`, adds `approved` or merges. The workflow has read-only access to the repository's contents.
+
+**Untrusted text.** Anyone can write a web page, so the article is treated as data. The model has no tools, and its answer must fit a fixed schema. A script then checks each value: it drops impossible dates, house numbers and exact ages, removes links, mentions and markup, and flags notes that copy the article or don't name the driver. Article text is never posted, logged or saved.
+
+**Who can run it.** Only a label added by the repository owner counts, so nobody else can spend the credit.
+
+**Signing in.** No API key is stored. GitHub vouches for each run and the Claude API swaps that for a token that lasts minutes (workload identity federation). The federation rule in the Claude Console accepts only this repository's `main` branch, with the subject `repo:davidbb@202203/struckbyvehicle@1491994377:ref:refs/heads/main`. Its ids are in `config/prefill.json` and aren't secrets.
+
+**Model and cost.** The model and effort are in `config/prefill.json`, currently Claude Haiku 5.5, at an estimated tenth of a US cent per story. API use is prepaid; with auto-reload off in the Console, the credit bought is the spending cap.
+
+**Checking accuracy.** Actions › Check pre-fill accuracy runs it on incidents already logged and compares the answers with ours, changing nothing. Run it after changing the model or the instructions.
+
+**Limits.** Google News links (Citizen and CBC candidates) have to be replaced with the outlet's own link first. Some sites may block the fetch, and the comment then says so. To retry, add the label again; it comes off by itself when nothing was filled in.
 
 ## 7. Privacy, copyright and security
 
@@ -458,7 +481,6 @@ Published 2026 counts from news coverage and the police are used as a cross-chec
 ## 9. Future
 
 - More cities, each with its own slug and events file, and `/` becomes a city picker.
-- Optional LLM suggestions on issues (section 6).
 
 ## 10. Open items for build time
 

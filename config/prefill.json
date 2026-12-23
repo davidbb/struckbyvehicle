@@ -1,0 +1,12 @@
+{
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "maxSources": 4,
+  "maxExtraIssues": 8,
+  "federation": {
+    "rule": null,
+    "organization": null,
+    "serviceAccount": null,
+    "workspace": null
+  }
+}

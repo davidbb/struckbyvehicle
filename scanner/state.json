@@ -93,7 +93,8 @@
   "ottawapolice.ca/en/news/posts/seeking-public-assistance-to-identify-suspects-in-kanata-movie-theatre-assault": "2026-12-22",
   "ottawapolice.ca/en/news/posts/south-neighbourhood-resource-team-arrests-suspect-in-city-wide-theft-investigation": "2026-12-22",
   "ottawapolice.ca/en/news/posts/serving-up-holiday-cheer-ottawa-police-and-community-partners-deliver-100-christmas-dinners": "2026-12-22",
-  "ottawapolice.ca/en/news/posts/missing-26-year-old-to-locate-casandra-dainard-green": "2026-12-23"
+  "ottawapolice.ca/en/news/posts/missing-26-year-old-to-locate-casandra-dainard-green": "2026-12-23",
+  "ottawapolice.ca/en/news/posts/missing-25-year-old-to-locate-marc-andre-ouellette": "2026-12-23"
  },
  "recent": [
   {
@@ -199,35 +200,35 @@
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-23T18:58:59.163Z"
+   "lastOk": "2026-12-24T00:20:46.334Z"
   },
   "ottawa-sun": {
-   "failures": 17,
+   "failures": 18,
    "lastOk": "2026-12-19T05:10:08.946Z",
    "lastError": "2026-12-23: no items (not an RSS or Atom feed? It starts: \"Latest News and Headlines on the Ottawa Sun Skip to content Sections Ottawa News\")",
    "issue": 142
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-23T18:58:59.163Z"
+   "lastOk": "2026-12-24T00:20:46.334Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-23T18:58:59.163Z"
+   "lastOk": "2026-12-24T00:20:46.334Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2026-12-23T18:58:59.163Z"
+   "lastOk": "2026-12-24T00:20:46.334Z"
   },
   "ottawa-citizen": {
    "failures": 0,
    "lastError": "2026-12-18: HTTP 429",
-   "lastOk": "2026-12-23T18:58:59.163Z"
+   "lastOk": "2026-12-24T00:20:46.334Z"
   },
   "cbc-ottawa": {
    "failures": 0,
    "lastError": "2026-12-18: HTTP 429",
-   "lastOk": "2026-12-23T18:58:59.163Z"
+   "lastOk": "2026-12-24T00:20:46.334Z"
   },
   "google-news-en": {
    "failures": 0,

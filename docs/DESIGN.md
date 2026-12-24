@@ -290,7 +290,7 @@ RSS feeds ──► scheduled Action ──► one issue per candidate ──►
 |---|---|---|
 | CTV News Ottawa | RSS: `ctvnews.ca/arc/outboundfeeds/rss/category/ottawa/` | Source of most backfilled entries. Bell Media: CP24 and CFRA republish some of the same stories. |
 | Ottawa Citizen | Google News search limited to `ottawacitizen.com` | Postmedia. The site no longer serves RSS: every feed URL redirects to the home page. Kept on (December 2026) when the other Google searches were switched off: it returns only the Citizen's own stories. |
-| Ottawa Sun | RSS: `ottawasun.com/category/news/local-news/feed` | Postmedia; often the same story as the Citizen. |
+| Ottawa Sun | RSS: `ottawasun.com/category/news/local-news/feed` | **Switched off** (December 2026): the address now returns a web page instead of RSS. Postmedia owns both the Sun and the Citizen, so the Sun is unlikely to have different incidents. |
 | CBC Ottawa | Google News search limited to `cbc.ca` | CBC's RSS feed times out from GitHub Actions. Yahoo News Canada republishes CBC stories, and cbc.ca can't be archived automatically, so the issue links a search for the Yahoo copy. Yahoo News Canada's own RSS stopped updating in September 2026. Kept on (December 2026) with the Citizen search: it returns only CBC's own stories. |
 | CityNews Ottawa | RSS: `ottawa.citynews.ca/feed/` | Rogers. Also runs Canadian Press copy. |
 | Radio-Canada Ottawa-Gatineau | RSS: `ici.radio-canada.ca/rss/4159` | French. Also covers Gatineau, so some candidates will be outside Ottawa. |

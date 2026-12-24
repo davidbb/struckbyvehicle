@@ -26,9 +26,10 @@
     {
       "id": "ottawa-sun",
       "name": "Ottawa Sun",
+      "enabled": false,
       "type": "rss",
       "url": "https://ottawasun.com/category/news/local-news/feed",
-      "note": "Postmedia sister paper of the Citizen.",
+      "note": "Switched off 2026-12-24 (David): the feed address now returns a web page instead of RSS (issue #142). Postmedia owns both the Sun and the Citizen, so the Sun is unlikely to have different incidents.",
       "googleNames": [
         "Ottawa Sun"
       ]

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   todayInTimeZone, publishedIncidents, sortNewestFirst, daysSinceLast, formatDate, isSafeUrl,
-  yearTotals, sameDateLastYear, linkedIncident, hiddenIncidentMessage, incidentPermalink, historyUrl,
+  yearTotals, sameDateLastYear, linkedIncident, hiddenIncidentMessage, incidentPermalink, historyUrl, changesUrl,
 } from '../assets/incidents.js';
 import { validateIncidents } from '../scripts/validate.js';
 
@@ -163,4 +163,23 @@ test('the change history link searches pull request titles for the exact id', ()
   const url = new URL(historyUrl('ott-2026-12-13-a'));
   assert.equal(url.origin + url.pathname, 'https://github.com/davidbb/struckbyvehicle/pulls');
   assert.equal(url.searchParams.get('q'), 'is:pr in:title "ott-2026-12-13-a"');
+});
+
+test('a source with two snapshots links to the Wayback comparison, on the newer one only', () => {
+  const url = 'https://news.example/story';
+  const snap = (time, u = url) => ({ url: u, archive: `https://web.archive.org/web/${time}/${u}` });
+  const [a, b, c] = ['20261215115938', '20261215221834', '20261216090000'].map((t) => snap(t));
+  const diff = (x, y) => `https://web.archive.org/web/diff/${x}/${y}/${url}`;
+  // Listing order doesn't matter, and a third snapshot compares with the second.
+  for (const sources of [[a, b, c], [c, b, a]]) {
+    assert.equal(changesUrl(a, sources), null);
+    assert.equal(changesUrl(b, sources), diff('20261215115938', '20261215221834'));
+    assert.equal(changesUrl(c, sources), diff('20261215221834', '20261216090000'));
+  }
+  // Nothing to compare: another story, the same snapshot twice, a placeholder or no archive.
+  assert.equal(changesUrl(b, [snap('20261215115938', 'https://news.example/other'), b]), null);
+  assert.equal(changesUrl(b, [b, { ...b }]), null);
+  assert.equal(changesUrl(b, [snap('2026'), { url }, b]), null);
+  assert.equal(changesUrl(snap('2026'), [a, snap('2026')]), null);
+  assert.equal(changesUrl({ url }, [a, { url }]), null);
 });

@@ -1,7 +1,7 @@
 import {
   todayInTimeZone, publishedIncidents, sortNewestFirst, daysSinceLast,
   formatDate, yearTotals, sameDateLastYear, MODE_LABELS, SEVERITY_LABELS, sourceLabel, isSafeUrl,
-  linkedIncident, hiddenIncidentMessage, incidentPermalink, historyUrl,
+  linkedIncident, hiddenIncidentMessage, incidentPermalink, historyUrl, changesUrl,
 } from './incidents.js';
 
 const INITIAL_LIMIT = 25;
@@ -123,6 +123,12 @@ function renderIncident(incident) {
       item.append(link(s.url, name));
       if (s.archive && isSafeUrl(s.archive)) {
         item.append(' (', link(s.archive, 'archived', `Archived copy of the ${name} source`), ')');
+      }
+      const changes = changesUrl(s, sources);
+      if (changes) {
+        const compare = link(changes, 'See what changed', `See what changed in the ${name} story, on the Wayback Machine`);
+        compare.className = 'see-changes';
+        item.append(' ', compare);
       }
       ul.append(item);
     }

@@ -2,7 +2,7 @@ import * as maplibregl from './vendor/maplibre-gl/maplibre-gl.mjs';
 import { layers, namedFlavor } from './vendor/protomaps-basemaps/basemaps.mjs';
 import {
   todayInTimeZone, formatDate, MODE_LABELS, SEVERITY_LABELS, sourceLabel, isSafeUrl,
-  linkedIncident, hiddenIncidentMessage, incidentPermalink, historyUrl,
+  linkedIncident, hiddenIncidentMessage, incidentPermalink, historyUrl, changesUrl,
 } from './incidents.js';
 import {
   ALL, filterIncidents, toGeoJSON, mappedSummary, yearOptions, boundsOf, parseFilters,
@@ -233,6 +233,12 @@ function incidentDetails(incident, { compact = false } = {}) {
       item.append(link(s.url, name));
       if (s.archive && isSafeUrl(s.archive)) {
         item.append(' (', link(s.archive, 'archived', `Archived copy of the ${name} source`), ')');
+      }
+      const changes = changesUrl(s, sources);
+      if (changes) {
+        const compare = link(changes, 'See what changed', `See what changed in the ${name} story, on the Wayback Machine`);
+        compare.className = 'see-changes';
+        item.append(' ', compare);
       }
       ul.append(item);
     }

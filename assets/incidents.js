@@ -135,6 +135,28 @@ export function isSafeUrl(url) {
   }
 }
 
+const WAYBACK_SNAPSHOT = /^https?:\/\/web\.archive\.org\/web\/(\d{14})\/(.+)$/;
+
+/**
+ * Wayback Machine page comparing a source's snapshot with the one before it, or
+ * null when there is nothing to compare. A story updated in place is listed once
+ * per snapshot with the same `url`; each later snapshot is compared with the
+ * previous one. Placeholder archives without a full timestamp are ignored.
+ */
+export function changesUrl(source, sources) {
+  const snapshot = (s) => (s && s.archive ? s.archive.match(WAYBACK_SNAPSHOT) : null);
+  const current = snapshot(source);
+  if (!current) return null;
+  const [, newer, page] = current;
+  const older = sources
+    .filter((s) => s.url === source.url)
+    .map((s) => snapshot(s)?.[1])
+    .filter((time) => time && time < newer)
+    .sort()
+    .pop();
+  return older ? `https://web.archive.org/web/diff/${older}/${newer}/${page}` : null;
+}
+
 const INCIDENT_ID = /^[a-z]{3}-[0-9]{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?-[a-z]+$/;
 
 /**

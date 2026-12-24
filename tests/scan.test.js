@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import {
   parseFeed, extractLinks, normalizeUrl, compileKeywords, matchStory, titleTokens, similarity, streetNames,
   redactHeadline, splitAggregatorTitle, findGroup, issueBody, scan, emptyState, pruneState,
-  isPoliceUrl,
+  isPoliceUrl, inFeedScope, isCopyOf,
 } from '../scripts/scan-feeds.js';
 import { parseIssueForm, formKind, readForm } from '../scripts/issue-entry.js';
 
@@ -216,6 +216,47 @@ test('scan skips stories already in the data, old stories, and caps issues per r
   assert.equal(report.opened.length, 2);
   assert.equal(report.deferred.length, 1);
   assert.ok(!state.seen[normalizeUrl(report.deferred[0].url)], 'deferred stories are tried again next run');
+});
+
+const CP24 = config.feeds.find((f) => f.id === 'cp24');
+const CP24_LINK = 'https://www.cp24.com/news/canada/2026/12/10';
+
+test('CP24: only Ottawa stories in its Canada section are in scope', () => {
+  const scope = (title, link, summary = '') => inFeedScope({ title, link, summary }, CP24);
+  assert.ok(scope('Pedestrian struck in Ottawa', `${CP24_LINK}/a/`));
+  assert.ok(scope('Vehicle strikes bakery', `${CP24_LINK}/a/`, 'A driver hit three people in Stittsville.'));
+  assert.ok(!scope('Pedestrian struck in Hamilton', `${CP24_LINK}/a/`));
+  assert.ok(!scope('Pedestrian struck on Ottawa Street', 'https://www.cp24.com/local/hamilton/2026/12/10/a/'));
+  assert.ok(inFeedScope({ title: 'Anything', link: 'https://a.example/1', summary: '' }, CTV), 'other feeds are not limited');
+});
+
+test('isCopyOf compares the last part of the link on the given host', () => {
+  const keys = ['ctvnews.ca/ottawa/article/driver-hits-cyclist'];
+  assert.ok(isCopyOf(`${CP24_LINK}/driver-hits-cyclist/`, 'ctvnews.ca', keys));
+  assert.ok(!isCopyOf(`${CP24_LINK}/hits-cyclist/`, 'ctvnews.ca', keys));
+  assert.ok(!isCopyOf(`${CP24_LINK}/driver-hits-cyclist/`, 'other.example', keys));
+});
+
+test('CP24 copies of CTV stories are skipped quietly; one CTV missed opens an issue', async () => {
+  const { api, calls } = fakeApi();
+  const ctv = config.feeds.find((f) => f.id === 'ctv-ottawa');
+  const get = feedsFrom({
+    // CP24's copy has the earlier time, but the CTV original still comes first.
+    [CP24.url]: rss([
+      { title: 'Ottawa pedestrian struck by vehicle on First Road', link: `${CP24_LINK}/first/`, date: 'Thu, 10 Dec 2026 08:00:00 -0400' },
+      { title: 'Ottawa cyclist hit by car on Logged Avenue', link: `${CP24_LINK}/logged/` },
+      { title: 'Ottawa senior struck by truck on Missed Drive', link: `${CP24_LINK}/missed/` },
+    ]),
+    [ctv.url]: rss([{ title: 'Pedestrian struck by vehicle on First Road', link: 'https://www.ctvnews.ca/ottawa/article/first/' }]),
+  });
+  const report = await scan({
+    config: testConfig([CP24, ctv]), state: emptyState(), api, repo: 'x/y', get, now: NOW, log: () => {},
+    knownUrls: new Set(['https://www.ctvnews.ca/ottawa/article/logged/']),
+  });
+  assert.deepEqual(report.opened.map((c) => c.outlet), ['CTV News Ottawa', 'CP24']);
+  assert.match(report.opened[1].url, /missed/);
+  assert.equal(report.skipped.length, 2);
+  assert.ok(!calls.some((c) => c.path.endsWith('/comments')));
 });
 
 test('scan reads police release pages once and opens matching ones without archiving', async () => {

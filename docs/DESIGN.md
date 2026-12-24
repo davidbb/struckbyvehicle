@@ -289,13 +289,14 @@ RSS feeds ──► scheduled Action ──► one issue per candidate ──►
 | Feed | How it's read | Notes |
 |---|---|---|
 | CTV News Ottawa | RSS: `ctvnews.ca/arc/outboundfeeds/rss/category/ottawa/` | Source of most backfilled entries. Bell Media: CP24 and CFRA republish some of the same stories. |
+| CP24 | RSS: `cp24.com/arc/outboundfeeds/rss/` | Toronto station, Bell Media. A backup for CTV: its Ottawa stories are CTV Ottawa's, republished. Only stories in its Canada section that name Ottawa or a large suburb count (`section` and `places` in the config), and copies of CTV stories already handled are skipped (`copiesOf`). |
 | Ottawa Citizen | Google News search limited to `ottawacitizen.com` | Postmedia. The site no longer serves RSS: every feed URL redirects to the home page. Kept on (December 2026) when the other Google searches were switched off: it returns only the Citizen's own stories. |
 | Ottawa Sun | RSS: `ottawasun.com/category/news/local-news/feed` | Postmedia; often the same story as the Citizen. |
 | CBC Ottawa | Google News search limited to `cbc.ca` | CBC's RSS feed times out from GitHub Actions. Yahoo News Canada republishes CBC stories, and cbc.ca can't be archived automatically, so the issue links a search for the Yahoo copy. Yahoo News Canada's own RSS stopped updating in September 2026. Kept on (December 2026) with the Citizen search: it returns only CBC's own stories. |
 | CityNews Ottawa | RSS: `ottawa.citynews.ca/feed/` | Rogers. Also runs Canadian Press copy. |
 | Radio-Canada Ottawa-Gatineau | RSS: `ici.radio-canada.ca/rss/4159` | French. Also covers Gatineau, so some candidates will be outside Ottawa. |
 | Ottawa Police news | The news page `ottawapolice.ca/en/news/` (no RSS) | Each new release is opened once and checked. Approve real ones promptly: approval archives them, and releases disappear within months. Issues for police releases get the red `police report` label. |
-| Google News searches | RSS search for "Ottawa" (quoted, excluding Ottawa County in Michigan and US towns named Ottawa), English and French, last 3 days | Catch-all for outlets not listed (Global, CP24, Yahoo, Le Droit, community papers). Copies from an outlet whose own feed worked that run are skipped (each feed's `googleNames`), which drops other cities' stories from the same chains. Links are Google redirects, so the issue asks for the outlet's own link, and approval rejects Google links. **Switched off** (December 2026): too many issues, mostly unreliable sites copying police releases. Only the Citizen and CBC searches above, which are limited to one site each, stay on. Each of these feeds has `"enabled": false` in `config/scanner.json`; delete that line to turn it back on. |
+| Google News searches | RSS search for "Ottawa" (quoted, excluding Ottawa County in Michigan and US towns named Ottawa), English and French, last 3 days | Catch-all for outlets not listed (Global, Yahoo, Le Droit, community papers). Copies from an outlet whose own feed worked that run are skipped (each feed's `googleNames`), which drops other cities' stories from the same chains. Links are Google redirects, so the issue asks for the outlet's own link, and approval rejects Google links. **Switched off** (December 2026): too many issues, mostly unreliable sites copying police releases. Only the Citizen and CBC searches above, which are limited to one site each, stay on. Each of these feeds has `"enabled": false` in `config/scanner.json`; delete that line to turn it back on. |
 
 Not read, and why:
 
@@ -315,7 +316,7 @@ French equivalents are included (piéton, cycliste, trottinette, happé, heurté
 
 **Duplicates and syndication.** The same incident usually reaches us several times: CTV and CP24, the Citizen and the Sun, CBC and Yahoo, the police release and every outlet's story about it, and Google News copies of all of them.
 
-1. **Seen URLs.** Every story that opened or joined an issue is recorded, and stories whose link is already a source in `data/ottawa.json` are skipped.
+1. **Seen URLs.** Every story that opened or joined an issue is recorded, and stories whose link is already a source in `data/ottawa.json` are skipped. A CP24 story is also skipped, without a comment, when its link ends the same way as a CTV story already recorded.
 2. **Same story.** A story whose headline closely matches an earlier candidate from the last 3 days (same words, ignoring small ones) is added as a comment on that issue ("Same story from another outlet"), not a new issue. Look-alike template headlines that name different streets are kept apart. A Google News copy of a story already on the issue from the same outlet adds nothing.
 3. **Same place.** A different headline that names the same street within 2 days is also added as a comment ("Possibly the same incident"), with a one-tap link to report it separately if it's a different incident. If that earlier issue has been closed, a new issue is opened instead.
 

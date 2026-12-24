@@ -16,6 +16,16 @@
       ]
     },
     {
+      "id": "cp24",
+      "name": "CP24",
+      "type": "rss",
+      "url": "https://www.cp24.com/arc/outboundfeeds/rss/?outputType=xml",
+      "section": "/news/canada/",
+      "places": ["Ottawa", "Barrhaven", "Kanata", "Nepean", "Orléans", "Orleans", "Stittsville"],
+      "copiesOf": "ctvnews.ca",
+      "note": "Toronto station, Bell Media. Its Ottawa stories are CTV Ottawa's, republished under /news/canada/ with the same last part of the link, so this is a backup for when the CTV feed misses one. Only stories in that section naming one of the places count, and copies of CTV stories already handled are skipped without a comment. The feed holds about a day of stories."
+    },
+    {
       "id": "ottawa-citizen",
       "name": "Ottawa Citizen (via Google News)",
       "type": "rss",

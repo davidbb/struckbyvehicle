@@ -122,6 +122,23 @@ export function normalizeUrl(u) {
   }
 }
 
+/** Last part of a URL's path. Sister sites (CTV and CP24) publish the same story under the same one. */
+export function urlSlug(u) {
+  return normalizeUrl(u).split('/').slice(1).pop() || '';
+}
+
+/** True when one of the normalized URLs in `keys` is on `host` and has the same slug as `url`. */
+export function isCopyOf(url, host, keys) {
+  const slug = urlSlug(url);
+  return !!slug && keys.some((k) => k.startsWith(`${host}/`) && k.endsWith(`/${slug}`));
+}
+
+/** For feeds that cover more than Ottawa: keeps stories in the feed's `section` that name one of its `places`. */
+export function inFeedScope(story, feed) {
+  if (feed.section && !story.link.includes(feed.section)) return false;
+  return !feed.places || feed.places.some((p) => phraseRegex(p).test(`${story.title}\n${story.summary}`));
+}
+
 // ---------------------------------------------------------------------------
 // Matching
 
@@ -412,6 +429,7 @@ export async function scan({
       Object.assign(health, { failures: 0, lastOk: new Date(now).toISOString() });
       for (const s of stories) {
         if (s.published && Date.parse(s.published) < lookback) continue;
+        if (!inFeedScope(s, feed)) continue;
         const outlet = feed.aggregator ? (s.source || 'unknown outlet') : feed.name;
         if (feed.aggregator && outletIn(outlet, readDirectly)) continue;
         const headline = redactHeadline(feed.aggregator ? splitAggregatorTitle(s.title, s.source) : s.title);
@@ -419,7 +437,7 @@ export async function scan({
         if (!match) continue;
         candidates.push({
           url: s.link, key: normalizeUrl(s.link), headline, outlet, published: s.published, match,
-          feedId: feed.id, feedName: feed.name, feedType: feed.type, aggregator: !!feed.aggregator,
+          feedId: feed.id, feedName: feed.name, feedType: feed.type, aggregator: !!feed.aggregator, copiesOf: feed.copiesOf,
           police: !!feed.police || isPoliceUrl(s.link),
           tokens: titleTokens(headline), streets: streetNames(`${s.title}\n${s.summary.slice(0, 3000)}`),
         });
@@ -432,9 +450,10 @@ export async function scan({
     }
   }
 
-  // Direct outlet links first, so a Google News copy groups under the outlet's own story.
+  // Direct outlet links first, so a Google News copy groups under the outlet's own story,
+  // and originals before sister sites that republish them (copiesOf).
   const when = (c) => (c.published ? Date.parse(c.published) : now);
-  candidates.sort((a, b) => Number(a.aggregator) - Number(b.aggregator) || when(a) - when(b));
+  candidates.sort((a, b) => Number(a.aggregator) - Number(b.aggregator) || Number(!!a.copiesOf) - Number(!!b.copiesOf) || when(a) - when(b));
   const recent = dryRun ? structuredClone(state.recent) : state.recent;
   const seen = dryRun ? { ...state.seen } : state.seen;
 
@@ -443,6 +462,11 @@ export async function scan({
     if (known.has(c.key)) {
       seen[c.key] = today;
       report.skipped.push({ ...c, why: 'already in the data' });
+      continue;
+    }
+    if (c.copiesOf && isCopyOf(c.url, c.copiesOf, [...Object.keys(seen), ...known])) {
+      seen[c.key] = today;
+      report.skipped.push({ ...c, why: `copy of a ${c.copiesOf} story` });
       continue;
     }
     const group = findGroup(c, recent, now);
@@ -540,7 +564,7 @@ export function summaryMarkdown(report, { dryRun = false } = {}) {
   lines.push('', `**New candidates:** ${report.opened.length}`);
   if (report.opened.length) lines.push(list(report.opened, (c) => `- ${c.issue ? `#${c.issue} ` : ''}${c.headline} (${c.outlet}) ${c.url}`));
   if (report.grouped.length) lines.push('', `**Added to an earlier candidate:** ${report.grouped.length}`, list(report.grouped, (c) => `- #${c.issue} ${c.reason}${c.quiet ? ' (same outlet, no comment)' : ''}: ${c.headline} (${c.outlet})`));
-  if (report.skipped.length) lines.push('', `**Already in the data:** ${report.skipped.length}`, list(report.skipped, (c) => `- ${c.headline} (${c.outlet})`));
+  if (report.skipped.length) lines.push('', `**Skipped:** ${report.skipped.length}`, list(report.skipped, (c) => `- ${c.headline} (${c.outlet}): ${c.why}`));
   if (report.deferred.length) lines.push('', `**Left for the next run** (issue limit reached): ${report.deferred.length}`);
   return `${lines.join('\n')}\n`;
 }

@@ -144,6 +144,7 @@ a { color: var(--link); text-underline-offset: 0.15em; }
   gap: 0.25rem 1rem;
 }
 .incident-sources a { display: inline-block; padding: 0.125rem 0; }
+.source-archive { white-space: nowrap; }
 .incident-sources .see-changes {
   padding: 0.125rem 0.5rem;
   font-size: 0.8rem;

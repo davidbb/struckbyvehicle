@@ -1,7 +1,7 @@
 import {
   todayInTimeZone, publishedIncidents, sortNewestFirst, daysSinceLast,
-  formatDate, yearTotals, sameDateLastYear, MODE_LABELS, SEVERITY_LABELS, sourceLabel, isSafeUrl,
-  linkedIncident, hiddenIncidentMessage, incidentPermalink, historyUrl, changesUrl,
+  formatDate, yearTotals, sameDateLastYear, MODE_LABELS, SEVERITY_LABELS, sourceLabel,
+  linkedIncident, hiddenIncidentMessage, incidentPermalink, historyUrl, groupSources,
 } from './incidents.js';
 
 const INITIAL_LIMIT = 25;
@@ -113,7 +113,7 @@ function renderIncident(incident) {
   if (incident.notes) li.append(el('p', 'incident-notes', incident.notes));
   if (incident.updated) li.append(updatedLine(incident));
 
-  const sources = (incident.sources || []).filter((s) => isSafeUrl(s.url));
+  const sources = groupSources(incident.sources);
   if (sources.length) {
     const ul = el('ul', 'incident-sources');
     ul.setAttribute('aria-label', 'Sources');
@@ -121,14 +121,20 @@ function renderIncident(incident) {
       const item = el('li');
       const name = sourceLabel(s.url);
       item.append(link(s.url, name));
-      if (s.archive && isSafeUrl(s.archive)) {
-        item.append(' (', link(s.archive, 'archived', `Archived copy of the ${name} source`), ')');
-      }
-      const changes = changesUrl(s, sources);
-      if (changes) {
-        const compare = link(changes, 'See what changed', `See what changed in the ${name} story, on the Wayback Machine`);
+      s.archives.forEach((archive, i) => {
+        const [text, label] = s.archives.length > 1
+          ? [`snapshot ${i + 1}`, `Archived snapshot ${i + 1} of the ${name} source`]
+          : ['archived', `Archived copy of the ${name} source`];
+        const copy = el('span', 'source-archive', '(');
+        copy.append(link(archive, text, label), ')');
+        item.append(' ', copy);
+      });
+      if (s.changes) {
+        const compare = link(s.changes, 'See what changed', `See what changed in the ${name} story, on the Wayback Machine`);
         compare.className = 'see-changes';
-        item.append(' ', compare);
+        const line = el('div');
+        line.append(compare);
+        item.append(line);
       }
       ul.append(item);
     }

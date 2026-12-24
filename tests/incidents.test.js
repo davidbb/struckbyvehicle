@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   todayInTimeZone, publishedIncidents, sortNewestFirst, daysSinceLast, formatDate, isSafeUrl,
-  yearTotals, sameDateLastYear, linkedIncident, hiddenIncidentMessage, incidentPermalink, historyUrl, changesUrl,
+  yearTotals, sameDateLastYear, linkedIncident, hiddenIncidentMessage, incidentPermalink, historyUrl, groupSources,
 } from '../assets/incidents.js';
 import { validateIncidents } from '../scripts/validate.js';
 
@@ -165,21 +165,27 @@ test('the change history link searches pull request titles for the exact id', ()
   assert.equal(url.searchParams.get('q'), 'is:pr in:title "ott-2026-12-13-a"');
 });
 
-test('a source with two snapshots links to the Wayback comparison, on the newer one only', () => {
+test('snapshots of the same story are grouped under one source with a comparison', () => {
   const url = 'https://news.example/story';
   const snap = (time, u = url) => ({ url: u, archive: `https://web.archive.org/web/${time}/${u}` });
   const [a, b, c] = ['20261215115938', '20261215221834', '20261216090000'].map((t) => snap(t));
+  const other = snap('20261215000000', 'https://news.example/other');
   const diff = (x, y) => `https://web.archive.org/web/diff/${x}/${y}/${url}`;
-  // Listing order doesn't matter, and a third snapshot compares with the second.
-  for (const sources of [[a, b, c], [c, b, a]]) {
-    assert.equal(changesUrl(a, sources), null);
-    assert.equal(changesUrl(b, sources), diff('20261215115938', '20261215221834'));
-    assert.equal(changesUrl(c, sources), diff('20261215221834', '20261216090000'));
-  }
-  // Nothing to compare: another story, the same snapshot twice, a placeholder or no archive.
-  assert.equal(changesUrl(b, [snap('20261215115938', 'https://news.example/other'), b]), null);
-  assert.equal(changesUrl(b, [b, { ...b }]), null);
-  assert.equal(changesUrl(b, [snap('2026'), { url }, b]), null);
-  assert.equal(changesUrl(snap('2026'), [a, snap('2026')]), null);
-  assert.equal(changesUrl({ url }, [a, { url }]), null);
+  const single = { url: other.url, archives: [other.archive], changes: null };
+
+  assert.deepEqual(groupSources([a, other, b]), [
+    { url, archives: [a.archive, b.archive], changes: diff('20261215115938', '20261215221834') }, single,
+  ]);
+  // Oldest first whatever the listed order, comparing the oldest with the newest.
+  assert.deepEqual(groupSources([other, c, a, b]), [
+    single, { url, archives: [a.archive, b.archive, c.archive], changes: diff('20261215115938', '20261216090000') },
+  ]);
+  // Nothing to compare: the same snapshot twice, a placeholder, or no archive.
+  assert.deepEqual(groupSources([b, { ...b }]), [{ url, archives: [b.archive], changes: null }]);
+  assert.equal(groupSources([snap('2026'), b])[0].changes, null);
+  assert.deepEqual(groupSources([{ url }]), [{ url, archives: [], changes: null }]);
+  // Unsafe links are never shown.
+  assert.deepEqual(groupSources([{ url: 'javascript:alert(1)' }]), []);
+  assert.deepEqual(groupSources([{ url, archive: 'javascript:alert(1)' }]), [{ url, archives: [], changes: null }]);
+  assert.deepEqual(groupSources(undefined), []);
 });

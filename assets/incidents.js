@@ -138,23 +138,28 @@ export function isSafeUrl(url) {
 const WAYBACK_SNAPSHOT = /^https?:\/\/web\.archive\.org\/web\/(\d{14})\/(.+)$/;
 
 /**
- * Wayback Machine page comparing a source's snapshot with the one before it, or
- * null when there is nothing to compare. A story updated in place is listed once
- * per snapshot with the same `url`; each later snapshot is compared with the
- * previous one. Placeholder archives without a full timestamp are ignored.
+ * Sources with a safe link, one per URL, in listed order. A story updated in
+ * place is listed in the data once per snapshot; here its `archives` are
+ * together, oldest first. `changes` is the Wayback Machine page comparing the
+ * oldest snapshot with the newest, or null when there are not two to compare.
+ * Placeholder archives without a full timestamp can't be compared.
  */
-export function changesUrl(source, sources) {
-  const snapshot = (s) => (s && s.archive ? s.archive.match(WAYBACK_SNAPSHOT) : null);
-  const current = snapshot(source);
-  if (!current) return null;
-  const [, newer, page] = current;
-  const older = sources
-    .filter((s) => s.url === source.url)
-    .map((s) => snapshot(s)?.[1])
-    .filter((time) => time && time < newer)
-    .sort()
-    .pop();
-  return older ? `https://web.archive.org/web/diff/${older}/${newer}/${page}` : null;
+export function groupSources(sources) {
+  const byUrl = new Map();
+  for (const { url, archive } of sources || []) {
+    if (!isSafeUrl(url)) continue;
+    if (!byUrl.has(url)) byUrl.set(url, new Set());
+    if (archive && isSafeUrl(archive)) byUrl.get(url).add(archive);
+  }
+  return [...byUrl].map(([url, set]) => {
+    const time = (archive) => archive.match(WAYBACK_SNAPSHOT)?.[1] || '';
+    const archives = [...set].sort((a, b) => (time(a) < time(b) ? -1 : time(a) > time(b) ? 1 : 0));
+    const dated = archives.filter(time);
+    const older = dated.length ? time(dated[0]) : '';
+    const [, newer, page] = dated.length ? dated.at(-1).match(WAYBACK_SNAPSHOT) : [];
+    const changes = older < newer ? `https://web.archive.org/web/diff/${older}/${newer}/${page}` : null;
+    return { url, archives, changes };
+  });
 }
 
 const INCIDENT_ID = /^[a-z]{3}-[0-9]{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?-[a-z]+$/;

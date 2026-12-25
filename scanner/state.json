@@ -106,31 +106,6 @@
  },
  "recent": [
   {
-   "issue": 153,
-   "key": "ottawapolice.ca/en/news/posts/ottawa-police-continue-impaired-driving-enforcement-as-charges-rise-in-2026",
-   "url": "https://www.ottawapolice.ca/en/news/posts/ottawa-police-continue-impaired-driving-enforcement-as-charges-rise-in-2026/",
-   "headline": "Ottawa Police Continue Impaired Driving Enforcement as Charges Rise in 2026",
-   "published": null,
-   "seenAt": "2026-12-21T17:55:18.404Z",
-   "tokens": [
-    "continue",
-    "impaired",
-    "driving",
-    "enforcement",
-    "charges",
-    "rise",
-    "2026"
-   ],
-   "streets": [
-    "crime prevention rd",
-    "operations centre rd"
-   ],
-   "outlets": [
-    "Ottawa Police news"
-   ],
-   "open": false
-  },
-  {
    "issue": 154,
    "key": "news.google.com/rss/articles/CBMiUEFVX3lxTE43R28zb1Q5YlZZSlJ5UVduTHM0cVhrTGVoSkpxRGdCdUtKaGpVUTdHV1E5b1U5RUk5LXY2bmx6RC1DTHZJZjd2ZFU2TVpfVmZs",
    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE43R28zb1Q5YlZZSlJ5UVduTHM0cVhrTGVoSkpxRGdCdUtKaGpVUTdHV1E5b1U5RUk5LXY2bmx6RC1DTHZJZjd2ZFU2TVpfVmZs?oc=5",
@@ -243,7 +218,7 @@
    "outlets": [
     "CBC"
    ],
-   "open": true
+   "open": false
   },
   {
    "issue": 169,
@@ -262,7 +237,8 @@
    "streets": [],
    "outlets": [
     "CBC"
-   ]
+   ],
+   "open": false
   },
   {
    "issue": 170,
@@ -281,13 +257,14 @@
    "streets": [],
    "outlets": [
     "CBC"
-   ]
+   ],
+   "open": false
   }
  ],
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-25T15:43:11.956Z"
+   "lastOk": "2026-12-25T21:18:56.177Z"
   },
   "ottawa-sun": {
    "failures": 18,
@@ -297,25 +274,25 @@
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-25T15:43:11.956Z"
+   "lastOk": "2026-12-25T21:18:56.177Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-25T15:43:11.956Z"
+   "lastOk": "2026-12-25T21:18:56.177Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2026-12-25T15:43:11.956Z"
+   "lastOk": "2026-12-25T21:18:56.177Z"
   },
   "ottawa-citizen": {
    "failures": 0,
    "lastError": "2026-12-24: HTTP 503",
-   "lastOk": "2026-12-25T15:43:11.956Z"
+   "lastOk": "2026-12-25T21:18:56.177Z"
   },
   "cbc-ottawa": {
    "failures": 0,
    "lastError": "2026-12-24: HTTP 503",
-   "lastOk": "2026-12-25T15:43:11.956Z"
+   "lastOk": "2026-12-25T21:18:56.177Z"
   },
   "google-news-en": {
    "failures": 0,

@@ -63,7 +63,8 @@
   "ottawapolice.ca/en/news/posts/seeking-public-assistance-to-identify-suspects-in-kanata-movie-theatre-assault": "2026-12-22",
   "news.google.com/rss/articles/CBMiUEFVX3lxTE9UbkkzYzItMTNTSVlwM05XYVA4RlJ4Vlc0U3BkQXIxS2xoeTlSNGJoZXJHSUFOSDJoUHFRUURHVjAyNUFaYmdZMFZadERkSmZn": "2026-12-24",
   "news.google.com/rss/articles/CBMiUEFVX3lxTE1Bd05Od1pWRTdlT0lJc3ZwZExJY2hGTGp1VWlPMlZSWElGcGdTT29kLXZ6QUQxRHZKTGloSmg0OW9lT2hMWnBtdm9qUUNLUjFT": "2026-12-24",
-  "news.google.com/rss/articles/CBMibEFVX3lxTE0yQWF6ZnBnbG9Md1YzYXNvNU54U3dteUpRSm9scUJWdUs4REhPa1EwN2NHM05rYmdLYzFvcjlGbVlRanNEWm4zdU11MG05UW1ULTRHZWF5d1ZnN0ZRUzZWdEpaREl1YWpKcUxrOQ": "2026-12-24"
+  "news.google.com/rss/articles/CBMibEFVX3lxTE0yQWF6ZnBnbG9Md1YzYXNvNU54U3dteUpRSm9scUJWdUs4REhPa1EwN2NHM05rYmdLYzFvcjlGbVlRanNEWm4zdU11MG05UW1ULTRHZWF5d1ZnN0ZRUzZWdEpaREl1YWpKcUxrOQ": "2026-12-24",
+  "news.google.com/rss/articles/CBMiUEFVX3lxTE1la3draWV2WDdkOTNVc1JDTXlnM1VaZ0tlR1dFMm9XSWJFeENLRUlURmliOFdGRHNrbUpLcTJnbm1NQTFib24tQmMtUU1ZQmEt": "2026-12-25"
  },
  "checked": {
   "ottawapolice.ca/en/news/posts/four-arrested-following-attempted-vehicle-thefts-in-south-manotick": "2026-12-12",
@@ -197,7 +198,7 @@
    "outlets": [
     "CBC"
    ],
-   "open": true
+   "open": false
   },
   {
    "issue": 167,
@@ -217,13 +218,34 @@
    "outlets": [
     "CBC"
    ],
-   "open": true
+   "open": false
+  },
+  {
+   "issue": 168,
+   "key": "news.google.com/rss/articles/CBMiUEFVX3lxTE1la3draWV2WDdkOTNVc1JDTXlnM1VaZ0tlR1dFMm9XSWJFeENLRUlURmliOFdGRHNrbUpLcTJnbm1NQTFib24tQmMtUU1ZQmEt",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1la3draWV2WDdkOTNVc1JDTXlnM1VaZ0tlR1dFMm9XSWJFeENLRUlURmliOFdGRHNrbUpLcTJnbm1NQTFib24tQmMtUU1ZQmEt?oc=5",
+   "headline": "Driver wanted for attempted murder after 'targeted' hit and run",
+   "published": "2026-12-25T02:03:05.000Z",
+   "seenAt": "2026-12-25T06:06:23.772Z",
+   "tokens": [
+    "driver",
+    "wanted",
+    "attempted",
+    "murder",
+    "targeted",
+    "hit",
+    "run"
+   ],
+   "streets": [],
+   "outlets": [
+    "CBC"
+   ]
   }
  ],
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-25T00:14:41.055Z"
+   "lastOk": "2026-12-25T06:06:23.772Z"
   },
   "ottawa-sun": {
    "failures": 18,
@@ -233,25 +255,25 @@
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-25T00:14:41.055Z"
+   "lastOk": "2026-12-25T06:06:23.772Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-25T00:14:41.055Z"
+   "lastOk": "2026-12-25T06:06:23.772Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2026-12-25T00:14:41.055Z"
+   "lastOk": "2026-12-25T06:06:23.772Z"
   },
   "ottawa-citizen": {
    "failures": 0,
    "lastError": "2026-12-24: HTTP 503",
-   "lastOk": "2026-12-25T00:14:41.055Z"
+   "lastOk": "2026-12-25T06:06:23.772Z"
   },
   "cbc-ottawa": {
    "failures": 0,
    "lastError": "2026-12-24: HTTP 503",
-   "lastOk": "2026-12-25T00:14:41.055Z"
+   "lastOk": "2026-12-25T06:06:23.772Z"
   },
   "google-news-en": {
    "failures": 0,

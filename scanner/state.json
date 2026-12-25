@@ -64,7 +64,10 @@
   "news.google.com/rss/articles/CBMiUEFVX3lxTE9UbkkzYzItMTNTSVlwM05XYVA4RlJ4Vlc0U3BkQXIxS2xoeTlSNGJoZXJHSUFOSDJoUHFRUURHVjAyNUFaYmdZMFZadERkSmZn": "2026-12-24",
   "news.google.com/rss/articles/CBMiUEFVX3lxTE1Bd05Od1pWRTdlT0lJc3ZwZExJY2hGTGp1VWlPMlZSWElGcGdTT29kLXZ6QUQxRHZKTGloSmg0OW9lT2hMWnBtdm9qUUNLUjFT": "2026-12-24",
   "news.google.com/rss/articles/CBMibEFVX3lxTE0yQWF6ZnBnbG9Md1YzYXNvNU54U3dteUpRSm9scUJWdUs4REhPa1EwN2NHM05rYmdLYzFvcjlGbVlRanNEWm4zdU11MG05UW1ULTRHZWF5d1ZnN0ZRUzZWdEpaREl1YWpKcUxrOQ": "2026-12-24",
-  "news.google.com/rss/articles/CBMiUEFVX3lxTE1la3draWV2WDdkOTNVc1JDTXlnM1VaZ0tlR1dFMm9XSWJFeENLRUlURmliOFdGRHNrbUpLcTJnbm1NQTFib24tQmMtUU1ZQmEt": "2026-12-25"
+  "news.google.com/rss/articles/CBMiUEFVX3lxTE1la3draWV2WDdkOTNVc1JDTXlnM1VaZ0tlR1dFMm9XSWJFeENLRUlURmliOFdGRHNrbUpLcTJnbm1NQTFib24tQmMtUU1ZQmEt": "2026-12-25",
+  "news.google.com/rss/articles/CBMiUEFVX3lxTFAyQVg4aXFHeXN5WUpmWkRicmhuUnA2X2FyN1o0amJZVkg2WWF2SkV6dmlOd3FfOEQzb292V3dLSDhSVkZjTkZaTThDbzg2MmFv": "2026-12-25",
+  "news.google.com/rss/articles/CBMipgFBVV95cUxPdkk2VHRITUZNYXpZdVlRR0hGR29GZEFWVUlabHhRVEVzZlRDUHdZR2FRSnV0NExQdE1YMy1jUmNnTmk1a3RudXloOVU5dHp1VnBOWC1YVElTSHltZlFBUVlmSV9uWVc4TndxUExzX1puZGQ2MjRPM1V1UnY3ZTdiS2l0WHFKTGNwcTloaDAxVldMY1FoYURXbF9wYm1Xa0hJUnZLcnhB": "2026-12-25",
+  "news.google.com/rss/articles/CBMiUEFVX3lxTE5EUGhyek43T2I4S1dYUGdWZHZJR3hxNHgxa3hhczhiNldENm9lMHB1N0pIWFUyWUdoUjVidUdTa0FpYTFvMkVnc1h2YWZkT29v": "2026-12-25"
  },
  "checked": {
   "ottawapolice.ca/en/news/posts/four-arrested-following-attempted-vehicle-thefts-in-south-manotick": "2026-12-12",
@@ -239,13 +242,52 @@
    "streets": [],
    "outlets": [
     "CBC"
+   ],
+   "open": true
+  },
+  {
+   "issue": 169,
+   "key": "news.google.com/rss/articles/CBMiUEFVX3lxTFAyQVg4aXFHeXN5WUpmWkRicmhuUnA2X2FyN1o0amJZVkg2WWF2SkV6dmlOd3FfOEQzb292V3dLSDhSVkZjTkZaTThDbzg2MmFv",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFAyQVg4aXFHeXN5WUpmWkRicmhuUnA2X2FyN1o0amJZVkg2WWF2SkV6dmlOd3FfOEQzb292V3dLSDhSVkZjTkZaTThDbzg2MmFv?oc=5",
+   "headline": "Man, dead after being struck by 2 vehicles in Newmarket, police say",
+   "published": "2026-12-23T03:39:49.000Z",
+   "seenAt": "2026-12-25T15:43:11.956Z",
+   "tokens": [
+    "dead",
+    "being",
+    "struck",
+    "vehicles",
+    "newmarket"
+   ],
+   "streets": [],
+   "outlets": [
+    "CBC"
+   ]
+  },
+  {
+   "issue": 170,
+   "key": "news.google.com/rss/articles/CBMipgFBVV95cUxPdkk2VHRITUZNYXpZdVlRR0hGR29GZEFWVUlabHhRVEVzZlRDUHdZR2FRSnV0NExQdE1YMy1jUmNnTmk1a3RudXloOVU5dHp1VnBOWC1YVElTSHltZlFBUVlmSV9uWVc4TndxUExzX1puZGQ2MjRPM1V1UnY3ZTdiS2l0WHFKTGNwcTloaDAxVldMY1FoYURXbF9wYm1Xa0hJUnZLcnhB",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPdkk2VHRITUZNYXpZdVlRR0hGR29GZEFWVUlabHhRVEVzZlRDUHdZR2FRSnV0NExQdE1YMy1jUmNnTmk1a3RudXloOVU5dHp1VnBOWC1YVElTSHltZlFBUVlmSV9uWVc4TndxUExzX1puZGQ2MjRPM1V1UnY3ZTdiS2l0WHFKTGNwcTloaDAxVldMY1FoYURXbF9wYm1Xa0hJUnZLcnhB?oc=5",
+   "headline": "Woman, dead after being struck by vehicle in Gatineau",
+   "published": "2026-12-25T14:22:09.000Z",
+   "seenAt": "2026-12-25T15:43:11.956Z",
+   "tokens": [
+    "dead",
+    "being",
+    "struck",
+    "vehicle",
+    "gatineau"
+   ],
+   "streets": [],
+   "outlets": [
+    "CBC"
    ]
   }
  ],
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-25T06:06:23.772Z"
+   "lastOk": "2026-12-25T15:43:11.956Z"
   },
   "ottawa-sun": {
    "failures": 18,
@@ -255,25 +297,25 @@
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-25T06:06:23.772Z"
+   "lastOk": "2026-12-25T15:43:11.956Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-25T06:06:23.772Z"
+   "lastOk": "2026-12-25T15:43:11.956Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2026-12-25T06:06:23.772Z"
+   "lastOk": "2026-12-25T15:43:11.956Z"
   },
   "ottawa-citizen": {
    "failures": 0,
    "lastError": "2026-12-24: HTTP 503",
-   "lastOk": "2026-12-25T06:06:23.772Z"
+   "lastOk": "2026-12-25T15:43:11.956Z"
   },
   "cbc-ottawa": {
    "failures": 0,
    "lastError": "2026-12-24: HTTP 503",
-   "lastOk": "2026-12-25T06:06:23.772Z"
+   "lastOk": "2026-12-25T15:43:11.956Z"
   },
   "google-news-en": {
    "failures": 0,

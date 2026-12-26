@@ -69,7 +69,8 @@
   "news.google.com/rss/articles/CBMipgFBVV95cUxPdkk2VHRITUZNYXpZdVlRR0hGR29GZEFWVUlabHhRVEVzZlRDUHdZR2FRSnV0NExQdE1YMy1jUmNnTmk1a3RudXloOVU5dHp1VnBOWC1YVElTSHltZlFBUVlmSV9uWVc4TndxUExzX1puZGQ2MjRPM1V1UnY3ZTdiS2l0WHFKTGNwcTloaDAxVldMY1FoYURXbF9wYm1Xa0hJUnZLcnhB": "2026-12-25",
   "news.google.com/rss/articles/CBMiUEFVX3lxTE5EUGhyek43T2I4S1dYUGdWZHZJR3hxNHgxa3hhczhiNldENm9lMHB1N0pIWFUyWUdoUjVidUdTa0FpYTFvMkVnc1h2YWZkT29v": "2026-12-25",
   "news.google.com/rss/articles/CBMibEFVX3lxTE5yS3hmUi1XeXByTDRIMzFiRGNvWlVXeVYxbE03d19Oalc5bDNyS29NZDdXcGJXVjBiNjBVcWRaRGZmZEFWRkdhaWtPdXczazVCT0FxSURmRE8ybU9fcEZJQWpILWtXaFJEVDNwbw": "2026-12-25",
-  "news.google.com/rss/articles/CBMiUEFVX3lxTE1tR0dhZmpTRG56VWR6cW9RdXB0dHBqMWJLbTc1UjkzcEREdWgwUm40X3NVc0IwUGRxT3dBWXJzcWxMdndUR1lTZWVvNTFlWlJW": "2026-12-26"
+  "news.google.com/rss/articles/CBMiUEFVX3lxTE1tR0dhZmpTRG56VWR6cW9RdXB0dHBqMWJLbTc1UjkzcEREdWgwUm40X3NVc0IwUGRxT3dBWXJzcWxMdndUR1lTZWVvNTFlWlJW": "2026-12-26",
+  "news.google.com/rss/articles/CBMibEFVX3lxTE5PQm0wYWYtVVlWWmVxR3hfUFJxaVhTNWMySTctNkFPZTYtSi1WMXdBa0pJRFJKZXlfQjRmR2VYMWFESDEwMnVPYlR0M2dTWEdDOVBCdnRWbktyaHFwa0FXSXNNdVk2eURWbWJIMA": "2026-12-26"
  },
  "checked": {
   "ottawapolice.ca/en/news/posts/four-arrested-following-attempted-vehicle-thefts-in-south-manotick": "2026-12-12",
@@ -107,34 +108,6 @@
   "ottawapolice.ca/en/news/posts/fatal-fire-investigation-on-springland-drive": "2026-12-24"
  },
  "recent": [
-  {
-   "issue": 156,
-   "key": "ottawapolice.ca/en/news/posts/seeking-public-assistance-to-identify-suspects-in-kanata-movie-theatre-assault",
-   "url": "https://www.ottawapolice.ca/en/news/posts/seeking-public-assistance-to-identify-suspects-in-kanata-movie-theatre-assault/",
-   "headline": "Seeking public assistance to identify suspects in Kanata movie theatre assault",
-   "published": null,
-   "seenAt": "2026-12-22T19:18:59.655Z",
-   "tokens": [
-    "seeking",
-    "public",
-    "assistance",
-    "identify",
-    "suspects",
-    "kanata",
-    "movie",
-    "theatre",
-    "assault"
-   ],
-   "streets": [
-    "crime prevention rd",
-    "operations centre rd",
-    "kanata ave"
-   ],
-   "outlets": [
-    "Ottawa Police news"
-   ],
-   "open": false
-  },
   {
    "issue": 166,
    "key": "news.google.com/rss/articles/CBMiUEFVX3lxTE9UbkkzYzItMTNTSVlwM05XYVA4RlJ4Vlc0U3BkQXIxS2xoeTlSNGJoZXJHSUFOSDJoUHFRUURHVjAyNUFaYmdZMFZadERkSmZn",
@@ -269,7 +242,7 @@
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-26T14:53:58.298Z"
+   "lastOk": "2026-12-26T20:07:46.275Z"
   },
   "ottawa-sun": {
    "failures": 18,
@@ -279,25 +252,25 @@
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-26T14:53:58.298Z"
+   "lastOk": "2026-12-26T20:07:46.275Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-26T14:53:58.298Z"
+   "lastOk": "2026-12-26T20:07:46.275Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2026-12-26T14:53:58.298Z"
+   "lastOk": "2026-12-26T20:07:46.275Z"
   },
   "ottawa-citizen": {
    "failures": 0,
    "lastError": "2026-12-24: HTTP 503",
-   "lastOk": "2026-12-26T14:53:58.298Z"
+   "lastOk": "2026-12-26T20:07:46.275Z"
   },
   "cbc-ottawa": {
    "failures": 0,
    "lastError": "2026-12-24: HTTP 503",
-   "lastOk": "2026-12-26T14:53:58.298Z"
+   "lastOk": "2026-12-26T20:07:46.275Z"
   },
   "google-news-en": {
    "failures": 0,

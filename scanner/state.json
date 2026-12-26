@@ -262,13 +262,14 @@
    "streets": [],
    "outlets": [
     "CBC"
-   ]
+   ],
+   "open": false
   }
  ],
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-26T05:51:51.705Z"
+   "lastOk": "2026-12-26T14:53:58.298Z"
   },
   "ottawa-sun": {
    "failures": 18,
@@ -278,25 +279,25 @@
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-26T05:51:51.705Z"
+   "lastOk": "2026-12-26T14:53:58.298Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-26T05:51:51.705Z"
+   "lastOk": "2026-12-26T14:53:58.298Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2026-12-26T05:51:51.705Z"
+   "lastOk": "2026-12-26T14:53:58.298Z"
   },
   "ottawa-citizen": {
    "failures": 0,
    "lastError": "2026-12-24: HTTP 503",
-   "lastOk": "2026-12-26T05:51:51.705Z"
+   "lastOk": "2026-12-26T14:53:58.298Z"
   },
   "cbc-ottawa": {
    "failures": 0,
    "lastError": "2026-12-24: HTTP 503",
-   "lastOk": "2026-12-26T05:51:51.705Z"
+   "lastOk": "2026-12-26T14:53:58.298Z"
   },
   "google-news-en": {
    "failures": 0,

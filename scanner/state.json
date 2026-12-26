@@ -70,7 +70,8 @@
   "news.google.com/rss/articles/CBMiUEFVX3lxTE5EUGhyek43T2I4S1dYUGdWZHZJR3hxNHgxa3hhczhiNldENm9lMHB1N0pIWFUyWUdoUjVidUdTa0FpYTFvMkVnc1h2YWZkT29v": "2026-12-25",
   "news.google.com/rss/articles/CBMibEFVX3lxTE5yS3hmUi1XeXByTDRIMzFiRGNvWlVXeVYxbE03d19Oalc5bDNyS29NZDdXcGJXVjBiNjBVcWRaRGZmZEFWRkdhaWtPdXczazVCT0FxSURmRE8ybU9fcEZJQWpILWtXaFJEVDNwbw": "2026-12-25",
   "news.google.com/rss/articles/CBMiUEFVX3lxTE1tR0dhZmpTRG56VWR6cW9RdXB0dHBqMWJLbTc1UjkzcEREdWgwUm40X3NVc0IwUGRxT3dBWXJzcWxMdndUR1lTZWVvNTFlWlJW": "2026-12-26",
-  "news.google.com/rss/articles/CBMibEFVX3lxTE5PQm0wYWYtVVlWWmVxR3hfUFJxaVhTNWMySTctNkFPZTYtSi1WMXdBa0pJRFJKZXlfQjRmR2VYMWFESDEwMnVPYlR0M2dTWEdDOVBCdnRWbktyaHFwa0FXSXNNdVk2eURWbWJIMA": "2026-12-26"
+  "news.google.com/rss/articles/CBMibEFVX3lxTE5PQm0wYWYtVVlWWmVxR3hfUFJxaVhTNWMySTctNkFPZTYtSi1WMXdBa0pJRFJKZXlfQjRmR2VYMWFESDEwMnVPYlR0M2dTWEdDOVBCdnRWbktyaHFwa0FXSXNNdVk2eURWbWJIMA": "2026-12-26",
+  "news.google.com/rss/articles/CBMibEFVX3lxTE9ycjJaWFhDYVBmeHc0elI4Q1JCNzZTMjRtLXB3ZUdMVWtGOU9uMFQ1V0p2eWg1eHQ2dWRIN2pSeWFmSndpbEhYdTNfU2ZWd29TOUw3Zm1IV29Eazh3TWVRY0YxVnhFVlVmZ1Rvcw": "2026-12-26"
  },
  "checked": {
   "ottawapolice.ca/en/news/posts/four-arrested-following-attempted-vehicle-thefts-in-south-manotick": "2026-12-12",
@@ -242,7 +243,7 @@
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-26T20:07:46.275Z"
+   "lastOk": "2026-12-26T23:39:45.320Z"
   },
   "ottawa-sun": {
    "failures": 18,
@@ -252,25 +253,26 @@
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-26T20:07:46.275Z"
+   "lastOk": "2026-12-26T23:39:45.320Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-26T20:07:46.275Z"
+   "lastOk": "2026-12-26T23:39:45.320Z"
   },
   "ottawa-police": {
-   "failures": 0,
-   "lastOk": "2026-12-26T20:07:46.275Z"
+   "failures": 1,
+   "lastOk": "2026-12-26T20:07:46.275Z",
+   "lastError": "2026-12-26: fetch failed"
   },
   "ottawa-citizen": {
    "failures": 0,
    "lastError": "2026-12-24: HTTP 503",
-   "lastOk": "2026-12-26T20:07:46.275Z"
+   "lastOk": "2026-12-26T23:39:45.320Z"
   },
   "cbc-ottawa": {
    "failures": 0,
    "lastError": "2026-12-24: HTTP 503",
-   "lastOk": "2026-12-26T20:07:46.275Z"
+   "lastOk": "2026-12-26T23:39:45.320Z"
   },
   "google-news-en": {
    "failures": 0,

@@ -67,7 +67,8 @@
   "news.google.com/rss/articles/CBMiUEFVX3lxTE1la3draWV2WDdkOTNVc1JDTXlnM1VaZ0tlR1dFMm9XSWJFeENLRUlURmliOFdGRHNrbUpLcTJnbm1NQTFib24tQmMtUU1ZQmEt": "2026-12-25",
   "news.google.com/rss/articles/CBMiUEFVX3lxTFAyQVg4aXFHeXN5WUpmWkRicmhuUnA2X2FyN1o0amJZVkg2WWF2SkV6dmlOd3FfOEQzb292V3dLSDhSVkZjTkZaTThDbzg2MmFv": "2026-12-25",
   "news.google.com/rss/articles/CBMipgFBVV95cUxPdkk2VHRITUZNYXpZdVlRR0hGR29GZEFWVUlabHhRVEVzZlRDUHdZR2FRSnV0NExQdE1YMy1jUmNnTmk1a3RudXloOVU5dHp1VnBOWC1YVElTSHltZlFBUVlmSV9uWVc4TndxUExzX1puZGQ2MjRPM1V1UnY3ZTdiS2l0WHFKTGNwcTloaDAxVldMY1FoYURXbF9wYm1Xa0hJUnZLcnhB": "2026-12-25",
-  "news.google.com/rss/articles/CBMiUEFVX3lxTE5EUGhyek43T2I4S1dYUGdWZHZJR3hxNHgxa3hhczhiNldENm9lMHB1N0pIWFUyWUdoUjVidUdTa0FpYTFvMkVnc1h2YWZkT29v": "2026-12-25"
+  "news.google.com/rss/articles/CBMiUEFVX3lxTE5EUGhyek43T2I4S1dYUGdWZHZJR3hxNHgxa3hhczhiNldENm9lMHB1N0pIWFUyWUdoUjVidUdTa0FpYTFvMkVnc1h2YWZkT29v": "2026-12-25",
+  "news.google.com/rss/articles/CBMibEFVX3lxTE5yS3hmUi1XeXByTDRIMzFiRGNvWlVXeVYxbE03d19Oalc5bDNyS29NZDdXcGJXVjBiNjBVcWRaRGZmZEFWRkdhaWtPdXczazVCT0FxSURmRE8ybU9fcEZJQWpILWtXaFJEVDNwbw": "2026-12-25"
  },
  "checked": {
   "ottawapolice.ca/en/news/posts/four-arrested-following-attempted-vehicle-thefts-in-south-manotick": "2026-12-12",
@@ -105,28 +106,6 @@
   "ottawapolice.ca/en/news/posts/fatal-fire-investigation-on-springland-drive": "2026-12-24"
  },
  "recent": [
-  {
-   "issue": 154,
-   "key": "news.google.com/rss/articles/CBMiUEFVX3lxTE43R28zb1Q5YlZZSlJ5UVduTHM0cVhrTGVoSkpxRGdCdUtKaGpVUTdHV1E5b1U5RUk5LXY2bmx6RC1DTHZJZjd2ZFU2TVpfVmZs",
-   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE43R28zb1Q5YlZZSlJ5UVduTHM0cVhrTGVoSkpxRGdCdUtKaGpVUTdHV1E5b1U5RUk5LXY2bmx6RC1DTHZJZjd2ZFU2TVpfVmZs?oc=5",
-   "headline": "4 teens hit after Montreal driver loses consciousness at the wheel, police say",
-   "published": "2026-12-21T22:07:37.000Z",
-   "seenAt": "2026-12-22T02:08:44.477Z",
-   "tokens": [
-    "teens",
-    "hit",
-    "montreal",
-    "driver",
-    "loses",
-    "consciousness",
-    "wheel"
-   ],
-   "streets": [],
-   "outlets": [
-    "CBC"
-   ],
-   "open": false
-  },
   {
    "issue": 156,
    "key": "ottawapolice.ca/en/news/posts/seeking-public-assistance-to-identify-suspects-in-kanata-movie-theatre-assault",
@@ -264,7 +243,7 @@
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-25T21:18:56.177Z"
+   "lastOk": "2026-12-26T02:43:15.234Z"
   },
   "ottawa-sun": {
    "failures": 18,
@@ -274,25 +253,25 @@
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-25T21:18:56.177Z"
+   "lastOk": "2026-12-26T02:43:15.234Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-25T21:18:56.177Z"
+   "lastOk": "2026-12-26T02:43:15.234Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2026-12-25T21:18:56.177Z"
+   "lastOk": "2026-12-26T02:43:15.234Z"
   },
   "ottawa-citizen": {
    "failures": 0,
    "lastError": "2026-12-24: HTTP 503",
-   "lastOk": "2026-12-25T21:18:56.177Z"
+   "lastOk": "2026-12-26T02:43:15.234Z"
   },
   "cbc-ottawa": {
    "failures": 0,
    "lastError": "2026-12-24: HTTP 503",
-   "lastOk": "2026-12-25T21:18:56.177Z"
+   "lastOk": "2026-12-26T02:43:15.234Z"
   },
   "google-news-en": {
    "failures": 0,

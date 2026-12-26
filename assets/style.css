@@ -318,3 +318,62 @@ body.map-page { max-width: 72rem; }
 .data-page .downloads li { margin-bottom: 0.75rem; }
 .data-page .fields dt { margin-top: 0.875rem; font-weight: 600; }
 .data-page .fields dd { margin: 0.25rem 0 0 1.25rem; }
+
+/* Year in review page */
+.year-page { --person: #8a8a8a; }
+@media (prefers-color-scheme: dark) { .year-page { --person: #7a7a7a; } }
+.year-page h1 { margin: 2rem 0 0.5rem; font-size: 2.25rem; line-height: 1.1; text-align: center; }
+.year-page h2 { margin: 2.5rem 0 0.75rem; font-size: 1.375rem; }
+.year-summary { padding-bottom: 1.75rem; text-align: center; border-bottom: 1px solid var(--rule); }
+.year-lead { max-width: 30rem; margin: 0 auto; font-size: 1.125rem; }
+.year-page .year-stat-number { font-size: clamp(4rem, 20vw, 6rem); }
+.year-asof { margin: 0.5rem 0 0; font-weight: 600; }
+.year-caveat { margin: 0.75rem 0 0; color: var(--muted); font-size: 0.9rem; }
+.year-summary .year-caveat { max-width: 32rem; margin-inline: auto; }
+.year-facts { margin: 1rem 0 0; padding-left: 1.25rem; }
+.year-facts li { margin-bottom: 0.25rem; }
+
+.person { display: block; width: 0.875rem; height: 0.875rem; border-radius: 2px; background: var(--person); }
+.person-killed { background: var(--accent); }
+.person-injured { background: var(--person); }
+.month-chart { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; margin-top: 1rem; }
+.month {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  align-self: stretch;
+  gap: 0.25rem;
+  padding: 0.25rem 0;
+  font: inherit;
+  color: var(--fg);
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.month:hover, .month:focus-visible { background: var(--card); }
+.month-stack { display: flex; flex-direction: column-reverse; gap: 2px; width: min(1.75rem, 78%); }
+.month-stack .person { width: 100%; }
+.month-total { font-size: 0.9rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.month-name { width: 100%; padding-top: 0.25rem; border-top: 1px solid var(--muted); color: var(--muted); font-size: 0.9rem; }
+.month-tip { min-height: 1.5em; margin: 0.5rem 0 0; font-size: 0.95rem; text-align: center; }
+
+.mode-list { list-style: none; margin: 0; padding: 0; }
+.mode-list li { margin-bottom: 1rem; }
+.mode-label { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.4rem; margin: 0 0 0.25rem; font-weight: 600; }
+.mode-numbers { margin-left: auto; font-weight: 400; }
+.mode-bar { display: flex; gap: 2px; height: 1rem; }
+.mode-bar span { min-width: 3px; }
+.mode-bar span:last-child { border-radius: 0 4px 4px 0; }
+
+.year-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.year-table th, .year-table td { padding: 0.5rem 0.25rem; border-bottom: 1px solid var(--rule); text-align: right; }
+.year-table th:first-child { text-align: left; }
+.year-table tbody th { font-weight: 400; }
+.year-table thead th { color: var(--muted); font-size: 0.9rem; }
+.ward-name { display: flex; }
+.ward-number { flex: 0 0 2rem; color: var(--muted); }
+.year-details { margin-top: 1rem; }
+.year-details summary { padding: 0.5rem 0; color: var(--link); cursor: pointer; }
+.year-video { display: block; width: min(100%, 20rem); height: auto; margin: 0 auto; border-radius: 6px; background: var(--card); }

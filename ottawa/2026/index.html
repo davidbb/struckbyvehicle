@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026 in review: Struck by Vehicle, Ottawa</title>
+  <meta name="description" content="A year of traffic violence in Ottawa: the people outside vehicles whom drivers killed and injured in 2026, by month, by ward and by how they were travelling.">
+  <link rel="canonical" href="https://struckbyvehicle.ca/ottawa/2026/">
+  <link rel="alternate" type="application/rss+xml" title="Struck by Vehicle: Ottawa, new incidents" href="https://struckbyvehicle.ca/ottawa/feed.xml">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script type="module" src="../../assets/year.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#year-app">Skip to content</a>
+
+  <header class="site-header">
+    <p class="site-name">Struck by Vehicle <span aria-hidden="true">·</span> Ottawa</p>
+    <nav class="site-nav" aria-label="Pages">
+      <a href="../">Incidents</a>
+      <a href="../map/">Map</a>
+      <a href="../data/">Data</a>
+    </nav>
+  </header>
+
+  <main id="year-app" class="year-page" data-year="2026" data-city="Ottawa" data-src="../../data/ottawa.json" data-wards="../../assets/map/ottawa-wards.geojson" data-map="../map/">
+    <h1>2026 in review</h1>
+    <p class="status" id="status" role="status">Loading incidents…</p>
+    <noscript><p class="status">This page needs JavaScript to count the incidents. The raw data is in <a href="../../data/ottawa.json">ottawa.json</a>.</p></noscript>
+
+    <div id="year-content" hidden>
+      <section class="year-summary" aria-label="Totals">
+        <p class="year-lead" id="year-lead"></p>
+        <div class="year-totals">
+          <div class="year-stat">
+            <p class="year-stat-label">People killed</p>
+            <p class="year-stat-number year-stat-killed" id="killed-count"></p>
+          </div>
+          <div class="year-stat">
+            <p class="year-stat-label">People injured</p>
+            <p class="year-stat-number" id="injured-count"></p>
+          </div>
+        </div>
+        <p class="year-asof" id="year-asof"></p>
+        <p class="year-caveat">These are only the incidents documented by news, police, paramedics or the City. Others may never have been reported publicly, so the real numbers are probably higher. &ldquo;Injured&rdquo; means everyone struck who survived. <a href="../about/">How we count</a></p>
+      </section>
+
+      <section aria-labelledby="months-heading">
+        <h2 id="months-heading">Month by month</h2>
+        <ul class="legend-list">
+          <li><span class="person person-killed"></span>1 person killed</li>
+          <li><span class="person"></span>1 person injured</li>
+        </ul>
+        <div class="month-chart" id="month-chart" role="group" aria-label="People struck each month"></div>
+        <p class="month-tip" id="month-tip" role="status">Tap a month for its numbers.</p>
+        <ul class="year-facts" id="year-facts"></ul>
+        <p class="year-caveat">More people in a month can mean more news coverage, not only more violence. Older incidents are also harder to find after the fact.</p>
+        <details class="year-details">
+          <summary>Show the months as a table</summary>
+          <table class="year-table">
+            <thead><tr><th scope="col">Month</th><th scope="col">Incidents</th><th scope="col">Killed</th><th scope="col">Injured</th></tr></thead>
+            <tbody id="month-table"></tbody>
+          </table>
+        </details>
+      </section>
+
+      <section aria-labelledby="modes-heading">
+        <h2 id="modes-heading">Who drivers struck</h2>
+        <ul class="mode-list" id="mode-list"></ul>
+      </section>
+
+      <section id="wards" aria-labelledby="wards-heading" hidden>
+        <h2 id="wards-heading">Ward by ward</h2>
+        <p>Choose a ward to see its incidents on the map.</p>
+        <table class="year-table">
+          <thead><tr><th scope="col">Ward</th><th scope="col">Killed</th><th scope="col">Injured</th></tr></thead>
+          <tbody id="ward-table"></tbody>
+        </table>
+        <div id="ward-notes"></div>
+      </section>
+
+      <section aria-labelledby="video-heading">
+        <h2 id="video-heading">The year in 60 seconds</h2>
+        <video class="year-video" controls playsinline preload="none" width="1080" height="1920" poster="timelapse.jpg" aria-label="Timelapse map of every documented incident in Ottawa in 2026, in date order">
+          <source src="timelapse.mp4" type="video/mp4">
+        </video>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Every incident links to a public source. <a href="../">See the full list</a> <span aria-hidden="true">·</span> <a href="../about/">About and how we count</a> <span aria-hidden="true">·</span> <a href="../data/">Download the data</a></p>
+    <p>Ward boundaries contain information licensed under the Open Government Licence &ndash; City of Ottawa.</p>
+  </footer>
+  <script data-goatcounter="https://struckbyvehicle.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

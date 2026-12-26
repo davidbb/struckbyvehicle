@@ -456,7 +456,7 @@ David then checks the issue against the story and adds `approved`, as for any ot
 
 **Model and cost.** The model and effort are in `config/prefill.json`, currently Claude Haiku 5.5, at an estimated tenth of a US cent per story. API use is prepaid; with auto-reload off in the Console, the credit bought is the spending cap.
 
-**Checking accuracy.** Actions › Check pre-fill accuracy runs it on incidents already logged and compares the answers with ours, changing nothing. Run it after changing the model or the instructions. Its "coordinates only" option tests just the map lookup, without calling Claude; keep it to about 10 at a time, because the free servers limit bursts. In the first run (Claude Haiku 5.5, 30 incidents, December 2026), date and counts agreed on all 29 compared, mode on 28, severity on 26 and location on 25.
+**Accuracy.** Before launch, a temporary workflow ran it on 30 incidents already logged and compared the answers with ours. In the final run (Claude Haiku 5.5, December 23, 2026), date, mode and counts agreed on all 30, severity on 28 and location on 26. That workflow has been removed; to repeat the check after changing the model or the instructions, restore `check-prefill.yml` and `check-prefill.js` from the git history.
 
 **Limits.** Google News links (Citizen and CBC candidates) have to be replaced with the outlet's own link first. Some sites may block the fetch, and the comment then says so. To retry, add the label again; it comes off by itself when nothing was filled in.
 

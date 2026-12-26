@@ -4,7 +4,6 @@ import { readFileSync } from 'node:fs';
 import { articleFromHtml, articlePrompt, extractIncidents, fetchArticle, claudeClient, PrefillError } from '../scripts/read-article.js';
 import { findIntersection, intersectionQuery, streetVariants } from '../scripts/find-intersection.js';
 import { run, plain, formAnswers, fillBlankFields, alreadyLogged, copiesArticle, reportBody } from '../scripts/prefill-issue.js';
-import { compare, bestMatch, check, checkCoordinates, reportMarkdown, streetsIn } from '../scripts/check-prefill.js';
 import { addIncident, parseIssueForm, readForm } from '../scripts/issue-entry.js';
 import { validateIncidents } from '../scripts/validate.js';
 import { issueBody } from '../scripts/scan-feeds.js';
@@ -266,23 +265,6 @@ test('intersections come from OpenStreetMap, or not at all', async () => {
   const busy = async (url) => { asked.push(url); return new Response('', { status: 502 }); };
   await assert.rejects(findIntersection(['Bank Street', 'Gladstone Avenue'], bounds, busy, async () => {}), /HTTP 502/);
   assert.equal(asked.length, 3);
-});
-
-test('the accuracy check compares like with like', async () => {
-  const entry = { id: 'x', date: '2026-12-20', mode: 'pedestrian', location: 'Example Street near Sample Avenue', severity: 'injured' };
-  assert.ok(Object.values(compare(entry, incident())).every(Boolean));
-  assert.equal(compare(entry, incident({ severity: 'serious' })).severity, false);
-  assert.equal(bestMatch(entry, [incident({ location: 'Other Rd' }), incident()]).location, 'Example St at Sample Ave');
-  const logged = { ...entry, lat: 45.42, lng: -75.697, sources: [{ url: URL1 }] };
-  const report = await check([logged], {
-    config: CONFIG, today: TODAY, log: () => {}, readArticle: async ({ url }) => ({ url, text: LONG }),
-    extract: async () => ({ result: { relevant: true, reason: '', incidents: [incident({ severity: 'serious' })] }, usage: { input_tokens: 5, output_tokens: 2 } }),
-  });
-  const md = reportMarkdown(report, CONFIG);
-  assert.match(md, /severity \| 0 of 1/);
-  assert.deepEqual(streetsIn('Donald Street near St. Laurent Boulevard'), ['Donald Street', 'St. Laurent Boulevard']);
-  assert.deepEqual(streetsIn('Laurier Ave E at Nicholas St'), ['Laurier Ave', 'Nicholas St']);
-  assert.match(await checkCoordinates([logged], { pause: 0, locate: async () => null }), /left blank/);
 });
 
 test('issue bodies list the same labels the workflow and docs use', () => {

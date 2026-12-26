@@ -1,6 +1,5 @@
 // Reads a news story or police release and has Claude pick out the incident
-// fields. Used by scripts/prefill-issue.js (issues with the `llm` label) and
-// scripts/check-prefill.js (accuracy check against entries already logged).
+// fields. Used by scripts/prefill-issue.js (issues with the `llm` label).
 //
 // The article is untrusted text: the model gets it as data and has no tools, its
 // answer must match SCHEMA, and prefill-issue.js cleans every value before it

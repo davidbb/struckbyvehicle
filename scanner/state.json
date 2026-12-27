@@ -223,7 +223,7 @@
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-27T15:20:31.739Z"
+   "lastOk": "2026-12-27T20:39:50.861Z"
   },
   "ottawa-sun": {
    "failures": 18,
@@ -233,26 +233,26 @@
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-27T15:20:31.739Z"
+   "lastOk": "2026-12-27T20:39:50.861Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-27T15:20:31.739Z"
+   "lastOk": "2026-12-27T20:39:50.861Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2026-12-27T15:20:31.739Z",
+   "lastOk": "2026-12-27T20:39:50.861Z",
    "lastError": "2026-12-26: fetch failed"
   },
   "ottawa-citizen": {
    "failures": 0,
    "lastError": "2026-12-24: HTTP 503",
-   "lastOk": "2026-12-27T15:20:31.739Z"
+   "lastOk": "2026-12-27T20:39:50.861Z"
   },
   "cbc-ottawa": {
    "failures": 0,
    "lastError": "2026-12-24: HTTP 503",
-   "lastOk": "2026-12-27T15:20:31.739Z"
+   "lastOk": "2026-12-27T20:39:50.861Z"
   },
   "google-news-en": {
    "failures": 0,

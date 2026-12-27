@@ -27,7 +27,7 @@ test('only published incidents, oldest first, including those without coordinate
   assert.deepEqual(lines.slice(1).map((l) => l.split(',')[0]), ['ott-2026-01-04-a', 'ott-2026-02-a', 'ott-2026-03-01-a']);
 });
 
-test('unknown is an empty cell; people counts and every source are filled in', () => {
+test('unknown is an empty cell; people totals and every source are filled in', () => {
   const [, row] = parse(toCsv([inc('2026-03-01', {
     count: 3, severity: 'killed', killed: 1,
     sources: [{ url: 'https://a.example/1', archive: 'https://web.archive.org/web/1/https://a.example/1' }, { url: 'https://b.example/2', archive: 'https://web.archive.org/web/2/https://b.example/2' }],

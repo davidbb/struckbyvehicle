@@ -19,7 +19,7 @@ test('only published incidents with coordinates become features', () => {
   assert.deepEqual(fc.features.map((f) => f.id), ['ott-2026-01-01-a', 'ott-2026-02-a']);
 });
 
-test('a feature has [lng, lat], the first source, a permalink and people counts', () => {
+test('a feature has [lng, lat], the first source, a permalink and people totals', () => {
   const [f] = toFeatureCollection([inc('2026-03-01', { count: 3, severity: 'killed', killed: 1, location: 'Bank St' })]).features;
   assert.deepEqual(f.geometry, { type: 'Point', coordinates: [-75.69, 45.42] });
   assert.equal(f.properties.source, 'https://news.example/first');

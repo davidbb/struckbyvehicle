@@ -78,7 +78,7 @@ export async function renderPng(svg) {
 
 /**
  * Puts the preview tags into a page's <head>, replacing earlier ones. The
- * image URL carries ?v=<year>-<killed>-<injured> so caches pick up new counts.
+ * image URL carries ?v=<year>-<killed>-<injured> so caches pick up new totals.
  */
 export function withPreviewTags(html, { title, description, url, image, alt }) {
   const tags = [

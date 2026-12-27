@@ -159,7 +159,7 @@ The page loads one events file and computes everything in the browser:
 
 - **Days since** = days between today and the most recent `date`, both in Ottawa's time zone (`America/Toronto`). Only entries with a full `YYYY-MM-DD` date count. Month-only dates (`YYYY-MM`) are listed but excluded from days-since.
 - Entries with `status: unverified` or `status: retracted` are excluded from the list, the map and days-since.
-- Counts (for example, incidents this year) are computed from the same filtered set.
+- Totals (for example, incidents this year) are computed from the same filtered set.
 - **Yearly counters** count people, not incidents: people killed and people injured this year so far. Killed is `killed` (or 1 when `severity` is `killed` and one person was struck); injured is everyone else struck, whatever the reported severity, including none. Month-only dates count toward their year. From the second tracked year on, each number also shows the total up to the same date last year (Feb 29 compares with Feb 28; month-only dates count once their month has ended), plus last year's full totals.
 
 ### Search engines and analytics
@@ -456,7 +456,7 @@ David then checks the issue against the story and adds `approved`, as for any ot
 
 **Model and cost.** The model and effort are in `config/prefill.json`, currently Claude Haiku 5.5, at an estimated tenth of a US cent per story. API use is prepaid; with auto-reload off in the Console, the credit bought is the spending cap.
 
-**Accuracy.** Before launch, a temporary workflow ran it on 30 incidents already logged and compared the answers with ours. In the final run (Claude Haiku 5.5, December 23, 2026), date, mode and counts agreed on all 30, severity on 28 and location on 26. That workflow has been removed; to repeat the check after changing the model or the instructions, restore `check-prefill.yml` and `check-prefill.js` from the git history.
+**Accuracy.** Before launch, a temporary workflow ran it on 30 incidents already logged and compared the answers with ours. In the final run (Claude Haiku 5.5, December 23, 2026), date, mode and number of people agreed on all 30, severity on 28 and location on 26. That workflow has been removed; to repeat the check after changing the model or the instructions, restore `check-prefill.yml` and `check-prefill.js` from the git history.
 
 **Limits.** Google News links (Citizen and CBC candidates) have to be replaced with the outlet's own link first. Some sites may block the fetch, and the comment then says so. To retry, add the label again; it comes off by itself when nothing was filled in.
 
@@ -476,7 +476,7 @@ David then checks the issue against the story and adds `approved`, as for any ot
 
 The 2026 backfill (47 incidents from January 1 to the launch) was researched in batches, reviewed by David and added in one pull request (#5) at launch, with placeholder archive links that *Archiving sources in bulk* then replaced. Coordinates were added afterwards in separate pull requests. Incidents found later, including ones spotted in other people's datasets, go through the normal issue flow; new incidents dated more than 30 days back aren't posted to Bluesky.
 
-Published 2026 counts from news coverage and the police are used as a cross-check: if the dataset's count for a period is below the reported figure, there are missed incidents to find. The about page lists related projects that track the same thing.
+Published 2026 totals from news coverage and the police are used as a cross-check: if the dataset's total for a period is below the reported figure, there are missed incidents to find. The about page lists related projects that track the same thing.
 
 ## 9. Future
 

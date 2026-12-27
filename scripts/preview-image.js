@@ -22,21 +22,23 @@ const FONTS = ['Inter-Bold.otf', 'Inter-Regular.otf'].map((f) => join(root, 'scr
 
 // Pages that carry the preview tags, per city.
 export const CITY_PAGES = {
-  ottawa: { name: 'Ottawa', trackingYear: 2026, image: 'assets/og/ottawa.png', pages: ['index.html', 'ottawa/index.html', 'ottawa/map/index.html', 'ottawa/about/index.html', 'ottawa/data/index.html'] },
+  ottawa: { name: 'Ottawa', trackingYear: 2026, image: 'assets/og/ottawa.png', pages: ['index.html', 'ottawa/index.html', 'ottawa/map/index.html', 'ottawa/about/index.html', 'ottawa/data/index.html'],
+    // Year in review pages, each with an image that stays on its own year.
+    years: [{ year: 2026, image: 'assets/og/ottawa-2026.png', page: 'ottawa/2026/index.html' }] },
 };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const plural = (n, one, many) => (n === 1 ? one : many);
 
-/** The numbers and wording on the image. */
-export function previewFacts(incidents, { city = 'ottawa', today }) {
+/** The numbers and wording on the image: `only` fixes the year, for a year in review page. */
+export function previewFacts(incidents, { city = 'ottawa', today, only }) {
   const { name, trackingYear } = CITY_PAGES[city];
   const thisYear = Number(today.slice(0, 4));
-  let year = thisYear;
-  let { killed, injured } = yearTotals(incidents, thisYear, today);
-  let full = false;
+  let year = only ?? thisYear;
+  let { killed, injured } = yearTotals(incidents, year, year < thisYear ? undefined : today);
+  let full = year < thisYear;
   // Nobody documented yet this year: show last year in full, if it was tracked.
-  if (killed + injured === 0 && thisYear - 1 >= trackingYear) {
+  if (!only && killed + injured === 0 && thisYear - 1 >= trackingYear) {
     year = thisYear - 1;
     ({ killed, injured } = yearTotals(incidents, year));
     full = true;
@@ -109,11 +111,21 @@ export async function run({ city = 'ottawa', today = todayInTimeZone(), log = co
   const cfg = CITY_PAGES[city];
   const incidents = JSON.parse(readFileSync(join(root, 'data', `${city}.json`), 'utf8'));
   const facts = previewFacts(incidents, { city, today });
+  await writePreview(cfg, facts, cfg.image, cfg.pages);
+  for (const { year, image, page } of cfg.years) {
+    await writePreview(cfg, previewFacts(incidents, { city, today, only: year }), image, [page]);
+  }
+  log(`${cfg.image}: ${facts.killed} killed, ${facts.injured} injured in ${facts.year}.`);
+  return facts;
+}
+
+/** Draws one image and stamps it into the pages that use it. */
+async function writePreview(cfg, facts, file, pages) {
   const png = await renderPng(previewSvg(facts));
-  mkdirSync(dirname(join(root, cfg.image)), { recursive: true });
-  writeFileSync(join(root, cfg.image), png);
-  const image = `https://struckbyvehicle.ca/${cfg.image}?v=${facts.year}-${facts.killed}-${facts.injured}`;
-  for (const page of cfg.pages) {
+  mkdirSync(dirname(join(root, file)), { recursive: true });
+  writeFileSync(join(root, file), png);
+  const image = `https://struckbyvehicle.ca/${file}?v=${facts.year}-${facts.killed}-${facts.injured}${facts.full ? '-full' : ''}`;
+  for (const page of pages) {
     const path = join(root, page);
     const html = readFileSync(path, 'utf8');
     const title = attr(html, /<title>([^<]*)<\/title>/);
@@ -123,8 +135,6 @@ export async function run({ city = 'ottawa', today = todayInTimeZone(), log = co
       || `https://struckbyvehicle.ca/${page.replace(/index\.html$/, '')}`;
     writeFileSync(path, withPreviewTags(html, { title, description, url, image, alt: facts.alt }));
   }
-  log(`${cfg.image}: ${facts.killed} killed, ${facts.injured} injured in ${facts.year}.`);
-  return facts;
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

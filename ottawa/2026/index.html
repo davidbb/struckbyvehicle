@@ -9,6 +9,18 @@
   <link rel="alternate" type="application/rss+xml" title="Struck by Vehicle: Ottawa, new incidents" href="https://struckbyvehicle.ca/ottawa/feed.xml">
   <link rel="stylesheet" href="../../assets/style.css">
   <script type="module" src="../../assets/year.js"></script>
+  <!-- link preview: written by scripts/preview-image.js -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Struck by Vehicle">
+  <meta property="og:title" content="2026 in review: Struck by Vehicle, Ottawa">
+  <meta property="og:description" content="A year of traffic violence in Ottawa: the people outside vehicles whom drivers killed and injured in 2026, by month, by ward and by how they were travelling.">
+  <meta property="og:url" content="https://struckbyvehicle.ca/ottawa/2026/">
+  <meta property="og:image" content="https://struckbyvehicle.ca/assets/og/ottawa-2026.png?v=2026-15-60">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Struck by Vehicle, Ottawa: in 2026 so far, drivers have killed 15 people and injured 60 outside a vehicle. struckbyvehicle.ca">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- end link preview -->
 </head>
 <body>
   <a class="skip-link" href="#year-app">Skip to content</a>
@@ -42,6 +54,8 @@
         </div>
         <p class="year-asof" id="year-asof"></p>
         <p class="year-caveat">These are only the incidents documented by news, police, paramedics or the City. Others may never have been reported publicly, so the real numbers are probably higher. &ldquo;Injured&rdquo; means everyone struck who survived. <a href="../about/">How we count</a></p>
+        <h2 class="share-heading" id="share-heading">Share</h2>
+        <ul class="share-list" id="share-list" aria-labelledby="share-heading"></ul>
       </section>
 
       <section aria-labelledby="months-heading">
@@ -52,6 +66,7 @@
         </ul>
         <div class="month-chart" id="month-chart" role="group" aria-label="People struck each month"></div>
         <p class="month-tip" id="month-tip" role="status">Tap a month for its numbers.</p>
+        <p class="year-average" id="year-average"></p>
         <ul class="year-facts" id="year-facts"></ul>
         <p class="year-caveat">More people in a month can mean more news coverage, not only more violence. Older incidents are also harder to find after the fact.</p>
         <details class="year-details">

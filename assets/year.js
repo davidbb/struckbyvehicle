@@ -2,7 +2,7 @@ import {
   todayInTimeZone, formatDate, MODE_LABELS,
 } from './incidents.js';
 import {
-  incidentsInYear, tally, byMonth, byMode, byWard, worstDay, longestGap,
+  incidentsInYear, tally, byMonth, byMode, byWard, worstDay, longestGap, daysPerIncident, shareLinks,
 } from './year-data.js';
 import { symbolSvg } from './map-icons.js';
 
@@ -43,6 +43,45 @@ function row(name, numbers) {
   return tr;
 }
 
+function renderShare(text) {
+  const url = document.querySelector('link[rel="canonical"]').href;
+  const list = document.getElementById('share-list');
+  const add = (node) => {
+    const li = el('li');
+    li.append(node);
+    list.append(li);
+    return node;
+  };
+  for (const { name, href } of shareLinks(text, url)) {
+    const a = add(el('a', 'share-button', name));
+    a.href = href;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.setAttribute('aria-label', `Share on ${name}`);
+  }
+  if (navigator.clipboard && window.isSecureContext) {
+    const copy = add(el('button', 'share-button', 'Copy link'));
+    copy.type = 'button';
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(url);
+        copy.textContent = 'Copied';
+      } catch {
+        copy.textContent = 'Could not copy';
+      }
+      setTimeout(() => { copy.textContent = 'Copy link'; }, 2500);
+    });
+  }
+  // The phone's own share sheet, where there is one.
+  if (navigator.share) {
+    const more = add(el('button', 'share-button', 'More…'));
+    more.type = 'button';
+    more.addEventListener('click', () => {
+      navigator.share({ title: document.title, text, url }).catch(() => { /* closed without sharing */ });
+    });
+  }
+}
+
 function renderSummary(incidents, today) {
   const t = tally(incidents);
   const over = today > `${year}-12-31`;
@@ -50,6 +89,10 @@ function renderSummary(incidents, today) {
   set('killed-count', String(t.killed));
   set('injured-count', String(t.injured));
   set('year-asof', over ? `All of ${year}` : `${year} so far, as of ${dayOf(today)}`);
+
+  const every = daysPerIncident(incidents, year, today);
+  set('year-average', `In ${year}, drivers struck someone every ${every} ${every === '1' ? 'day' : 'days'} on average.`);
+  renderShare(`In ${year}${over ? '' : ' so far'}, drivers in ${city} killed ${people(t.killed)} and injured ${t.injured} who were walking, cycling or otherwise outside a vehicle.`);
 
   const facts = document.getElementById('year-facts');
   const worst = worstDay(incidents);

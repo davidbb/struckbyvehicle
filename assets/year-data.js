@@ -58,6 +58,39 @@ export function byWard(incidents, wards) {
   };
 }
 
+/** Days from January 1 through `today`, or the whole year once it is over. */
+function daysElapsed(year, today) {
+  const start = Date.UTC(year, 0, 1);
+  const end = Math.min(Date.parse(today), Date.UTC(year, 11, 31));
+  return Math.round((end - start) / 86400000) + 1;
+}
+
+/**
+ * Average days per incident so far in the year, to one decimal ("5.6"), or
+ * null without incidents. A trailing ".0" is dropped.
+ */
+export function daysPerIncident(incidents, year, today) {
+  if (incidents.length === 0) return null;
+  return String(Math.round((daysElapsed(year, today) / incidents.length) * 10) / 10);
+}
+
+/**
+ * Links that open a site's own "write a post" page with the text and link
+ * filled in. Plain links: nothing loads from those sites until one is chosen.
+ */
+export function shareLinks(text, url) {
+  const t = encodeURIComponent(text);
+  const u = encodeURIComponent(url);
+  const both = encodeURIComponent(`${text} ${url}`);
+  return [
+    { name: 'Bluesky', href: `https://bsky.app/intent/compose?text=${both}` },
+    { name: 'Mastodon', href: `https://share.joinmastodon.org/#text=${both}` },
+    { name: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${u}` },
+    { name: 'Reddit', href: `https://www.reddit.com/submit?url=${u}&title=${t}` },
+    { name: 'X', href: `https://x.com/intent/tweet?text=${t}&url=${u}` },
+  ];
+}
+
 /** The date with the most people struck, or null when there is none or a tie. */
 export function worstDay(incidents) {
   const dates = [...new Set(incidents.map((i) => i.date).filter((d) => FULL_DATE.test(d)))];

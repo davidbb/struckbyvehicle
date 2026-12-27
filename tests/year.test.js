@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  tally, incidentsInYear, byMonth, byMode, byWard, worstDay, longestGap,
+  tally, incidentsInYear, byMonth, byMode, byWard, worstDay, longestGap, daysPerIncident, shareLinks,
 } from '../assets/year-data.js';
 
 const inc = (date, extra = {}) => ({ id: `ott-${date}-a`, date, mode: 'pedestrian', ...extra });
@@ -49,4 +49,21 @@ test('worst day and longest gap ignore month-only dates', () => {
   assert.deepEqual(longestGap(data), { days: 49, from: '2026-01-11', to: '2026-03-01' });
   assert.equal(worstDay([inc('2026-01-01'), inc('2026-01-02')]), null);
   assert.equal(longestGap([inc('2026-01-01')]), null);
+});
+
+test('the average runs to today, or to the end of a finished year', () => {
+  const data = Array.from({ length: 10 }, () => inc('2026-01-01'));
+  assert.equal(daysPerIncident(data, 2026, '2026-01-25'), '2.5');
+  assert.equal(daysPerIncident(data, 2026, '2026-01-20'), '2');
+  assert.equal(daysPerIncident(data, 2026, '2027-03-01'), '36.5');
+  assert.equal(daysPerIncident([], 2026, '2026-01-20'), null);
+});
+
+test('share links carry the text and address, escaped', () => {
+  const links = shareLinks('5 & 6 people', 'https://struckbyvehicle.ca/ottawa/2026/');
+  for (const { name, href } of links) {
+    assert.ok(new URL(href).protocol === 'https:', name);
+    assert.ok(decodeURIComponent(href).includes('https://struckbyvehicle.ca/ottawa/2026/'), name);
+    assert.ok(!href.includes('5 & 6'), name);
+  }
 });

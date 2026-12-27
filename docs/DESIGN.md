@@ -69,6 +69,8 @@ Static site on GitHub Pages, custom domain `struckbyvehicle.ca`. Cost is the dom
 | `ottawa/about/index.html` | Ottawa about page (static, no JavaScript apart from the visitor counter) |
 | `assets/incidents.js` | Pure functions (days since, filtering, sorting, formatting) shared by the page and the tests |
 | `assets/app.js`, `assets/style.css` | Page rendering and styles |
+| `ottawa/2026/` | 2026 in review page, with its timelapse video |
+| `assets/year.js`, `assets/year-data.js` | Year in review rendering, and its pure counting functions (tested in `tests/year.test.js`) |
 | `data/ottawa.json` | Ottawa incidents (live, public) |
 | `data/ottawa.geojson` | GeoJSON copy of the mapped Ottawa incidents, built from `data/ottawa.json`; never edited by hand |
 | `data/ottawa.csv` | CSV copy of the published Ottawa incidents, built from `data/ottawa.json`; never edited by hand |
@@ -102,6 +104,7 @@ City paths use lowercase slugs, not subdomains.
 | `/ottawa` | Home page |
 | `/ottawa/map` | Map page |
 | `/ottawa/about` | About: why the name, why "traffic violence", how we count, how to report, related projects |
+| `/ottawa/2026/` | Year in review |
 | `/ottawa/#<id>` | One incident on the list, e.g. `/ottawa/#ott-2026-12-09-a` |
 | `/ottawa/map/#<id>` | One incident on the map, with its popup open |
 | `/ottawa/data/` | Data page: downloads and an explanation of every field |
@@ -153,6 +156,19 @@ How the pieces fit:
 
 **Wards.** The map has a ward filter when the city has a ward boundaries file. Wards are not stored in the data: the page works out each incident's ward from its `lat`/`lng`, so incidents without coordinates have no ward. Many incidents are mapped at intersections whose streets are the boundary, and coordinates are rounded to about 100 m, so an incident within 100 m of a neighbouring ward counts for both: it shows under either ward in the filter, and its popup names its own ward and says it is on the border with the other. A city without an entry in `config/wards.json` simply has no ward filter. The *Build ward boundaries* workflow downloads the boundaries named in `config/wards.json` from the city's ArcGIS service, simplified by the server to about 20 m, and saves them under `assets/map/`. It runs when that file or `scripts/build-wards.js` changes, or by hand; on `main` it opens a pull request. Ottawa's current wards (24, in force since the 2022 election) are the City's *Wards 2022-2026* layer. If the City redraws its wards, point `source` at the new layer and update `expectedCount`.
 
+### Year in review page
+
+One page per year at `/ottawa/<year>/`, linked from the home page under the yearly totals. It counts everything in the browser from `data/ottawa.json`, so corrections show up by themselves, and "so far" goes away once the year is over.
+
+- **Totals** of people killed and injured, with a note that these are only the documented incidents.
+- **Share buttons:** plain links to Bluesky, Mastodon, Facebook, Reddit and X with the text filled in, a Copy link button, and the phone's own share sheet where there is one. No scripts or trackers from those sites.
+- **Month by month:** one square per person struck, with a table version. Below it, the average number of days per incident (days so far, or the whole year once it is over, divided by incidents), the day with the most people struck, and the longest stretch between incidents.
+- **Who drivers struck**, by mode, and **ward by ward**, each ward linking to its filtered map. Border incidents count for each ward they touch, as on the map.
+- **Timelapse video**, a file next to the page. It is rendered by hand, so it does not follow later corrections.
+- Its link preview image (`assets/og/ottawa-<year>.png`) stays on its own year.
+
+For a new year: copy the page folder, change the year in it, add it to `years` in `scripts/preview-image.js` and to `sitemap.xml`, and link it from the home page.
+
 ### Client-side computation
 
 The page loads one events file and computes everything in the browser:
@@ -164,7 +180,7 @@ The page loads one events file and computes everything in the browser:
 
 ### Search engines and analytics
 
-- `robots.txt` welcomes all crawlers, AI crawlers included: the site is a public record and should be easy to find and cite. It points to `sitemap.xml`, which lists the three Ottawa pages. Add a city's pages to the sitemap when the city is added.
+- `robots.txt` welcomes all crawlers, AI crawlers included: the site is a public record and should be easy to find and cite. It points to `sitemap.xml`, which lists the Ottawa pages. Add a city's pages to the sitemap when the city is added.
 - Each page has a `<link rel="canonical">` to its `struckbyvehicle.ca` address and a meta description that uses the term "traffic violence".
 - Page views are counted with [GoatCounter](https://www.goatcounter.com/), a free, open-source service with no cookies, so there's no cookie banner. Every content page loads its script just before `</body>`; a new page needs the same tag. The root `index.html` only redirects, so it has none. The about page's privacy note mentions it.
 
@@ -405,7 +421,7 @@ The **Correct an incident** form references the incident `id`. Fill in only what
 
 When someone shares a link to the site, Bluesky, Mastodon, Signal and others show a card with `assets/og/ottawa.png`: this year's people killed and injured, counted by the same `yearTotals()` as the home page, rather than the "days since" number. Until the new year has anyone documented, it shows all of last year ("Traffic violence in 2026") instead of two zeros, so nothing has to run on January 1. `scripts/preview-image.js` draws it as SVG and turns it into a 1200×630 PNG with `@resvg/resvg-js`, using the Inter font in `scripts/fonts/` (SIL Open Font License) so it looks the same on any machine. It also writes the `og:` and `twitter:card` tags in every page's `<head>`, between `<!-- link preview -->` comments. The image URL ends in `?v=<year>-<killed>-<injured>`, so sites that cache previews fetch the new one when the numbers change.
 
-`.github/workflows/preview-image.yml` runs it whenever `data/ottawa.json` changes on `main`, on January 1 to start the new year at zero, and by hand. If anything changed, it commits the image and pages straight to `main`. Approval pull requests don't touch the image, so they never conflict over it.
+`.github/workflows/preview-image.yml` runs it whenever `data/ottawa.json` changes on `main`, on January 1 to start the new year at zero, and by hand. Year in review pages have their own image, fixed to their year. If anything changed, it commits the image and pages straight to `main`. Approval pull requests don't touch the image, so they never conflict over it.
 
 ### GeoJSON export
 

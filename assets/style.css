@@ -104,6 +104,7 @@ a { color: var(--link); text-underline-offset: 0.15em; }
 .year-stat-killed { color: var(--accent); }
 .year-stat-compare { margin-top: 0.2rem !important; font-size: 0.85rem; color: var(--muted); }
 .year-previous { margin: 0.75rem 0 0; color: var(--muted); font-size: 0.95rem; }
+.year-review-link { margin: 0.75rem 0 0; font-weight: 600; }
 .year-note { max-width: 30rem; margin: 0.75rem auto 0; color: var(--muted); font-size: 0.85rem; }
 
 .recent { padding-top: 1.5rem; }
@@ -302,7 +303,7 @@ body.map-page { max-width: 72rem; }
 }
 
 @media print {
-  .skip-link, .show-all, .copy-link { display: none; }
+  .skip-link, .show-all, .copy-link, .share-heading, .share-list, .year-video { display: none; }
 }
 
 /* About page */
@@ -330,6 +331,23 @@ body.map-page { max-width: 72rem; }
 .year-asof { margin: 0.5rem 0 0; font-weight: 600; }
 .year-caveat { margin: 0.75rem 0 0; color: var(--muted); font-size: 0.9rem; }
 .year-summary .year-caveat { max-width: 32rem; margin-inline: auto; }
+.year-page .share-heading { margin: 1.25rem 0 0.5rem; font-size: 1rem; }
+.share-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+.share-button {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.875rem;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--link);
+  text-decoration: none;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.year-average { margin: 1rem 0 0; font-size: 1.125rem; font-weight: 600; text-align: center; }
 .year-facts { margin: 1rem 0 0; padding-left: 1.25rem; }
 .year-facts li { margin-bottom: 0.25rem; }
 

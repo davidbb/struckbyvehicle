@@ -111,26 +111,6 @@
  },
  "recent": [
   {
-   "issue": 167,
-   "key": "news.google.com/rss/articles/CBMiUEFVX3lxTE1Bd05Od1pWRTdlT0lJc3ZwZExJY2hGTGp1VWlPMlZSWElGcGdTT29kLXZ6QUQxRHZKTGloSmg0OW9lT2hMWnBtdm9qUUNLUjFT",
-   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1Bd05Od1pWRTdlT0lJc3ZwZExJY2hGTGp1VWlPMlZSWElGcGdTT29kLXZ6QUQxRHZKTGloSmg0OW9lT2hMWnBtdm9qUUNLUjFT?oc=5",
-   "headline": "One person dead after hit-and-run involving 2 pedestrians: police",
-   "published": "2026-12-24T17:03:02.000Z",
-   "seenAt": "2026-12-24T18:44:04.503Z",
-   "tokens": [
-    "dead",
-    "hit",
-    "run",
-    "involving",
-    "pedestrians"
-   ],
-   "streets": [],
-   "outlets": [
-    "CBC"
-   ],
-   "open": false
-  },
-  {
    "issue": 168,
    "key": "news.google.com/rss/articles/CBMiUEFVX3lxTE1la3draWV2WDdkOTNVc1JDTXlnM1VaZ0tlR1dFMm9XSWJFeENLRUlURmliOFdGRHNrbUpLcTJnbm1NQTFib24tQmMtUU1ZQmEt",
    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1la3draWV2WDdkOTNVc1JDTXlnM1VaZ0tlR1dFMm9XSWJFeENLRUlURmliOFdGRHNrbUpLcTJnbm1NQTFib24tQmMtUU1ZQmEt?oc=5",
@@ -171,37 +151,12 @@
     "CBC"
    ],
    "open": false
-  },
-  {
-   "issue": 172,
-   "key": "news.google.com/rss/articles/CBMiUEFVX3lxTE1tR0dhZmpTRG56VWR6cW9RdXB0dHBqMWJLbTc1UjkzcEREdWgwUm40X3NVc0IwUGRxT3dBWXJzcWxMdndUR1lTZWVvNTFlWlJW",
-   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1tR0dhZmpTRG56VWR6cW9RdXB0dHBqMWJLbTc1UjkzcEREdWgwUm40X3NVc0IwUGRxT3dBWXJzcWxMdndUR1lTZWVvNTFlWlJW?oc=5",
-   "headline": "Driver surrenders to OPP after fatal Christmas Eve hit and run in Sarnia, Ont.",
-   "published": "2026-12-24T15:08:38.000Z",
-   "seenAt": "2026-12-26T05:51:51.705Z",
-   "tokens": [
-    "driver",
-    "surrenders",
-    "opp",
-    "fatal",
-    "christmas",
-    "eve",
-    "hit",
-    "run",
-    "sarnia",
-    "ont"
-   ],
-   "streets": [],
-   "outlets": [
-    "CBC"
-   ],
-   "open": false
   }
  ],
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-28T06:28:14.184Z"
+   "lastOk": "2026-12-28T18:59:53.785Z"
   },
   "ottawa-sun": {
    "failures": 18,
@@ -211,26 +166,26 @@
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-28T06:28:14.184Z"
+   "lastOk": "2026-12-28T18:59:53.785Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-28T06:28:14.184Z"
+   "lastOk": "2026-12-28T18:59:53.785Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2026-12-28T06:28:14.184Z",
+   "lastOk": "2026-12-28T18:59:53.785Z",
    "lastError": "2026-12-26: fetch failed"
   },
   "ottawa-citizen": {
    "failures": 0,
    "lastError": "2026-12-24: HTTP 503",
-   "lastOk": "2026-12-28T06:28:14.184Z"
+   "lastOk": "2026-12-28T18:59:53.785Z"
   },
   "cbc-ottawa": {
    "failures": 0,
    "lastError": "2026-12-24: HTTP 503",
-   "lastOk": "2026-12-28T06:28:14.184Z"
+   "lastOk": "2026-12-28T18:59:53.785Z"
   },
   "google-news-en": {
    "failures": 0,

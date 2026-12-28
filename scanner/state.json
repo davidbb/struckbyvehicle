@@ -106,32 +106,10 @@
   "ottawapolice.ca/en/news/posts/serving-up-holiday-cheer-ottawa-police-and-community-partners-deliver-100-christmas-dinners": "2026-12-22",
   "ottawapolice.ca/en/news/posts/missing-26-year-old-to-locate-casandra-dainard-green": "2026-12-23",
   "ottawapolice.ca/en/news/posts/missing-25-year-old-to-locate-marc-andre-ouellette": "2026-12-23",
-  "ottawapolice.ca/en/news/posts/fatal-fire-investigation-on-springland-drive": "2026-12-24"
+  "ottawapolice.ca/en/news/posts/fatal-fire-investigation-on-springland-drive": "2026-12-24",
+  "ottawapolice.ca/en/news/posts/human-remains-found-in-ottawas-west-end": "2026-12-28"
  },
  "recent": [
-  {
-   "issue": 166,
-   "key": "news.google.com/rss/articles/CBMiUEFVX3lxTE9UbkkzYzItMTNTSVlwM05XYVA4RlJ4Vlc0U3BkQXIxS2xoeTlSNGJoZXJHSUFOSDJoUHFRUURHVjAyNUFaYmdZMFZadERkSmZn",
-   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9UbkkzYzItMTNTSVlwM05XYVA4RlJ4Vlc0U3BkQXIxS2xoeTlSNGJoZXJHSUFOSDJoUHFRUURHVjAyNUFaYmdZMFZadERkSmZn?oc=5",
-   "headline": "2 pedestrians struck in Kelowna, B.C., hit-and-runs in less than a week",
-   "published": "2026-12-23T23:17:16.000Z",
-   "seenAt": "2026-12-24T18:44:04.503Z",
-   "tokens": [
-    "pedestrians",
-    "struck",
-    "kelowna",
-    "hit",
-    "runs",
-    "less",
-    "than",
-    "week"
-   ],
-   "streets": [],
-   "outlets": [
-    "CBC"
-   ],
-   "open": false
-  },
   {
    "issue": 167,
    "key": "news.google.com/rss/articles/CBMiUEFVX3lxTE1Bd05Od1pWRTdlT0lJc3ZwZExJY2hGTGp1VWlPMlZSWElGcGdTT29kLXZ6QUQxRHZKTGloSmg0OW9lT2hMWnBtdm9qUUNLUjFT",
@@ -223,7 +201,7 @@
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-27T20:39:50.861Z"
+   "lastOk": "2026-12-28T06:28:14.184Z"
   },
   "ottawa-sun": {
    "failures": 18,
@@ -233,26 +211,26 @@
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-27T20:39:50.861Z"
+   "lastOk": "2026-12-28T06:28:14.184Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-27T20:39:50.861Z"
+   "lastOk": "2026-12-28T06:28:14.184Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2026-12-27T20:39:50.861Z",
+   "lastOk": "2026-12-28T06:28:14.184Z",
    "lastError": "2026-12-26: fetch failed"
   },
   "ottawa-citizen": {
    "failures": 0,
    "lastError": "2026-12-24: HTTP 503",
-   "lastOk": "2026-12-27T20:39:50.861Z"
+   "lastOk": "2026-12-28T06:28:14.184Z"
   },
   "cbc-ottawa": {
    "failures": 0,
    "lastError": "2026-12-24: HTTP 503",
-   "lastOk": "2026-12-27T20:39:50.861Z"
+   "lastOk": "2026-12-28T06:28:14.184Z"
   },
   "google-news-en": {
    "failures": 0,

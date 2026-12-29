@@ -6,7 +6,7 @@ import {
 } from './incidents.js';
 import {
   ALL, filterIncidents, toGeoJSON, mappedSummary, yearOptions, boundsOf, parseFilters,
-  hasCoordinates, incidentYear, defaultYear, wardsOf, wardOptions, wardBounds,
+  hasCoordinates, incidentYear, defaultYear, wardsOf, wardOptions, wardBounds, isUnverified,
 } from './map-data.js';
 import {
   SEVERITY_COLORS, SEVERITY_LEGEND, MODE_LEGEND, symbolSvg, markerImageData,
@@ -26,6 +26,8 @@ const modeSelect = document.getElementById('filter-mode');
 const severitySelect = document.getElementById('filter-severity');
 const wardLabel = document.getElementById('ward-filter');
 const wardSelect = document.getElementById('filter-ward');
+const unverifiedBox = document.getElementById('filter-unverified');
+const unverifiedLegend = document.getElementById('legend-unverified');
 const noticeEl = document.getElementById('map-notice');
 
 const abs = (path) => new URL(path, document.baseURI).href;
@@ -185,7 +187,7 @@ function addIncidentLayers() {
     source: 'incidents',
     filter: ['!', ['has', 'point_count']],
     layout: {
-      'icon-image': ['concat', 'marker-', ['get', 'mode'], '-', ['get', 'severity']],
+      'icon-image': ['concat', 'marker-', ['get', 'mode'], '-', ['get', 'severity'], ['case', ['get', 'unverified'], '-unverified', '']],
       'icon-allow-overlap': true,
       'icon-ignore-placement': true,
       'symbol-sort-key': ['get', 'rank'],
@@ -195,9 +197,9 @@ function addIncidentLayers() {
 
 // Marker images are drawn on demand, so they survive a change of base style.
 function resolveMissingImage(id) {
-  const m = /^marker-([a-z_]+)-([a-z]+)$/.exec(id);
+  const m = /^marker-([a-z_]+)-([a-z]+)(-unverified)?$/.exec(id);
   if (!m || map.hasImage(id)) return;
-  map.addImage(id, markerImageData(m[1], m[2], 2), { pixelRatio: 2 });
+  map.addImage(id, markerImageData(m[1], m[2], 2, Boolean(m[3])), { pixelRatio: 2 });
 }
 
 // ---- Popups ---------------------------------------------------------------
@@ -212,6 +214,9 @@ function incidentDetails(incident, { compact = false } = {}) {
     head.append(' ', el('span', `severity severity-${incident.severity}`, SEVERITY_LABELS[incident.severity]));
   }
   box.append(head);
+  if (isUnverified(incident)) {
+    box.append(el('p', 'incident-unverified', 'Unverified report: first-hand, with no public source yet. Not counted anywhere on this site.'));
+  }
   const count = incident.count > 1 ? `${incident.count} people: ` : '';
   box.append(el('p', 'incident-mode', count + (MODE_LABELS[incident.mode] || MODE_LABELS.unknown)));
   box.append(el('p', 'incident-location', incident.location || 'Location not reported'));
@@ -304,7 +309,7 @@ function onPointClick(e) {
 function currentFilters() {
   const year = yearSelect.value === ALL ? ALL : Number(yearSelect.value);
   const ward = wards ? wardSelect.value : ALL;
-  return { year, mode: modeSelect.value, severity: severitySelect.value, ward, wards };
+  return { year, mode: modeSelect.value, severity: severitySelect.value, ward, wards, unverified: unverifiedBox.checked };
 }
 
 function syncUrl(filters, defaultYear) {
@@ -313,6 +318,7 @@ function syncUrl(filters, defaultYear) {
   if (filters.mode !== ALL) params.set('mode', filters.mode);
   if (filters.severity !== ALL) params.set('severity', filters.severity);
   if (filters.ward !== ALL) params.set('ward', filters.ward);
+  if (filters.unverified) params.set('unverified', '1');
   const qs = params.toString();
   history.replaceState(null, '', `${qs ? `?${qs}` : window.location.pathname}${window.location.hash}`);
 }
@@ -324,13 +330,19 @@ function describeYear(year) {
 function update({ fit = false, defaultYear } = {}) {
   const filters = currentFilters();
   const shown = filterIncidents(incidents, filters);
-  const summary = mappedSummary(shown);
+  // Unverified reports are drawn but never counted with the documented incidents.
+  const reports = shown.filter(isUnverified);
+  const summary = mappedSummary(shown.filter((i) => !isUnverified(i)));
   const ward = filters.ward === ALL ? null : wardOptions(wards).find((w) => w.id === filters.ward);
-  statusEl.textContent = summary.total === 0
+  const extra = filters.unverified
+    ? ` Also shown: ${reports.length === 1 ? '1 unverified report' : `${reports.length} unverified reports`}, drawn hollow.`
+    : '';
+  statusEl.textContent = (summary.total === 0
     ? `No documented incidents match these filters ${describeYear(filters.year)}${ward ? ` in ${wardName(ward)}` : ''}.`
-    : `${ward ? `${wardName(ward)}: ` : ''}${summary.text}`;
+    : `${ward ? `${wardName(ward)}: ` : ''}${summary.text}`) + extra;
+  unverifiedLegend.hidden = !filters.unverified;
 
-  emptyEl.hidden = summary.mapped > 0;
+  emptyEl.hidden = summary.mapped > 0 || reports.some(hasCoordinates);
   if (summary.total === 0) emptyEl.textContent = 'No incidents match these filters.';
   else emptyEl.textContent = 'None of these incidents has a map location yet. They are all on the Incidents list.';
 
@@ -384,7 +396,12 @@ function goToLinkedIncident() {
     showNotice();
     return;
   }
-  if (target.state !== 'published') {
+  // A link to an unverified report turns them on, so it can be shown.
+  if (target.state === 'unverified' && !unverifiedBox.checked) {
+    unverifiedBox.checked = true;
+    update({ defaultYear: startYear });
+  }
+  if (target.state !== 'published' && target.state !== 'unverified') {
     showNotice(hiddenIncidentMessage(target));
     return;
   }
@@ -404,6 +421,7 @@ function goToLinkedIncident() {
     modeSelect.value = ALL;
     severitySelect.value = ALL;
     wardSelect.value = ALL;
+    unverifiedBox.checked = isUnverified(incident);
     update({ defaultYear: startYear });
   }
   if (!map) return;
@@ -500,6 +518,9 @@ async function load() {
   if (fromUrl.mode) modeSelect.value = fromUrl.mode;
   if (fromUrl.severity) severitySelect.value = fromUrl.severity;
   if (fromUrl.ward) wardSelect.value = fromUrl.ward;
+  if (fromUrl.unverified) unverifiedBox.checked = true;
+  const reportCount = incidents.filter(isUnverified).length;
+  document.getElementById('unverified-count').textContent = reportCount ? ` (${reportCount})` : '';
 
   form.addEventListener('change', () => update({ fit: true, defaultYear: startYear }));
   form.addEventListener('submit', (e) => e.preventDefault());

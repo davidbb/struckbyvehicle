@@ -53,14 +53,22 @@ export function defaultYear(incidents, currentYear, trackingYear) {
   return Number.isInteger(trackingYear) && last >= trackingYear ? last : currentYear;
 }
 
+/** Unverified reports: first-hand accounts with no public source yet. Never counted anywhere. */
+export function isUnverified(incident) {
+  return incident?.status === 'unverified';
+}
+
 /**
- * Published incidents that match the filters. Each filter is a value or ALL.
- * `year` may be a number or a numeric string.
+ * Published incidents that match the filters, plus unverified reports when
+ * `unverified` is true. Each other filter is a value or ALL. `year` may be a
+ * number or a numeric string. Retracted entries are never included.
  */
 export function filterIncidents(incidents, {
-  year = ALL, mode = ALL, severity = ALL, ward = ALL, wards = null,
+  year = ALL, mode = ALL, severity = ALL, ward = ALL, wards = null, unverified = false,
 } = {}) {
-  return publishedIncidents(incidents).filter((i) => (
+  const pool = publishedIncidents(incidents);
+  if (unverified) pool.push(...(Array.isArray(incidents) ? incidents : []).filter((i) => isUnverified(i) && typeof i.date === 'string'));
+  return pool.filter((i) => (
     (year === ALL || incidentYear(i) === Number(year))
     && (mode === ALL || modeKey(i) === mode)
     && (severity === ALL || severityKey(i) === severity)
@@ -194,8 +202,9 @@ export function toGeoJSON(incidents) {
         id: i.id,
         mode: modeKey(i),
         severity: severityKey(i),
-        // Draw the most severe incidents on top.
-        rank: { killed: 3, serious: 2, injured: 1, unknown: 0 }[severityKey(i)],
+        unverified: isUnverified(i),
+        // Draw the most severe incidents on top, and unverified reports under everything.
+        rank: isUnverified(i) ? -1 : { killed: 3, serious: 2, injured: 1, unknown: 0 }[severityKey(i)],
       },
     })),
   };
@@ -234,6 +243,7 @@ export function parseFilters(search, years, wardIds = []) {
   const mode = params.get('mode');
   const severity = params.get('severity');
   return {
+    unverified: params.get('unverified') === '1' || undefined,
     year: year === ALL || years.includes(Number(year)) ? (year === ALL ? ALL : Number(year)) : undefined,
     mode: mode && MODES.includes(mode) ? mode : undefined,
     severity: severity && ['killed', 'serious', 'injured', 'unknown'].includes(severity) ? severity : undefined,

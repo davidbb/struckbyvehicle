@@ -35,7 +35,7 @@ test('filters combine', () => {
 test('GeoJSON points use lng, lat order and carry the marker keys', () => {
   const [f] = toGeoJSON([{ id: 'x', date: '2026-01-01', mode: 'cyclist', lat: 45.4, lng: -75.7 }]).features;
   assert.deepEqual(f.geometry.coordinates, [-75.7, 45.4]);
-  assert.deepEqual(f.properties, { id: 'x', mode: 'cyclist', severity: 'unknown', rank: 0 });
+  assert.deepEqual(f.properties, { id: 'x', mode: 'cyclist', severity: 'unknown', unverified: false, rank: 0 });
   assert.equal(severityKey({ severity: 'bogus' }), 'unknown');
 });
 
@@ -69,9 +69,9 @@ test('the map opens on last year until the new year has an incident on the map',
 });
 
 test('filters from the URL are checked', () => {
-  assert.deepEqual(parseFilters('?year=2026&mode=cyclist&severity=killed', [2026]), { year: 2026, mode: 'cyclist', severity: 'killed', ward: undefined });
+  assert.deepEqual(parseFilters('?year=2026&mode=cyclist&severity=killed', [2026]), { unverified: undefined, year: 2026, mode: 'cyclist', severity: 'killed', ward: undefined });
   assert.deepEqual(parseFilters('?year=all', [2026]).year, ALL);
-  assert.deepEqual(parseFilters('?year=1999&mode=car&severity=<b>', [2026]), { year: undefined, mode: undefined, severity: undefined, ward: undefined });
+  assert.deepEqual(parseFilters('?year=1999&mode=car&severity=<b>', [2026]), { unverified: undefined, year: undefined, mode: undefined, severity: undefined, ward: undefined });
   assert.equal(parseFilters('?ward=2', [2026], ['1', '2']).ward, '2');
   assert.equal(parseFilters('?ward=99', [2026], ['1', '2']).ward, undefined);
   assert.equal(parseFilters('?ward=2', [2026]).ward, undefined);
@@ -140,4 +140,33 @@ test('ward boundaries from the city service are tidied and checked', () => {
   const url = new URL(queryUrl(city));
   assert.equal(url.searchParams.get('outSR'), '4326');
   assert.equal(url.searchParams.get('f'), 'geojson');
+});
+
+test('unverified reports show only when asked, and never with retracted entries', async () => {
+  const { filterIncidents, toGeoJSON, parseFilters, isUnverified } = await import('../assets/map-data.js');
+  const data = [
+    { id: 'ott-2026-03-01-a', date: '2026-03-01', mode: 'pedestrian', lat: 45.4, lng: -75.7, sources: [{}] },
+    { id: 'ott-2026-03-02-a', date: '2026-03-02', mode: 'cyclist', lat: 45.41, lng: -75.7, status: 'unverified' },
+    { id: 'ott-2026-03-03-a', date: '2026-03-03', mode: 'cyclist', lat: 45.42, lng: -75.7, status: 'retracted' },
+  ];
+  assert.deepEqual(filterIncidents(data).map((i) => i.id), ['ott-2026-03-01-a']);
+  assert.deepEqual(filterIncidents(data, { unverified: true }).map((i) => i.id), ['ott-2026-03-01-a', 'ott-2026-03-02-a']);
+  assert.deepEqual(filterIncidents(data, { unverified: true, mode: 'cyclist' }).map((i) => i.id), ['ott-2026-03-02-a']);
+  const features = toGeoJSON(filterIncidents(data, { unverified: true })).features;
+  assert.deepEqual(features.map((f) => f.properties.unverified), [false, true]);
+  assert.ok(features[1].properties.rank < features[0].properties.rank, 'unverified reports are drawn underneath');
+  assert.equal(isUnverified(data[1]), true);
+  assert.equal(parseFilters('?unverified=1', [2026]).unverified, true);
+  assert.equal(parseFilters('?unverified=yes', [2026]).unverified, undefined);
+});
+
+test('the year in review counts unverified reports separately', async () => {
+  const { unverifiedInYear, incidentsInYear } = await import('../assets/year-data.js');
+  const data = [
+    { id: 'ott-2026-03-01-a', date: '2026-03-01', mode: 'pedestrian' },
+    { id: 'ott-2026-03-02-a', date: '2026-03-02', mode: 'cyclist', status: 'unverified' },
+    { id: 'ott-2025-12-02-a', date: '2025-12-02', mode: 'cyclist', status: 'unverified' },
+  ];
+  assert.deepEqual(unverifiedInYear(data, 2026).map((i) => i.id), ['ott-2026-03-02-a']);
+  assert.deepEqual(incidentsInYear(data, 2026).map((i) => i.id), ['ott-2026-03-01-a']);
 });

@@ -2,7 +2,7 @@ import {
   todayInTimeZone, formatDate, MODE_LABELS,
 } from './incidents.js';
 import {
-  incidentsInYear, tally, byMonth, byMode, byWard, worstDay, longestGap, daysPerIncident, shareLinks,
+  incidentsInYear, unverifiedInYear, tally, byMonth, byMode, byWard, worstDay, longestGap, daysPerIncident, shareLinks,
 } from './year-data.js';
 import { symbolSvg } from './map-icons.js';
 
@@ -21,6 +21,12 @@ function el(tag, className, text) {
   if (className) node.className = className;
   if (text !== undefined) node.textContent = text;
   return node;
+}
+
+function link(href, text) {
+  const a = el('a', null, text);
+  a.href = href;
+  return a;
 }
 
 function set(id, text) {
@@ -184,12 +190,28 @@ async function getJson(url) {
   return res.json();
 }
 
+// One line about first-hand reports that no public source has confirmed. They
+// are never counted; the map shows them when "Show unverified reports" is ticked.
+function renderUnverified(reports) {
+  if (!reports.length) return;
+  const p = document.getElementById('year-unverified');
+  const n = reports.length;
+  p.append(
+    `Not counted: ${n === 1 ? '1 first-hand report' : `${n} first-hand reports`} from eyewitnesses or social media that no public source has confirmed. `,
+    link(`${app.dataset.map}?year=${year}&unverified=1`, n === 1 ? 'See it on the map' : 'See them on the map'),
+    '.',
+  );
+  p.hidden = false;
+}
+
 async function load() {
   let incidents;
+  let reports;
   try {
     const data = await getJson(app.dataset.src);
     if (!Array.isArray(data)) throw new Error('Data is not a list');
     incidents = incidentsInYear(data.filter((i) => i && typeof i.date === 'string'), year);
+    reports = unverifiedInYear(data, year);
   } catch (err) {
     console.error('Could not load incidents', err);
     statusEl.textContent = 'The incident data could not be loaded. Please try again later.';
@@ -203,6 +225,7 @@ async function load() {
   renderSummary(incidents, today);
   renderMonths(incidents, today);
   renderModes(incidents);
+  renderUnverified(reports);
   statusEl.hidden = true;
   contentEl.hidden = false;
   // The rest of the page works without the ward boundaries.

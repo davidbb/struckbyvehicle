@@ -18,6 +18,12 @@ export function tally(incidents) {
   return t;
 }
 
+/** Unverified reports of one year: first-hand accounts with no public source, never counted. */
+export function unverifiedInYear(incidents, year) {
+  return (Array.isArray(incidents) ? incidents : [])
+    .filter((i) => i?.status === 'unverified' && typeof i.date === 'string' && incidentYear(i) === year);
+}
+
 /** Published incidents of one year, month-only dates included. */
 export function incidentsInYear(incidents, year) {
   return publishedIncidents(incidents).filter((i) => incidentYear(i) === year);

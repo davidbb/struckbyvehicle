@@ -32,7 +32,9 @@ test('only incidents new to the site, or changed, are picked up', () => {
 
 test('generated sentences name the driver as the actor', () => {
   assert.equal(describe(inc('x')), 'A driver struck a pedestrian.');
-  assert.equal(describe(inc('x', { mode: 'micromobility', severity: 'killed' })), 'A driver struck and killed an e-scooter or e-bike rider.');
+  assert.equal(describe(inc('x', { mode: 'micromobility', severity: 'killed' })), 'A driver struck and killed an e-scooter or moped rider.');
+  assert.equal(describe(inc('x', { mode: 'e_bike', vehicle: 'suv' })), 'An SUV driver struck an e-bike rider.');
+  assert.equal(describe(inc('x', { vehicle: 'bus', count: 2, severity: 'serious', serious: 1 })), 'A bus driver struck 2 pedestrians, seriously injuring 1.');
   assert.equal(describe(inc('x', { mode: 'cyclist', severity: 'serious' })), 'A driver struck a cyclist, who was seriously injured.');
   assert.equal(describe(inc('x', { count: 3, severity: 'killed', killed: 1 })), 'A driver struck 3 pedestrians, killing 1.');
   assert.equal(describe(inc('x', { count: 2, severity: 'killed', killed: 2 })), 'A driver struck and killed 2 pedestrians.');

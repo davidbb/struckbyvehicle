@@ -1,6 +1,6 @@
 # struckbyvehicle.ca — Design
 
-Status: v1 design, agreed December 2026, and live at struckbyvehicle.ca since December 11, 2026. Everything described here is built: the data file, schema and validation, the home, map and about pages, the issue forms and approval workflow, the feed scanner, Bluesky posting, link previews, the GeoJSON and CSV exports, and the RSS feed. Last checked against the site on December 18, 2026.
+Status: v1 design agreed December 2026; data schema v2 from January 2027 (section 5). Live at struckbyvehicle.ca since December 11, 2026. Everything described here is built: the data file, schema and validation, the home, map and about pages, the issue forms and approval workflow, the feed scanner, Bluesky posting, link previews, the GeoJSON and CSV exports, and the RSS feed. Last checked against the site on December 18, 2026.
 
 This document describes what the site does, the data it publishes, and how incidents get from a news story into the dataset. The [README](../README.md) is the short public version.
 
@@ -34,11 +34,14 @@ An incident is logged when a vehicle strikes a person who is **not inside a moto
 |---|---|
 | `pedestrian` | Walking, running, standing, in a crosswalk or not |
 | `cyclist` | Bicycle riders |
-| `micromobility` | E-scooters, e-bikes (including moped-style e-bikes), mopeds and Vespa-style scooters, skateboards, similar |
+| `e_bike` | E-bikes of any style, including moped-style ones: used whenever the report says e-bike |
+| `micromobility` | E-scooters, mopeds and Vespa-style scooters, skateboards, similar |
 | `mobility_device` | Wheelchairs, mobility scooters |
 | `unknown` | The report doesn't say |
 
-Excluded: motorcyclists, and occupants of cars, trucks or buses. People inside a building when a driver crashes into it are included, as `pedestrian`. Near-misses with no contact are excluded.
+Excluded: motorcyclists, and occupants of cars, trucks or buses. People inside a building when a driver crashes into it are included, as `pedestrian` with `place: building`.
+
+News stories rarely say which kind of e-bike someone rode, and Ontario's rules treat moped-style e-bikes as e-bikes, so `e_bike` goes by the report's word rather than a guess at the style. Until schema v2, e-bikes were part of `micromobility`; the 2026 entries were converted. Near-misses with no contact are excluded.
 
 Every documented incident counts, at any location (road, parking lot, driveway, transit platform), with or without a reported injury. "Vehicle" includes cars, trucks, buses and trains.
 
@@ -68,6 +71,7 @@ Static site on GitHub Pages, custom domain `struckbyvehicle.ca`. Cost is the dom
 | `ottawa/map/index.html` | Ottawa map page (its files are listed under *Map page*) |
 | `ottawa/about/index.html` | Ottawa about page (static, no JavaScript apart from the visitor counter) |
 | `assets/incidents.js` | Pure functions (days since, filtering, sorting, formatting) shared by the page and the tests |
+| `assets/light.js` | Daylight, twilight or dark from the sun's position, for the `light` field; used by approval and the validator |
 | `assets/app.js`, `assets/style.css` | Page rendering and styles |
 | `ottawa/2026/` | 2026 in review page, with its timelapse video |
 | `assets/year.js`, `assets/year-data.js` | Year in review rendering, and its pure counting functions (tested in `tests/year.test.js`) |
@@ -117,7 +121,7 @@ Incident links are the permalinks used everywhere: on the site, in Bluesky posts
 
 - A large number: **days since the last documented person struck**, and the date of the most recent one. No tagline (a deliberate choice).
 - **This year's totals:** people killed and people injured so far this year, counted as described under *Client-side computation*, with a short note on who is counted.
-- **Recent incidents**, newest first: date, who was struck (with "N people" when more than one), severity if known, location (or "Location not reported"), notes, "Updated <date>" when corrected, and each source with its archived copy. The 25 most recent are shown, with a "Show all" button.
+- **Recent incidents**, newest first: date, who was struck (with "N people" when more than one), severity if known, location (or "Location not reported"), a line of the schema v2 details the entry has (for example "5:42 p.m., dark · At a crossing · SUV driver, turning left · Driver charged: failing to yield to a pedestrian", from `incidentFacts()` in `assets/incidents.js`; map popups show the same line), notes, "Updated <date>" when corrected, and each source with its archived copy. The 25 most recent are shown, with a "Show all" button.
 - Each incident shows its ID as a permalink and a **Copy link** button. Opening `/ottawa/#<id>` scrolls to and highlights that incident (showing the full list if needed). A link to an unverified, retracted or unknown ID shows a short notice instead.
 - Footer: "Tracking since January 1, 2026", who is counted, and links to the about page, to reporting an incident or a correction (the README section), and to download the data.
 - Without JavaScript, the page says so and links the raw data.
@@ -128,7 +132,7 @@ Approximate incident locations. Incidents without coordinates appear in the list
 
 The base map uses [Protomaps](https://protomaps.com/): a single map file covering only the Ottawa area, self-hosted on Pages, refreshed about once a year. No third-party tile service or API key.
 
-- **Markers:** colour shows the outcome (killed, serious injuries, injured, not reported) and the symbol shows who was struck (pedestrian, cyclist, e-scooter or e-bike rider, mobility device user, not reported).
+- **Markers:** colour shows the outcome (killed, serious injuries, injured, not reported) and the symbol shows who was struck (pedestrian, cyclist, e-bike rider, e-scooter or moped rider, mobility device user, not reported).
 - **Filters:** year (this year by default, or last year until this year has an incident on the map, so the map isn't empty in early January; or all years), who was struck, outcome, and ward (see *Wards*). Filters are kept in the address (`?year=all&mode=cyclist&severity=killed&ward=12`) so a filtered map can be shared. Choosing a ward outlines it and zooms to it. Month-only dates show under their year.
 - **Clusters:** nearby markers group into a numbered circle when zoomed out and split apart as you zoom in. Incidents at the same spot never split, so tapping them lists them all.
 - **Popup:** tapping a marker shows the date, outcome, who was struck, location, ward, notes, source links and the incident ID, which links to the entry on the list. A popup for one incident puts its ID in the address (`/ottawa/map/#<id>`), so it can be shared. Opening such a link widens the filters if they hide the incident, zooms to it and opens its popup; an incident without coordinates gets a notice linking to the list instead.
@@ -188,7 +192,9 @@ The page loads one events file and computes everything in the browser:
 
 One file per city holds all incidents: `data/<city>.json`, for example `data/ottawa.json`. The file is a JSON array of incidents. The live file contains only real, sourced incidents; example data lives in `tests/fixtures/`.
 
-### Schema v1
+### Schema v2
+
+Version 2 took effect for 2027 and the 2026 entries were converted to it. It kept every v1 field with the same meaning and added `e_bike` to `mode` and the optional fields `time`, `light`, `place`, `age`, `vehicle`, `movement`, `fled`, `charged`, `charges` and `serious`. All of them are optional, and missing still means unknown.
 
 Required:
 
@@ -196,7 +202,7 @@ Required:
 |---|---|---|
 | `id` | string | `<city prefix>-<date>-<letter>`, e.g. `ott-2026-12-09-a`, then `-b`, `-c` for more incidents that day (after `-z` comes `-aa`). A month-only date gives `ott-2026-02-a`. Ottawa's prefix is `ott`. Set from the date when the entry is created and never changed, even if the date is later corrected; never reused, including for retracted entries. |
 | `date` | string | `YYYY-MM-DD`, or `YYYY-MM` when only the month is known. Date of the incident, not of the report. |
-| `mode` | string | One of `pedestrian`, `cyclist`, `micromobility`, `mobility_device`, `unknown`. |
+| `mode` | string | One of `pedestrian`, `cyclist`, `e_bike`, `micromobility`, `mobility_device`, `unknown`. |
 | `sources` | array | At least one `{ "url", "archive" }` pair. `archive` is a Wayback Machine snapshot. Not required for `unverified` entries. When a story is updated at the same URL, list it again with the new snapshot and keep the old one: the site groups the snapshots under one link, with a "See what changed" link to the Wayback Machine's comparison of the oldest and newest. |
 
 Optional (omit when unknown):
@@ -208,6 +214,16 @@ Optional (omit when unknown):
 | `severity` | string | `injured`, `serious` or `killed`, picked by the table under *Severity*. Omit if the report doesn't say. |
 | `count` | integer | People struck, when more than one (2 or more). Missing means one. |
 | `killed` | integer | How many of the people struck died. Only with `count` and `severity: killed`, where it is required. |
+| `serious` | integer | How many of the people struck had serious injuries, when the reports say. Only with `count`, and `severity` `serious` or `killed`; `killed` plus `serious` can't exceed `count`. |
+| `time` | string | Ottawa time as reported: `HH:MM` (24-hour), or `morning`, `afternoon`, `evening` or `night` when that's all the report says. Leave it out when a clock time has no a.m. or p.m. and nothing else settles it. |
+| `light` | string | `daylight`, `twilight` (civil twilight: the sun less than 6° below the horizon) or `dark`. Never typed: `assets/light.js` works it out from `date`, a `HH:MM` `time` and the coordinates (downtown Ottawa without them), and a `time` of `night` gives `dark`. The validator and approval hold every entry to it, so it's present exactly when it can be worked out. |
+| `place` | string | Where the person was: `crossing` (a crosswalk or crossing at an intersection), `road` (anywhere else on the road, highways included), `sidewalk`, `pathway`, `parking_lot`, `driveway`, `building`. |
+| `age` | string | Rough age group as reported: `child` (under 13), `teen`, `adult`, `senior` (65 and over, or called a senior or elderly). Only when one person was struck; ages in multi-person incidents stay in `notes`. |
+| `vehicle` | string | What the driver was driving, only when the report names it: `car` (sedan, hatchback, or "car"), `suv`, `pickup`, `van`, `truck` (transport, dump, cube van and other large trucks), `bus` (transit or coach), `school_bus`, `train`, `motorcycle`, `other`. "Vehicle" alone stays blank. |
+| `movement` | string | What the driver was doing, when reported: `left_turn`, `right_turn`, `turning` (direction not given), `reversing`. Missing covers both going straight and not reported. |
+| `fled` | `true` | The driver left the scene. Missing otherwise. |
+| `charged` | boolean | `true` when police charged the driver; `false` only when police said no charges were laid, as of the latest report (charges can come months later, and a correction then changes it). |
+| `charges` | string | The charges against the driver as police word them, separated by `; `, e.g. `failing to yield to a pedestrian` or `careless driving causing death`. Only with `charged: true`. Charges against the person struck, and court outcomes, go in `notes`. |
 | `notes` | string | Short public note in our own words, in the active voice with the driver as the actor (section 7). A correction may replace it; it never collects a running log of changes. |
 | `updated` | string | `YYYY-MM-DD`. Set only when an entry is edited after publication. The site then shows "Updated <date>" linking to the entry's pull requests on GitHub. |
 | `status` | string | `unverified` or `retracted`. Missing means published. |
@@ -262,7 +278,7 @@ Decided by David on 2026-12-19, after trying and dropping a rule that tagged eve
 
 ### Multiple people struck
 
-One incident with several people struck is one entry with `count: N`. `severity` is the most severe outcome, `killed` says how many died when `severity` is `killed`, and `notes` gives the breakdown (for example, "One killed, one injured."). Revisit with a per-person list only if this becomes common.
+One incident with several people struck is one entry with `count: N`. `severity` is the most severe outcome, `killed` says how many died when `severity` is `killed`, `serious` says how many had serious injuries when the reports say, and everyone else was injured or not described. `notes` can add detail. A list with one entry per person (each with its own mode and outcome) was considered for v2 and left out: no 2026 incident needed it, and it's much harder to fill in on a phone.
 
 A story that describes several separate incidents (a roundup) becomes one entry per incident, each citing the same source. Approval refuses a source that another entry already cites unless both entries have a location and the locations differ, so a reposted story is still caught as a duplicate.
 
@@ -359,6 +375,11 @@ David opens a candidate issue, reads the source, and either closes it (not an in
 | People struck | `count` | Only stored when 2 or more. |
 | People killed | `killed` | Only with 2 or more people struck and severity "killed". |
 | Source type | `status` | "Unverified" sets `status: unverified`. |
+| People seriously injured | `serious` | Only with 2 or more people struck. |
+| Time | `time` | "17:40", "5:40 pm", "about 5:40 p.m.", "noon", or morning, afternoon, evening, night. Approval then fills in `light`. |
+| Where they were, Age group, Vehicle, Driver was | `place`, `age`, `vehicle`, `movement` | Dropdowns. |
+| Hit and run | `fled` | "yes" sets `fled: true`. |
+| Driver charged, Charges | `charged`, `charges` | Typing charges is enough to set `charged: true`. "No" sets `charged: false` (and a correction drops old charges). |
 
 ### Approval
 
@@ -400,7 +421,7 @@ The **Correct an incident** form references the incident `id`. Fill in only what
 
 **What a post looks like**
 
-1. The entry's `notes`, or, without notes, a sentence built from the fields with the driver as the actor. For an update, `Update: ` and the "What changed" text.
+1. The entry's `notes`, or, without notes, a sentence built from the fields with the driver as the actor ("An SUV driver struck an e-bike rider." when `vehicle` is known). For an update, `Update: ` and the "What changed" text.
 2. A blank line, then the date, location and city, e.g. "December 14, 2026, Donald Street near St. Laurent Boulevard, Ottawa".
 3. The incident's permalink, `struckbyvehicle.ca/ottawa/#<id>`, as a clickable link.
 4. A link card to the permalink with the site's preview image (see *Link previews*), drawn from the data being posted and uploaded with the post. If drawing or uploading fails, the post goes out without the card.
@@ -428,7 +449,7 @@ When someone shares a link to the site, Bluesky, Mastodon, Signal and others sho
 `data/ottawa.geojson` offers the data in GeoJSON (RFC 7946), the format map tools such as QGIS, uMap, Felt and geojson.io open directly. `data/ottawa.json` stays the main copy; the GeoJSON is rebuilt from it by `scripts/build-geojson.js` and never edited by hand.
 
 - It holds the same incidents as the map: published (not unverified or retracted) and with coordinates. Each is a `Point` feature, with coordinates in GeoJSON's `[lng, lat]` order and the incident `id` as the feature id.
-- Every feature has the same properties, `null` when unknown: `id`, `date`, `mode`, `severity`, `people`, `killed`, `injured`, `location`, `notes`, `updated`, `source` (the first source's link) and `permalink` (the incident on the site, which lists every source and archived copy). `people`, `killed` and `injured` are counted per person as on the home page, so they always hold a number.
+- Every feature has the same properties, `null` when unknown: `id`, `date`, `time`, `light`, `mode`, `place`, `age`, `severity`, `people`, `killed`, `injured`, `serious`, `location`, `vehicle`, `movement`, `fled`, `charged`, `charges`, `notes`, `updated`, `source` (the first source's link) and `permalink` (the incident on the site, which lists every source and archived copy). `people`, `killed` and `injured` are counted per person as on the home page, so they always hold a number.
 - One feature per line, so changes show up as small diffs.
 
 `.github/workflows/geojson.yml` runs it whenever `data/ottawa.json` changes on `main`, and by hand, and commits the file straight to `main` if it changed. Like the link preview, approval pull requests don't touch it.
@@ -472,7 +493,7 @@ David then checks the issue against the story and adds `approved`, as for any ot
 
 **Model and cost.** The model and effort are in `config/prefill.json`, currently Claude Haiku 5.5, at an estimated tenth of a US cent per story. API use is prepaid; with auto-reload off in the Console, the credit bought is the spending cap.
 
-**Accuracy.** Before launch, a temporary workflow ran it on 30 incidents already logged and compared the answers with ours. In the final run (Claude Haiku 5.5, December 23, 2026), date, mode and number of people agreed on all 30, severity on 28 and location on 26. That workflow has been removed; to repeat the check after changing the model or the instructions, restore `check-prefill.yml` and `check-prefill.js` from the git history.
+**Accuracy.** Before launch, a temporary workflow ran it on 30 incidents already logged and compared the answers with ours. In the final run (Claude Haiku 5.5, December 23, 2026), date, mode and number of people agreed on all 30, severity on 28 and location on 26. That workflow has been removed; to repeat the check after changing the model or the instructions, restore `check-prefill.yml` and `check-prefill.js` from the git history. The schema v2 fields (time, place, age, vehicle, driver movement, hit and run, charges, people seriously injured) were added to the instructions afterwards and haven't been through that check yet.
 
 **Limits.** Google News links (Citizen and CBC candidates) have to be replaced with the outlet's own link first. Some sites may block the fetch, and the comment then says so. To retry, add the label again; it comes off by itself when nothing was filled in.
 

@@ -55,7 +55,8 @@ body:
       options:
         - pedestrian
         - cyclist
-        - micromobility (e-scooter, e-bike, skateboard)
+        - e-bike (any style, including moped-style)
+        - micromobility (e-scooter, moped, skateboard)
         - mobility device (wheelchair, mobility scooter)
         - unknown
   - type: input
@@ -87,6 +88,87 @@ body:
     attributes:
       label: People killed
       description: "Leave blank unless People struck is 2 or more and someone died. For one person killed, choose killed under Severity."
+  - type: input
+    id: serious
+    attributes:
+      label: People seriously injured
+      description: "Leave blank unless People struck is 2 or more: how many had serious injuries (same wording rule as Severity)."
+  - type: input
+    id: time
+    attributes:
+      label: Time
+      description: "As reported: 17:40 or 5:40 pm, or morning, afternoon, evening or night if that's all it says. Light conditions are worked out from it."
+      placeholder: 5:40 pm
+  - type: dropdown
+    id: place
+    attributes:
+      label: Where they were
+      description: "Where the person was when the driver hit them. A crossing is a crosswalk or crossing at an intersection; on the road is anywhere else on the road, highways included."
+      options:
+        - at a crossing
+        - on the road
+        - on the sidewalk
+        - on a pathway
+        - in a parking lot
+        - in a driveway
+        - inside a building
+  - type: dropdown
+    id: age
+    attributes:
+      label: Age group
+      description: "Only for one person struck, and only as reported. Child is under 13; senior is 65 and over or as the report says."
+      options:
+        - child (under 13)
+        - teen
+        - adult
+        - senior (65 and over)
+  - type: dropdown
+    id: vehicle
+    attributes:
+      label: Vehicle
+      description: "What the driver was driving, only when the report names it. Car covers sedans and hatchbacks; truck covers transport, dump and cube van trucks; bus is OC Transpo or another transit or coach bus."
+      options:
+        - car
+        - SUV
+        - pickup
+        - van
+        - truck
+        - bus
+        - school bus
+        - train
+        - motorcycle
+        - other
+  - type: dropdown
+    id: movement
+    attributes:
+      label: Driver was
+      description: "Only when reported."
+      options:
+        - turning left
+        - turning right
+        - turning (direction not reported)
+        - reversing
+  - type: dropdown
+    id: fled
+    attributes:
+      label: Hit and run
+      description: "Only when the driver left the scene."
+      options:
+        - "yes: the driver left the scene"
+  - type: dropdown
+    id: charged
+    attributes:
+      label: Driver charged
+      description: "Leave blank if the report doesn't say. No only when police said no charges were laid."
+      options:
+        - "yes"
+        - "no: police said no charges were laid"
+  - type: input
+    id: charges
+    attributes:
+      label: Charges
+      description: "The charges against the driver as police word them, separated by semicolons. Charges against the person struck go in Notes."
+      placeholder: failing to yield to a pedestrian
   - type: textarea
     id: notes
     attributes:
@@ -102,6 +184,14 @@ body:
         - label: Coordinates
         - label: Severity
         - label: People struck
+        - label: People seriously injured
+        - label: Time
+        - label: Where they were
+        - label: Age group
+        - label: Vehicle
+        - label: Driver was
+        - label: Hit and run
+        - label: Driver charged
         - label: Notes
   - type: checkboxes
     id: bluesky

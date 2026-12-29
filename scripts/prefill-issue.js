@@ -13,7 +13,7 @@ import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { makeApi } from './approve-issue.js';
-import { parseIssueForm, formKind, readForm, LOOKUP_FAILED } from './issue-entry.js';
+import { parseIssueForm, formKind, readForm, parseTime, LOOKUP_FAILED } from './issue-entry.js';
 import { normalizeUrl, streetNames, isPoliceUrl, FORM_FIELDS, POLICE_LABEL } from './scan-feeds.js';
 import { CITIES } from './validate.js';
 import { PrefillError, fetchArticle, extractIncidents, claudeClient, federationFromEnv, isSetUp } from './read-article.js';
@@ -28,8 +28,30 @@ const EXTRAS_MARKER = '<!-- prefill: extra issues opened -->';
 const MODE_ANSWERS = {
   pedestrian: 'pedestrian',
   cyclist: 'cyclist',
-  micromobility: 'micromobility (e-scooter, e-bike, skateboard)',
+  e_bike: 'e-bike (any style, including moped-style)',
+  micromobility: 'micromobility (e-scooter, moped, skateboard)',
   mobility_device: 'mobility device (wheelchair, mobility scooter)',
+};
+
+const PLACE_ANSWERS = {
+  crossing: 'at a crossing',
+  road: 'on the road',
+  sidewalk: 'on the sidewalk',
+  pathway: 'on a pathway',
+  parking_lot: 'in a parking lot',
+  driveway: 'in a driveway',
+  building: 'inside a building',
+};
+const AGE_ANSWERS = { child: 'child (under 13)', teen: 'teen', adult: 'adult', senior: 'senior (65 and over)' };
+const VEHICLE_ANSWERS = {
+  car: 'car', suv: 'SUV', pickup: 'pickup', van: 'van', truck: 'truck', bus: 'bus',
+  school_bus: 'school bus', train: 'train', motorcycle: 'motorcycle', other: 'other',
+};
+const MOVEMENT_ANSWERS = {
+  left_turn: 'turning left',
+  right_turn: 'turning right',
+  turning: 'turning (direction not reported)',
+  reversing: 'reversing',
 };
 
 /** One line of plain text: nothing that GitHub would turn into a link, mention, heading or HTML. */
@@ -92,6 +114,26 @@ export function formAnswers(inc, { today, trackingSince, articleText = '' }) {
       if (inc.people_killed >= 1 && inc.people_killed <= inc.people_struck) answers['People killed'] = String(inc.people_killed);
       else warnings.push('Fill in People killed: the model didn\'t give a usable number.');
     }
+  }
+
+  if (inc.people_struck > 1 && inc.people_serious >= 1
+    && (Number(answers['People killed']) || 0) + inc.people_serious <= inc.people_struck) {
+    answers['People seriously injured'] = String(inc.people_serious);
+  }
+
+  const time = inc.time && parseTime(inc.time);
+  if (time) answers.Time = time;
+  if (PLACE_ANSWERS[inc.place]) answers['Where they were'] = PLACE_ANSWERS[inc.place];
+  if (AGE_ANSWERS[inc.age] && !(inc.people_struck > 1)) answers['Age group'] = AGE_ANSWERS[inc.age];
+  if (VEHICLE_ANSWERS[inc.vehicle]) answers.Vehicle = VEHICLE_ANSWERS[inc.vehicle];
+  if (MOVEMENT_ANSWERS[inc.movement]) answers['Driver was'] = MOVEMENT_ANSWERS[inc.movement];
+  if (inc.fled === true) answers['Hit and run'] = 'yes: the driver left the scene';
+  if (inc.charged === true) {
+    answers['Driver charged'] = 'yes';
+    const charges = roundAges(plain(inc.charges, 200));
+    if (charges && !EXACT_AGE.test(charges)) answers.Charges = charges;
+  } else if (inc.charged === false) {
+    answers['Driver charged'] = 'no: police said no charges were laid';
   }
 
   const notes = roundAges(plain(inc.notes, 450));

@@ -149,12 +149,21 @@ export const SCHEMA = object({
     type: 'array',
     items: object({
       date: nullable({ type: 'string', description: 'YYYY-MM-DD, or YYYY-MM if only the month is known.' }),
-      mode: { type: 'string', enum: ['pedestrian', 'cyclist', 'micromobility', 'mobility_device', 'unknown'] },
+      time: nullable({ type: 'string', description: 'HH:MM, 24-hour, Ottawa time; or morning, afternoon, evening or night.' }),
+      mode: { type: 'string', enum: ['pedestrian', 'cyclist', 'e_bike', 'micromobility', 'mobility_device', 'unknown'] },
+      place: nullable({ type: 'string', enum: ['crossing', 'road', 'sidewalk', 'pathway', 'parking_lot', 'driveway', 'building'] }),
+      age: nullable({ type: 'string', enum: ['child', 'teen', 'adult', 'senior'] }),
       location: nullable({ type: 'string' }),
       cross_streets: { type: 'array', items: { type: 'string' }, description: 'The two streets that meet at the location, with full names, or empty.' },
       severity: nullable({ type: 'string', enum: ['injured', 'serious', 'killed'] }),
       people_struck: nullable({ type: 'integer' }),
       people_killed: nullable({ type: 'integer' }),
+      people_serious: nullable({ type: 'integer' }),
+      vehicle: nullable({ type: 'string', enum: ['car', 'suv', 'pickup', 'van', 'truck', 'bus', 'school_bus', 'train', 'motorcycle', 'other'] }),
+      movement: nullable({ type: 'string', enum: ['left_turn', 'right_turn', 'turning', 'reversing'] }),
+      fled: nullable({ type: 'boolean' }),
+      charged: nullable({ type: 'boolean' }),
+      charges: nullable({ type: 'string' }),
       notes: nullable({ type: 'string' }),
       uncertain: { type: 'array', items: { type: 'string' }, description: 'Things the reviewer should check, one short sentence each.' },
     }),
@@ -174,7 +183,10 @@ List each separate incident once. People struck by the same driver in the same e
 
 # Fields
 - date: when the driver struck the person, not when the story ran or the person died. Work out "Monday" or "last night" from the article's publication date. Use YYYY-MM if only the month is clear.
-- mode: how the person struck was travelling. micromobility is an e-scooter, e-bike or skateboard. mobility_device is a wheelchair or mobility scooter. For people inside a building, use pedestrian and say so in uncertain. If several people were travelling differently, use the most badly hurt person's and say so in uncertain.
+- time: when the driver struck the person, as reported, in Ottawa time: "about 5:40 p.m." is 17:40, "around noon" is 12:00. If the articles give only a part of day, use morning, afternoon, evening or night ("overnight" and "early hours" are night). null if they don't say, or if a clock time has no a.m. or p.m. and nothing else makes it clear.
+- mode: how the person struck was travelling. e_bike whenever an article says e-bike, of any style. micromobility is an e-scooter, moped, scooter or skateboard. mobility_device is a wheelchair or mobility scooter. People inside a building are pedestrian. If several people were travelling differently, use the most badly hurt person's and say so in uncertain.
+- place: where the person was when struck. crossing: in a crosswalk or crossing at an intersection. road: anywhere else on the road, highways included. sidewalk, pathway (a multi-use or bike path), parking_lot, driveway, building (inside a building or on its patio). null if not clear.
+- age: only when one person was struck: child (under 13), teen, adult or senior (65 and over, or called a senior or elderly). Ages in the 20s to early 60s are adult. null if the articles give no age or several people were struck.
 - location: an intersection ("Bank St at Gladstone Ave"), a street and a nearby cross street ("Donald St near St. Laurent Blvd"), or a street and neighbourhood. Never a house number, and never start with a digit. If any article names a cross street, use it, even if another gives only a block or an address. If they name only a neighbourhood, use that.
 - cross_streets: when the location names two streets that meet, both with full names ("Bank Street", "Gladstone Avenue"). Otherwise [].
 - severity: the worst outcome, judged by the wording and not by a hospital trip.
@@ -183,7 +195,12 @@ List each separate incident once. People struck by the same driver in the same e
   - serious: the injuries or condition are called serious, critical, grave or life-threatening, or the person went to a trauma centre. "Serious but non-life-threatening" and "stable but serious" are serious.
   - injured: hurt in any other way, including minor, non-life-threatening or stable, and being taken to hospital with no other detail.
   - null: the articles don't say whether anyone was hurt.
-- people_struck: how many people outside vehicles were struck. people_killed: how many of them died. Don't count people inside vehicles.
+- people_struck: how many people outside vehicles were struck. people_killed: how many of them died. people_serious: how many of the others had serious injuries, by the severity rule; null unless 2 or more were struck and the articles say. Don't count people inside vehicles.
+- vehicle: what the driver was driving, only if an article names it. car: a car, sedan or hatchback. suv. pickup. van: a minivan or passenger van. truck: transport, dump, delivery, cube van or other large trucks. bus: OC Transpo or another transit or coach bus. school_bus. train: an O-Train or other train. motorcycle. other. null if an article says only "vehicle".
+- movement: what the driver was doing, only if reported: left_turn, right_turn, turning (direction not given), reversing. Otherwise null.
+- fled: true if the driver left the scene. null otherwise.
+- charged: true if police charged the driver, false only if police said no charges were laid, null if the articles don't say. Charges against the person struck don't count.
+- charges: if charged, the charges against the driver as police word them, lower case, separated by "; " ("failing to yield to a pedestrian", "careless driving causing death"). Otherwise null.
 - notes: one or two short, plain English sentences for the public site, in your own words, about 200 characters in all.
   - The driver is the one who acts: "A driver struck a woman in her 70s at about 5:40 pm." or "A cyclist was hit by a truck driver." Never write that a vehicle struck someone, that a pedestrian was "struck by a vehicle", that they "collided", or "accident".
   - Add the time of day, what the driver was doing, the outcome and any charges, if reported. Leave out the date, weekday, location, appeals for witnesses and the state of the investigation. Don't suggest the person struck was at fault.

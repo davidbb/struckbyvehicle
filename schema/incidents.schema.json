@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://struckbyvehicle.ca/schema/incidents.schema.json",
-  "title": "Struck by Vehicle incidents (schema v1)",
+  "title": "Struck by Vehicle incidents (schema v2)",
   "description": "All incidents for one city. Missing optional fields mean unknown. See docs/DESIGN.md, section 5.",
   "type": "array",
   "items": { "$ref": "#/$defs/incident" },
@@ -21,9 +21,28 @@
           "type": "string",
           "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?$"
         },
+        "time": {
+          "description": "Time of the incident in Ottawa time, as reported: HH:MM (24-hour), or morning, afternoon, evening or night when that's all the report says.",
+          "anyOf": [
+            { "type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$" },
+            { "enum": ["morning", "afternoon", "evening", "night"] }
+          ]
+        },
+        "light": {
+          "description": "daylight, twilight (civil twilight) or dark. Worked out from date and a HH:MM time when there is one; otherwise only if the report says (e.g. 'at night').",
+          "enum": ["daylight", "twilight", "dark"]
+        },
         "mode": {
-          "description": "How the person struck was travelling.",
-          "enum": ["pedestrian", "cyclist", "micromobility", "mobility_device", "unknown"]
+          "description": "How the person struck was travelling. e_bike when the report says e-bike (any style); micromobility for e-scooters, mopeds, skateboards and similar. People inside a building are pedestrian, with place: building.",
+          "enum": ["pedestrian", "cyclist", "e_bike", "micromobility", "mobility_device", "unknown"]
+        },
+        "place": {
+          "description": "Where the person was when the driver hit them. crossing: a crosswalk or crossing at an intersection. road: elsewhere on the road, highways included.",
+          "enum": ["crossing", "road", "sidewalk", "pathway", "parking_lot", "driveway", "building"]
+        },
+        "age": {
+          "description": "Rough age group of the person struck, as reported: child (under 13), teen, adult or senior (65 and over, or as the report says). Single-person entries only.",
+          "enum": ["child", "teen", "adult", "senior"]
         },
         "sources": {
           "description": "Verified public sources. Required unless status is unverified.",
@@ -50,6 +69,28 @@
           "minimum": -180,
           "maximum": 180
         },
+        "vehicle": {
+          "description": "What the driver was driving, only when the report names it. car: sedan, hatchback or a report that says car. truck: transport, dump, cube van and other large trucks. bus: transit or coach.",
+          "enum": ["car", "suv", "pickup", "van", "truck", "bus", "school_bus", "train", "motorcycle", "other"]
+        },
+        "movement": {
+          "description": "What the driver was doing, when reported. turning: direction not given. Blank covers going straight and not reported.",
+          "enum": ["left_turn", "right_turn", "turning", "reversing"]
+        },
+        "fled": {
+          "description": "The driver left the scene (hit and run). Omit if not reported.",
+          "const": true
+        },
+        "charged": {
+          "description": "Whether police charged the driver. false only when police said no charges were laid, as of the latest report. Omit if unknown.",
+          "type": "boolean"
+        },
+        "charges": {
+          "description": "The charges against the driver as police word them, several separated by '; '. Only with charged: true.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
         "severity": {
           "description": "Most severe outcome reported. Omit if the report doesn't say.",
           "enum": ["injured", "serious", "killed"]
@@ -61,6 +102,11 @@
         },
         "killed": {
           "description": "How many of the people struck died. Only on entries with count 2 or more and severity killed, where it is required.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "serious": {
+          "description": "How many of the people struck had serious injuries. Only on entries with count 2 or more.",
           "type": "integer",
           "minimum": 1
         },
@@ -82,7 +128,9 @@
       },
       "dependentRequired": {
         "lat": ["lng"],
-        "lng": ["lat"]
+        "lng": ["lat"],
+        "charges": ["charged"],
+        "serious": ["count"]
       },
       "if": {
         "not": {

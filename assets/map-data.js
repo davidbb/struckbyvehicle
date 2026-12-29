@@ -9,7 +9,7 @@ export function severityKey(incident) {
   return ['killed', 'serious', 'injured'].includes(incident.severity) ? incident.severity : 'unknown';
 }
 
-export const MODES = ['pedestrian', 'cyclist', 'micromobility', 'mobility_device', 'unknown'];
+export const MODES = ['pedestrian', 'cyclist', 'e_bike', 'micromobility', 'mobility_device', 'unknown'];
 
 export function modeKey(incident) {
   return MODES.includes(incident.mode) ? incident.mode : 'unknown';

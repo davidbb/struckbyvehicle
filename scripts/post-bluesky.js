@@ -60,13 +60,25 @@ export function diffIncidents(before, after) {
 const NOUNS = {
   pedestrian: ['a pedestrian', 'pedestrians'],
   cyclist: ['a cyclist', 'cyclists'],
-  micromobility: ['an e-scooter or e-bike rider', 'e-scooter or e-bike riders'],
+  e_bike: ['an e-bike rider', 'e-bike riders'],
+  micromobility: ['an e-scooter or moped rider', 'e-scooter or moped riders'],
   mobility_device: ['a person using a mobility device', 'people using mobility devices'],
   unknown: ['a person', 'people'],
 };
 
+// "A driver" or, when the vehicle is known, "An SUV driver".
+const DRIVERS = {
+  car: 'A car driver', suv: 'An SUV driver', pickup: 'A pickup driver', van: 'A van driver', truck: 'A truck driver',
+  bus: 'A bus driver', school_bus: 'A school bus driver', train: 'A train operator', motorcycle: 'A motorcycle rider',
+};
+
 /** One sentence with the driver as the actor, from the structured fields. */
 export function describe(inc) {
+  const sentence = describeWith(inc);
+  return DRIVERS[inc.vehicle] ? sentence.replace(/^A driver/, DRIVERS[inc.vehicle]) : sentence;
+}
+
+function describeWith(inc) {
   const [one, many] = NOUNS[inc.mode] || NOUNS.unknown;
   const n = inc.count || 1;
   if (n === 1) {
@@ -77,6 +89,8 @@ export function describe(inc) {
   const killed = inc.killed || 0;
   if (inc.severity === 'killed' && killed >= n) return `A driver struck and killed ${n} ${many}.`;
   if (inc.severity === 'killed' && killed) return `A driver struck ${n} ${many}, killing ${killed}.`;
+  if (inc.severity === 'serious' && inc.serious >= n) return `A driver struck ${n} ${many}, seriously injuring all of them.`;
+  if (inc.severity === 'serious' && inc.serious) return `A driver struck ${n} ${many}, seriously injuring ${inc.serious}.`;
   if (inc.severity === 'serious') return `A driver struck ${n} ${many}, seriously injuring at least one.`;
   return `A driver struck ${n} ${many}.`;
 }

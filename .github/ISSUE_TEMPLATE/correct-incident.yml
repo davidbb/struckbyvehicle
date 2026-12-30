@@ -103,7 +103,7 @@ body:
     id: place
     attributes:
       label: Where they were
-      description: "Where the person was when the driver hit them. A crossing is a crosswalk or crossing at an intersection; on the road is anywhere else on the road, highways included."
+      description: "Where the person was when the driver hit them. A crossing is a crosswalk or crossing at an intersection; on the road is anywhere else on the road, highways included; a park includes other green spaces."
       options:
         - at a crossing
         - on the road
@@ -111,6 +111,7 @@ body:
         - on a pathway
         - in a parking lot
         - in a driveway
+        - in a park
         - inside a building
   - type: dropdown
     id: age
@@ -148,6 +149,17 @@ body:
         - turning right
         - turning (direction not reported)
         - reversing
+        - left the road (onto a sidewalk, into a park or building)
+  - type: checkboxes
+    id: factors
+    attributes:
+      label: What went wrong
+      description: "Only what police or the reports say. Tick all that apply."
+      options:
+        - label: speeding
+        - label: ran a stop sign or red light
+        - label: impaired (alcohol or drugs)
+        - label: medical event (at the wheel)
   - type: dropdown
     id: fled
     attributes:
@@ -190,6 +202,7 @@ body:
         - label: Age group
         - label: Vehicle
         - label: Driver was
+        - label: What went wrong
         - label: Hit and run
         - label: Driver charged
         - label: Notes

@@ -17,7 +17,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 export const COLUMNS = [
   'id', 'date', 'time', 'light', 'mode', 'place', 'age', 'severity', 'people', 'killed', 'injured', 'serious',
-  'location', 'lat', 'lng', 'vehicle', 'movement', 'fled', 'charged', 'charges',
+  'location', 'lat', 'lng', 'vehicle', 'movement', 'factors', 'fled', 'charged', 'charges',
   'notes', 'updated', 'sources', 'archives', 'permalink',
 ];
 
@@ -43,6 +43,7 @@ export function toRow(incident, { listPage }) {
     lng: incident.lng,
     vehicle: incident.vehicle,
     movement: incident.movement,
+    factors: incident.factors?.join(' '),
     fled: incident.fled,
     charged: incident.charged,
     charges: incident.charges,

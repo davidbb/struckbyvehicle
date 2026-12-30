@@ -47,6 +47,7 @@ export function toFeature(incident, { listPage }) {
       location: orNull(incident.location),
       vehicle: orNull(incident.vehicle),
       movement: orNull(incident.movement),
+      factors: incident.factors?.join(' ') ?? null,
       fled: orNull(incident.fled),
       charged: orNull(incident.charged),
       charges: orNull(incident.charges),

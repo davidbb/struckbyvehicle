@@ -236,7 +236,7 @@ export function findGroup(story, recent, now) {
 
 export const FORM_FIELDS = ['Source URL', 'Archive URL', 'More sources', 'Date', 'Person struck was', 'Location', 'Coordinates',
   'Severity', 'People struck', 'People killed', 'People seriously injured', 'Time', 'Where they were', 'Age group',
-  'Vehicle', 'Driver was', 'Hit and run', 'Driver charged', 'Charges', 'Notes', 'Source type'];
+  'Vehicle', 'Driver was', 'What went wrong', 'Hit and run', 'Driver charged', 'Charges', 'Notes', 'Source type'];
 
 // Short help for editing the body by hand, which shows none of the form's
 // descriptions. It sits above the first heading, so the approval parser skips it.
@@ -253,10 +253,11 @@ const FIELD_GUIDE = [
   '- **People struck**: blank for one person, else a number.',
   '- **People killed**, **People seriously injured**: blank unless 2 or more were struck.',
   '- **Time**: `17:40` or `5:40 pm`, or morning, afternoon, evening, night.',
-  '- **Where they were**: at a crossing, on the road, on the sidewalk, on a pathway, in a parking lot, in a driveway, inside a building.',
+  '- **Where they were**: at a crossing, on the road, on the sidewalk, on a pathway, in a parking lot, in a driveway, in a park, inside a building.',
   '- **Age group**: child, teen, adult or senior, one person only.',
   '- **Vehicle**: car, SUV, pickup, van, truck, bus, school bus, train, motorcycle, other.',
-  '- **Driver was**: turning left, turning right, turning, reversing.',
+  '- **Driver was**: turning left, turning right, turning, reversing, left the road.',
+  '- **What went wrong**: any of speeding, ran a stop sign or red light, impaired, medical event, one per line.',
   '- **Hit and run**: `yes` if the driver left the scene.',
   '- **Driver charged**: `yes`, or `no` only if police said no charges. **Charges**: as police word them.',
   '- All of these are optional: leave blank what the source doesn\'t say.',

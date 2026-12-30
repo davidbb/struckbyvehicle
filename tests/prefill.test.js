@@ -16,7 +16,7 @@ const LONG = 'Example sentence about an incident on a road. '.repeat(10);
 const incident = (over = {}) => ({
   date: '2026-12-20', mode: 'pedestrian', location: 'Example St at Sample Ave', cross_streets: ['Example Street', 'Sample Avenue'],
   severity: 'injured', people_struck: 1, people_killed: 0, notes: 'A driver struck a person at about 6 pm.', uncertain: [],
-  time: null, place: null, age: null, people_serious: null, vehicle: null, movement: null, fled: null, charged: null, charges: null, ...over,
+  time: null, place: null, age: null, people_serious: null, vehicle: null, movement: null, factors: [], fled: null, charged: null, charges: null, ...over,
 });
 
 const candidate = (over = {}) => issueBody({
@@ -183,8 +183,10 @@ test('schema v2 answers fill the matching form fields', () => {
   const at = (over) => formAnswers(incident(over), { today: TODAY, trackingSince: '2026-01-01' }).answers;
   const a = at({
     mode: 'e_bike', time: '17:40', place: 'crossing', age: 'senior', vehicle: 'suv', movement: 'left_turn',
-    fled: true, charged: true, charges: 'failing to yield to a pedestrian',
+    fled: true, charged: true, charges: 'failing to yield to a pedestrian', factors: ['impaired', 'speeding'],
   });
+  assert.equal(a['What went wrong'].split('\n').filter((l) => l.startsWith('- [X]')).length, 2);
+  assert.equal(at({ place: 'park', movement: 'left_road' })['Where they were'], 'in a park');
   assert.equal(a['Person struck was'], 'e-bike (any style, including moped-style)');
   assert.equal(a.Time, '17:40');
   assert.equal(a['Where they were'], 'at a crossing');
@@ -210,8 +212,8 @@ test('schema v2 answers fill the matching form fields', () => {
   const { set, errors } = readForm({ 'Source URL': URL1, Date: '2026-12-20', ...a }, 'report');
   assert.deepEqual(errors, []);
   assert.deepEqual(
-    [set.mode, set.time, set.place, set.age, set.vehicle, set.movement, set.fled, set.charged, set.charges],
-    ['e_bike', '17:40', 'crossing', 'senior', 'suv', 'left_turn', true, true, 'failing to yield to a pedestrian'],
+    [set.mode, set.time, set.place, set.age, set.vehicle, set.movement, set.fled, set.charged, set.charges, set.factors],
+    ['e_bike', '17:40', 'crossing', 'senior', 'suv', 'left_turn', true, true, 'failing to yield to a pedestrian', ['speeding', 'impaired']],
   );
 });
 

@@ -46,6 +46,7 @@ test('v2 fields validate', () => {
   assert.deepEqual(check({ time: 'night', light: 'dark' }), []);
   assert.ok(check({ time: 'night' }).length > 0, 'night needs light: dark');
   assert.deepEqual(check({ charged: false }), []);
+  assert.deepEqual(check({ place: 'park', movement: 'left_road', factors: ['speeding', 'ran_stop_or_light'] }), []);
   assert.deepEqual(check({ severity: 'killed', count: 3, killed: 1, serious: 2 }), []);
   assert.deepEqual(check({ severity: 'serious', count: 2, serious: 1 }), []);
 });
@@ -60,6 +61,9 @@ test('the validator catches v2 mistakes', () => {
     'light without any time': { light: 'daylight' },
     'night that isn\'t dark': { time: 'night', light: 'twilight' },
     'bad place': { place: 'crosswalk' },
+    'empty factors': { factors: [] },
+    'repeated factor': { factors: ['speeding', 'speeding'] },
+    'bad factor': { factors: ['distracted'] },
     'bad vehicle': { vehicle: 'sedan' },
     'bad movement': { movement: 'u_turn' },
     'fled false': { fled: false },
@@ -143,4 +147,15 @@ test('corrections change, clear and keep v2 fields consistent', () => {
   for (const f of [{ Time: '12:00' }, { Time: 'night' }, { 'Driver charged': 'no: police said no charges were laid' }]) {
     assert.deepEqual(validateIncidents(fix(f).data, { city: 'ottawa', today: '2026-12-20' }), []);
   }
+});
+
+import { parseFactors } from '../scripts/issue-entry.js';
+
+test('what went wrong reads ticked boxes or typed lines', () => {
+  const form = '- [X] speeding\n- [ ] ran a stop sign or red light\n- [x] impaired (alcohol or drugs)\n- [ ] medical event (at the wheel)';
+  assert.deepEqual(parseFactors(form), { factors: ['speeding', 'impaired'], unknown: [] });
+  assert.deepEqual(parseFactors('impaired, speeding'), { factors: ['speeding', 'impaired'], unknown: [] });
+  assert.deepEqual(parseFactors('- ran a stop sign or red light\n- medical event'), { factors: ['ran_stop_or_light', 'medical'], unknown: [] });
+  assert.deepEqual(parseFactors('- [ ] speeding').factors, []);
+  assert.deepEqual(parseFactors('texting').unknown, ['texting']);
 });

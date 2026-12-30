@@ -37,8 +37,8 @@
           "enum": ["pedestrian", "cyclist", "e_bike", "micromobility", "mobility_device", "unknown"]
         },
         "place": {
-          "description": "Where the person was when the driver hit them. crossing: a crosswalk or crossing at an intersection. road: elsewhere on the road, highways included.",
-          "enum": ["crossing", "road", "sidewalk", "pathway", "parking_lot", "driveway", "building"]
+          "description": "Where the person was when the driver hit them. crossing: a crosswalk or crossing at an intersection. road: elsewhere on the road, highways included. park: a park or other green space.",
+          "enum": ["crossing", "road", "sidewalk", "pathway", "parking_lot", "driveway", "park", "building"]
         },
         "age": {
           "description": "Rough age group of the person struck, as reported: child (under 13), teen, adult or senior (65 and over, or as the report says). Single-person entries only.",
@@ -74,8 +74,15 @@
           "enum": ["car", "suv", "pickup", "van", "truck", "bus", "school_bus", "train", "motorcycle", "other"]
         },
         "movement": {
-          "description": "What the driver was doing, when reported. turning: direction not given. Blank covers going straight and not reported.",
-          "enum": ["left_turn", "right_turn", "turning", "reversing"]
+          "description": "What the driver was doing, when reported. turning: direction not given. left_road: drove off the road (onto a sidewalk, into a park or a building). Blank covers going straight and not reported.",
+          "enum": ["left_turn", "right_turn", "turning", "reversing", "left_road"]
+        },
+        "factors": {
+          "description": "What police or the reports say the driver did wrong or what went wrong, when reported: speeding, ran_stop_or_light (a stop sign or red light), impaired (alcohol or drugs), medical (a medical event at the wheel).",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["speeding", "ran_stop_or_light", "impaired", "medical"] }
         },
         "fled": {
           "description": "The driver left the scene (hit and run). Omit if not reported.",

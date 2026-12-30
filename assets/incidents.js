@@ -125,6 +125,7 @@ const PLACE_TEXT = {
   pathway: 'On a pathway',
   parking_lot: 'In a parking lot',
   driveway: 'In a driveway',
+  park: 'In a park',
   building: 'Inside a building',
 };
 const AGE_TEXT = { child: 'Child', teen: 'Teen', adult: 'Adult', senior: 'Senior' };
@@ -132,7 +133,12 @@ const VEHICLE_TEXT = {
   car: 'Car', suv: 'SUV', pickup: 'Pickup', van: 'Van', truck: 'Truck', bus: 'Bus',
   school_bus: 'School bus', train: 'Train', motorcycle: 'Motorcycle', other: 'Other vehicle',
 };
-const MOVEMENT_TEXT = { left_turn: 'turning left', right_turn: 'turning right', turning: 'turning', reversing: 'reversing' };
+const MOVEMENT_TEXT = {
+  left_turn: 'turning left', right_turn: 'turning right', turning: 'turning', reversing: 'reversing', left_road: 'left the road',
+};
+const FACTOR_TEXT = {
+  speeding: 'speeding', ran_stop_or_light: 'ran a stop sign or light', impaired: 'impaired', medical: 'medical event',
+};
 const LIGHT_TEXT = { daylight: 'daylight', twilight: 'twilight', dark: 'dark' };
 
 /** "5:42 p.m." from "17:42"; parts of day pass through ("Evening"). */
@@ -171,6 +177,8 @@ export function incidentFacts(incident) {
     const driver = vehicle ? `${vehicle} driver` : 'Driver';
     facts.push(movement ? `${driver}, ${movement}` : driver);
   }
+  const factors = (incident.factors || []).map((f) => FACTOR_TEXT[f]).filter(Boolean);
+  if (factors.length) facts.push(`Reported: ${factors.join(', ')}`);
   if (incident.fled) facts.push('Driver fled');
   if (incident.charged === true) facts.push(incident.charges ? `Driver charged: ${incident.charges}` : 'Driver charged');
   if (incident.charged === false) facts.push('No charges laid');

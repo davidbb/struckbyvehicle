@@ -63,6 +63,7 @@ const PLACES = {
   'on a pathway': 'pathway',
   'in a parking lot': 'parking_lot',
   'in a driveway': 'driveway',
+  'in a park': 'park',
   'inside a building': 'building',
 };
 const AGES = { child: 'child', teen: 'teen', adult: 'adult', senior: 'senior' };
@@ -75,7 +76,36 @@ const MOVEMENTS = {
   'turning right': 'right_turn',
   'turning (direction not reported)': 'turning',
   reversing: 'reversing',
+  'left the road': 'left_road',
 };
+// "What went wrong" options, by their first words.
+const FACTORS = {
+  speeding: 'speeding',
+  'ran a stop sign or red light': 'ran_stop_or_light',
+  impaired: 'impaired',
+  'medical event': 'medical',
+};
+export const FACTOR_ORDER = Object.values(FACTORS);
+
+/**
+ * Reads "What went wrong": ticked boxes as the form writes them, or plain lines
+ * or commas when typed into an issue by hand. Returns { factors, unknown }.
+ */
+export function parseFactors(text) {
+  const lines = String(text || '').split('\n').map((l) => l.trim()).filter(Boolean);
+  const boxes = lines.filter((l) => /^- \[[ xX]\]/.test(l));
+  const picked = boxes.length
+    ? boxes.filter((l) => /^- \[[xX]\]/.test(l)).map((l) => l.replace(/^- \[[xX]\]\s*/, ''))
+    : lines.flatMap((l) => l.replace(/^[-*]\s+/, '').split(','));
+  const found = new Set();
+  const unknown = [];
+  for (const p of picked.map((s) => s.trim()).filter(Boolean)) {
+    const v = pick(FACTORS, p) || (FACTOR_ORDER.includes(p.toLowerCase()) ? p.toLowerCase() : undefined);
+    if (v) found.add(v);
+    else unknown.push(p);
+  }
+  return { factors: FACTOR_ORDER.filter((f) => found.has(f)), unknown };
+}
 const PARTS_OF_DAY = ['morning', 'afternoon', 'evening', 'night'];
 
 /** The stored value for a dropdown answer: matched on the text before any " (", " -" or ":". */
@@ -229,6 +259,11 @@ export function readForm(fields, kind) {
     if (value) set[key] = value;
     else errors.push(`Unknown ${label.toLowerCase()} "${fields[label]}".`);
   }
+  if (fields['What went wrong']) {
+    const { factors, unknown } = parseFactors(fields['What went wrong']);
+    if (unknown.length) errors.push(`Unknown answer "${unknown.join('", "')}" for "What went wrong".`);
+    else if (factors.length) set.factors = factors;
+  }
   const fled = fields['Hit and run'];
   if (fled) {
     if (/^yes/i.test(fled)) set.fled = true;
@@ -285,7 +320,7 @@ export function nextId(prefix, date, takenIds) {
 // Field order in the file, so entries read the same way everywhere.
 const ORDER = [
   'id', 'date', 'time', 'light', 'mode', 'place', 'age', 'location', 'lat', 'lng',
-  'vehicle', 'movement', 'fled', 'charged', 'charges',
+  'vehicle', 'movement', 'factors', 'fled', 'charged', 'charges',
   'severity', 'count', 'killed', 'serious', 'notes', 'updated', 'status', 'sources',
 ];
 
@@ -355,6 +390,7 @@ const CLEARABLE = {
   'Age group': ['age'],
   Vehicle: ['vehicle'],
   'Driver was': ['movement'],
+  'What went wrong': ['factors'],
   'Hit and run': ['fled'],
   'Driver charged': ['charged', 'charges'],
   Notes: ['notes'],

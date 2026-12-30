@@ -40,6 +40,7 @@ const PLACE_ANSWERS = {
   pathway: 'on a pathway',
   parking_lot: 'in a parking lot',
   driveway: 'in a driveway',
+  park: 'in a park',
   building: 'inside a building',
 };
 const AGE_ANSWERS = { child: 'child (under 13)', teen: 'teen', adult: 'adult', senior: 'senior (65 and over)' };
@@ -52,6 +53,13 @@ const MOVEMENT_ANSWERS = {
   right_turn: 'turning right',
   turning: 'turning (direction not reported)',
   reversing: 'reversing',
+  left_road: 'left the road (onto a sidewalk, into a park or building)',
+};
+const FACTOR_ANSWERS = {
+  speeding: 'speeding',
+  ran_stop_or_light: 'ran a stop sign or red light',
+  impaired: 'impaired (alcohol or drugs)',
+  medical: 'medical event (at the wheel)',
 };
 
 /** One line of plain text: nothing that GitHub would turn into a link, mention, heading or HTML. */
@@ -127,6 +135,10 @@ export function formAnswers(inc, { today, trackingSince, articleText = '' }) {
   if (AGE_ANSWERS[inc.age] && !(inc.people_struck > 1)) answers['Age group'] = AGE_ANSWERS[inc.age];
   if (VEHICLE_ANSWERS[inc.vehicle]) answers.Vehicle = VEHICLE_ANSWERS[inc.vehicle];
   if (MOVEMENT_ANSWERS[inc.movement]) answers['Driver was'] = MOVEMENT_ANSWERS[inc.movement];
+  const factors = Object.keys(FACTOR_ANSWERS).filter((f) => (inc.factors || []).includes(f));
+  if (factors.length) {
+    answers['What went wrong'] = Object.entries(FACTOR_ANSWERS).map(([f, label]) => `- [${factors.includes(f) ? 'X' : ' '}] ${label}`).join('\n');
+  }
   if (inc.fled === true) answers['Hit and run'] = 'yes: the driver left the scene';
   if (inc.charged === true) {
     answers['Driver charged'] = 'yes';

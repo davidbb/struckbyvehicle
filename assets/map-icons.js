@@ -54,24 +54,38 @@ export function symbolSvg(mode, size = 20) {
     + `<g fill="currentColor">${paths}</g></svg>`;
 }
 
-/** Marker image drawn on a canvas, as MapLibre's addImage expects. */
-export function markerImageData(mode, severity, pixelRatio = 2) {
+/**
+ * Marker image drawn on a canvas, as MapLibre's addImage expects. An unverified
+ * report is hollow: a white disc with a dashed ring and symbol in the outcome colour.
+ */
+export function markerImageData(mode, severity, pixelRatio = 2, unverified = false) {
   const px = MARKER_SIZE * pixelRatio;
   const canvas = document.createElement('canvas');
   canvas.width = px;
   canvas.height = px;
   const ctx = canvas.getContext('2d');
   ctx.scale(pixelRatio, pixelRatio);
+  const color = SEVERITY_COLORS[severity] || SEVERITY_COLORS.unknown;
   ctx.beginPath();
   ctx.arc(14, 14, 12.5, 0, Math.PI * 2);
-  ctx.fillStyle = SEVERITY_COLORS[severity] || SEVERITY_COLORS.unknown;
+  ctx.fillStyle = unverified ? '#fff' : color;
   ctx.fill();
-  ctx.lineWidth = 2;
-  ctx.strokeStyle = '#fff';
-  ctx.stroke();
+  if (unverified) {
+    ctx.beginPath();
+    ctx.arc(14, 14, 11.5, 0, Math.PI * 2);
+    ctx.lineWidth = 2.5;
+    ctx.setLineDash([4, 3]);
+    ctx.strokeStyle = color;
+    ctx.stroke();
+    ctx.setLineDash([]);
+  } else {
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#fff';
+    ctx.stroke();
+  }
   ctx.translate(6, 6);
   ctx.scale(16 / 24, 16 / 24);
-  ctx.fillStyle = '#fff';
+  ctx.fillStyle = unverified ? color : '#fff';
   for (const d of MODE_PATHS[mode] || MODE_PATHS.unknown) ctx.fill(new Path2D(d));
   return ctx.getImageData(0, 0, px, px);
 }

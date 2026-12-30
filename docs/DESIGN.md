@@ -138,6 +138,7 @@ The base map uses [Protomaps](https://protomaps.com/): a single map file coverin
 - **Popup:** tapping a marker shows the date, outcome, who was struck, location, ward, notes, source links and the incident ID, which links to the entry on the list. A popup for one incident puts its ID in the address (`/ottawa/map/#<id>`), so it can be shared. Opening such a link widens the filters if they hide the incident, zooms to it and opens its popup; an incident without coordinates gets a notice linking to the list instead.
 - **Light and dark:** the base map follows the device's light or dark setting.
 - **Status line:** "N of M matching incidents are on the map", so incidents without coordinates aren't silently missing.
+- **Unverified reports:** a "Show unverified reports (N)" checkbox under the filters, off by default and kept in the address as `?unverified=1`. When it's on, unverified entries with coordinates are drawn as hollow markers with a dashed ring in the outcome colour, under the documented ones, and follow the other filters. Their popups say they're unverified and not counted, the status line names them separately ("Also shown: 3 unverified reports, drawn hollow."), and the legend explains them. A link to an unverified report (`/ottawa/map/#<id>`) ticks the box by itself. They're never counted in any total; numbered cluster circles are the only place they mix in, when the box is ticked. Decided by David on 2026-12-29.
 - **Credits:** OpenStreetMap and Protomaps, and the Open Government Licence – City of Ottawa line for the ward boundaries.
 - No heatmap for now.
 
@@ -164,7 +165,7 @@ How the pieces fit:
 
 One page per year at `/ottawa/<year>/`, linked from the home page under the yearly totals. It counts everything in the browser from `data/ottawa.json`, so corrections show up by themselves, and "so far" goes away once the year is over.
 
-- **Totals** of people killed and injured, with a note that these are only the documented incidents.
+- **Totals** of people killed and injured, with a note that these are only the documented incidents. When the year has unverified reports, one more line gives their number, says they aren't counted, and links to the map with them shown.
 - **Share buttons:** plain links to Bluesky, Mastodon, Facebook, Reddit and X with the text filled in, a Copy link button, and the phone's own share sheet where there is one. No scripts or trackers from those sites.
 - **Month by month:** one square per person struck, with a table version. Below it, the average number of days per incident (days so far, or the whole year once it is over, divided by incidents), the day with the most people struck, and the longest stretch between incidents.
 - **Who drivers struck**, by mode, and **ward by ward**, each ward linking to its filtered map. Border incidents count for each ward they touch, as on the map.
@@ -178,7 +179,7 @@ For a new year: copy the page folder, change the year in it, add it to `years` i
 The page loads one events file and computes everything in the browser:
 
 - **Days since** = days between today and the most recent `date`, both in Ottawa's time zone (`America/Toronto`). Only entries with a full `YYYY-MM-DD` date count. Month-only dates (`YYYY-MM`) are listed but excluded from days-since.
-- Entries with `status: unverified` or `status: retracted` are excluded from the list, the map and days-since.
+- Entries with `status: unverified` or `status: retracted` are excluded from the list, the totals and days-since. The map can show unverified reports, apart from the documented ones, when asked (see *Map page*).
 - Totals (for example, incidents this year) are computed from the same filtered set.
 - **Yearly counters** count people, not incidents: people killed and people injured this year so far. Killed is `killed` (or 1 when `severity` is `killed` and one person was struck); injured is everyone else struck, whatever the reported severity, including none. Month-only dates count toward their year. From the second tracked year on, each number also shows the total up to the same date last year (Feb 29 compares with Feb 28; month-only dates count once their month has ended), plus last year's full totals.
 
@@ -290,7 +291,7 @@ A story that describes several separate incidents (a roundup) becomes one entry 
 
 Verified public sources are news outlets, police, paramedics and the City.
 
-Reports from eyewitnesses or ordinary social media posts are logged with `status: unverified`. They stay hidden from the site until a verified source is linked, at which point `status` is removed and the entry is published.
+Reports from eyewitnesses or ordinary social media posts are logged with `status: unverified`. They stay out of the list, every total, days-since, Bluesky and the RSS feed until a verified source is linked, at which point `status` is removed and the entry is published. The only places they appear are the map, when "Show unverified reports" is ticked, and a one-line count on the year in review page.
 
 ### Corrections and retractions
 

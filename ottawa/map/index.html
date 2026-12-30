@@ -68,6 +68,7 @@
           <option value="all">All wards</option>
         </select>
       </label>
+      <label class="filter-check"><input type="checkbox" name="unverified" id="filter-unverified"> Show unverified reports<span id="unverified-count"></span></label>
     </form>
 
     <p class="status map-status" id="map-status" role="status" tabindex="-1">Loading incidents…</p>
@@ -83,6 +84,7 @@
       <h2 id="legend-heading" class="visually-hidden">Legend</h2>
       <ul class="legend-list" id="legend-severity" aria-label="Colour shows the outcome"></ul>
       <ul class="legend-list" id="legend-mode" aria-label="Symbol shows who was struck"></ul>
+      <p class="legend-note" id="legend-unverified" hidden><span class="legend-hollow" aria-hidden="true"></span> A hollow marker with a dashed ring is an <strong>unverified report</strong>: someone reported it first-hand (an eyewitness or a social media post), but no news, police, paramedic or City source has confirmed it yet. Unverified reports are never counted in any total. Each one becomes a regular marker once a public source confirms it.</p>
       <p class="legend-note">Locations are approximate, rounded to the nearest block or intersection. Numbered circles group nearby incidents; zoom in or tap one to see them. Incidents with no reported location are on the <a href="../">Incidents</a> list but not the map. Wards are worked out from these approximate locations, so an incident right on a ward boundary may count in the ward next door.</p>
     </section>
     <noscript><p class="status">This map needs JavaScript. The same incidents are listed on the <a href="../">Incidents</a> page.</p></noscript>

@@ -110,7 +110,8 @@
   "ottawapolice.ca/en/news/posts/missing-25-year-old-to-locate-marc-andre-ouellette": "2026-12-23",
   "ottawapolice.ca/en/news/posts/fatal-fire-investigation-on-springland-drive": "2026-12-24",
   "ottawapolice.ca/en/news/posts/human-remains-found-in-ottawas-west-end": "2026-12-28",
-  "ottawapolice.ca/en/news/posts/homicide-unit-investigating-fatal-stabbing-at-royal-ottawa-mental-health-centre": "2026-12-29"
+  "ottawapolice.ca/en/news/posts/homicide-unit-investigating-fatal-stabbing-at-royal-ottawa-mental-health-centre": "2026-12-29",
+  "ottawapolice.ca/en/news/posts/homicide-unit-investigating-suspicious-death-on-stirling-avenue": "2026-12-30"
  },
  "recent": [
   {
@@ -133,7 +134,8 @@
    "streets": [],
    "outlets": [
     "CBC"
-   ]
+   ],
+   "open": true
   },
   {
    "issue": 180,
@@ -159,13 +161,14 @@
    "streets": [],
    "outlets": [
     "CBC"
-   ]
+   ],
+   "open": true
   }
  ],
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-29T22:13:35.293Z"
+   "lastOk": "2026-12-30T06:22:38.662Z"
   },
   "ottawa-sun": {
    "failures": 18,
@@ -175,26 +178,26 @@
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-29T22:13:35.293Z"
+   "lastOk": "2026-12-30T06:22:38.662Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-29T22:13:35.293Z"
+   "lastOk": "2026-12-30T06:22:38.662Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2026-12-29T22:13:35.293Z",
+   "lastOk": "2026-12-30T06:22:38.662Z",
    "lastError": "2026-12-26: fetch failed"
   },
   "ottawa-citizen": {
    "failures": 0,
    "lastError": "2026-12-24: HTTP 503",
-   "lastOk": "2026-12-29T22:13:35.293Z"
+   "lastOk": "2026-12-30T06:22:38.662Z"
   },
   "cbc-ottawa": {
    "failures": 0,
    "lastError": "2026-12-24: HTTP 503",
-   "lastOk": "2026-12-29T22:13:35.293Z"
+   "lastOk": "2026-12-30T06:22:38.662Z"
   },
   "google-news-en": {
    "failures": 0,

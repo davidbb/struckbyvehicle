@@ -113,7 +113,8 @@
   "ottawapolice.ca/en/news/posts/homicide-unit-investigating-fatal-stabbing-at-royal-ottawa-mental-health-centre": "2026-12-29",
   "ottawapolice.ca/en/news/posts/homicide-unit-investigating-suspicious-death-on-stirling-avenue": "2026-12-30",
   "ottawapolice.ca/en/news/posts/update-charge-laid-in-stirling-avenue-homicide": "2026-12-30",
-  "ottawapolice.ca/en/news/posts/update-man-charged-in-fatal-stabbing-at-royal-ottawa-mental-health-centre": "2026-12-30"
+  "ottawapolice.ca/en/news/posts/update-man-charged-in-fatal-stabbing-at-royal-ottawa-mental-health-centre": "2026-12-30",
+  "ottawapolice.ca/en/news/posts/seeking-public-assistance-to-identify-suspect-in-thefts-from-vehicles-in-west-end": "2026-12-31"
  },
  "recent": [
   {
@@ -170,7 +171,7 @@
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-31T06:18:20.890Z"
+   "lastOk": "2026-12-31T16:24:45.420Z"
   },
   "ottawa-sun": {
    "failures": 18,
@@ -180,26 +181,26 @@
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-31T06:18:20.890Z"
+   "lastOk": "2026-12-31T16:24:45.420Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-31T06:18:20.890Z"
+   "lastOk": "2026-12-31T16:24:45.420Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2026-12-31T06:18:20.890Z",
+   "lastOk": "2026-12-31T16:24:45.420Z",
    "lastError": "2026-12-26: fetch failed"
   },
   "ottawa-citizen": {
    "failures": 0,
    "lastError": "2026-12-24: HTTP 503",
-   "lastOk": "2026-12-31T06:18:20.890Z"
+   "lastOk": "2026-12-31T16:24:45.420Z"
   },
   "cbc-ottawa": {
    "failures": 0,
    "lastError": "2026-12-24: HTTP 503",
-   "lastOk": "2026-12-31T06:18:20.890Z"
+   "lastOk": "2026-12-31T16:24:45.420Z"
   },
   "google-news-en": {
    "failures": 0,

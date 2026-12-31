@@ -101,11 +101,11 @@
       <dt><code>factors</code></dt>
       <dd>A list of what police or the reports say the driver did wrong or what went wrong: <code>speeding</code>, <code>ran_stop_or_light</code> (a stop sign or red light), <code>impaired</code> (alcohol or drugs) and <code>medical</code> (a medical event at the wheel). Missing when none is reported. In the CSV and GeoJSON, the values are separated by spaces.</dd>
 
-      <dt><code>fled</code></dt>
-      <dd><code>true</code> when the driver left the scene (a hit and run). Missing otherwise.</dd>
+      <dt><code>driver_after</code></dt>
+      <dd>What the driver did after the crash, when reported: <code>stayed</code> at the scene, <code>fled</code> (a hit and run), or <code>left_unaware</code> (left, and police say the driver may not have known they hit someone).</dd>
 
       <dt><code>charged</code>, <code>charges</code></dt>
-      <dd><code>charged</code> is <code>true</code> when police charged the driver, and <code>false</code> only when police said no charges were laid, as of the latest report. Charges are sometimes laid months later. <code>charges</code> gives them as police word them, separated by semicolons: from Highway Traffic Act offences such as &ldquo;failing to yield to a pedestrian&rdquo; to Criminal Code charges such as &ldquo;dangerous operation causing death&rdquo;. Charges against the person struck are only in <code>notes</code>.</dd>
+      <dd><code>charged</code> is <code>true</code> when police charged the driver, and <code>false</code> when police said no charges had been laid as of the report. Charges are sometimes laid months later, and the entry is then corrected. <code>charges</code> gives them as police word them, separated by semicolons: from Highway Traffic Act offences such as &ldquo;failing to yield to a pedestrian&rdquo; to Criminal Code charges such as &ldquo;dangerous operation causing death&rdquo;. Charges against the person struck are only in <code>notes</code>.</dd>
 
       <dt><code>notes</code></dt>
       <dd>A short summary in our own words.</dd>
@@ -143,7 +143,7 @@
     <h2 id="geojson">The GeoJSON file</h2>
     <p><code>ottawa.geojson</code> is a standard GeoJSON FeatureCollection (RFC 7946) of points, with coordinates in longitude, latitude order. It holds the same incidents as the map. Each point's properties are:</p>
     <dl class="fields">
-      <dt><code>id</code>, <code>date</code>, <code>time</code>, <code>light</code>, <code>mode</code>, <code>place</code>, <code>age</code>, <code>severity</code>, <code>serious</code>, <code>location</code>, <code>vehicle</code>, <code>movement</code>, <code>factors</code>, <code>fled</code>, <code>charged</code>, <code>charges</code>, <code>notes</code>, <code>updated</code></dt>
+      <dt><code>id</code>, <code>date</code>, <code>time</code>, <code>light</code>, <code>mode</code>, <code>place</code>, <code>age</code>, <code>severity</code>, <code>serious</code>, <code>location</code>, <code>vehicle</code>, <code>movement</code>, <code>factors</code>, <code>driver_after</code>, <code>charged</code>, <code>charges</code>, <code>notes</code>, <code>updated</code></dt>
       <dd>As in the JSON file above.</dd>
       <dt><code>people</code>, <code>killed</code>, <code>injured</code></dt>
       <dd>How many people were struck, killed and injured, counted as explained above.</dd>
@@ -155,7 +155,7 @@
     <p>Every point has every property, with <code>null</code> for unknown, so the columns line up in map tools.</p>
 
     <h2 id="csv">The CSV file</h2>
-    <p><code>ottawa.csv</code> has one row per published incident, oldest first, in UTF-8. An empty cell means unknown. The columns are <code>id</code>, <code>date</code>, <code>time</code>, <code>light</code>, <code>mode</code>, <code>place</code>, <code>age</code>, <code>severity</code>, <code>people</code>, <code>killed</code>, <code>injured</code>, <code>serious</code>, <code>location</code>, <code>lat</code>, <code>lng</code>, <code>vehicle</code>, <code>movement</code>, <code>factors</code>, <code>fled</code>, <code>charged</code>, <code>charges</code>, <code>notes</code>, <code>updated</code>, <code>sources</code>, <code>archives</code> and <code>permalink</code>, as described above. When an incident has more than one source, <code>sources</code> and <code>archives</code> list them all, separated by spaces. <code>fled</code> and <code>charged</code> are <code>true</code>, <code>false</code> or empty.</p>
+    <p><code>ottawa.csv</code> has one row per published incident, oldest first, in UTF-8. An empty cell means unknown. The columns are <code>id</code>, <code>date</code>, <code>time</code>, <code>light</code>, <code>mode</code>, <code>place</code>, <code>age</code>, <code>severity</code>, <code>people</code>, <code>killed</code>, <code>injured</code>, <code>serious</code>, <code>location</code>, <code>lat</code>, <code>lng</code>, <code>vehicle</code>, <code>movement</code>, <code>factors</code>, <code>driver_after</code>, <code>charged</code>, <code>charges</code>, <code>notes</code>, <code>updated</code>, <code>sources</code>, <code>archives</code> and <code>permalink</code>, as described above. When an incident has more than one source, <code>sources</code> and <code>archives</code> list them all, separated by spaces. <code>charged</code> is <code>true</code>, <code>false</code> or empty.</p>
 
     <h2 id="rss">The RSS feed</h2>
     <p>To follow new incidents, add <code>https://struckbyvehicle.ca/ottawa/feed.xml</code> to your feed reader, or just paste <code>struckbyvehicle.ca/ottawa</code> and most readers will find it. Each item is one incident, newest first, dated by when it happened. It links to the incident on this site and includes our summary, the place and every source with its archived copy. Incidents we learn about late appear under their own date, so they may sit below newer ones. When we correct an incident, its item changes but stays the same item, so most readers won't show it as new.</p>

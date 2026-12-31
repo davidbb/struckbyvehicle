@@ -236,7 +236,7 @@ export function findGroup(story, recent, now) {
 
 export const FORM_FIELDS = ['Source URL', 'Archive URL', 'More sources', 'Date', 'Person struck was', 'Location', 'Coordinates',
   'Severity', 'People struck', 'People killed', 'People seriously injured', 'Time', 'Where they were', 'Age group',
-  'Vehicle', 'Driver was', 'What went wrong', 'Hit and run', 'Driver charged', 'Charges', 'Notes', 'Source type'];
+  'Vehicle', 'Driver was', 'What went wrong', 'After the crash', 'Driver charged', 'Charges', 'Notes', 'Source type'];
 
 // Short help for editing the body by hand, which shows none of the form's
 // descriptions. It sits above the first heading, so the approval parser skips it.
@@ -258,8 +258,8 @@ const FIELD_GUIDE = [
   '- **Vehicle**: car, SUV, pickup, van, truck, bus, school bus, train, motorcycle, other.',
   '- **Driver was**: turning left, turning right, turning, reversing, left the road.',
   '- **What went wrong**: any of speeding, ran a stop sign or red light, impaired, medical event, one per line.',
-  '- **Hit and run**: `yes` if the driver left the scene.',
-  '- **Driver charged**: `yes`, or `no` only if police said no charges. **Charges**: as police word them.',
+  '- **After the crash**: driver stayed, driver fled, or driver left, may not have known.',
+  '- **Driver charged**: `yes`, or `no` if police said no charges as of the report. **Charges**: as police word them.',
   '- All of these are optional: leave blank what the source doesn\'t say.',
   '- **Notes**: optional, public. 1 or 2 sentences naming the driver: "A driver struck and killed..."',
   '',

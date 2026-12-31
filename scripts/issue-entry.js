@@ -106,6 +106,11 @@ export function parseFactors(text) {
   }
   return { factors: FACTOR_ORDER.filter((f) => found.has(f)), unknown };
 }
+const AFTER = {
+  'driver stayed': 'stayed',
+  'driver fled': 'fled',
+  'driver left, may not have known': 'left_unaware',
+};
 const PARTS_OF_DAY = ['morning', 'afternoon', 'evening', 'night'];
 
 /** The stored value for a dropdown answer: matched on the text before any " (", " -" or ":". */
@@ -264,10 +269,11 @@ export function readForm(fields, kind) {
     if (unknown.length) errors.push(`Unknown answer "${unknown.join('", "')}" for "What went wrong".`);
     else if (factors.length) set.factors = factors;
   }
-  const fled = fields['Hit and run'];
-  if (fled) {
-    if (/^yes/i.test(fled)) set.fled = true;
-    else errors.push(`Unknown answer "${fled}" for "Hit and run". Choose yes, or leave it blank.`);
+  const after = fields['After the crash'];
+  if (after) {
+    const value = pick(AFTER, after);
+    if (value) set.driver_after = value;
+    else errors.push(`Unknown answer "${after}" for "After the crash".`);
   }
   const charged = fields['Driver charged'];
   if (charged) {
@@ -320,7 +326,7 @@ export function nextId(prefix, date, takenIds) {
 // Field order in the file, so entries read the same way everywhere.
 const ORDER = [
   'id', 'date', 'time', 'light', 'mode', 'place', 'age', 'location', 'lat', 'lng',
-  'vehicle', 'movement', 'factors', 'fled', 'charged', 'charges',
+  'vehicle', 'movement', 'factors', 'driver_after', 'charged', 'charges',
   'severity', 'count', 'killed', 'serious', 'notes', 'updated', 'status', 'sources',
 ];
 
@@ -391,7 +397,7 @@ const CLEARABLE = {
   Vehicle: ['vehicle'],
   'Driver was': ['movement'],
   'What went wrong': ['factors'],
-  'Hit and run': ['fled'],
+  'After the crash': ['driver_after'],
   'Driver charged': ['charged', 'charges'],
   Notes: ['notes'],
 };

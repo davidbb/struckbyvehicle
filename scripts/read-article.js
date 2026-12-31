@@ -162,7 +162,7 @@ export const SCHEMA = object({
       vehicle: nullable({ type: 'string', enum: ['car', 'suv', 'pickup', 'van', 'truck', 'bus', 'school_bus', 'train', 'motorcycle', 'other'] }),
       movement: nullable({ type: 'string', enum: ['left_turn', 'right_turn', 'turning', 'reversing', 'left_road'] }),
       factors: { type: 'array', items: { type: 'string', enum: ['speeding', 'ran_stop_or_light', 'impaired', 'medical'] } },
-      fled: nullable({ type: 'boolean' }),
+      driver_after: nullable({ type: 'string', enum: ['stayed', 'fled', 'left_unaware'] }),
       charged: nullable({ type: 'boolean' }),
       charges: nullable({ type: 'string' }),
       notes: nullable({ type: 'string' }),
@@ -200,8 +200,8 @@ List each separate incident once. People struck by the same driver in the same e
 - vehicle: what the driver was driving, only if an article names it. car: a car, sedan or hatchback. suv. pickup. van: a minivan or passenger van. truck: transport, dump, delivery, cube van or other large trucks. bus: OC Transpo or another transit or coach bus. school_bus. train: an O-Train or other train. motorcycle. other. null if an article says only "vehicle".
 - movement: what the driver was doing, only if reported: left_turn, right_turn, turning (direction not given), reversing, left_road (drove off the road onto a sidewalk, into a park or a building). Otherwise null.
 - factors: what police or the articles say the driver did wrong or what went wrong, only if stated: speeding, ran_stop_or_light (ran a stop sign or red light), impaired (alcohol or drugs, including impaired driving charges), medical (a medical event at the wheel). A witness's guess counts only if police confirm it. Otherwise [].
-- fled: true if the driver left the scene. null otherwise.
-- charged: true if police charged the driver, false only if police said no charges were laid, null if the articles don't say. Charges against the person struck don't count.
+- driver_after: what the driver did after the crash, only if reported. stayed: remained at the scene (or was arrested, assessed or taken to hospital there). fled: left the scene, a hit and run. left_unaware: left, and police say the driver may not have known they hit someone. null if the articles don't say.
+- charged: true if police charged the driver, false if police said no charges had been laid as of the article ("no charges at this time" counts), null if the articles don't say. Charges against the person struck don't count.
 - charges: if charged, the charges against the driver as police word them, lower case, separated by "; " ("failing to yield to a pedestrian", "careless driving causing death"). Otherwise null.
 - notes: one or two short, plain English sentences for the public site, in your own words, about 200 characters in all.
   - The driver is the one who acts: "A driver struck a woman in her 70s at about 5:40 pm." or "A cyclist was hit by a truck driver." Never write that a vehicle struck someone, that a pedestrian was "struck by a vehicle", that they "collided", or "accident".

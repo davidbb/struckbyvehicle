@@ -179,9 +179,11 @@ export function incidentFacts(incident) {
   }
   const factors = (incident.factors || []).map((f) => FACTOR_TEXT[f]).filter(Boolean);
   if (factors.length) facts.push(`Reported: ${factors.join(', ')}`);
-  if (incident.fled) facts.push('Driver fled');
+  if (incident.driver_after === 'fled') facts.push('Driver fled');
+  if (incident.driver_after === 'left_unaware') facts.push('Driver left, may not have known');
+  if (incident.driver_after === 'stayed') facts.push('Driver stayed');
   if (incident.charged === true) facts.push(incident.charges ? `Driver charged: ${incident.charges}` : 'Driver charged');
-  if (incident.charged === false) facts.push('No charges laid');
+  if (incident.charged === false) facts.push('No charges when reported');
   return facts;
 }
 

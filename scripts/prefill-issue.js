@@ -139,13 +139,14 @@ export function formAnswers(inc, { today, trackingSince, articleText = '' }) {
   if (factors.length) {
     answers['What went wrong'] = Object.entries(FACTOR_ANSWERS).map(([f, label]) => `- [${factors.includes(f) ? 'X' : ' '}] ${label}`).join('\n');
   }
-  if (inc.fled === true) answers['Hit and run'] = 'yes: the driver left the scene';
+  const AFTER_ANSWERS = { stayed: 'driver stayed', fled: 'driver fled', left_unaware: 'driver left, may not have known' };
+  if (AFTER_ANSWERS[inc.driver_after]) answers['After the crash'] = AFTER_ANSWERS[inc.driver_after];
   if (inc.charged === true) {
     answers['Driver charged'] = 'yes';
     const charges = roundAges(plain(inc.charges, 200));
     if (charges && !EXACT_AGE.test(charges)) answers.Charges = charges;
   } else if (inc.charged === false) {
-    answers['Driver charged'] = 'no: police said no charges were laid';
+    answers['Driver charged'] = 'no: police said no charges as of the report';
   }
 
   const notes = roundAges(plain(inc.notes, 450));

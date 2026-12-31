@@ -40,7 +40,7 @@ test('light is only worked out from a full date and a clock time', () => {
 test('v2 fields validate', () => {
   assert.deepEqual(check({
     mode: 'e_bike', place: 'crossing', age: 'teen', time: '12:00', light: 'daylight',
-    vehicle: 'suv', movement: 'left_turn', fled: true, charged: true, charges: 'failing to yield to a pedestrian',
+    vehicle: 'suv', movement: 'left_turn', driver_after: 'left_unaware', charged: true, charges: 'failing to yield to a pedestrian',
   }), []);
   assert.deepEqual(check({ time: 'evening' }), []);
   assert.deepEqual(check({ time: 'night', light: 'dark' }), []);
@@ -66,7 +66,8 @@ test('the validator catches v2 mistakes', () => {
     'bad factor': { factors: ['distracted'] },
     'bad vehicle': { vehicle: 'sedan' },
     'bad movement': { movement: 'u_turn' },
-    'fled false': { fled: false },
+    'old fled field': { fled: true },
+    'bad driver_after': { driver_after: 'ran' },
     'charged as text': { charged: 'yes' },
     'charges without charged': { charges: 'careless driving' },
     'charges with charged false': { charged: false, charges: 'careless driving' },
@@ -105,13 +106,13 @@ test('a report with v2 fields becomes a valid entry, with light worked out', () 
   const form = readForm({
     'Source URL': SOURCE.url, 'Archive URL': SOURCE.archive, Date: '2026-12-14', Time: '5:42 pm',
     'Person struck was': 'pedestrian', 'Where they were': 'at a crossing', 'Age group': 'adult', Vehicle: 'SUV',
-    'Driver was': 'turning left', 'Hit and run': 'yes: the driver left the scene', 'Driver charged': '',
+    'Driver was': 'turning left', 'After the crash': 'driver fled', 'Driver charged': '',
     Charges: 'failing to yield to a pedestrian', Severity: 'injured',
   }, 'report');
   assert.deepEqual(form.errors, []);
   const { incident, data } = addIncident([], form, { prefix: 'ott' });
   assert.deepEqual(Object.keys(incident), [
-    'id', 'date', 'time', 'light', 'mode', 'place', 'age', 'vehicle', 'movement', 'fled', 'charged', 'charges', 'severity', 'sources',
+    'id', 'date', 'time', 'light', 'mode', 'place', 'age', 'vehicle', 'movement', 'driver_after', 'charged', 'charges', 'severity', 'sources',
   ]);
   assert.equal(incident.light, 'dark');
   assert.equal(incident.charged, true); // typing the charges is enough
@@ -141,10 +142,10 @@ test('corrections change, clear and keep v2 fields consistent', () => {
   assert.equal(cleared.light, undefined);
   assert.equal(cleared.vehicle, undefined);
   // "No" drops the old charges.
-  const notCharged = fix({ 'Driver charged': 'no: police said no charges were laid' }).incident;
+  const notCharged = fix({ 'Driver charged': 'no: police said no charges as of the report' }).incident;
   assert.equal(notCharged.charged, false);
   assert.equal(notCharged.charges, undefined);
-  for (const f of [{ Time: '12:00' }, { Time: 'night' }, { 'Driver charged': 'no: police said no charges were laid' }]) {
+  for (const f of [{ Time: '12:00' }, { Time: 'night' }, { 'Driver charged': 'no: police said no charges as of the report' }]) {
     assert.deepEqual(validateIncidents(fix(f).data, { city: 'ottawa', today: '2026-12-20' }), []);
   }
 });

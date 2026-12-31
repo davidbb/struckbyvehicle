@@ -154,20 +154,22 @@ body:
         - label: impaired (alcohol or drugs)
         - label: medical event (at the wheel)
   - type: dropdown
-    id: fled
+    id: driver-after
     attributes:
-      label: Hit and run
-      description: "Only when the driver left the scene."
+      label: After the crash
+      description: "Only when reported. Choose \"may not have known\" when police say the driver may not have realised they hit someone."
       options:
-        - "yes: the driver left the scene"
+        - driver stayed
+        - driver fled
+        - driver left, may not have known
   - type: dropdown
     id: charged
     attributes:
       label: Driver charged
-      description: "Leave blank if the report doesn't say. No only when police said no charges were laid."
+      description: "Leave blank if the report doesn't say. No when police said no charges had been laid as of the report (\"no charges at this time\" counts). If charges come later, file a correction."
       options:
         - "yes"
-        - "no: police said no charges were laid"
+        - "no: police said no charges as of the report"
   - type: input
     id: charges
     attributes:

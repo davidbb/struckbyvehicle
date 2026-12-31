@@ -84,12 +84,12 @@
           "uniqueItems": true,
           "items": { "enum": ["speeding", "ran_stop_or_light", "impaired", "medical"] }
         },
-        "fled": {
-          "description": "The driver left the scene (hit and run). Omit if not reported.",
-          "const": true
+        "driver_after": {
+          "description": "What the driver did after the crash, when reported: stayed at the scene, fled (left knowing, a hit and run), or left_unaware (left, and police say they may not have known). Omit if not reported.",
+          "enum": ["stayed", "fled", "left_unaware"]
         },
         "charged": {
-          "description": "Whether police charged the driver. false only when police said no charges were laid, as of the latest report. Omit if unknown.",
+          "description": "Whether police charged the driver. false when police said no charges had been laid, as of the report (including 'no charges at this time'); a correction changes it if charges come later. Omit if unknown.",
           "type": "boolean"
         },
         "charges": {

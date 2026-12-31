@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { roadKey, findRoad, roadClassOf, ROAD_CLASSES } from '../assets/roads.js';
+import { filterIncidents, parseFilters } from '../assets/map-data.js';
 import { queryUrl, tidy } from '../scripts/build-roads.js';
 
 const config = JSON.parse(readFileSync(new URL('../config/roads.json', import.meta.url), 'utf8'));
@@ -99,4 +100,20 @@ test('the build pages through the service and merges segments', () => {
   assert.equal(features[0].geometry.coordinates.length, 2);
   assert.equal(features[0].geometry.coordinates[0][0][0], -75.69123);
   assert.throws(() => tidy([], config.ottawa), /expected at least/);
+});
+
+test('the map filters by road class, with unmatched incidents under unknown', () => {
+  const base = { date: '2026-01-01', mode: 'pedestrian', lat: 45.423, lng: -75.687 };
+  const list = [
+    { ...base, id: 'a', road: 'Nicholas Street' },
+    { ...base, id: 'b', road: 'Laurier Avenue East' },
+    { ...base, id: 'c' },
+  ];
+  const ids = (road) => filterIncidents(list, { road, roads }).map((i) => i.id);
+  assert.deepEqual(ids('arterial'), ['a']);
+  assert.deepEqual(ids('collector'), ['b']);
+  assert.deepEqual(ids('unknown'), ['c']);
+  assert.equal(filterIncidents(list).length, 3);
+  assert.equal(parseFilters('?road=arterial', [2026]).road, 'arterial');
+  assert.equal(parseFilters('?road=bogus', [2026]).road, undefined);
 });

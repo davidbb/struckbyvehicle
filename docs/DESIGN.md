@@ -95,6 +95,7 @@ Static site on GitHub Pages, custom domain `struckbyvehicle.ca`. Cost is the dom
 | `.github/workflows/preview-image.yml` | Runs `scripts/preview-image.js`, which redraws the link preview image `assets/og/ottawa.png` and the pages' `og:` tags, and commits them to `main`. The image's font is in `scripts/fonts/` |
 | `.github/workflows/geojson.yml` | Runs `scripts/build-geojson.js`, `scripts/build-csv.js` and `scripts/build-feed.js`, which rebuild `data/ottawa.geojson`, `data/ottawa.csv` and `ottawa/feed.xml`, and commits them to `main` |
 | `.github/workflows/build-basemap.yml`, `.github/workflows/build-wards.yml` | Rebuild the map's base map file and ward boundaries (see *Map page*) |
+| `.github/workflows/build-roads.yml` | Rebuild the road classes file (see *Road classes*) |
 
 Relative links are used throughout, so the site also works from a `github.io` project URL before the custom domain is set.
 
@@ -156,10 +157,14 @@ How the pieces fit:
 | `config/basemap.json` | Area, zoom and size limit of the base map file |
 | `assets/map/ottawa-wards.geojson` | Ottawa's ward boundaries, simplified (City of Ottawa open data) |
 | `config/wards.json` | Where each city's ward boundaries come from |
+| `assets/map/ottawa-roads.geojson`, `assets/roads.js` | Ottawa's road centrelines with the City's road classes, and the lookup that uses them |
+| `config/roads.json` | Where each city's road classes come from |
 
 **Refreshing the base map.** The *Build base map* workflow cuts the area in `config/basemap.json` out of the latest Protomaps daily build of OpenStreetMap and saves `assets/map/ottawa.pmtiles`. It runs every January 15, whenever `config/basemap.json` changes, or by hand from the Actions tab (*Run workflow*). On `main` it opens a pull request with the new file; on any other branch it commits to that branch. The file is about 30 MB at zoom 14 (the map stretches it for closer zooms). The workflow fails if it grows past `maxMegabytes` (90), well under GitHub's 100 MB file limit and Pages' 1 GB site limit. Each refresh adds a new copy to the repository history, which is fine at once a year.
 
 **Wards.** The map has a ward filter when the city has a ward boundaries file. Wards are not stored in the data: the page works out each incident's ward from its `lat`/`lng`, so incidents without coordinates have no ward. Many incidents are mapped at intersections whose streets are the boundary, and coordinates are rounded to about 100 m, so an incident within 100 m of a neighbouring ward counts for both: it shows under either ward in the filter, and its popup names its own ward and says it is on the border with the other. A city without an entry in `config/wards.json` simply has no ward filter. The *Build ward boundaries* workflow downloads the boundaries named in `config/wards.json` from the city's ArcGIS service, simplified by the server to about 20 m, and saves them under `assets/map/`. It runs when that file or `scripts/build-wards.js` changes, or by hand; on `main` it opens a pull request. Ottawa's current wards (24, in force since the 2022 election) are the City's *Wards 2022-2026* layer. If the City redraws its wards, point `source` at the new layer and update `expectedCount`.
+
+**Road classes.** Like wards, the class of road (freeway, arterial, major collector, collector, local) is never stored in the data. `assets/roads.js` works it out from the incident's `road` and `road_cross` names, matched within 250 m of its `lat`/`lng` against the City's *Road Centrelines* layer, which carries the official Transportation Master Plan / Official Plan classification. At an intersection (`at_intersection: true`) both roads are looked up and the higher class counts; otherwise only `road` counts. If a road that counts isn't found, the class is unknown rather than guessed. Provincial freeways (417, 416) are not in the City's layer, so `config/roads.json` lists them by name. NCC roads such as Queen Elizabeth Driveway are classed as the City classes them. The *Build road classes* workflow downloads the layer once (simplified by the server, about 2.7 MB) and saves it under `assets/map/`; it runs when `config/roads.json` or `scripts/build-roads.js` changes, each January, or by hand. `node scripts/road-report.js [city] [year]` prints incidents by road class and lists the ones that didn't match. The posted speed and lanes fields in the City's layer are blank for nearly every road, so they aren't kept.
 
 ### Year in review page
 

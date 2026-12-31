@@ -16,8 +16,9 @@ import { CITIES } from './build-geojson.js';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 export const COLUMNS = [
-  'id', 'date', 'mode', 'severity', 'people', 'killed', 'injured',
-  'location', 'lat', 'lng', 'notes', 'updated', 'sources', 'archives', 'permalink',
+  'id', 'date', 'time', 'lighting_conditions', 'mode', 'place', 'age', 'severity', 'people', 'killed', 'injured', 'serious',
+  'location', 'road', 'road_cross', 'at_intersection', 'lat', 'lng', 'vehicle_type', 'vehicle_movement', 'left_road', 'factors', 'driver_after', 'charged', 'charges',
+  'notes', 'updated', 'sources', 'archives', 'permalink',
 ];
 
 /** One row per incident; unknown is an empty cell. Several sources are separated by spaces. */
@@ -27,14 +28,29 @@ export function toRow(incident, { listPage }) {
   return {
     id: incident.id,
     date: incident.date,
+    time: incident.time,
+    lighting_conditions: incident.lighting_conditions,
     mode: incident.mode,
+    place: incident.place,
+    age: incident.age,
     severity: incident.severity,
     people,
     killed,
     injured,
+    serious: incident.serious,
     location: incident.location,
+    road: incident.road,
+    road_cross: incident.road_cross,
+    at_intersection: incident.at_intersection,
     lat: incident.lat,
     lng: incident.lng,
+    vehicle_type: incident.vehicle_type,
+    vehicle_movement: incident.vehicle_movement,
+    left_road: incident.left_road,
+    factors: incident.factors?.join(' '),
+    driver_after: incident.driver_after,
+    charged: incident.charged,
+    charges: incident.charges,
     notes: incident.notes,
     updated: incident.updated,
     sources: sources.map((s) => s.url).join(' '),

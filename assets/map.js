@@ -1,7 +1,7 @@
 import * as maplibregl from './vendor/maplibre-gl/maplibre-gl.mjs';
 import { layers, namedFlavor } from './vendor/protomaps-basemaps/basemaps.mjs';
 import {
-  todayInTimeZone, formatDate, MODE_LABELS, SEVERITY_LABELS, sourceLabel,
+  todayInTimeZone, formatDate, MODE_LABELS, SEVERITY_LABELS, incidentFacts, sourceLabel,
   linkedIncident, hiddenIncidentMessage, incidentPermalink, historyUrl, groupSources,
 } from './incidents.js';
 import {
@@ -220,6 +220,8 @@ function incidentDetails(incident, { compact = false } = {}) {
   const count = incident.count > 1 ? `${incident.count} people: ` : '';
   box.append(el('p', 'incident-mode', count + (MODE_LABELS[incident.mode] || MODE_LABELS.unknown)));
   box.append(el('p', 'incident-location', incident.location || 'Location not reported'));
+  const facts = incidentFacts(incident);
+  if (facts.length) box.append(el('p', 'incident-facts', facts.join(' · ')));
   const [ward, ...nextDoor] = wardsOf(incident, wards);
   if (ward) {
     const border = nextDoor.length ? ` (on the border with ${nextDoor.map(wardName).join(' and ')})` : '';

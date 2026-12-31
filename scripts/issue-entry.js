@@ -3,6 +3,7 @@
 // scripts/approve-issue.js does the GitHub and Wayback calls around them.
 
 import { incidentIdFrom } from '../assets/incidents.js';
+import { lightFor } from '../assets/light.js';
 
 export { incidentIdFrom };
 
@@ -46,11 +47,113 @@ function ticked(value) {
 const MODES = {
   pedestrian: 'pedestrian',
   cyclist: 'cyclist',
+  'e-bike': 'e_bike',
+  e_bike: 'e_bike',
   micromobility: 'micromobility',
   mobility: 'mobility_device',
   mobility_device: 'mobility_device',
   unknown: 'unknown',
 };
+
+// Schema v2 dropdowns: the option's first words, as the forms show them, to the stored value.
+const PLACES = {
+  'at a crossing': 'crossing',
+  'on the road': 'road',
+  'on the sidewalk': 'sidewalk',
+  'on a pathway': 'pathway',
+  'in a parking lot': 'parking_lot',
+  'in a driveway': 'driveway',
+  'in a park': 'park',
+  'inside a building': 'building',
+};
+const AGES = { child: 'child', teen: 'teen', adult: 'adult', senior: 'senior' };
+const VEHICLES = {
+  car: 'car', suv: 'suv', pickup: 'pickup', van: 'van', truck: 'truck', bus: 'bus',
+  'school bus': 'school_bus', train: 'train', motorcycle: 'motorcycle', other: 'other',
+};
+const MOVEMENTS = {
+  'turning left': 'left_turn',
+  'unprotected left turn': 'unprotected_left_turn',
+  'turning right': 'right_turn',
+  'turning (direction not reported)': 'turning',
+  reversing: 'reversing',
+};
+// "What went wrong" options, by their first words.
+const FACTORS = {
+  speeding: 'speeding',
+  'ran a stop sign or red light': 'ran_stop_or_light',
+  impaired: 'impaired',
+  'medical event': 'medical',
+};
+export const FACTOR_ORDER = Object.values(FACTORS);
+
+/**
+ * Reads "What went wrong": ticked boxes as the form writes them, or plain lines
+ * or commas when typed into an issue by hand. Returns { factors, unknown }.
+ */
+export function parseFactors(text) {
+  const lines = String(text || '').split('\n').map((l) => l.trim()).filter(Boolean);
+  const boxes = lines.filter((l) => /^- \[[ xX]\]/.test(l));
+  const picked = boxes.length
+    ? boxes.filter((l) => /^- \[[xX]\]/.test(l)).map((l) => l.replace(/^- \[[xX]\]\s*/, ''))
+    : lines.flatMap((l) => l.replace(/^[-*]\s+/, '').split(','));
+  const found = new Set();
+  const unknown = [];
+  for (const p of picked.map((s) => s.trim()).filter(Boolean)) {
+    const v = pick(FACTORS, p) || (FACTOR_ORDER.includes(p.toLowerCase()) ? p.toLowerCase() : undefined);
+    if (v) found.add(v);
+    else unknown.push(p);
+  }
+  return { factors: FACTOR_ORDER.filter((f) => found.has(f)), unknown };
+}
+const AFTER = {
+  'driver stayed': 'stayed',
+  'driver fled': 'fled',
+  'driver left, may not have known': 'left_unaware',
+};
+const PARTS_OF_DAY = ['morning', 'afternoon', 'evening', 'night'];
+
+/** The stored value for a dropdown answer: matched on the text before any " (", " -" or ":". */
+function pick(map, text) {
+  const t = text.toLowerCase().trim();
+  if (map[t]) return map[t];
+  const head = t.split(/ \(| - |:/)[0].trim();
+  return map[head];
+}
+
+/**
+ * Reads a time as reported: "17:40", "5:40 pm", "5:40 p.m.", "5 pm", "noon",
+ * "midnight", or morning, afternoon, evening or night. Returns "HH:MM", a part of
+ * day, or null when it can't be read.
+ */
+export function parseTime(text) {
+  const t = String(text).toLowerCase().replace(/\s+/g, ' ').trim()
+    .replace(/^(about|around|approximately|approx\.?|just after|shortly after|shortly before|just before|at)\s+/, '');
+  if (PARTS_OF_DAY.includes(t)) return t;
+  if (t === 'noon') return '12:00';
+  if (t === 'midnight') return '00:00';
+  let m = t.match(/^(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)$/);
+  if (m) {
+    let h = Number(m[1]);
+    const min = Number(m[2] ?? 0);
+    if (h < 1 || h > 12 || min > 59) return null;
+    if (m[3].startsWith('p') && h !== 12) h += 12;
+    if (m[3].startsWith('a') && h === 12) h = 0;
+    return `${String(h).padStart(2, '0')}:${String(min).padStart(2, '0')}`;
+  }
+  m = t.match(/^(\d{1,2})[:h](\d{2})$/);
+  if (m && Number(m[1]) < 24 && Number(m[2]) < 60) return `${m[1].padStart(2, '0')}:${m[2]}`;
+  return null;
+}
+
+/** Reads a whole number of people from a form field into set[key]; min is the smallest allowed. */
+function readCount(fields, label, key, set, errors, min = 1) {
+  const text = fields[label];
+  if (!text) return;
+  const n = Number(text);
+  if (!Number.isInteger(n) || n < min) errors.push(`"${label}" must be a whole number, not "${text}".`);
+  else set[key] = n;
+}
 
 const URL_RE = /^https?:\/\/\S+$/;
 const ARCHIVE_RE = /^https:\/\/web\.archive\.org\/web\/\S+$/;
@@ -123,6 +226,14 @@ export function readForm(fields, kind) {
   }
 
   if (fields.Location) set.location = fields.Location.replace(/\s+/g, ' ');
+  if (fields.Road) set.road = fields.Road.replace(/\s+/g, ' ').trim();
+  if (fields['Cross road']) set.road_cross = fields['Cross road'].replace(/\s+/g, ' ').trim();
+  const atCorner = fields['At the intersection'];
+  if (atCorner) {
+    if (/^yes/i.test(atCorner)) set.at_intersection = true;
+    else if (/^no/i.test(atCorner)) set.at_intersection = false;
+    else errors.push(`Unknown answer "${atCorner}" for "At the intersection".`);
+  }
 
   if (fields.Coordinates) {
     const c = parseCoordinates(fields.Coordinates);
@@ -140,11 +251,53 @@ export function readForm(fields, kind) {
     else set.count = undefined; // one person is the default, so "1" removes the field
   }
 
-  const killedText = fields['People killed'];
-  if (killedText) {
-    const n = Number(killedText);
-    if (!Number.isInteger(n) || n < 1) errors.push(`"People killed" must be a whole number, not "${killedText}".`);
-    else set.killed = n;
+  readCount(fields, 'People killed', 'killed', set, errors);
+  readCount(fields, 'People seriously injured', 'serious', set, errors);
+
+  // Schema v2 fields. Light isn't on the forms: it's worked out from the time.
+  if (fields.Time) {
+    const time = parseTime(fields.Time);
+    if (time) set.time = time;
+    else errors.push(`Couldn't read the time "${fields.Time}". Use 17:40, 5:40 pm, or morning, afternoon, evening or night.`);
+  }
+  const dropdowns = [
+    ['Where they were', 'place', PLACES],
+    ['Age group', 'age', AGES],
+    ['Vehicle', 'vehicle_type', VEHICLES],
+    ['Driver was', 'vehicle_movement', MOVEMENTS],
+  ];
+  for (const [label, key, map] of dropdowns) {
+    if (!fields[label]) continue;
+    const value = pick(map, fields[label]);
+    if (value) set[key] = value;
+    else errors.push(`Unknown ${label.toLowerCase()} "${fields[label]}".`);
+  }
+  if (fields['What went wrong']) {
+    const { factors, unknown } = parseFactors(fields['What went wrong']);
+    if (unknown.length) errors.push(`Unknown answer "${unknown.join('", "')}" for "What went wrong".`);
+    else if (factors.length) set.factors = factors;
+  }
+  const left = fields['Left the road'];
+  if (left) {
+    if (/^yes/i.test(left)) set.left_road = true;
+    else errors.push(`Unknown answer "${left}" for "Left the road". Choose yes, or leave it blank.`);
+  }
+  const after = fields['After the crash'];
+  if (after) {
+    const value = pick(AFTER, after);
+    if (value) set.driver_after = value;
+    else errors.push(`Unknown answer "${after}" for "After the crash".`);
+  }
+  const charged = fields['Driver charged'];
+  if (charged) {
+    if (/^yes/i.test(charged)) set.charged = true;
+    else if (/^no/i.test(charged)) set.charged = false;
+    else errors.push(`Unknown answer "${charged}" for "Driver charged".`);
+  }
+  if (fields.Charges) {
+    set.charges = fields.Charges.replace(/\s+/g, ' ').trim();
+    // Typing the charges is enough to say the driver was charged.
+    if (set.charged === undefined) set.charged = true;
   }
 
   const notes = fields.Notes ?? fields['Replace notes'];
@@ -184,9 +337,15 @@ export function nextId(prefix, date, takenIds) {
 }
 
 // Field order in the file, so entries read the same way everywhere.
-const ORDER = ['id', 'date', 'mode', 'location', 'lat', 'lng', 'severity', 'count', 'killed', 'notes', 'updated', 'status', 'sources'];
+const ORDER = [
+  'id', 'date', 'time', 'lighting_conditions', 'mode', 'place', 'age', 'location', 'road', 'road_cross', 'at_intersection', 'lat', 'lng',
+  'vehicle_type', 'vehicle_movement', 'left_road', 'factors', 'driver_after', 'charged', 'charges',
+  'severity', 'count', 'killed', 'serious', 'notes', 'updated', 'status', 'sources',
+];
 
 function ordered(inc) {
+  const light = lightFor(inc); // always follows the time, so it's never typed in
+  inc = { ...inc, lighting_conditions: light };
   const out = {};
   for (const k of ORDER) if (inc[k] !== undefined) out[k] = inc[k];
   return out;
@@ -241,9 +400,22 @@ export function addIncident(data, form, { prefix, takenIds = [] }) {
 
 const CLEARABLE = {
   Location: ['location'],
+  Road: ['road', 'road_cross', 'at_intersection'],
+  'Cross road': ['road_cross', 'at_intersection'],
+  'At the intersection': ['at_intersection'],
   Coordinates: ['lat', 'lng'],
   Severity: ['severity'],
-  'People struck': ['count', 'killed'],
+  'People struck': ['count', 'killed', 'serious'],
+  'People seriously injured': ['serious'],
+  Time: ['time'],
+  'Where they were': ['place'],
+  'Age group': ['age'],
+  Vehicle: ['vehicle_type'],
+  'Driver was': ['vehicle_movement'],
+  'Left the road': ['left_road'],
+  'What went wrong': ['factors'],
+  'After the crash': ['driver_after'],
+  'Driver charged': ['charged', 'charges'],
   Notes: ['notes'],
 };
 
@@ -258,6 +430,7 @@ export function correctIncident(data, form, { today }) {
     if (v === undefined) delete inc[k];
     else inc[k] = v;
   }
+  if (inc.charged !== true) delete inc.charges; // "Driver charged: no" drops old charges
   if (form.status === null) delete inc.status;
   else if (form.status) inc.status = form.status;
 

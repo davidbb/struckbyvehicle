@@ -1,6 +1,6 @@
 import {
   todayInTimeZone, publishedIncidents, sortNewestFirst, daysSinceLast,
-  formatDate, yearTotals, sameDateLastYear, MODE_LABELS, SEVERITY_LABELS, sourceLabel,
+  formatDate, yearTotals, sameDateLastYear, MODE_LABELS, SEVERITY_LABELS, incidentFacts, sourceLabel,
   linkedIncident, hiddenIncidentMessage, incidentPermalink, historyUrl, groupSources,
 } from './incidents.js';
 
@@ -109,6 +109,8 @@ function renderIncident(incident) {
   li.append(head);
 
   li.append(el('p', 'incident-location', incident.location || 'Location not reported'));
+  const facts = incidentFacts(incident);
+  if (facts.length) li.append(el('p', 'incident-facts', facts.join(' · ')));
 
   if (incident.notes) li.append(el('p', 'incident-notes', incident.notes));
   if (incident.updated) li.append(updatedLine(incident));

@@ -234,8 +234,9 @@ export function findGroup(story, recent, now) {
 // Issue text. Bodies use the "Report an incident" form's headings, so the
 // approval workflow reads them exactly like a form filled in by hand.
 
-export const FORM_FIELDS = ['Source URL', 'Archive URL', 'More sources', 'Date', 'Person struck was', 'Location', 'Coordinates',
-  'Severity', 'People struck', 'People killed', 'Notes', 'Source type'];
+export const FORM_FIELDS = ['Source URL', 'Archive URL', 'More sources', 'Date', 'Person struck was', 'Location', 'Road', 'Cross road', 'At the intersection', 'Coordinates',
+  'Severity', 'People struck', 'People killed', 'People seriously injured', 'Time', 'Where they were', 'Age group',
+  'Vehicle', 'Driver was', 'Left the road', 'What went wrong', 'After the crash', 'Driver charged', 'Charges', 'Notes', 'Source type'];
 
 // Short help for editing the body by hand, which shows none of the form's
 // descriptions. It sits above the first heading, so the approval parser skips it.
@@ -245,12 +246,22 @@ const FIELD_GUIDE = [
   '- **Source URL**: the main story, Ottawa Citizen if it has one. Never a news.google.com link.',
   '- **More sources**: other stories, one link per line.',
   '- **Date**: when it happened. `2026-12-09`, or `2026-12` if only the month is known.',
-  '- **Person struck was**: pedestrian, cyclist, micromobility (e-scooter, e-bike), mobility device (wheelchair, mobility scooter) or unknown.',
+  '- **Person struck was**: pedestrian, cyclist, e-bike, micromobility (e-scooter, moped), mobility device (wheelchair, mobility scooter) or unknown. Inside a building is pedestrian.',
   '- **Location**: an intersection or landmark, never a house number.',
+  '- **Road**: the road where it happened, full name. **Cross road**: the other road named. **At the intersection**: `yes` for "X and Y" or "on X at Y", `no` only when clearly not, blank for "near".',
   '- **Coordinates**: `45.383, -75.732`. 3 decimals, minus sign on the longitude.',
   '- **Severity**: killed; serious if the report says serious, critical or life-threatening; else injured (hospital alone isn\'t serious).',
   '- **People struck**: blank for one person, else a number.',
-  '- **People killed**: blank unless 2 or more were struck and someone died.',
+  '- **People killed**, **People seriously injured**: blank unless 2 or more were struck.',
+  '- **Time**: `17:40` or `5:40 pm`, or morning, afternoon, evening, night.',
+  '- **Where they were**: at a crossing, on the road, on the sidewalk, on a pathway, in a parking lot, in a driveway, in a park, inside a building.',
+  '- **Age group**: child, teen, adult or senior, one person only.',
+  '- **Vehicle**: car, SUV, pickup, van, truck, bus, school bus, train, motorcycle, other.',
+  '- **Driver was**: turning left, unprotected left turn, turning right, turning, reversing. **Left the road**: `yes` if the vehicle ended up on a sidewalk or pathway, in a park or building.',
+  '- **What went wrong**: any of speeding, ran a stop sign or red light, impaired, medical event, one per line.',
+  '- **After the crash**: driver stayed, driver fled, or driver left, may not have known.',
+  '- **Driver charged**: `yes`, or `no` if police said no charges as of the report. **Charges**: as police word them.',
+  '- All of these are optional: leave blank what the source doesn\'t say.',
   '- **Notes**: optional, public. 1 or 2 sentences naming the driver: "A driver struck and killed..."',
   '',
   '</details>',

@@ -55,13 +55,34 @@ body:
       options:
         - pedestrian
         - cyclist
-        - micromobility (e-scooter, e-bike, skateboard)
+        - e-bike (any style, including moped-style)
+        - micromobility (e-scooter, moped, skateboard)
         - mobility device (wheelchair, mobility scooter)
         - unknown
   - type: input
     id: location
     attributes:
       label: Location
+  - type: input
+    id: road
+    attributes:
+      label: Road
+      description: "The road where it happened, full name: \"Bank Street\", \"Highway 417\". Blank if it was off the road, such as in a parking lot."
+      placeholder: Bank Street
+  - type: input
+    id: road-cross
+    attributes:
+      label: Cross road
+      description: "The other road named: the crossing road, or Y in \"on X near Y\"."
+      placeholder: Gladstone Avenue
+  - type: dropdown
+    id: at-intersection
+    attributes:
+      label: At the intersection
+      description: "Yes for \"X and Y\", \"corner of X and Y\" or \"on X at Y\". No only when clearly not, like \"between Y and Z\". Blank for \"near\"."
+      options:
+        - "yes"
+        - "no"
   - type: input
     id: coordinates
     attributes:
@@ -87,6 +108,108 @@ body:
     attributes:
       label: People killed
       description: "Leave blank unless People struck is 2 or more and someone died. For one person killed, choose killed under Severity."
+  - type: input
+    id: serious
+    attributes:
+      label: People seriously injured
+      description: "Leave blank unless People struck is 2 or more: how many had serious injuries (same wording rule as Severity)."
+  - type: input
+    id: time
+    attributes:
+      label: Time
+      description: "As reported: 17:40 or 5:40 pm, or morning, afternoon, evening or night if that's all it says. Light conditions are worked out from it."
+      placeholder: 5:40 pm
+  - type: dropdown
+    id: place
+    attributes:
+      label: Where they were
+      description: "Where the person was when the driver hit them. A crossing is a crosswalk or crossing at an intersection; on the road is anywhere else on the road, highways included; a park includes other green spaces."
+      options:
+        - at a crossing
+        - on the road
+        - on the sidewalk
+        - on a pathway
+        - in a parking lot
+        - in a driveway
+        - in a park
+        - inside a building
+  - type: dropdown
+    id: age
+    attributes:
+      label: Age group
+      description: "Only for one person struck, and only as reported. Child is under 13; senior is 65 and over or as the report says."
+      options:
+        - child (under 13)
+        - teen
+        - adult
+        - senior (65 and over)
+  - type: dropdown
+    id: vehicle
+    attributes:
+      label: Vehicle
+      description: "What the driver was driving, only when the report names it. Car covers sedans and hatchbacks; truck covers transport, dump and cube van trucks; bus is OC Transpo or another transit or coach bus."
+      options:
+        - car
+        - SUV
+        - pickup
+        - van
+        - truck
+        - bus
+        - school bus
+        - train
+        - motorcycle
+        - other
+  - type: dropdown
+    id: movement
+    attributes:
+      label: Driver was
+      description: "Only when reported."
+      options:
+        - turning left
+        - unprotected left turn (on a green, with no left arrow)
+        - turning right
+        - turning (direction not reported)
+        - reversing
+  - type: dropdown
+    id: left-road
+    attributes:
+      label: Left the road
+      description: "Only when the vehicle ended up somewhere cars shouldn't be."
+      options:
+        - "yes: onto a sidewalk or pathway, into a park or building"
+  - type: checkboxes
+    id: factors
+    attributes:
+      label: What went wrong
+      description: "Only what police or the reports say. Tick all that apply."
+      options:
+        - label: speeding
+        - label: ran a stop sign or red light
+        - label: impaired (alcohol or drugs)
+        - label: medical event (at the wheel)
+  - type: dropdown
+    id: driver-after
+    attributes:
+      label: After the crash
+      description: "Only when reported. Choose \"may not have known\" when police say the driver may not have realised they hit someone."
+      options:
+        - driver stayed
+        - driver fled
+        - driver left, may not have known
+  - type: dropdown
+    id: charged
+    attributes:
+      label: Driver charged
+      description: "Leave blank if the report doesn't say. No when police said no charges had been laid as of the report (\"no charges at this time\" counts). If charges come later, file a correction."
+      options:
+        - "yes"
+        - "no: police said no charges as of the report"
+  - type: input
+    id: charges
+    attributes:
+      label: Charges
+      description: "The charges against the driver as police word them, separated by semicolons. Charges against the person struck go in Notes."
+      placeholder: failing to yield to a pedestrian
   - type: textarea
     id: notes
     attributes:
@@ -99,9 +222,22 @@ body:
       description: Tick a field to remove it (it becomes unknown).
       options:
         - label: Location
+        - label: Road
+        - label: Cross road
+        - label: At the intersection
         - label: Coordinates
         - label: Severity
         - label: People struck
+        - label: People seriously injured
+        - label: Time
+        - label: Where they were
+        - label: Age group
+        - label: Vehicle
+        - label: Driver was
+        - label: Left the road
+        - label: What went wrong
+        - label: After the crash
+        - label: Driver charged
         - label: Notes
   - type: checkboxes
     id: bluesky

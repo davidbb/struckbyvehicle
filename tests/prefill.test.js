@@ -15,7 +15,8 @@ const LONG = 'Example sentence about an incident on a road. '.repeat(10);
 
 const incident = (over = {}) => ({
   date: '2026-12-20', mode: 'pedestrian', location: 'Example St at Sample Ave', cross_streets: ['Example Street', 'Sample Avenue'],
-  severity: 'injured', people_struck: 1, people_killed: 0, notes: 'A driver struck a person at about 6 pm.', uncertain: [], ...over,
+  severity: 'injured', people_struck: 1, people_killed: 0, notes: 'A driver struck a person at about 6 pm.', uncertain: [],
+  road: null, road_cross: null, at_intersection: null, time: null, place: null, age: null, people_serious: null, vehicle_type: null, vehicle_movement: null, left_road: null, factors: [], driver_after: null, charged: null, charges: null, ...over,
 });
 
 const candidate = (over = {}) => issueBody({
@@ -176,6 +177,52 @@ test('answers are checked before they reach the issue', () => {
   const many = at({ severity: 'killed', people_struck: 3, people_killed: 1 }).answers;
   assert.deepEqual([many['People struck'], many['People killed']], ['3', '1']);
   assert.equal(at({ severity: 'killed', people_killed: 1 }).answers['People killed'], undefined);
+});
+
+test('schema v2 answers fill the matching form fields', () => {
+  const at = (over) => formAnswers(incident(over), { today: TODAY, trackingSince: '2026-01-01' }).answers;
+  const a = at({
+    mode: 'e_bike', time: '17:40', place: 'crossing', age: 'senior', vehicle_type: 'suv', vehicle_movement: 'left_turn',
+    driver_after: 'left_unaware', charged: true, charges: 'failing to yield to a pedestrian', factors: ['impaired', 'speeding'],
+  });
+  assert.equal(a['What went wrong'].split('\n').filter((l) => l.startsWith('- [X]')).length, 2);
+  assert.equal(at({ place: 'park', left_road: true })['Where they were'], 'in a park');
+  assert.equal(at({ left_road: true })['Left the road'], 'yes: onto a sidewalk or pathway, into a park or building');
+  assert.equal(at({})['Left the road'], undefined);
+  const r = at({ road: 'Bank Street', road_cross: 'Gladstone Avenue', at_intersection: true });
+  assert.deepEqual([r.Road, r['Cross road'], r['At the intersection']], ['Bank Street', 'Gladstone Avenue', 'yes']);
+  assert.equal(at({ road_cross: 'Gladstone Avenue', at_intersection: true }).Road, undefined);
+  assert.equal(at({ road: 'Bank Street', at_intersection: true })['At the intersection'], undefined);
+  assert.equal(a['Person struck was'], 'e-bike (any style, including moped-style)');
+  assert.equal(a.Time, '17:40');
+  assert.equal(a['Where they were'], 'at a crossing');
+  assert.equal(a['Age group'], 'senior (65 and over)');
+  assert.equal(a.Vehicle, 'SUV');
+  assert.equal(a['Driver was'], 'turning left');
+  assert.equal(at({ vehicle_movement: 'unprotected_left_turn' })['Driver was'], 'unprotected left turn (on a green, with no left arrow)');
+  assert.equal(a['After the crash'], 'driver left, may not have known');
+  assert.equal(a['Driver charged'], 'yes');
+  assert.equal(a.Charges, 'failing to yield to a pedestrian');
+  assert.equal(at({ time: '5:40 p.m.' }).Time, '17:40');
+  assert.equal(at({ time: 'evening' }).Time, 'evening');
+  assert.equal(at({ time: '10:35' }).Time, '10:35');
+  assert.equal(at({ time: 'sometime' }).Time, undefined);
+  assert.equal(at({ charged: false, charges: 'x' }).Charges, undefined);
+  assert.equal(at({ charged: false })['Driver charged'], 'no: police said no charges as of the report');
+  assert.equal(at({ driver_after: 'stayed' })['After the crash'], 'driver stayed');
+  assert.equal(at({})['After the crash'], undefined);
+  assert.equal(at({ age: 'adult', people_struck: 2 })['Age group'], undefined);
+  const many = at({ severity: 'killed', people_struck: 2, people_killed: 1, people_serious: 1 });
+  assert.equal(many['People seriously injured'], '1');
+  assert.equal(at({ severity: 'serious', people_struck: 2, people_serious: 3 })['People seriously injured'], undefined);
+
+  // Every answer reads back through the approval parser as the right value.
+  const { set, errors } = readForm({ 'Source URL': URL1, Date: '2026-12-20', ...a }, 'report');
+  assert.deepEqual(errors, []);
+  assert.deepEqual(
+    [set.mode, set.time, set.place, set.age, set.vehicle_type, set.vehicle_movement, set.driver_after, set.charged, set.charges, set.factors],
+    ['e_bike', '17:40', 'crossing', 'senior', 'suv', 'left_turn', 'left_unaware', true, 'failing to yield to a pedestrian', ['speeding', 'impaired']],
+  );
 });
 
 test('text from the model can\'t add headings, links, mentions or HTML', () => {

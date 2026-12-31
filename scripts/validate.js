@@ -7,6 +7,7 @@ import { join, basename, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { todayInTimeZone } from '../assets/incidents.js';
+import { lightFor } from '../assets/light.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const schema = JSON.parse(readFileSync(join(root, 'schema/incidents.schema.json'), 'utf8'));
@@ -82,6 +83,28 @@ export function validateIncidents(data, { city, today = todayInTimeZone() } = {}
       errors.push(`${at} says how many of the ${inc.count} people died: add killed`);
     }
     if (inc.updated && inc.updated < inc.date) errors.push(`${at} updated is before the incident date`);
+
+    // Schema v2 fields.
+    if (inc.serious !== undefined) {
+      if (!['serious', 'killed'].includes(inc.severity)) {
+        errors.push(`${at} serious is only used when severity is serious or killed`);
+      } else if ((inc.killed ?? 0) + inc.serious > inc.count) {
+        errors.push(`${at} killed plus serious (${(inc.killed ?? 0) + inc.serious}) is more than count (${inc.count})`);
+      }
+    }
+    if (inc.age !== undefined && inc.count > 1) {
+      errors.push(`${at} age is only for one person struck; give ages in notes when there are several`);
+    }
+    if (inc.charges !== undefined && inc.charged !== true) {
+      errors.push(`${at} charges needs charged: true`);
+    }
+    if (inc.at_intersection === true && !inc.road_cross) errors.push(`${at} at_intersection needs road_cross (the crossing road)`);
+    const light = lightFor(inc);
+    if (inc.lighting_conditions !== light) {
+      errors.push(light
+        ? `${at} lighting_conditions must be "${light}" for ${inc.time} on ${inc.date}; it is worked out from the time`
+        : `${at} lighting_conditions is worked out from a clock time (or "night"), so leave it out here`);
+    }
 
     if (inc.lat !== undefined) {
       if (decimals(inc.lat) > MAX_COORD_DECIMALS || decimals(inc.lng) > MAX_COORD_DECIMALS) {

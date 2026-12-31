@@ -105,7 +105,8 @@ export function formatDate(isoDate) {
 export const MODE_LABELS = {
   pedestrian: 'Pedestrian',
   cyclist: 'Cyclist',
-  micromobility: 'E-scooter or e-bike rider',
+  e_bike: 'E-bike rider',
+  micromobility: 'E-scooter or moped rider',
   mobility_device: 'Mobility device user',
   unknown: 'Road user (type not reported)',
 };
@@ -115,6 +116,76 @@ export const SEVERITY_LABELS = {
   serious: 'Serious injuries',
   killed: 'Killed',
 };
+
+// Schema v2 details, as the list and the map popups show them.
+const PLACE_TEXT = {
+  crossing: 'At a crossing',
+  road: 'On the road',
+  sidewalk: 'On the sidewalk',
+  pathway: 'On a pathway',
+  parking_lot: 'In a parking lot',
+  driveway: 'In a driveway',
+  park: 'In a park',
+  building: 'Inside a building',
+};
+const AGE_TEXT = { child: 'Child', teen: 'Teen', adult: 'Adult', senior: 'Senior' };
+const VEHICLE_TEXT = {
+  car: 'Car', suv: 'SUV', pickup: 'Pickup', van: 'Van', truck: 'Truck', bus: 'Bus',
+  school_bus: 'School bus', train: 'Train', motorcycle: 'Motorcycle', other: 'Other vehicle',
+};
+const MOVEMENT_TEXT = {
+  left_turn: 'turning left', unprotected_left_turn: 'unprotected left turn', right_turn: 'turning right', turning: 'turning', reversing: 'reversing',
+};
+const FACTOR_TEXT = {
+  speeding: 'speeding', ran_stop_or_light: 'ran a stop sign or light', impaired: 'impaired', medical: 'medical event',
+};
+const LIGHT_TEXT = { daylight: 'daylight', twilight: 'twilight', dark: 'dark' };
+
+/** "5:42 p.m." from "17:42"; parts of day pass through ("Evening"). */
+export function formatTime(time) {
+  const m = /^(\d{2}):(\d{2})$/.exec(time || '');
+  if (!m) return time ? time[0].toUpperCase() + time.slice(1) : '';
+  const h = Number(m[1]);
+  if (h === 12 && m[2] === '00') return 'Noon';
+  if (h === 0 && m[2] === '00') return 'Midnight';
+  return `${h % 12 || 12}:${m[2]} ${h < 12 ? 'a.m.' : 'p.m.'}`;
+}
+
+/**
+ * Short phrases for the details an entry has, in reading order, e.g.
+ * ["5:42 p.m., dark", "At a crossing", "Teen", "SUV driver, turning left", "Driver fled",
+ *  "Driver charged: failing to yield to a pedestrian"]. Unknown details are left out.
+ */
+export function incidentFacts(incident) {
+  const facts = [];
+  if (incident.time || incident.lighting_conditions) {
+    const time = formatTime(incident.time);
+    const light = LIGHT_TEXT[incident.lighting_conditions];
+    facts.push(time && light && incident.time !== 'night' ? `${time}, ${light}` : time || light[0].toUpperCase() + light.slice(1));
+  }
+  if (PLACE_TEXT[incident.place]) facts.push(PLACE_TEXT[incident.place]);
+  if (AGE_TEXT[incident.age]) facts.push(AGE_TEXT[incident.age]);
+  if (incident.count > 1 && (incident.killed || incident.serious)) {
+    facts.push([
+      incident.killed && `${incident.killed} killed`,
+      incident.serious && `${incident.serious} seriously injured`,
+    ].filter(Boolean).join(', '));
+  }
+  const vehicle = VEHICLE_TEXT[incident.vehicle_type];
+  const movement = MOVEMENT_TEXT[incident.vehicle_movement];
+  if (vehicle || movement || incident.left_road) {
+    const driver = vehicle ? `${vehicle} driver` : 'Driver';
+    facts.push([driver, movement, incident.left_road && 'left the road'].filter(Boolean).join(', '));
+  }
+  const factors = (incident.factors || []).map((f) => FACTOR_TEXT[f]).filter(Boolean);
+  if (factors.length) facts.push(`Reported: ${factors.join(', ')}`);
+  if (incident.driver_after === 'fled') facts.push('Driver fled');
+  if (incident.driver_after === 'left_unaware') facts.push('Driver left, may not have known');
+  if (incident.driver_after === 'stayed') facts.push('Driver stayed');
+  if (incident.charged === true) facts.push(incident.charges ? `Driver charged: ${incident.charges}` : 'Driver charged');
+  if (incident.charged === false) facts.push('No charges when reported');
+  return facts;
+}
 
 /** Short site name for a source link, e.g. "cbc.ca". */
 export function sourceLabel(url) {

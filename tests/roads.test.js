@@ -11,9 +11,9 @@ const config = JSON.parse(readFileSync(new URL('../config/roads.json', import.me
 const roads = {
   type: 'FeatureCollection',
   features: [
-    { type: 'Feature', properties: { name: 'LAURIER AVE E', class: 'collector', speed: 40, lanes: 2 },
+    { type: 'Feature', properties: { name: 'LAURIER AVE E', class: 'collector' },
       geometry: { type: 'MultiLineString', coordinates: [[[-75.690, 45.4232], [-75.684, 45.4228]]] } },
-    { type: 'Feature', properties: { name: 'NICHOLAS ST', class: 'arterial', speed: 50, lanes: 4 },
+    { type: 'Feature', properties: { name: 'NICHOLAS ST', class: 'arterial' },
       geometry: { type: 'MultiLineString', coordinates: [[[-75.687, 45.419], [-75.687, 45.427]]] } },
     { type: 'Feature', properties: { name: 'LAURIER AVE W', class: 'arterial' },
       geometry: { type: 'MultiLineString', coordinates: [[[-75.72, 45.40], [-75.71, 45.40]]] } },
@@ -32,6 +32,11 @@ test('road names reduce to the same core however they are written', () => {
   assert.equal(roadKey('Montréal Road').core, 'MONTREAL');
   assert.equal(roadKey('Eighth Line Road').core, 'EIGHTH LINE');
   assert.equal(roadKey('').core, '');
+  assert.deepEqual(roadKey('MONTREAL, CH DE'), { core: 'MONTREAL', type: 'RD', direction: '' });
+  assert.equal(roadKey('Highway 174').core, 'HWY 174');
+  assert.equal(roadKey('REGIONAL ROAD 174').core, 'HWY 174');
+  assert.equal(roadKey('Queensway').core, 'HWY 417');
+  assert.equal(roadKey('Queen Elizabeth Driveway').core, roadKey('QUEEN ELIZABETH DRWY').core);
 });
 
 test('a road matches only nearby, and a far road with the same name does not', () => {
@@ -41,6 +46,12 @@ test('a road matches only nearby, and a far road with the same name does not', (
   assert.equal(findRoad(roads, 'Laurier Avenue West', [-75.687, 45.423]).name, 'LAURIER AVE E');
   assert.equal(findRoad(roads, 'Bank Street', [-75.687, 45.423]), null);
   assert.equal(findRoad(roads, 'Laurier Avenue West', [-75.60, 45.50]), null);
+});
+
+test('provincial freeways listed by name match anywhere', () => {
+  const withFreeways = { ...roads, freeways: ['Highway 417'] };
+  assert.equal(findRoad(withFreeways, 'Hwy 417', [-75.687, 45.423]).class, 'freeway');
+  assert.equal(findRoad(roads, 'Hwy 417', [-75.687, 45.423]), null);
 });
 
 test('at an intersection the higher class of the two roads counts', () => {
@@ -70,22 +81,22 @@ test('the build pages through the service and merges segments', () => {
   assert.equal(url.searchParams.get('resultOffset'), '2000');
   assert.equal(url.searchParams.get('outSR'), '4326');
   assert.match(url.searchParams.get('outFields'), /ROAD_NAME_FULL/);
-  const seg = (name, cls, coords, speed = 50) => ({
+  const seg = (name, cls, coords) => ({
     type: 'Feature',
-    properties: { ROAD_NAME_FULL: name, SUBCLASS: cls, POSTED_SPEED: speed, NUMBER_OF_LANES: 0 },
+    properties: { ROAD_NAME_FULL: name, SUBCLASS: cls },
     geometry: { type: 'LineString', coordinates: coords },
   });
   const { kept, features } = tidy([
     seg('RIDEAU ST', 'ARTERIAL', [[-75.6912345, 45.4], [-75.69, 45.41]]),
     seg('RIDEAU  ST', 'ARTERIAL', [[-75.69, 45.41], [-75.68, 45.42]]),
-    seg('RIDEAU ST', 'ARTERIAL', [[-75.68, 45.42], [-75.67, 45.43]], 40),
+    seg('RIDEAU ST', 'COLLECTOR', [[-75.68, 45.42], [-75.67, 45.43]]),
     seg('TRANSITWAY', 'TRANSIT', [[-75.6, 45.4], [-75.5, 45.4]]),
     seg('', 'LOCAL', [[-75.6, 45.4], [-75.5, 45.4]]),
   ], city);
   assert.equal(kept, 3);
   assert.equal(features.length, 2);
-  assert.deepEqual(features[0].properties, { name: 'RIDEAU ST', class: 'arterial', speed: 40 });
-  assert.equal(features[1].geometry.coordinates.length, 2);
-  assert.equal(features[1].geometry.coordinates[0][0][0], -75.69123);
+  assert.deepEqual(features[0].properties, { name: 'RIDEAU ST', class: 'arterial' });
+  assert.equal(features[0].geometry.coordinates.length, 2);
+  assert.equal(features[0].geometry.coordinates[0][0][0], -75.69123);
   assert.throws(() => tidy([], config.ottawa), /expected at least/);
 });

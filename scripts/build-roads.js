@@ -24,7 +24,7 @@ const round = (n) => Math.round(n * 10 ** PRECISION) / 10 ** PRECISION;
 export function queryUrl(city, offset) {
   const params = new URLSearchParams({
     where: '1=1',
-    outFields: [city.nameField, city.classField, city.speedField, city.lanesField].join(','),
+    outFields: [city.nameField, city.classField].join(','),
     returnGeometry: 'true',
     outSR: '4326',
     maxAllowableOffset: String(city.simplifyDegrees),
@@ -43,11 +43,10 @@ const lines = (g) => {
   return [];
 };
 
-const positive = (v) => (Number.isFinite(Number(v)) && Number(v) > 0 ? Number(v) : undefined);
-
 /**
- * Keep the name, class, posted speed and lanes, and merge segments that
- * share all four into one MultiLineString, so the file stays small.
+ * Keep the name and class, and merge segments that share both into one
+ * MultiLineString, so the file stays small. (The service also has posted
+ * speed and lanes, but they are blank for nearly every road.)
  * Classes not listed in the config (rapid transit, channels) are dropped.
  */
 export function tidy(features, city) {
@@ -58,28 +57,23 @@ export function tidy(features, city) {
     const name = String(p[city.nameField] ?? '').trim().replace(/\s+/g, ' ');
     const cls = city.classes[String(p[city.classField] ?? '').trim()];
     if (!name || !cls) continue;
-    const speed = positive(p[city.speedField]);
-    const lanes = positive(p[city.lanesField]);
     const parts = lines(f.geometry)
       .map((l) => l.map(([x, y]) => [round(x), round(y)]))
       .filter((l) => l.length > 1);
     if (!parts.length) continue;
     kept += 1;
-    const key = JSON.stringify([name, cls, speed ?? null, lanes ?? null]);
-    if (!groups.has(key)) groups.set(key, { name, class: cls, speed, lanes, parts: [] });
+    const key = JSON.stringify([name, cls]);
+    if (!groups.has(key)) groups.set(key, { name, class: cls, parts: [] });
     groups.get(key).parts.push(...parts);
   }
   if (kept < city.minimumFeatures) {
     throw new Error(`Only ${kept} road segments kept, expected at least ${city.minimumFeatures}. Check the source and its field names in config/roads.json.`);
   }
   const out = [...groups.values()]
-    .sort((a, b) => a.name.localeCompare(b.name) || a.class.localeCompare(b.class)
-      || (a.speed ?? 0) - (b.speed ?? 0) || (a.lanes ?? 0) - (b.lanes ?? 0))
+    .sort((a, b) => a.name.localeCompare(b.name) || a.class.localeCompare(b.class))
     .map((g) => ({
       type: 'Feature',
-      properties: Object.fromEntries(Object.entries({
-        name: g.name, class: g.class, speed: g.speed, lanes: g.lanes,
-      }).filter(([, v]) => v !== undefined)),
+      properties: { name: g.name, class: g.class },
       geometry: { type: 'MultiLineString', coordinates: g.parts },
     }));
   return { kept, features: out };
@@ -106,7 +100,7 @@ async function build(name) {
   const raw = await fetchAll(city);
   const { kept, features } = tidy(raw, city);
   // One road per line keeps diffs readable.
-  const text = `{"type":"FeatureCollection","licence":${JSON.stringify(city.licence)},"source":${JSON.stringify(city.sourcePage)},"features":[\n${
+  const text = `{"type":"FeatureCollection","licence":${JSON.stringify(city.licence)},"source":${JSON.stringify(city.sourcePage)},"freeways":${JSON.stringify(city.freeways || [])},"features":[\n${
     features.map((f) => JSON.stringify(f)).join(',\n')}\n]}\n`;
   const path = join(root, city.output);
   mkdirSync(dirname(path), { recursive: true });

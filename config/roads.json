@@ -1,13 +1,11 @@
 {
-  "comment": "Road centrelines with the city's official road classification, used to work out what class of road each incident happened on (assets/roads.js). Changing this file rebuilds the output file (see .github/workflows/build-roads.yml), and the workflow also runs every January. A city without an entry just has no road classes.",
+  "comment": "Road centrelines with the city's official road classification, used to work out what class of road each incident happened on (assets/roads.js). Changing this file rebuilds the output file (see .github/workflows/build-roads.yml), and the workflow also runs every January. A city without an entry just has no road classes. `freeways` lists provincial freeways that are not in the city's centrelines; they match by name anywhere in the city.",
   "ottawa": {
     "source": "https://maps.ottawa.ca/arcgis/rest/services/Streets/MapServer/3",
     "sourcePage": "https://open.ottawa.ca/datasets/ottawa::road-centrelines/about",
     "licence": "Contains information licensed under the Open Government Licence – City of Ottawa.",
     "nameField": "ROAD_NAME_FULL",
     "classField": "SUBCLASS",
-    "speedField": "POSTED_SPEED",
-    "lanesField": "NUMBER_OF_LANES",
     "classes": {
       "FREEWAY": "freeway",
       "PROVINCIAL": "freeway",
@@ -19,6 +17,10 @@
     },
     "minimumFeatures": 10000,
     "simplifyDegrees": 0.0001,
-    "output": "assets/map/ottawa-roads.geojson"
+    "output": "assets/map/ottawa-roads.geojson",
+    "freeways": [
+      "Highway 417",
+      "Highway 416"
+    ]
   }
 }

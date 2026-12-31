@@ -35,14 +35,18 @@ const TYPES = {
   CRESCENT: 'CRES', CRES: 'CRES',
   COURT: 'CRT', CRT: 'CRT', CT: 'CRT',
   PLACE: 'PL', PL: 'PL',
-  PARKWAY: 'PKWY', PKWY: 'PKWY',
+  PARKWAY: 'PKWY', PKWY: 'PKWY', PKY: 'PKWY',
   LANE: 'LANE', LN: 'LANE',
   TERRACE: 'TERR', TERR: 'TERR',
   CIRCLE: 'CIR', CIR: 'CIR',
   HIGHWAY: 'HWY', HWY: 'HWY',
-  WAY: 'WAY', GATE: 'GATE', TRAIL: 'TRAIL', PRIVATE: 'PVT', PVT: 'PVT',
-  SQUARE: 'SQ', SQ: 'SQ', GROVE: 'GROVE', HEIGHTS: 'HTS', HTS: 'HTS',
-  RIDGE: 'RIDGE', ROW: 'ROW', LINE: 'LINE', SIDEROAD: 'SDRD', SDRD: 'SDRD',
+  DRIVEWAY: 'DRWY', DRWY: 'DRWY',
+  WAY: 'WAY', VOIE: 'WAY', GATE: 'GT', GT: 'GT', TRAIL: 'TRL', TRL: 'TRL',
+  PRIVATE: 'PVT', PVT: 'PVT', PRIV: 'PVT', PRIVE: 'PVT',
+  SQUARE: 'SQ', SQ: 'SQ', GROVE: 'GR', GR: 'GR', HEIGHTS: 'HTS', HTS: 'HTS',
+  RIDGE: 'RIDGE', ROW: 'ROW', WALK: 'WALK', MEWS: 'MEWS', GARDENS: 'GDN', GDN: 'GDN',
+  BAY: 'BAY', PARK: 'PK', PK: 'PK', CROISSANT: 'CRES', CROIS: 'CRES', COUR: 'CRT',
+  RUELLE: 'LANE', RLE: 'LANE', SIDEROAD: 'SDRD', SDRD: 'SDRD',
 };
 
 const DIRECTIONS = {
@@ -58,21 +62,28 @@ const WORDS = { SAINT: 'ST', STE: 'ST', SAINTE: 'ST', MOUNT: 'MT', FORT: 'FT' };
  * Also returns the type and direction it had, which break ties.
  */
 export function roadKey(name) {
-  const words = String(name || '')
+  const clean = (text) => String(text || '')
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .toUpperCase()
     .replace(/['’.]/g, '')
     .split(/[^A-Z0-9]+/)
     .filter(Boolean);
+  // The city writes French names as "MONTREAL, CH DE" and "SUSSEX, PROM".
+  const [before, after] = String(name || '').split(',');
+  const words = clean(before);
   let direction = '';
-  let type = '';
+  let type = after !== undefined ? (TYPES[clean(after)[0]] || '') : '';
   if (words.length > 1 && DIRECTIONS[words.at(-1)]) direction = DIRECTIONS[words.pop()];
   if (words.length > 1 && TYPES[words.at(-1)]) type = TYPES[words.pop()];
   // French order: "Promenade Sussex", "Chemin Montreal".
   if (!type && words.length > 1 && TYPES[words[0]] && ['RUE', 'CHEMIN', 'CH', 'PROMENADE', 'PROM', 'BOUL', 'BOULEVARD', 'AVENUE'].includes(words[0])) {
     type = TYPES[words.shift()];
   }
-  const core = words.map((w) => WORDS[w] || w).join(' ');
+  let core = words.map((w) => WORDS[w] || w).join(' ');
+  // Numbered highways: "Highway 174", "Hwy 174" and "REGIONAL ROAD 174" are one road.
+  core = core.replace(/^(HIGHWAY|HWY|REGIONAL ROAD|REGIONAL RD|RR) (\d+)$/, 'HWY $2');
+  if (core === 'QUEENSWAY') core = 'HWY 417';
+  if (/^HWY \d+$/.test(core)) type = '';
   return { core, type, direction };
 }
 
@@ -119,11 +130,16 @@ function index(roads) {
 /**
  * The city road that `name` most likely means near [lng, lat]: same core
  * name, within ROAD_MATCH_METRES, preferring the same type and direction,
- * then the nearest. Returns { name, class, speed, lanes, metres } or null.
+ * then the nearest. Returns { name, class, metres } or null.
  */
 export function findRoad(roads, name, point) {
   const want = roadKey(name);
   if (!want.core) return null;
+  // Provincial freeways (417, 416) are not in the city's centrelines, so the
+  // roads file lists them by name. Their names are unique in the city.
+  if ((roads?.freeways || []).some((f) => roadKey(f).core === want.core)) {
+    return { name: want.core, class: 'freeway', metres: null };
+  }
   const candidates = (index(roads).get(want.core) || [])
     .map(({ feature, key }) => ({ feature, key, metres: lineMetres(feature, point) }))
     .filter((c) => c.metres <= ROAD_MATCH_METRES);

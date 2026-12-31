@@ -92,6 +92,22 @@
           "description": "What the driver did after the crash, when reported: stayed at the scene, fled (left knowing, a hit and run), or left_unaware (left, and police say they may not have known). Omit if not reported.",
           "enum": ["stayed", "fled", "left_unaware"]
         },
+        "road": {
+          "description": "The road where it happened, full name as on the map (\"Bank Street\", \"Highway 417\"). At an intersection, either road; the other goes in road_cross. Omit if it happened off any road (a parking lot, a park) or no road is reported.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "road_cross": {
+          "description": "The other road named: the crossing road at an intersection, or the reference road in \"on X near Y\". Only with road.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "at_intersection": {
+          "description": "true when the report puts it at the intersection of road and road_cross (\"X and Y\", \"the corner of X and Y\", \"on X at Y\"); false when it clearly wasn't (\"between Y and Z\"). Omit when the report says only \"near\" or doesn't say.",
+          "type": "boolean"
+        },
         "charged": {
           "description": "Whether police charged the driver. false when police said no charges had been laid, as of the report (including 'no charges at this time'); a correction changes it if charges come later. Omit if unknown.",
           "type": "boolean"
@@ -141,6 +157,7 @@
         "lat": ["lng"],
         "lng": ["lat"],
         "charges": ["charged"],
+        "road_cross": ["road"],
         "serious": ["count"]
       },
       "if": {

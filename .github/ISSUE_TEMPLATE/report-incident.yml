@@ -56,6 +56,26 @@ body:
       description: "An intersection or nearby landmark. Never a house number."
       placeholder: Bank St. near Gladstone Ave.
   - type: input
+    id: road
+    attributes:
+      label: Road
+      description: "The road where it happened, full name: \"Bank Street\", \"Highway 417\". Blank if it was off the road, such as in a parking lot."
+      placeholder: Bank Street
+  - type: input
+    id: road-cross
+    attributes:
+      label: Cross road
+      description: "The other road named: the crossing road, or Y in \"on X near Y\"."
+      placeholder: Gladstone Avenue
+  - type: dropdown
+    id: at-intersection
+    attributes:
+      label: At the intersection
+      description: "Yes for \"X and Y\", \"corner of X and Y\" or \"on X at Y\". No only when clearly not, like \"between Y and Z\". Blank for \"near\"."
+      options:
+        - "yes"
+        - "no"
+  - type: input
     id: coordinates
     attributes:
       label: Coordinates

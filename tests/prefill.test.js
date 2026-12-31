@@ -16,7 +16,7 @@ const LONG = 'Example sentence about an incident on a road. '.repeat(10);
 const incident = (over = {}) => ({
   date: '2026-12-20', mode: 'pedestrian', location: 'Example St at Sample Ave', cross_streets: ['Example Street', 'Sample Avenue'],
   severity: 'injured', people_struck: 1, people_killed: 0, notes: 'A driver struck a person at about 6 pm.', uncertain: [],
-  time: null, place: null, age: null, people_serious: null, vehicle_type: null, vehicle_movement: null, left_road: null, factors: [], driver_after: null, charged: null, charges: null, ...over,
+  road: null, road_cross: null, at_intersection: null, time: null, place: null, age: null, people_serious: null, vehicle_type: null, vehicle_movement: null, left_road: null, factors: [], driver_after: null, charged: null, charges: null, ...over,
 });
 
 const candidate = (over = {}) => issueBody({
@@ -189,6 +189,10 @@ test('schema v2 answers fill the matching form fields', () => {
   assert.equal(at({ place: 'park', left_road: true })['Where they were'], 'in a park');
   assert.equal(at({ left_road: true })['Left the road'], 'yes: onto a sidewalk or pathway, into a park or building');
   assert.equal(at({})['Left the road'], undefined);
+  const r = at({ road: 'Bank Street', road_cross: 'Gladstone Avenue', at_intersection: true });
+  assert.deepEqual([r.Road, r['Cross road'], r['At the intersection']], ['Bank Street', 'Gladstone Avenue', 'yes']);
+  assert.equal(at({ road_cross: 'Gladstone Avenue', at_intersection: true }).Road, undefined);
+  assert.equal(at({ road: 'Bank Street', at_intersection: true })['At the intersection'], undefined);
   assert.equal(a['Person struck was'], 'e-bike (any style, including moped-style)');
   assert.equal(a.Time, '17:40');
   assert.equal(a['Where they were'], 'at a crossing');

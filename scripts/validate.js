@@ -98,6 +98,7 @@ export function validateIncidents(data, { city, today = todayInTimeZone() } = {}
     if (inc.charges !== undefined && inc.charged !== true) {
       errors.push(`${at} charges needs charged: true`);
     }
+    if (inc.at_intersection === true && !inc.road_cross) errors.push(`${at} at_intersection needs road_cross (the crossing road)`);
     const light = lightFor(inc);
     if (inc.lighting_conditions !== light) {
       errors.push(light

@@ -154,6 +154,9 @@ export const SCHEMA = object({
       place: nullable({ type: 'string', enum: ['crossing', 'road', 'sidewalk', 'pathway', 'parking_lot', 'driveway', 'park', 'building'] }),
       age: nullable({ type: 'string', enum: ['child', 'teen', 'adult', 'senior'] }),
       location: nullable({ type: 'string' }),
+      road: nullable({ type: 'string' }),
+      road_cross: nullable({ type: 'string' }),
+      at_intersection: nullable({ type: 'boolean' }),
       cross_streets: { type: 'array', items: { type: 'string' }, description: 'The two streets that meet at the location, with full names, or empty.' },
       severity: nullable({ type: 'string', enum: ['injured', 'serious', 'killed'] }),
       people_struck: nullable({ type: 'integer' }),
@@ -190,6 +193,9 @@ List each separate incident once. People struck by the same driver in the same e
 - place: where the person was when struck. crossing: in a crosswalk or crossing at an intersection. road: anywhere else on the road, highways included. sidewalk, pathway (a multi-use or bike path), parking_lot, driveway, park (a park or other green space), building (inside a building or on its patio). null if not clear.
 - age: only when one person was struck: child (under 13), teen, adult or senior (65 and over, or called a senior or elderly). Ages in the 20s to early 60s are adult. null if the articles give no age or several people were struck.
 - location: an intersection ("Bank St at Gladstone Ave"), a street and a nearby cross street ("Donald St near St. Laurent Blvd"), or a street and neighbourhood. Never a house number, and never start with a digit. If any article names a cross street, use it, even if another gives only a block or an address. If they name only a neighbourhood, use that.
+- road: the road where it happened, full name as on a map ("Bank Street", "Highway 417"). In "on X near Y", X. At an intersection given as "X and Y", the first one named. null if it happened off the road (a parking lot, a park) or no road is named.
+- road_cross: the other road named: Y in "on X near Y" or "X and Y", full name. null if none.
+- at_intersection: true if an article puts it at the intersection ("X and Y", "the intersection of X and Y", "the corner of X and Y", "on X at Y"). false only if clearly not at one ("on X between Y and Z"). null for "near" or when the articles don't say.
 - cross_streets: when the location names two streets that meet, both with full names ("Bank Street", "Gladstone Avenue"). Otherwise [].
 - severity: the worst outcome, judged by the wording and not by a hospital trip.
   - killed: someone who was struck died, then or later.

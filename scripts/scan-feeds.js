@@ -234,7 +234,7 @@ export function findGroup(story, recent, now) {
 // Issue text. Bodies use the "Report an incident" form's headings, so the
 // approval workflow reads them exactly like a form filled in by hand.
 
-export const FORM_FIELDS = ['Source URL', 'Archive URL', 'More sources', 'Date', 'Person struck was', 'Location', 'Coordinates',
+export const FORM_FIELDS = ['Source URL', 'Archive URL', 'More sources', 'Date', 'Person struck was', 'Location', 'Road', 'Cross road', 'At the intersection', 'Coordinates',
   'Severity', 'People struck', 'People killed', 'People seriously injured', 'Time', 'Where they were', 'Age group',
   'Vehicle', 'Driver was', 'Left the road', 'What went wrong', 'After the crash', 'Driver charged', 'Charges', 'Notes', 'Source type'];
 
@@ -248,6 +248,7 @@ const FIELD_GUIDE = [
   '- **Date**: when it happened. `2026-12-09`, or `2026-12` if only the month is known.',
   '- **Person struck was**: pedestrian, cyclist, e-bike, micromobility (e-scooter, moped), mobility device (wheelchair, mobility scooter) or unknown. Inside a building is pedestrian.',
   '- **Location**: an intersection or landmark, never a house number.',
+  '- **Road**: the road where it happened, full name. **Cross road**: the other road named. **At the intersection**: `yes` for "X and Y" or "on X at Y", `no` only when clearly not, blank for "near".',
   '- **Coordinates**: `45.383, -75.732`. 3 decimals, minus sign on the longitude.',
   '- **Severity**: killed; serious if the report says serious, critical or life-threatening; else injured (hospital alone isn\'t serious).',
   '- **People struck**: blank for one person, else a number.',

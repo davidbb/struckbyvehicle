@@ -226,6 +226,14 @@ export function readForm(fields, kind) {
   }
 
   if (fields.Location) set.location = fields.Location.replace(/\s+/g, ' ');
+  if (fields.Road) set.road = fields.Road.replace(/\s+/g, ' ').trim();
+  if (fields['Cross road']) set.road_cross = fields['Cross road'].replace(/\s+/g, ' ').trim();
+  const atCorner = fields['At the intersection'];
+  if (atCorner) {
+    if (/^yes/i.test(atCorner)) set.at_intersection = true;
+    else if (/^no/i.test(atCorner)) set.at_intersection = false;
+    else errors.push(`Unknown answer "${atCorner}" for "At the intersection".`);
+  }
 
   if (fields.Coordinates) {
     const c = parseCoordinates(fields.Coordinates);
@@ -330,7 +338,7 @@ export function nextId(prefix, date, takenIds) {
 
 // Field order in the file, so entries read the same way everywhere.
 const ORDER = [
-  'id', 'date', 'time', 'lighting_conditions', 'mode', 'place', 'age', 'location', 'lat', 'lng',
+  'id', 'date', 'time', 'lighting_conditions', 'mode', 'place', 'age', 'location', 'road', 'road_cross', 'at_intersection', 'lat', 'lng',
   'vehicle_type', 'vehicle_movement', 'left_road', 'factors', 'driver_after', 'charged', 'charges',
   'severity', 'count', 'killed', 'serious', 'notes', 'updated', 'status', 'sources',
 ];
@@ -392,6 +400,9 @@ export function addIncident(data, form, { prefix, takenIds = [] }) {
 
 const CLEARABLE = {
   Location: ['location'],
+  Road: ['road', 'road_cross', 'at_intersection'],
+  'Cross road': ['road_cross', 'at_intersection'],
+  'At the intersection': ['at_intersection'],
   Coordinates: ['lat', 'lng'],
   Severity: ['severity'],
   'People struck': ['count', 'killed', 'serious'],

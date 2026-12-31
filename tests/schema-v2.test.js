@@ -47,6 +47,8 @@ test('v2 fields validate', () => {
   assert.ok(check({ time: 'night' }).length > 0, 'night needs lighting_conditions: dark');
   assert.deepEqual(check({ charged: false }), []);
   assert.deepEqual(check({ vehicle_movement: 'unprotected_left_turn' }), []);
+  assert.deepEqual(check({ road: 'Bank Street', road_cross: 'Gladstone Avenue', at_intersection: true }), []);
+  assert.deepEqual(check({ road: 'Rideau Street', road_cross: 'Charlotte Street', at_intersection: false }), []);
   assert.deepEqual(check({ place: 'park', vehicle_movement: 'reversing', left_road: true, factors: ['speeding', 'ran_stop_or_light'] }), []);
   assert.deepEqual(check({ severity: 'killed', count: 3, killed: 1, serious: 2 }), []);
   assert.deepEqual(check({ severity: 'serious', count: 2, serious: 1 }), []);
@@ -66,6 +68,8 @@ test('the validator catches v2 mistakes', () => {
     'repeated factor': { factors: ['speeding', 'speeding'] },
     'bad factor': { factors: ['distracted'] },
     'bad vehicle': { vehicle_type: 'sedan' },
+    'cross road without road': { road_cross: 'Gladstone Avenue' },
+    'at intersection without cross road': { road: 'Bank Street', at_intersection: true },
     'bad vehicle_movement': { vehicle_movement: 'u_turn' },
     'left_road as vehicle_movement': { vehicle_movement: 'left_road' },
     'left_road false': { left_road: false },
@@ -108,16 +112,17 @@ const SOURCE = { url: 'https://a.example/x', archive: 'https://web.archive.org/w
 test('a report with v2 fields becomes a valid entry, with light worked out', () => {
   const form = readForm({
     'Source URL': SOURCE.url, 'Archive URL': SOURCE.archive, Date: '2026-12-14', Time: '5:42 pm',
-    'Person struck was': 'pedestrian', 'Where they were': 'at a crossing', 'Age group': 'adult', Vehicle: 'SUV',
+    'Person struck was': 'pedestrian', Road: 'Bank  Street', 'Cross road': 'Gladstone Avenue', 'At the intersection': 'yes', 'Where they were': 'at a crossing', 'Age group': 'adult', Vehicle: 'SUV',
     'Driver was': 'turning left', 'After the crash': 'driver fled', 'Driver charged': '',
     Charges: 'failing to yield to a pedestrian', Severity: 'injured',
   }, 'report');
   assert.deepEqual(form.errors, []);
   const { incident, data } = addIncident([], form, { prefix: 'ott' });
   assert.deepEqual(Object.keys(incident), [
-    'id', 'date', 'time', 'lighting_conditions', 'mode', 'place', 'age', 'vehicle_type', 'vehicle_movement', 'driver_after', 'charged', 'charges', 'severity', 'sources',
+    'id', 'date', 'time', 'lighting_conditions', 'mode', 'place', 'age', 'road', 'road_cross', 'at_intersection', 'vehicle_type', 'vehicle_movement', 'driver_after', 'charged', 'charges', 'severity', 'sources',
   ]);
   assert.equal(incident.lighting_conditions, 'dark');
+  assert.deepEqual([incident.road, incident.road_cross, incident.at_intersection], ['Bank Street', 'Gladstone Avenue', true]);
   assert.equal(incident.charged, true); // typing the charges is enough
   assert.deepEqual(validateIncidents(data, { city: 'ottawa', today: '2026-12-15' }), []);
 });

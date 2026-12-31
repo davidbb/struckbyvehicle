@@ -114,6 +114,14 @@ export function formAnswers(inc, { today, trackingSince, articleText = '' }) {
   const location = plain(inc.location, 200);
   if (/^\d/.test(location)) warnings.push('Location left blank: the model\'s answer started with a number.');
   else if (location) answers.Location = location;
+  const road = plain(inc.road, 100);
+  if (road && !/^\d/.test(road)) {
+    answers.Road = road;
+    const cross = plain(inc.road_cross, 100);
+    if (cross) answers['Cross road'] = cross;
+    if (cross && inc.at_intersection === true) answers['At the intersection'] = 'yes';
+    if (inc.at_intersection === false) answers['At the intersection'] = 'no';
+  }
 
   if (inc.severity) answers.Severity = inc.severity;
   if (inc.people_struck > 1) {

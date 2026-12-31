@@ -1,4 +1,4 @@
-// Light conditions from the sun's position, for the `light` field (schema v2).
+// Light conditions from the sun's position, for the `lighting_conditions` field (schema v2).
 // Pure functions, no dependencies: the approval workflow, the validator and the
 // tests all use them. Accurate to well under a minute of sunrise or sunset,
 // which is far finer than the "about 5:40 p.m." times news reports give.
@@ -72,9 +72,9 @@ export function lightAt({ date, time, lat, lng }) {
 }
 
 /**
- * The `light` an entry should have: worked out from a clock time, "dark" for a
+ * The `lighting_conditions` an entry should have: worked out from a clock time, "dark" for a
  * time of "night", otherwise undefined (unknown). The validator holds every entry
- * to this, so `light` never needs to be typed in.
+ * to this, so `lighting_conditions` never needs to be typed in.
  */
 export function lightFor(incident) {
   return lightAt(incident) ?? (incident.time === 'night' ? 'dark' : undefined);

@@ -16,8 +16,8 @@ import { CITIES } from './build-geojson.js';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 export const COLUMNS = [
-  'id', 'date', 'time', 'light', 'mode', 'place', 'age', 'severity', 'people', 'killed', 'injured', 'serious',
-  'location', 'lat', 'lng', 'vehicle', 'movement', 'left_road', 'factors', 'driver_after', 'charged', 'charges',
+  'id', 'date', 'time', 'lighting_conditions', 'mode', 'place', 'age', 'severity', 'people', 'killed', 'injured', 'serious',
+  'location', 'lat', 'lng', 'vehicle_type', 'movement', 'left_road', 'factors', 'driver_after', 'charged', 'charges',
   'notes', 'updated', 'sources', 'archives', 'permalink',
 ];
 
@@ -29,7 +29,7 @@ export function toRow(incident, { listPage }) {
     id: incident.id,
     date: incident.date,
     time: incident.time,
-    light: incident.light,
+    lighting_conditions: incident.lighting_conditions,
     mode: incident.mode,
     place: incident.place,
     age: incident.age,
@@ -41,7 +41,7 @@ export function toRow(incident, { listPage }) {
     location: incident.location,
     lat: incident.lat,
     lng: incident.lng,
-    vehicle: incident.vehicle,
+    vehicle_type: incident.vehicle_type,
     movement: incident.movement,
     left_road: incident.left_road,
     factors: incident.factors?.join(' '),

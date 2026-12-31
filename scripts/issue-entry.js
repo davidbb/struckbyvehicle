@@ -254,7 +254,7 @@ export function readForm(fields, kind) {
   const dropdowns = [
     ['Where they were', 'place', PLACES],
     ['Age group', 'age', AGES],
-    ['Vehicle', 'vehicle', VEHICLES],
+    ['Vehicle', 'vehicle_type', VEHICLES],
     ['Driver was', 'movement', MOVEMENTS],
   ];
   for (const [label, key, map] of dropdowns) {
@@ -329,14 +329,14 @@ export function nextId(prefix, date, takenIds) {
 
 // Field order in the file, so entries read the same way everywhere.
 const ORDER = [
-  'id', 'date', 'time', 'light', 'mode', 'place', 'age', 'location', 'lat', 'lng',
-  'vehicle', 'movement', 'left_road', 'factors', 'driver_after', 'charged', 'charges',
+  'id', 'date', 'time', 'lighting_conditions', 'mode', 'place', 'age', 'location', 'lat', 'lng',
+  'vehicle_type', 'movement', 'left_road', 'factors', 'driver_after', 'charged', 'charges',
   'severity', 'count', 'killed', 'serious', 'notes', 'updated', 'status', 'sources',
 ];
 
 function ordered(inc) {
   const light = lightFor(inc); // always follows the time, so it's never typed in
-  inc = { ...inc, light };
+  inc = { ...inc, lighting_conditions: light };
   const out = {};
   for (const k of ORDER) if (inc[k] !== undefined) out[k] = inc[k];
   return out;
@@ -398,7 +398,7 @@ const CLEARABLE = {
   Time: ['time'],
   'Where they were': ['place'],
   'Age group': ['age'],
-  Vehicle: ['vehicle'],
+  Vehicle: ['vehicle_type'],
   'Driver was': ['movement'],
   'Left the road': ['left_road'],
   'What went wrong': ['factors'],

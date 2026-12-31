@@ -132,7 +132,7 @@ export function formAnswers(inc, { today, trackingSince, articleText = '' }) {
   if (time) answers.Time = time;
   if (PLACE_ANSWERS[inc.place]) answers['Where they were'] = PLACE_ANSWERS[inc.place];
   if (AGE_ANSWERS[inc.age] && !(inc.people_struck > 1)) answers['Age group'] = AGE_ANSWERS[inc.age];
-  if (VEHICLE_ANSWERS[inc.vehicle]) answers.Vehicle = VEHICLE_ANSWERS[inc.vehicle];
+  if (VEHICLE_ANSWERS[inc.vehicle_type]) answers.Vehicle = VEHICLE_ANSWERS[inc.vehicle_type];
   if (MOVEMENT_ANSWERS[inc.movement]) answers['Driver was'] = MOVEMENT_ANSWERS[inc.movement];
   if (inc.left_road === true) answers['Left the road'] = 'yes: onto a sidewalk or pathway, into a park or building';
   const factors = Object.keys(FACTOR_ANSWERS).filter((f) => (inc.factors || []).includes(f));

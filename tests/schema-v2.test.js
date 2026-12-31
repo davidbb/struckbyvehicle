@@ -39,12 +39,12 @@ test('light is only worked out from a full date and a clock time', () => {
 
 test('v2 fields validate', () => {
   assert.deepEqual(check({
-    mode: 'e_bike', place: 'crossing', age: 'teen', time: '12:00', light: 'daylight',
-    vehicle: 'suv', movement: 'left_turn', driver_after: 'left_unaware', charged: true, charges: 'failing to yield to a pedestrian',
+    mode: 'e_bike', place: 'crossing', age: 'teen', time: '12:00', lighting_conditions: 'daylight',
+    vehicle_type: 'suv', movement: 'left_turn', driver_after: 'left_unaware', charged: true, charges: 'failing to yield to a pedestrian',
   }), []);
   assert.deepEqual(check({ time: 'evening' }), []);
-  assert.deepEqual(check({ time: 'night', light: 'dark' }), []);
-  assert.ok(check({ time: 'night' }).length > 0, 'night needs light: dark');
+  assert.deepEqual(check({ time: 'night', lighting_conditions: 'dark' }), []);
+  assert.ok(check({ time: 'night' }).length > 0, 'night needs lighting_conditions: dark');
   assert.deepEqual(check({ charged: false }), []);
   assert.deepEqual(check({ place: 'park', movement: 'reversing', left_road: true, factors: ['speeding', 'ran_stop_or_light'] }), []);
   assert.deepEqual(check({ severity: 'killed', count: 3, killed: 1, serious: 2 }), []);
@@ -56,15 +56,15 @@ test('the validator catches v2 mistakes', () => {
     'bad time': { time: '25:00' },
     'am/pm time': { time: '5:40 pm' },
     'light missing for a clock time': { time: '12:00' },
-    'light wrong for a clock time': { time: '12:00', light: 'dark' },
-    'light without a clock time': { time: 'evening', light: 'dark' },
-    'light without any time': { light: 'daylight' },
-    'night that isn\'t dark': { time: 'night', light: 'twilight' },
+    'light wrong for a clock time': { time: '12:00', lighting_conditions: 'dark' },
+    'light without a clock time': { time: 'evening', lighting_conditions: 'dark' },
+    'light without any time': { lighting_conditions: 'daylight' },
+    'night that isn\'t dark': { time: 'night', lighting_conditions: 'twilight' },
     'bad place': { place: 'crosswalk' },
     'empty factors': { factors: [] },
     'repeated factor': { factors: ['speeding', 'speeding'] },
     'bad factor': { factors: ['distracted'] },
-    'bad vehicle': { vehicle: 'sedan' },
+    'bad vehicle': { vehicle_type: 'sedan' },
     'bad movement': { movement: 'u_turn' },
     'left_road as movement': { movement: 'left_road' },
     'left_road false': { left_road: false },
@@ -114,9 +114,9 @@ test('a report with v2 fields becomes a valid entry, with light worked out', () 
   assert.deepEqual(form.errors, []);
   const { incident, data } = addIncident([], form, { prefix: 'ott' });
   assert.deepEqual(Object.keys(incident), [
-    'id', 'date', 'time', 'light', 'mode', 'place', 'age', 'vehicle', 'movement', 'driver_after', 'charged', 'charges', 'severity', 'sources',
+    'id', 'date', 'time', 'lighting_conditions', 'mode', 'place', 'age', 'vehicle_type', 'movement', 'driver_after', 'charged', 'charges', 'severity', 'sources',
   ]);
-  assert.equal(incident.light, 'dark');
+  assert.equal(incident.lighting_conditions, 'dark');
   assert.equal(incident.charged, true); // typing the charges is enough
   assert.deepEqual(validateIncidents(data, { city: 'ottawa', today: '2026-12-15' }), []);
 });
@@ -128,21 +128,21 @@ test('unknown dropdown answers are reported, not guessed', () => {
 
 test('corrections change, clear and keep v2 fields consistent', () => {
   const start = [{
-    id: 'ott-2026-12-14-a', date: '2026-12-14', time: '17:42', light: 'dark', mode: 'pedestrian', vehicle: 'suv',
+    id: 'ott-2026-12-14-a', date: '2026-12-14', time: '17:42', lighting_conditions: 'dark', mode: 'pedestrian', vehicle_type: 'suv',
     charged: true, charges: 'careless driving', severity: 'injured', sources: [SOURCE],
   }];
   const fix = (fields) => correctIncident(start, readForm({ 'Incident ID': 'ott-2026-12-14-a', 'What changed': 'x', ...fields }, 'correction'), { today: '2026-12-20' });
 
   // A new time moves light with it.
-  assert.equal(fix({ Time: '12:00' }).incident.light, 'daylight');
+  assert.equal(fix({ Time: '12:00' }).incident.lighting_conditions, 'daylight');
   // A part of day leaves light unknown, except night.
-  assert.equal(fix({ Time: 'evening' }).incident.light, undefined);
-  assert.equal(fix({ Time: 'night' }).incident.light, 'dark');
+  assert.equal(fix({ Time: 'evening' }).incident.lighting_conditions, undefined);
+  assert.equal(fix({ Time: 'night' }).incident.lighting_conditions, 'dark');
   // Clearing the time clears light.
   const cleared = fix({ 'Remove fields': '- [x] Time\n- [x] Vehicle' }).incident;
   assert.equal(cleared.time, undefined);
-  assert.equal(cleared.light, undefined);
-  assert.equal(cleared.vehicle, undefined);
+  assert.equal(cleared.lighting_conditions, undefined);
+  assert.equal(cleared.vehicle_type, undefined);
   // "No" drops the old charges.
   const notCharged = fix({ 'Driver charged': 'no: police said no charges as of the report' }).incident;
   assert.equal(notCharged.charged, false);

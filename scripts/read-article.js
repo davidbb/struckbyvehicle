@@ -159,7 +159,7 @@ export const SCHEMA = object({
       people_struck: nullable({ type: 'integer' }),
       people_killed: nullable({ type: 'integer' }),
       people_serious: nullable({ type: 'integer' }),
-      vehicle: nullable({ type: 'string', enum: ['car', 'suv', 'pickup', 'van', 'truck', 'bus', 'school_bus', 'train', 'motorcycle', 'other'] }),
+      vehicle_type: nullable({ type: 'string', enum: ['car', 'suv', 'pickup', 'van', 'truck', 'bus', 'school_bus', 'train', 'motorcycle', 'other'] }),
       movement: nullable({ type: 'string', enum: ['left_turn', 'right_turn', 'turning', 'reversing'] }),
       left_road: nullable({ type: 'boolean' }),
       factors: { type: 'array', items: { type: 'string', enum: ['speeding', 'ran_stop_or_light', 'impaired', 'medical'] } },
@@ -198,7 +198,7 @@ List each separate incident once. People struck by the same driver in the same e
   - injured: hurt in any other way, including minor, non-life-threatening or stable, and being taken to hospital with no other detail.
   - null: the articles don't say whether anyone was hurt.
 - people_struck: how many people outside vehicles were struck. people_killed: how many of them died. people_serious: how many of the others had serious injuries, by the severity rule; null unless 2 or more were struck and the articles say. Don't count people inside vehicles.
-- vehicle: what the driver was driving, only if an article names it. car: a car, sedan or hatchback. suv. pickup. van: a minivan or passenger van. truck: transport, dump, delivery, cube van or other large trucks. bus: OC Transpo or another transit or coach bus. school_bus. train: an O-Train or other train. motorcycle. other. null if an article says only "vehicle".
+- vehicle_type: what the driver was driving, only if an article names it. car: a car, sedan or hatchback. suv. pickup. van: a minivan or passenger van. truck: transport, dump, delivery, cube van or other large trucks. bus: OC Transpo or another transit or coach bus. school_bus. train: an O-Train or other train. motorcycle. other. null if an article says only "vehicle".
 - movement: what the driver was doing, only if reported: left_turn, right_turn, turning (direction not given), reversing. Otherwise null.
 - left_road: true if the vehicle ended up somewhere cars shouldn't be: on a sidewalk, pathway or lawn, in a park, or in a building. It can go with any movement, such as reversing into a building. null otherwise.
 - factors: what police or the articles say the driver did wrong or what went wrong, only if stated: speeding, ran_stop_or_light (ran a stop sign or red light), impaired (alcohol or drugs, including impaired driving charges), medical (a medical event at the wheel). A witness's guess counts only if police confirm it. Otherwise [].

@@ -158,9 +158,9 @@ export function formatTime(time) {
  */
 export function incidentFacts(incident) {
   const facts = [];
-  if (incident.time || incident.light) {
+  if (incident.time || incident.lighting_conditions) {
     const time = formatTime(incident.time);
-    const light = LIGHT_TEXT[incident.light];
+    const light = LIGHT_TEXT[incident.lighting_conditions];
     facts.push(time && light && incident.time !== 'night' ? `${time}, ${light}` : time || light[0].toUpperCase() + light.slice(1));
   }
   if (PLACE_TEXT[incident.place]) facts.push(PLACE_TEXT[incident.place]);
@@ -171,7 +171,7 @@ export function incidentFacts(incident) {
       incident.serious && `${incident.serious} seriously injured`,
     ].filter(Boolean).join(', '));
   }
-  const vehicle = VEHICLE_TEXT[incident.vehicle];
+  const vehicle = VEHICLE_TEXT[incident.vehicle_type];
   const movement = MOVEMENT_TEXT[incident.movement];
   if (vehicle || movement || incident.left_road) {
     const driver = vehicle ? `${vehicle} driver` : 'Driver';

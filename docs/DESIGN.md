@@ -71,7 +71,7 @@ Static site on GitHub Pages, custom domain `struckbyvehicle.ca`. Cost is the dom
 | `ottawa/map/index.html` | Ottawa map page (its files are listed under *Map page*) |
 | `ottawa/about/index.html` | Ottawa about page (static, no JavaScript apart from the visitor counter) |
 | `assets/incidents.js` | Pure functions (days since, filtering, sorting, formatting) shared by the page and the tests |
-| `assets/light.js` | Daylight, twilight or dark from the sun's position, for the `light` field; used by approval and the validator |
+| `assets/light.js` | Daylight, twilight or dark from the sun's position, for the `lighting_conditions` field; used by approval and the validator |
 | `assets/app.js`, `assets/style.css` | Page rendering and styles |
 | `ottawa/2026/` | 2026 in review page, with its timelapse video |
 | `assets/year.js`, `assets/year-data.js` | Year in review rendering, and its pure counting functions (tested in `tests/year.test.js`) |
@@ -195,7 +195,7 @@ One file per city holds all incidents: `data/<city>.json`, for example `data/ott
 
 ### Schema v2
 
-Version 2 took effect for 2027 and the 2026 entries were converted to it. It kept every v1 field with the same meaning and added `e_bike` to `mode` and the optional fields `time`, `light`, `place`, `age`, `vehicle`, `movement`, `left_road`, `factors`, `driver_after`, `charged`, `charges` and `serious`. All of them are optional, and missing still means unknown.
+Version 2 took effect for 2027 and the 2026 entries were converted to it. It kept every v1 field with the same meaning and added `e_bike` to `mode` and the optional fields `time`, `lighting_conditions`, `place`, `age`, `vehicle_type`, `movement`, `left_road`, `factors`, `driver_after`, `charged`, `charges` and `serious`. All of them are optional, and missing still means unknown.
 
 Required:
 
@@ -217,10 +217,10 @@ Optional (omit when unknown):
 | `killed` | integer | How many of the people struck died. Only with `count` and `severity: killed`, where it is required. |
 | `serious` | integer | How many of the people struck had serious injuries, when the reports say. Only with `count`, and `severity` `serious` or `killed`; `killed` plus `serious` can't exceed `count`. |
 | `time` | string | Ottawa time as reported: `HH:MM` (24-hour), or `morning`, `afternoon`, `evening` or `night` when that's all the report says. Leave it out when a clock time has no a.m. or p.m. and nothing else settles it. |
-| `light` | string | `daylight`, `twilight` (civil twilight: the sun less than 6° below the horizon) or `dark`. Never typed: `assets/light.js` works it out from `date`, a `HH:MM` `time` and the coordinates (downtown Ottawa without them), and a `time` of `night` gives `dark`. The validator and approval hold every entry to it, so it's present exactly when it can be worked out. |
+| `lighting_conditions` | string | `daylight`, `twilight` (civil twilight: the sun less than 6° below the horizon) or `dark`. Never typed: `assets/light.js` works it out from `date`, a `HH:MM` `time` and the coordinates (downtown Ottawa without them), and a `time` of `night` gives `dark`. The validator and approval hold every entry to it, so it's present exactly when it can be worked out. |
 | `place` | string | Where the person was: `crossing` (a crosswalk or crossing at an intersection), `road` (anywhere else on the road, highways included), `sidewalk`, `pathway`, `parking_lot`, `driveway`, `park` (a park or other green space), `building`. |
 | `age` | string | Rough age group as reported: `child` (under 13), `teen`, `adult`, `senior` (65 and over, or called a senior or elderly). Only when one person was struck; ages in multi-person incidents stay in `notes`. |
-| `vehicle` | string | What the driver was driving, only when the report names it: `car` (sedan, hatchback, or "car"), `suv`, `pickup`, `van`, `truck` (transport, dump, cube van and other large trucks), `bus` (transit or coach), `school_bus`, `train`, `motorcycle`, `other`. "Vehicle" alone stays blank. |
+| `vehicle_type` | string | What the driver was driving, only when the report names it: `car` (sedan, hatchback, or "car"), `suv`, `pickup`, `van`, `truck` (transport, dump, cube van and other large trucks), `bus` (transit or coach), `school_bus`, `train`, `motorcycle`, `other`. "Vehicle" alone stays blank. |
 | `movement` | string | What the driver was doing, when reported: `left_turn`, `right_turn`, `turning` (direction not given), `reversing`. Missing covers both going straight and not reported. |
 | `left_road` | `true` | The vehicle ended up somewhere cars shouldn't be: on a sidewalk, pathway or lawn, in a park, or in a building. Separate from `movement`, so a driver reversing into a building has both (David, 2026-12-31). Missing otherwise. |
 | `factors` | array | What police or the reports say the driver did wrong or what went wrong, any of `speeding`, `ran_stop_or_light` (a stop sign or red light), `impaired` (alcohol or drugs), `medical` (a medical event at the wheel). A witness's guess counts only once police confirm it. Unlike `charges`, it can be filled in when nobody is charged, for example when the driver died. |
@@ -379,8 +379,8 @@ David opens a candidate issue, reads the source, and either closes it (not an in
 | People killed | `killed` | Only with 2 or more people struck and severity "killed". |
 | Source type | `status` | "Unverified" sets `status: unverified`. |
 | People seriously injured | `serious` | Only with 2 or more people struck. |
-| Time | `time` | "17:40", "5:40 pm", "about 5:40 p.m.", "noon", or morning, afternoon, evening, night. Approval then fills in `light`. |
-| Where they were, Age group, Vehicle, Driver was | `place`, `age`, `vehicle`, `movement` | Dropdowns. |
+| Time | `time` | "17:40", "5:40 pm", "about 5:40 p.m.", "noon", or morning, afternoon, evening, night. Approval then fills in `lighting_conditions`. |
+| Where they were, Age group, Vehicle, Driver was | `place`, `age`, `vehicle_type`, `movement` | Dropdowns. |
 | Left the road | `left_road` | "yes" sets `left_road: true`. |
 | What went wrong | `factors` | Checkboxes. Typed into an issue by hand, one per line or separated by commas also works. |
 | After the crash | `driver_after` | Driver stayed, driver fled, or driver left, may not have known. |
@@ -426,7 +426,7 @@ The **Correct an incident** form references the incident `id`. Fill in only what
 
 **What a post looks like**
 
-1. The entry's `notes`, or, without notes, a sentence built from the fields with the driver as the actor ("An SUV driver struck an e-bike rider." when `vehicle` is known). For an update, `Update: ` and the "What changed" text.
+1. The entry's `notes`, or, without notes, a sentence built from the fields with the driver as the actor ("An SUV driver struck an e-bike rider." when `vehicle_type` is known). For an update, `Update: ` and the "What changed" text.
 2. A blank line, then the date, location and city, e.g. "December 14, 2026, Donald Street near St. Laurent Boulevard, Ottawa".
 3. The incident's permalink, `struckbyvehicle.ca/ottawa/#<id>`, as a clickable link.
 4. A link card to the permalink with the site's preview image (see *Link previews*), drawn from the data being posted and uploaded with the post. If drawing or uploading fails, the post goes out without the card.
@@ -454,7 +454,7 @@ When someone shares a link to the site, Bluesky, Mastodon, Signal and others sho
 `data/ottawa.geojson` offers the data in GeoJSON (RFC 7946), the format map tools such as QGIS, uMap, Felt and geojson.io open directly. `data/ottawa.json` stays the main copy; the GeoJSON is rebuilt from it by `scripts/build-geojson.js` and never edited by hand.
 
 - It holds the same incidents as the map: published (not unverified or retracted) and with coordinates. Each is a `Point` feature, with coordinates in GeoJSON's `[lng, lat]` order and the incident `id` as the feature id.
-- Every feature has the same properties, `null` when unknown: `id`, `date`, `time`, `light`, `mode`, `place`, `age`, `severity`, `people`, `killed`, `injured`, `serious`, `location`, `vehicle`, `movement`, `factors` (space-separated, as in the CSV), `driver_after`, `charged`, `charges`, `notes`, `updated`, `source` (the first source's link) and `permalink` (the incident on the site, which lists every source and archived copy). `people`, `killed` and `injured` are counted per person as on the home page, so they always hold a number.
+- Every feature has the same properties, `null` when unknown: `id`, `date`, `time`, `lighting_conditions`, `mode`, `place`, `age`, `severity`, `people`, `killed`, `injured`, `serious`, `location`, `vehicle_type`, `movement`, `factors` (space-separated, as in the CSV), `driver_after`, `charged`, `charges`, `notes`, `updated`, `source` (the first source's link) and `permalink` (the incident on the site, which lists every source and archived copy). `people`, `killed` and `injured` are counted per person as on the home page, so they always hold a number.
 - One feature per line, so changes show up as small diffs.
 
 `.github/workflows/geojson.yml` runs it whenever `data/ottawa.json` changes on `main`, and by hand, and commits the file straight to `main` if it changed. Like the link preview, approval pull requests don't touch it.

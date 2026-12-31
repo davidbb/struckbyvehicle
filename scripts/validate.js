@@ -99,10 +99,10 @@ export function validateIncidents(data, { city, today = todayInTimeZone() } = {}
       errors.push(`${at} charges needs charged: true`);
     }
     const light = lightFor(inc);
-    if (inc.light !== light) {
+    if (inc.lighting_conditions !== light) {
       errors.push(light
-        ? `${at} light must be "${light}" for ${inc.time} on ${inc.date}; it is worked out from the time`
-        : `${at} light is worked out from a clock time (or "night"), so leave it out here`);
+        ? `${at} lighting_conditions must be "${light}" for ${inc.time} on ${inc.date}; it is worked out from the time`
+        : `${at} lighting_conditions is worked out from a clock time (or "night"), so leave it out here`);
     }
 
     if (inc.lat !== undefined) {

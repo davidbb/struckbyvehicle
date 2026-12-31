@@ -75,7 +75,7 @@ const DRIVERS = {
 /** One sentence with the driver as the actor, from the structured fields. */
 export function describe(inc) {
   const sentence = describeWith(inc);
-  return DRIVERS[inc.vehicle] ? sentence.replace(/^A driver/, DRIVERS[inc.vehicle]) : sentence;
+  return DRIVERS[inc.vehicle_type] ? sentence.replace(/^A driver/, DRIVERS[inc.vehicle_type]) : sentence;
 }
 
 function describeWith(inc) {

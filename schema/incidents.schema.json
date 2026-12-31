@@ -28,7 +28,7 @@
             { "enum": ["morning", "afternoon", "evening", "night"] }
           ]
         },
-        "light": {
+        "lighting_conditions": {
           "description": "daylight, twilight (civil twilight) or dark. Worked out from date and a HH:MM time when there is one; otherwise only if the report says (e.g. 'at night').",
           "enum": ["daylight", "twilight", "dark"]
         },
@@ -69,7 +69,7 @@
           "minimum": -180,
           "maximum": 180
         },
-        "vehicle": {
+        "vehicle_type": {
           "description": "What the driver was driving, only when the report names it. car: sedan, hatchback or a report that says car. truck: transport, dump, cube van and other large trucks. bus: transit or coach.",
           "enum": ["car", "suv", "pickup", "van", "truck", "bus", "school_bus", "train", "motorcycle", "other"]
         },

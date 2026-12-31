@@ -69,9 +69,9 @@ test('the map opens on last year until the new year has an incident on the map',
 });
 
 test('filters from the URL are checked', () => {
-  assert.deepEqual(parseFilters('?year=2026&mode=cyclist&severity=killed', [2026]), { unverified: undefined, year: 2026, mode: 'cyclist', severity: 'killed', ward: undefined });
+  assert.deepEqual(parseFilters('?year=2026&mode=cyclist&severity=killed', [2026]), { unverified: undefined, year: 2026, mode: 'cyclist', severity: 'killed', ward: undefined, road: undefined });
   assert.deepEqual(parseFilters('?year=all', [2026]).year, ALL);
-  assert.deepEqual(parseFilters('?year=1999&mode=car&severity=<b>', [2026]), { unverified: undefined, year: undefined, mode: undefined, severity: undefined, ward: undefined });
+  assert.deepEqual(parseFilters('?year=1999&mode=car&severity=<b>', [2026]), { unverified: undefined, year: undefined, mode: undefined, severity: undefined, ward: undefined, road: undefined });
   assert.equal(parseFilters('?ward=2', [2026], ['1', '2']).ward, '2');
   assert.equal(parseFilters('?ward=99', [2026], ['1', '2']).ward, undefined);
   assert.equal(parseFilters('?ward=2', [2026]).ward, undefined);

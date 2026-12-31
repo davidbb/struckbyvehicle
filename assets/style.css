@@ -220,7 +220,7 @@ a { color: var(--link); text-underline-offset: 0.15em; }
 body.map-page { max-width: 72rem; }
 .map-title { margin: 1rem 0 0.75rem; font-size: 1.5rem; line-height: 1.25; }
 .map-filters { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-bottom: 0.75rem; }
-.map-filters label { display: flex; flex-direction: column; flex: 1 1 10rem; font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+.map-filters label { display: flex; flex-direction: column; flex: 1 1 8.5rem; min-width: 0; font-size: 0.9rem; font-weight: 600; color: var(--muted); }
 .map-filters select {
   min-height: 2.75rem;
   margin-top: 0.2rem;

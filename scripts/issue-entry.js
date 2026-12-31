@@ -73,6 +73,7 @@ const VEHICLES = {
 };
 const MOVEMENTS = {
   'turning left': 'left_turn',
+  'unprotected left turn': 'unprotected_left_turn',
   'turning right': 'right_turn',
   'turning (direction not reported)': 'turning',
   reversing: 'reversing',
@@ -255,7 +256,7 @@ export function readForm(fields, kind) {
     ['Where they were', 'place', PLACES],
     ['Age group', 'age', AGES],
     ['Vehicle', 'vehicle_type', VEHICLES],
-    ['Driver was', 'movement', MOVEMENTS],
+    ['Driver was', 'vehicle_movement', MOVEMENTS],
   ];
   for (const [label, key, map] of dropdowns) {
     if (!fields[label]) continue;
@@ -330,7 +331,7 @@ export function nextId(prefix, date, takenIds) {
 // Field order in the file, so entries read the same way everywhere.
 const ORDER = [
   'id', 'date', 'time', 'lighting_conditions', 'mode', 'place', 'age', 'location', 'lat', 'lng',
-  'vehicle_type', 'movement', 'left_road', 'factors', 'driver_after', 'charged', 'charges',
+  'vehicle_type', 'vehicle_movement', 'left_road', 'factors', 'driver_after', 'charged', 'charges',
   'severity', 'count', 'killed', 'serious', 'notes', 'updated', 'status', 'sources',
 ];
 
@@ -399,7 +400,7 @@ const CLEARABLE = {
   'Where they were': ['place'],
   'Age group': ['age'],
   Vehicle: ['vehicle_type'],
-  'Driver was': ['movement'],
+  'Driver was': ['vehicle_movement'],
   'Left the road': ['left_road'],
   'What went wrong': ['factors'],
   'After the crash': ['driver_after'],

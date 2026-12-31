@@ -73,9 +73,9 @@
           "description": "What the driver was driving, only when the report names it. car: sedan, hatchback or a report that says car. truck: transport, dump, cube van and other large trucks. bus: transit or coach.",
           "enum": ["car", "suv", "pickup", "van", "truck", "bus", "school_bus", "train", "motorcycle", "other"]
         },
-        "movement": {
-          "description": "What the driver was doing, when reported. turning: direction not given. Blank covers going straight and not reported.",
-          "enum": ["left_turn", "right_turn", "turning", "reversing"]
+        "vehicle_movement": {
+          "description": "What the driver was doing, when reported. unprotected_left_turn: turning left on a green light with no left-turn arrow, only when the report says so (otherwise left_turn). turning: direction not given. Blank covers going straight and not reported.",
+          "enum": ["left_turn", "unprotected_left_turn", "right_turn", "turning", "reversing"]
         },
         "left_road": {
           "description": "The vehicle ended up somewhere cars shouldn't be: on a sidewalk, pathway or lawn, in a park, or in a building. Omit if not, or not reported.",

@@ -50,6 +50,7 @@ const VEHICLE_ANSWERS = {
 };
 const MOVEMENT_ANSWERS = {
   left_turn: 'turning left',
+  unprotected_left_turn: 'unprotected left turn (on a green, with no left arrow)',
   right_turn: 'turning right',
   turning: 'turning (direction not reported)',
   reversing: 'reversing',
@@ -133,7 +134,7 @@ export function formAnswers(inc, { today, trackingSince, articleText = '' }) {
   if (PLACE_ANSWERS[inc.place]) answers['Where they were'] = PLACE_ANSWERS[inc.place];
   if (AGE_ANSWERS[inc.age] && !(inc.people_struck > 1)) answers['Age group'] = AGE_ANSWERS[inc.age];
   if (VEHICLE_ANSWERS[inc.vehicle_type]) answers.Vehicle = VEHICLE_ANSWERS[inc.vehicle_type];
-  if (MOVEMENT_ANSWERS[inc.movement]) answers['Driver was'] = MOVEMENT_ANSWERS[inc.movement];
+  if (MOVEMENT_ANSWERS[inc.vehicle_movement]) answers['Driver was'] = MOVEMENT_ANSWERS[inc.vehicle_movement];
   if (inc.left_road === true) answers['Left the road'] = 'yes: onto a sidewalk or pathway, into a park or building';
   const factors = Object.keys(FACTOR_ANSWERS).filter((f) => (inc.factors || []).includes(f));
   if (factors.length) {

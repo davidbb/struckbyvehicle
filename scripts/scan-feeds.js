@@ -256,7 +256,7 @@ const FIELD_GUIDE = [
   '- **Where they were**: at a crossing, on the road, on the sidewalk, on a pathway, in a parking lot, in a driveway, in a park, inside a building.',
   '- **Age group**: child, teen, adult or senior, one person only.',
   '- **Vehicle**: car, SUV, pickup, van, truck, bus, school bus, train, motorcycle, other.',
-  '- **Driver was**: turning left, turning right, turning, reversing. **Left the road**: `yes` if the vehicle ended up on a sidewalk or pathway, in a park or building.',
+  '- **Driver was**: turning left, unprotected left turn, turning right, turning, reversing. **Left the road**: `yes` if the vehicle ended up on a sidewalk or pathway, in a park or building.',
   '- **What went wrong**: any of speeding, ran a stop sign or red light, impaired, medical event, one per line.',
   '- **After the crash**: driver stayed, driver fled, or driver left, may not have known.',
   '- **Driver charged**: `yes`, or `no` if police said no charges as of the report. **Charges**: as police word them.',

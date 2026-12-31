@@ -16,7 +16,7 @@ const LONG = 'Example sentence about an incident on a road. '.repeat(10);
 const incident = (over = {}) => ({
   date: '2026-12-20', mode: 'pedestrian', location: 'Example St at Sample Ave', cross_streets: ['Example Street', 'Sample Avenue'],
   severity: 'injured', people_struck: 1, people_killed: 0, notes: 'A driver struck a person at about 6 pm.', uncertain: [],
-  time: null, place: null, age: null, people_serious: null, vehicle_type: null, movement: null, left_road: null, factors: [], driver_after: null, charged: null, charges: null, ...over,
+  time: null, place: null, age: null, people_serious: null, vehicle_type: null, vehicle_movement: null, left_road: null, factors: [], driver_after: null, charged: null, charges: null, ...over,
 });
 
 const candidate = (over = {}) => issueBody({
@@ -182,7 +182,7 @@ test('answers are checked before they reach the issue', () => {
 test('schema v2 answers fill the matching form fields', () => {
   const at = (over) => formAnswers(incident(over), { today: TODAY, trackingSince: '2026-01-01' }).answers;
   const a = at({
-    mode: 'e_bike', time: '17:40', place: 'crossing', age: 'senior', vehicle_type: 'suv', movement: 'left_turn',
+    mode: 'e_bike', time: '17:40', place: 'crossing', age: 'senior', vehicle_type: 'suv', vehicle_movement: 'left_turn',
     driver_after: 'left_unaware', charged: true, charges: 'failing to yield to a pedestrian', factors: ['impaired', 'speeding'],
   });
   assert.equal(a['What went wrong'].split('\n').filter((l) => l.startsWith('- [X]')).length, 2);
@@ -195,6 +195,7 @@ test('schema v2 answers fill the matching form fields', () => {
   assert.equal(a['Age group'], 'senior (65 and over)');
   assert.equal(a.Vehicle, 'SUV');
   assert.equal(a['Driver was'], 'turning left');
+  assert.equal(at({ vehicle_movement: 'unprotected_left_turn' })['Driver was'], 'unprotected left turn (on a green, with no left arrow)');
   assert.equal(a['After the crash'], 'driver left, may not have known');
   assert.equal(a['Driver charged'], 'yes');
   assert.equal(a.Charges, 'failing to yield to a pedestrian');
@@ -215,7 +216,7 @@ test('schema v2 answers fill the matching form fields', () => {
   const { set, errors } = readForm({ 'Source URL': URL1, Date: '2026-12-20', ...a }, 'report');
   assert.deepEqual(errors, []);
   assert.deepEqual(
-    [set.mode, set.time, set.place, set.age, set.vehicle_type, set.movement, set.driver_after, set.charged, set.charges, set.factors],
+    [set.mode, set.time, set.place, set.age, set.vehicle_type, set.vehicle_movement, set.driver_after, set.charged, set.charges, set.factors],
     ['e_bike', '17:40', 'crossing', 'senior', 'suv', 'left_turn', 'left_unaware', true, 'failing to yield to a pedestrian', ['speeding', 'impaired']],
   );
 });

@@ -139,6 +139,7 @@ body:
       description: "Only when reported."
       options:
         - turning left
+        - unprotected left turn (on a green, with no left arrow)
         - turning right
         - turning (direction not reported)
         - reversing

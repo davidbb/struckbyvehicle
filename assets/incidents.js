@@ -134,7 +134,7 @@ const VEHICLE_TEXT = {
   school_bus: 'School bus', train: 'Train', motorcycle: 'Motorcycle', other: 'Other vehicle',
 };
 const MOVEMENT_TEXT = {
-  left_turn: 'turning left', right_turn: 'turning right', turning: 'turning', reversing: 'reversing',
+  left_turn: 'turning left', unprotected_left_turn: 'unprotected left turn', right_turn: 'turning right', turning: 'turning', reversing: 'reversing',
 };
 const FACTOR_TEXT = {
   speeding: 'speeding', ran_stop_or_light: 'ran a stop sign or light', impaired: 'impaired', medical: 'medical event',
@@ -172,7 +172,7 @@ export function incidentFacts(incident) {
     ].filter(Boolean).join(', '));
   }
   const vehicle = VEHICLE_TEXT[incident.vehicle_type];
-  const movement = MOVEMENT_TEXT[incident.movement];
+  const movement = MOVEMENT_TEXT[incident.vehicle_movement];
   if (vehicle || movement || incident.left_road) {
     const driver = vehicle ? `${vehicle} driver` : 'Driver';
     facts.push([driver, movement, incident.left_road && 'left the road'].filter(Boolean).join(', '));

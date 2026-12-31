@@ -74,8 +74,12 @@
           "enum": ["car", "suv", "pickup", "van", "truck", "bus", "school_bus", "train", "motorcycle", "other"]
         },
         "movement": {
-          "description": "What the driver was doing, when reported. turning: direction not given. left_road: drove off the road (onto a sidewalk, into a park or a building). Blank covers going straight and not reported.",
-          "enum": ["left_turn", "right_turn", "turning", "reversing", "left_road"]
+          "description": "What the driver was doing, when reported. turning: direction not given. Blank covers going straight and not reported.",
+          "enum": ["left_turn", "right_turn", "turning", "reversing"]
+        },
+        "left_road": {
+          "description": "The vehicle ended up somewhere cars shouldn't be: on a sidewalk, pathway or lawn, in a park, or in a building. Omit if not, or not reported.",
+          "const": true
         },
         "factors": {
           "description": "What police or the reports say the driver did wrong or what went wrong, when reported: speeding, ran_stop_or_light (a stop sign or red light), impaired (alcohol or drugs), medical (a medical event at the wheel).",

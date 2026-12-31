@@ -134,7 +134,7 @@ const VEHICLE_TEXT = {
   school_bus: 'School bus', train: 'Train', motorcycle: 'Motorcycle', other: 'Other vehicle',
 };
 const MOVEMENT_TEXT = {
-  left_turn: 'turning left', right_turn: 'turning right', turning: 'turning', reversing: 'reversing', left_road: 'left the road',
+  left_turn: 'turning left', right_turn: 'turning right', turning: 'turning', reversing: 'reversing',
 };
 const FACTOR_TEXT = {
   speeding: 'speeding', ran_stop_or_light: 'ran a stop sign or light', impaired: 'impaired', medical: 'medical event',
@@ -173,9 +173,9 @@ export function incidentFacts(incident) {
   }
   const vehicle = VEHICLE_TEXT[incident.vehicle];
   const movement = MOVEMENT_TEXT[incident.movement];
-  if (vehicle || movement) {
+  if (vehicle || movement || incident.left_road) {
     const driver = vehicle ? `${vehicle} driver` : 'Driver';
-    facts.push(movement ? `${driver}, ${movement}` : driver);
+    facts.push([driver, movement, incident.left_road && 'left the road'].filter(Boolean).join(', '));
   }
   const factors = (incident.factors || []).map((f) => FACTOR_TEXT[f]).filter(Boolean);
   if (factors.length) facts.push(`Reported: ${factors.join(', ')}`);

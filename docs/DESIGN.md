@@ -195,7 +195,7 @@ One file per city holds all incidents: `data/<city>.json`, for example `data/ott
 
 ### Schema v2
 
-Version 2 took effect for 2027 and the 2026 entries were converted to it. It kept every v1 field with the same meaning and added `e_bike` to `mode` and the optional fields `time`, `light`, `place`, `age`, `vehicle`, `movement`, `factors`, `driver_after`, `charged`, `charges` and `serious`. All of them are optional, and missing still means unknown.
+Version 2 took effect for 2027 and the 2026 entries were converted to it. It kept every v1 field with the same meaning and added `e_bike` to `mode` and the optional fields `time`, `light`, `place`, `age`, `vehicle`, `movement`, `left_road`, `factors`, `driver_after`, `charged`, `charges` and `serious`. All of them are optional, and missing still means unknown.
 
 Required:
 
@@ -221,7 +221,8 @@ Optional (omit when unknown):
 | `place` | string | Where the person was: `crossing` (a crosswalk or crossing at an intersection), `road` (anywhere else on the road, highways included), `sidewalk`, `pathway`, `parking_lot`, `driveway`, `park` (a park or other green space), `building`. |
 | `age` | string | Rough age group as reported: `child` (under 13), `teen`, `adult`, `senior` (65 and over, or called a senior or elderly). Only when one person was struck; ages in multi-person incidents stay in `notes`. |
 | `vehicle` | string | What the driver was driving, only when the report names it: `car` (sedan, hatchback, or "car"), `suv`, `pickup`, `van`, `truck` (transport, dump, cube van and other large trucks), `bus` (transit or coach), `school_bus`, `train`, `motorcycle`, `other`. "Vehicle" alone stays blank. |
-| `movement` | string | What the driver was doing, when reported: `left_turn`, `right_turn`, `turning` (direction not given), `reversing`, `left_road` (drove off the road: onto a sidewalk, into a park or a building). Missing covers both going straight and not reported. |
+| `movement` | string | What the driver was doing, when reported: `left_turn`, `right_turn`, `turning` (direction not given), `reversing`. Missing covers both going straight and not reported. |
+| `left_road` | `true` | The vehicle ended up somewhere cars shouldn't be: on a sidewalk, pathway or lawn, in a park, or in a building. Separate from `movement`, so a driver reversing into a building has both (David, 2026-12-31). Missing otherwise. |
 | `factors` | array | What police or the reports say the driver did wrong or what went wrong, any of `speeding`, `ran_stop_or_light` (a stop sign or red light), `impaired` (alcohol or drugs), `medical` (a medical event at the wheel). A witness's guess counts only once police confirm it. Unlike `charges`, it can be filled in when nobody is charged, for example when the driver died. |
 | `driver_after` | string | What the driver did after the crash, when reported: `stayed`, `fled` (a hit and run) or `left_unaware` (left, and police say they may not have known they hit someone, as with some highway crashes). Replaced a yes-only `fled` while v2 was being drafted (David, 2026-12-31). |
 | `charged` | boolean | `true` when police charged the driver; `false` when police said no charges had been laid as of the report, "no charges at this time" included (charges can come months later, and a correction then changes it). The site shows it as "No charges when reported". |
@@ -380,6 +381,7 @@ David opens a candidate issue, reads the source, and either closes it (not an in
 | People seriously injured | `serious` | Only with 2 or more people struck. |
 | Time | `time` | "17:40", "5:40 pm", "about 5:40 p.m.", "noon", or morning, afternoon, evening, night. Approval then fills in `light`. |
 | Where they were, Age group, Vehicle, Driver was | `place`, `age`, `vehicle`, `movement` | Dropdowns. |
+| Left the road | `left_road` | "yes" sets `left_road: true`. |
 | What went wrong | `factors` | Checkboxes. Typed into an issue by hand, one per line or separated by commas also works. |
 | After the crash | `driver_after` | Driver stayed, driver fled, or driver left, may not have known. |
 | Driver charged, Charges | `charged`, `charges` | Typing charges is enough to set `charged: true`. "No" sets `charged: false` (and a correction drops old charges). |

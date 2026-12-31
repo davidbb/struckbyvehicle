@@ -236,7 +236,7 @@ export function findGroup(story, recent, now) {
 
 export const FORM_FIELDS = ['Source URL', 'Archive URL', 'More sources', 'Date', 'Person struck was', 'Location', 'Coordinates',
   'Severity', 'People struck', 'People killed', 'People seriously injured', 'Time', 'Where they were', 'Age group',
-  'Vehicle', 'Driver was', 'What went wrong', 'After the crash', 'Driver charged', 'Charges', 'Notes', 'Source type'];
+  'Vehicle', 'Driver was', 'Left the road', 'What went wrong', 'After the crash', 'Driver charged', 'Charges', 'Notes', 'Source type'];
 
 // Short help for editing the body by hand, which shows none of the form's
 // descriptions. It sits above the first heading, so the approval parser skips it.
@@ -256,7 +256,7 @@ const FIELD_GUIDE = [
   '- **Where they were**: at a crossing, on the road, on the sidewalk, on a pathway, in a parking lot, in a driveway, in a park, inside a building.',
   '- **Age group**: child, teen, adult or senior, one person only.',
   '- **Vehicle**: car, SUV, pickup, van, truck, bus, school bus, train, motorcycle, other.',
-  '- **Driver was**: turning left, turning right, turning, reversing, left the road.',
+  '- **Driver was**: turning left, turning right, turning, reversing. **Left the road**: `yes` if the vehicle ended up on a sidewalk or pathway, in a park or building.',
   '- **What went wrong**: any of speeding, ran a stop sign or red light, impaired, medical event, one per line.',
   '- **After the crash**: driver stayed, driver fled, or driver left, may not have known.',
   '- **Driver charged**: `yes`, or `no` if police said no charges as of the report. **Charges**: as police word them.',

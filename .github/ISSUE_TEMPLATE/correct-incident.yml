@@ -149,7 +149,13 @@ body:
         - turning right
         - turning (direction not reported)
         - reversing
-        - left the road (onto a sidewalk, into a park or building)
+  - type: dropdown
+    id: left-road
+    attributes:
+      label: Left the road
+      description: "Only when the vehicle ended up somewhere cars shouldn't be."
+      options:
+        - "yes: onto a sidewalk or pathway, into a park or building"
   - type: checkboxes
     id: factors
     attributes:
@@ -204,6 +210,7 @@ body:
         - label: Age group
         - label: Vehicle
         - label: Driver was
+        - label: Left the road
         - label: What went wrong
         - label: After the crash
         - label: Driver charged

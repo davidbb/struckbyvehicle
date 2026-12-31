@@ -46,7 +46,7 @@ test('v2 fields validate', () => {
   assert.deepEqual(check({ time: 'night', light: 'dark' }), []);
   assert.ok(check({ time: 'night' }).length > 0, 'night needs light: dark');
   assert.deepEqual(check({ charged: false }), []);
-  assert.deepEqual(check({ place: 'park', movement: 'left_road', factors: ['speeding', 'ran_stop_or_light'] }), []);
+  assert.deepEqual(check({ place: 'park', movement: 'reversing', left_road: true, factors: ['speeding', 'ran_stop_or_light'] }), []);
   assert.deepEqual(check({ severity: 'killed', count: 3, killed: 1, serious: 2 }), []);
   assert.deepEqual(check({ severity: 'serious', count: 2, serious: 1 }), []);
 });
@@ -66,6 +66,8 @@ test('the validator catches v2 mistakes', () => {
     'bad factor': { factors: ['distracted'] },
     'bad vehicle': { vehicle: 'sedan' },
     'bad movement': { movement: 'u_turn' },
+    'left_road as movement': { movement: 'left_road' },
+    'left_road false': { left_road: false },
     'old fled field': { fled: true },
     'bad driver_after': { driver_after: 'ran' },
     'charged as text': { charged: 'yes' },

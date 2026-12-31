@@ -76,7 +76,6 @@ const MOVEMENTS = {
   'turning right': 'right_turn',
   'turning (direction not reported)': 'turning',
   reversing: 'reversing',
-  'left the road': 'left_road',
 };
 // "What went wrong" options, by their first words.
 const FACTORS = {
@@ -269,6 +268,11 @@ export function readForm(fields, kind) {
     if (unknown.length) errors.push(`Unknown answer "${unknown.join('", "')}" for "What went wrong".`);
     else if (factors.length) set.factors = factors;
   }
+  const left = fields['Left the road'];
+  if (left) {
+    if (/^yes/i.test(left)) set.left_road = true;
+    else errors.push(`Unknown answer "${left}" for "Left the road". Choose yes, or leave it blank.`);
+  }
   const after = fields['After the crash'];
   if (after) {
     const value = pick(AFTER, after);
@@ -326,7 +330,7 @@ export function nextId(prefix, date, takenIds) {
 // Field order in the file, so entries read the same way everywhere.
 const ORDER = [
   'id', 'date', 'time', 'light', 'mode', 'place', 'age', 'location', 'lat', 'lng',
-  'vehicle', 'movement', 'factors', 'driver_after', 'charged', 'charges',
+  'vehicle', 'movement', 'left_road', 'factors', 'driver_after', 'charged', 'charges',
   'severity', 'count', 'killed', 'serious', 'notes', 'updated', 'status', 'sources',
 ];
 
@@ -396,6 +400,7 @@ const CLEARABLE = {
   'Age group': ['age'],
   Vehicle: ['vehicle'],
   'Driver was': ['movement'],
+  'Left the road': ['left_road'],
   'What went wrong': ['factors'],
   'After the crash': ['driver_after'],
   'Driver charged': ['charged', 'charges'],

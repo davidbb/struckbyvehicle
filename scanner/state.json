@@ -73,7 +73,11 @@
   "news.google.com/rss/articles/CBMibEFVX3lxTE5PQm0wYWYtVVlWWmVxR3hfUFJxaVhTNWMySTctNkFPZTYtSi1WMXdBa0pJRFJKZXlfQjRmR2VYMWFESDEwMnVPYlR0M2dTWEdDOVBCdnRWbktyaHFwa0FXSXNNdVk2eURWbWJIMA": "2026-12-26",
   "news.google.com/rss/articles/CBMibEFVX3lxTE9ycjJaWFhDYVBmeHc0elI4Q1JCNzZTMjRtLXB3ZUdMVWtGOU9uMFQ1V0p2eWg1eHQ2dWRIN2pSeWFmSndpbEhYdTNfU2ZWd29TOUw3Zm1IV29Eazh3TWVRY0YxVnhFVlVmZ1Rvcw": "2026-12-26",
   "news.google.com/rss/articles/CBMiUEFVX3lxTE1jcjZlYWljbWFRUnN0ZWp2WW55enR5REplSkpJMXJ2UTZXclhteHFXay1xVUphNUlUWHhPcHJYNnVIZTlGSnJtTGNWZFJSLTQw": "2026-12-29",
-  "news.google.com/rss/articles/CBMiUEFVX3lxTE5tNWZUR1Zsd2FaX3VIMmc4UGxyMkFxVzVzYWpxT2ZlR1cxTDk5SkZwTUJXbVB5NHJKWVZia1FxV2QyOGFtclFLR3dxQTJKbDg5": "2026-12-29"
+  "news.google.com/rss/articles/CBMiUEFVX3lxTE5tNWZUR1Zsd2FaX3VIMmc4UGxyMkFxVzVzYWpxT2ZlR1cxTDk5SkZwTUJXbVB5NHJKWVZia1FxV2QyOGFtclFLR3dxQTJKbDg5": "2026-12-29",
+  "ottawa.citynews.ca/2026/12/31/auto-sector-braces-for-impact-as-u-s-tariff-deadline-approaches": "2026-12-31",
+  "news.google.com/rss/articles/CBMidEFVX3lxTE1jeTFJX21tYzN5ckZURzZmUTBvRUpZTGRSY2hmTWpZXzZfZ0RBZWNxQjF4aFdMYkVkMWI3NVhNWkdBcExhT3hxN3hnajRIUGJ4WDFoZ2xGTEdhbXI0bHg2TXNTbnY0UFN0ZEFNdEpEZ3dpTVpl": "2026-12-31",
+  "news.google.com/rss/articles/CBMiUEFVX3lxTE1fZURsbmdLU3VLakJaT0wwcUtkdVFxcG9aZ0VMdm03Mi13OF95Qm9rMjVVRHRSNWhtVklrS3hHR2JSZHhqZE1WdHhiMkhES2g3": "2026-12-31",
+  "news.google.com/rss/articles/CBMibEFVX3lxTFBvTi1zbDlLajFuczFjVHoxZHYwYWlRVEpSRG5PT0NLMDRBNUM0QWl6Z190c2x0Z2ZEbWR3djFPd25UdVRHT2ZLRFNCTldzVHFmUE55RGIzbzQ0blJXSE45cXE2RzJyUjBNaHJ5cQ": "2026-12-31"
  },
  "checked": {
   "ottawapolice.ca/en/news/posts/four-arrested-following-attempted-vehicle-thefts-in-south-manotick": "2026-12-12",
@@ -114,7 +118,8 @@
   "ottawapolice.ca/en/news/posts/homicide-unit-investigating-suspicious-death-on-stirling-avenue": "2026-12-30",
   "ottawapolice.ca/en/news/posts/update-charge-laid-in-stirling-avenue-homicide": "2026-12-30",
   "ottawapolice.ca/en/news/posts/update-man-charged-in-fatal-stabbing-at-royal-ottawa-mental-health-centre": "2026-12-30",
-  "ottawapolice.ca/en/news/posts/seeking-public-assistance-to-identify-suspect-in-thefts-from-vehicles-in-west-end": "2026-12-31"
+  "ottawapolice.ca/en/news/posts/seeking-public-assistance-to-identify-suspect-in-thefts-from-vehicles-in-west-end": "2026-12-31",
+  "ottawapolice.ca/en/news/posts/search-warrant-leads-to-significant-seizure-of-illegal-cannabis-and-tobacco-products": "2026-12-31"
  },
  "recent": [
   {
@@ -166,12 +171,80 @@
     "CBC"
    ],
    "open": false
+  },
+  {
+   "issue": 185,
+   "key": "ottawa.citynews.ca/2026/12/31/auto-sector-braces-for-impact-as-u-s-tariff-deadline-approaches",
+   "url": "https://ottawa.citynews.ca/2026/12/31/auto-sector-braces-for-impact-as-u-s-tariff-deadline-approaches/",
+   "headline": "Trump to hit Canada with 35 per cent tariff on passenger vehicles, auto parts",
+   "published": "2026-12-31T20:17:03.000Z",
+   "seenAt": "2027-01-01T01:23:53.215Z",
+   "tokens": [
+    "trump",
+    "hit",
+    "canada",
+    "35",
+    "per",
+    "cent",
+    "tariff",
+    "passenger",
+    "vehicles",
+    "auto",
+    "parts"
+   ],
+   "streets": [],
+   "outlets": [
+    "CityNews Ottawa"
+   ]
+  },
+  {
+   "issue": 186,
+   "key": "news.google.com/rss/articles/CBMidEFVX3lxTE1jeTFJX21tYzN5ckZURzZmUTBvRUpZTGRSY2hmTWpZXzZfZ0RBZWNxQjF4aFdMYkVkMWI3NVhNWkdBcExhT3hxN3hnajRIUGJ4WDFoZ2xGTEdhbXI0bHg2TXNTbnY0UFN0ZEFNdEpEZ3dpTVpl",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1jeTFJX21tYzN5ckZURzZmUTBvRUpZTGRSY2hmTWpZXzZfZ0RBZWNxQjF4aFdMYkVkMWI3NVhNWkdBcExhT3hxN3hnajRIUGJ4WDFoZ2xGTEdhbXI0bHg2TXNTbnY0UFN0ZEFNdEpEZ3dpTVpl?oc=5",
+   "headline": "Man dies after falling from ATV and being struck by another vehicle: SQ",
+   "published": "2026-12-31T20:21:29.000Z",
+   "seenAt": "2027-01-01T01:23:53.215Z",
+   "tokens": [
+    "dies",
+    "falling",
+    "atv",
+    "being",
+    "struck",
+    "another",
+    "vehicle",
+    "sq"
+   ],
+   "streets": [],
+   "outlets": [
+    "CBC"
+   ]
+  },
+  {
+   "issue": 187,
+   "key": "news.google.com/rss/articles/CBMiUEFVX3lxTE1fZURsbmdLU3VLakJaT0wwcUtkdVFxcG9aZ0VMdm03Mi13OF95Qm9rMjVVRHRSNWhtVklrS3hHR2JSZHhqZE1WdHhiMkhES2g3",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1fZURsbmdLU3VLakJaT0wwcUtkdVFxcG9aZ0VMdm03Mi13OF95Qm9rMjVVRHRSNWhtVklrS3hHR2JSZHhqZE1WdHhiMkhES2g3?oc=5",
+   "headline": "Two pedestrians in hospital, one fighting for life after south end collision",
+   "published": "2026-12-31T21:02:12.000Z",
+   "seenAt": "2027-01-01T01:23:53.215Z",
+   "tokens": [
+    "pedestrians",
+    "hospital",
+    "fighting",
+    "life",
+    "south",
+    "end",
+    "collision"
+   ],
+   "streets": [],
+   "outlets": [
+    "CBC"
+   ]
   }
  ],
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-31T16:24:45.420Z"
+   "lastOk": "2027-01-01T01:23:53.215Z"
   },
   "ottawa-sun": {
    "failures": 18,
@@ -181,26 +254,26 @@
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-31T16:24:45.420Z"
+   "lastOk": "2027-01-01T01:23:53.215Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2026-12-31T16:24:45.420Z"
+   "lastOk": "2027-01-01T01:23:53.215Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2026-12-31T16:24:45.420Z",
+   "lastOk": "2027-01-01T01:23:53.215Z",
    "lastError": "2026-12-26: fetch failed"
   },
   "ottawa-citizen": {
    "failures": 0,
    "lastError": "2026-12-24: HTTP 503",
-   "lastOk": "2026-12-31T16:24:45.420Z"
+   "lastOk": "2027-01-01T01:23:53.215Z"
   },
   "cbc-ottawa": {
    "failures": 0,
    "lastError": "2026-12-24: HTTP 503",
-   "lastOk": "2026-12-31T16:24:45.420Z"
+   "lastOk": "2027-01-01T01:23:53.215Z"
   },
   "google-news-en": {
    "failures": 0,

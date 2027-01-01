@@ -43,7 +43,7 @@
       <li><a href="../../data/ottawa.json" download><strong>ottawa.json</strong></a> (JSON): the main copy, with every incident and every field, including all sources and their archived copies. It also holds unconfirmed and retracted entries, marked with <code>status</code>. Best for programmers. <a href="#json">Fields explained below.</a></li>
       <li><a href="../../data/ottawa.geojson" download><strong>ottawa.geojson</strong></a> (GeoJSON): the incidents on the <a href="../map/">map</a>, as points, for map tools such as QGIS, uMap, Felt or geojson.io. <a href="#geojson">Fields explained below.</a></li>
       <li><a href="../../data/ottawa.csv" download><strong>ottawa.csv</strong></a> (CSV): the published incidents, one row each, for Excel, Google Sheets, LibreOffice, R or pandas. <a href="#csv">Columns explained below.</a></li>
-      <li><a href="../feed.xml"><strong>feed.xml</strong></a> (RSS): the 50 newest published incidents, for a feed reader such as Feedly, NetNewsWire or Thunderbird, so you hear about each new one. <a href="#rss">More below.</a></li>
+      <li><a href="../feed.xml"><strong>feed.xml</strong></a> (RSS): the 50 newest published incidents, for a feed reader such as Feedly, NetNewsWire or Thunderbird, so you hear about each new one. <a href="#rss">More below.</a> New incidents are also posted automatically to <a href="https://bsky.app/profile/struckbyvehicle.ca">@struckbyvehicle.ca on Bluesky</a>.</li>
     </ul>
     <p>The GeoJSON, CSV and RSS feed are made from the JSON automatically and hold only published incidents: the ones the site lists and counts.</p>
 
@@ -165,6 +165,7 @@
 
     <h2 id="rss">The RSS feed</h2>
     <p>To follow new incidents, add <code>https://struckbyvehicle.ca/ottawa/feed.xml</code> to your feed reader, or just paste <code>struckbyvehicle.ca/ottawa</code> and most readers will find it. Each item is one incident, newest first, dated by when it happened. It links to the incident on this site and includes our summary, the place and every source with its archived copy. Incidents we learn about late appear under their own date, so they may sit below newer ones. When we correct an incident, its item changes but stays the same item, so most readers won't show it as new.</p>
+    <p>You can also follow <a href="https://bsky.app/profile/struckbyvehicle.ca">@struckbyvehicle.ca on Bluesky</a>, which posts each new incident automatically with a link to it on this site. Incidents we learn about more than a month late, and most corrections, aren't posted there, so the RSS feed is the more complete way to follow.</p>
 
     <h2 id="using">Using the data</h2>
     <ul>
@@ -177,7 +178,7 @@
 
   <footer class="site-footer">
     <p><strong>Tracking since January 1, 2026.</strong> Pedestrians, cyclists, e-scooter and e-bike riders, and people using mobility devices. Every incident links to a public source.</p>
-    <p><a href="../">Incidents</a> <span aria-hidden="true">·</span> <a href="../map/">Map</a> <span aria-hidden="true">·</span> <a href="../about/">About and how we count</a></p>
+    <p><a href="../">Incidents</a> <span aria-hidden="true">·</span> <a href="../map/">Map</a> <span aria-hidden="true">·</span> <a href="../about/">About and how we count</a> <span aria-hidden="true">·</span> <a href="https://bsky.app/profile/struckbyvehicle.ca">Follow on Bluesky</a></p>
   </footer>
   <script data-goatcounter="https://struckbyvehicle.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

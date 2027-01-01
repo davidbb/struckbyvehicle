@@ -11,6 +11,7 @@ import {
 import {
   SEVERITY_COLORS, SEVERITY_LEGEND, MODE_LEGEND, symbolSvg, markerImageData,
 } from './map-icons.js';
+import { roadClassOf, ROAD_CLASS_LABELS } from './roads.js';
 
 const MAX_BOUNDS = [[-76.9, 44.6], [-74.7, 45.9]];
 // The urban core, for the first view when nothing is mapped yet.
@@ -26,6 +27,8 @@ const modeSelect = document.getElementById('filter-mode');
 const severitySelect = document.getElementById('filter-severity');
 const wardLabel = document.getElementById('ward-filter');
 const wardSelect = document.getElementById('filter-ward');
+const roadLabel = document.getElementById('road-filter');
+const roadSelect = document.getElementById('filter-road');
 const unverifiedBox = document.getElementById('filter-unverified');
 const unverifiedLegend = document.getElementById('legend-unverified');
 const noticeEl = document.getElementById('map-notice');
@@ -38,6 +41,9 @@ let map;
 let popup;
 let startYear; // the year shown when the address names none
 let wards = null; // Ward boundaries GeoJSON, when the city has a file.
+let roads = null; // Road classes GeoJSON, downloaded the first time the road filter is used.
+let roadsLoading = null;
+let roadsFailed = false;
 
 /** Shareable link to an incident on the Incidents list. */
 function permalink(id) {
@@ -227,6 +233,9 @@ function incidentDetails(incident, { compact = false } = {}) {
     const border = nextDoor.length ? ` (on the border with ${nextDoor.map(wardName).join(' and ')})` : '';
     box.append(el('p', 'incident-ward', wardName(ward) + border));
   }
+  // Only known once the road filter has been used (see loadRoads).
+  const roadClass = roadClassOf(incident, roads).class;
+  if (roadClass) box.append(el('p', 'incident-ward', ROAD_CLASS_LABELS[roadClass]));
   if (incident.notes && !compact) box.append(el('p', 'incident-notes', incident.notes));
   if (incident.updated && !compact) box.append(updatedLine(incident));
 
@@ -311,7 +320,16 @@ function onPointClick(e) {
 function currentFilters() {
   const year = yearSelect.value === ALL ? ALL : Number(yearSelect.value);
   const ward = wards ? wardSelect.value : ALL;
-  return { year, mode: modeSelect.value, severity: severitySelect.value, ward, wards, unverified: unverifiedBox.checked };
+  return {
+    year,
+    mode: modeSelect.value,
+    severity: severitySelect.value,
+    ward,
+    wards,
+    road: roads ? roadSelect.value : ALL,
+    roads,
+    unverified: unverifiedBox.checked,
+  };
 }
 
 function syncUrl(filters, defaultYear) {
@@ -320,6 +338,7 @@ function syncUrl(filters, defaultYear) {
   if (filters.mode !== ALL) params.set('mode', filters.mode);
   if (filters.severity !== ALL) params.set('severity', filters.severity);
   if (filters.ward !== ALL) params.set('ward', filters.ward);
+  if (filters.road !== ALL) params.set('road', filters.road);
   if (filters.unverified) params.set('unverified', '1');
   const qs = params.toString();
   history.replaceState(null, '', `${qs ? `?${qs}` : window.location.pathname}${window.location.hash}`);
@@ -341,7 +360,8 @@ function update({ fit = false, defaultYear } = {}) {
     : '';
   statusEl.textContent = (summary.total === 0
     ? `No documented incidents match these filters ${describeYear(filters.year)}${ward ? ` in ${wardName(ward)}` : ''}.`
-    : `${ward ? `${wardName(ward)}: ` : ''}${summary.text}`) + extra;
+    : `${ward ? `${wardName(ward)}: ` : ''}${summary.text}`) + extra
+    + (roadsFailed ? ' The road types could not be loaded, so this shows all roads.' : '');
   unverifiedLegend.hidden = !filters.unverified;
 
   emptyEl.hidden = summary.mapped > 0 || reports.some(hasCoordinates);
@@ -423,6 +443,7 @@ function goToLinkedIncident() {
     modeSelect.value = ALL;
     severitySelect.value = ALL;
     wardSelect.value = ALL;
+    roadSelect.value = ALL;
     unverifiedBox.checked = isUnverified(incident);
     update({ defaultYear: startYear });
   }
@@ -488,6 +509,36 @@ async function loadWards(src) {
   }
 }
 
+/**
+ * The road classes file is far bigger than the rest of the data (about 0.5 MB
+ * compressed), so it is downloaded only when someone filters by road type.
+ * If it can't be loaded, the filter goes back to all roads.
+ */
+async function loadRoads() {
+  if (roads || roadSelect.value === ALL) return;
+  statusEl.textContent = 'Loading road types…';
+  roadsLoading ??= fetch(app.dataset.roads).then((res) => {
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
+  });
+  try {
+    const data = await roadsLoading;
+    if (!Array.isArray(data?.features) || !data.features.length) throw new Error('No roads in the file');
+    roads = data;
+    roadsFailed = false;
+  } catch (err) {
+    console.error('Could not load road types', err);
+    roadsLoading = null; // so choosing a road type again retries
+    roadSelect.value = ALL;
+    roadsFailed = true;
+  }
+}
+
+async function onFilterChange() {
+  await loadRoads();
+  update({ fit: true, defaultYear: startYear });
+}
+
 async function load() {
   renderLegend();
   const today = todayInTimeZone();
@@ -520,11 +571,17 @@ async function load() {
   if (fromUrl.mode) modeSelect.value = fromUrl.mode;
   if (fromUrl.severity) severitySelect.value = fromUrl.severity;
   if (fromUrl.ward) wardSelect.value = fromUrl.ward;
+  // Road types are optional too: without a file there is no road filter.
+  roadLabel.hidden = !app.dataset.roads;
+  if (app.dataset.roads && fromUrl.road) {
+    roadSelect.value = fromUrl.road;
+    await loadRoads();
+  }
   if (fromUrl.unverified) unverifiedBox.checked = true;
   const reportCount = incidents.filter(isUnverified).length;
   document.getElementById('unverified-count').textContent = reportCount ? ` (${reportCount})` : '';
 
-  form.addEventListener('change', () => update({ fit: true, defaultYear: startYear }));
+  form.addEventListener('change', onFilterChange);
   form.addEventListener('submit', (e) => e.preventDefault());
 
   update();

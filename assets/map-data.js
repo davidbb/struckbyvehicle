@@ -1,6 +1,7 @@
 // Pure functions for the map page, shared with the Node tests. No DOM access here.
 
 import { publishedIncidents } from './incidents.js';
+import { roadClassOf, ROAD_CLASSES } from './roads.js';
 
 export const ALL = 'all';
 
@@ -64,7 +65,7 @@ export function isUnverified(incident) {
  * number or a numeric string. Retracted entries are never included.
  */
 export function filterIncidents(incidents, {
-  year = ALL, mode = ALL, severity = ALL, ward = ALL, wards = null, unverified = false,
+  year = ALL, mode = ALL, severity = ALL, ward = ALL, wards = null, road = ALL, roads = null, unverified = false,
 } = {}) {
   const pool = publishedIncidents(incidents);
   if (unverified) pool.push(...(Array.isArray(incidents) ? incidents : []).filter((i) => isUnverified(i) && typeof i.date === 'string'));
@@ -73,6 +74,7 @@ export function filterIncidents(incidents, {
     && (mode === ALL || modeKey(i) === mode)
     && (severity === ALL || severityKey(i) === severity)
     && (ward === ALL || wardsOf(i, wards).some((w) => w.id === ward))
+    && (road === ALL || (roadClassOf(i, roads).class || 'unknown') === road)
   ));
 }
 
@@ -242,11 +244,13 @@ export function parseFilters(search, years, wardIds = []) {
   const year = params.get('year');
   const mode = params.get('mode');
   const severity = params.get('severity');
+  const road = params.get('road');
   return {
     unverified: params.get('unverified') === '1' || undefined,
     year: year === ALL || years.includes(Number(year)) ? (year === ALL ? ALL : Number(year)) : undefined,
     mode: mode && MODES.includes(mode) ? mode : undefined,
     severity: severity && ['killed', 'serious', 'injured', 'unknown'].includes(severity) ? severity : undefined,
     ward: ward && wardIds.includes(ward) ? ward : undefined,
+    road: road && [...ROAD_CLASSES, 'unknown'].includes(road) ? road : undefined,
   };
 }

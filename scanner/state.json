@@ -195,7 +195,8 @@
    "streets": [],
    "outlets": [
     "CityNews Ottawa"
-   ]
+   ],
+   "open": false
   },
   {
    "issue": 186,
@@ -217,7 +218,8 @@
    "streets": [],
    "outlets": [
     "CBC"
-   ]
+   ],
+   "open": false
   },
   {
    "issue": 187,
@@ -238,13 +240,14 @@
    "streets": [],
    "outlets": [
     "CBC"
-   ]
+   ],
+   "open": false
   }
  ],
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2027-01-01T01:23:53.215Z"
+   "lastOk": "2027-01-01T12:48:17.234Z"
   },
   "ottawa-sun": {
    "failures": 18,
@@ -254,25 +257,25 @@
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2027-01-01T01:23:53.215Z"
+   "lastOk": "2027-01-01T12:48:17.234Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2027-01-01T01:23:53.215Z"
+   "lastOk": "2027-01-01T12:48:17.234Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2027-01-01T01:23:53.215Z",
+   "lastOk": "2027-01-01T12:48:17.234Z",
    "lastError": "2026-12-26: fetch failed"
   },
   "ottawa-citizen": {
-   "failures": 0,
-   "lastError": "2026-12-24: HTTP 503",
+   "failures": 1,
+   "lastError": "2027-01-01: HTTP 503",
    "lastOk": "2027-01-01T01:23:53.215Z"
   },
   "cbc-ottawa": {
-   "failures": 0,
-   "lastError": "2026-12-24: HTTP 503",
+   "failures": 1,
+   "lastError": "2027-01-01: HTTP 503",
    "lastOk": "2027-01-01T01:23:53.215Z"
   },
   "google-news-en": {

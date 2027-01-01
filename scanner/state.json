@@ -77,7 +77,8 @@
   "ottawa.citynews.ca/2026/12/31/auto-sector-braces-for-impact-as-u-s-tariff-deadline-approaches": "2026-12-31",
   "news.google.com/rss/articles/CBMidEFVX3lxTE1jeTFJX21tYzN5ckZURzZmUTBvRUpZTGRSY2hmTWpZXzZfZ0RBZWNxQjF4aFdMYkVkMWI3NVhNWkdBcExhT3hxN3hnajRIUGJ4WDFoZ2xGTEdhbXI0bHg2TXNTbnY0UFN0ZEFNdEpEZ3dpTVpl": "2026-12-31",
   "news.google.com/rss/articles/CBMiUEFVX3lxTE1fZURsbmdLU3VLakJaT0wwcUtkdVFxcG9aZ0VMdm03Mi13OF95Qm9rMjVVRHRSNWhtVklrS3hHR2JSZHhqZE1WdHhiMkhES2g3": "2026-12-31",
-  "news.google.com/rss/articles/CBMibEFVX3lxTFBvTi1zbDlLajFuczFjVHoxZHYwYWlRVEpSRG5PT0NLMDRBNUM0QWl6Z190c2x0Z2ZEbWR3djFPd25UdVRHT2ZLRFNCTldzVHFmUE55RGIzbzQ0blJXSE45cXE2RzJyUjBNaHJ5cQ": "2026-12-31"
+  "news.google.com/rss/articles/CBMibEFVX3lxTFBvTi1zbDlLajFuczFjVHoxZHYwYWlRVEpSRG5PT0NLMDRBNUM0QWl6Z190c2x0Z2ZEbWR3djFPd25UdVRHT2ZLRFNCTldzVHFmUE55RGIzbzQ0blJXSE45cXE2RzJyUjBNaHJ5cQ": "2026-12-31",
+  "news.google.com/rss/articles/CBMiUEFVX3lxTE1vWFA2YlJ3Ymtid0Fldm5mSklLd3VLbm5NS1BwU3VXSzBOTUJEZGJraXIxQm02QzB2VkFDUW1lRElDekJkYUp2M3hydUZWNjh1": "2027-01-01"
  },
  "checked": {
   "ottawapolice.ca/en/news/posts/four-arrested-following-attempted-vehicle-thefts-in-south-manotick": "2026-12-12",
@@ -119,32 +120,10 @@
   "ottawapolice.ca/en/news/posts/update-charge-laid-in-stirling-avenue-homicide": "2026-12-30",
   "ottawapolice.ca/en/news/posts/update-man-charged-in-fatal-stabbing-at-royal-ottawa-mental-health-centre": "2026-12-30",
   "ottawapolice.ca/en/news/posts/seeking-public-assistance-to-identify-suspect-in-thefts-from-vehicles-in-west-end": "2026-12-31",
-  "ottawapolice.ca/en/news/posts/search-warrant-leads-to-significant-seizure-of-illegal-cannabis-and-tobacco-products": "2026-12-31"
+  "ottawapolice.ca/en/news/posts/search-warrant-leads-to-significant-seizure-of-illegal-cannabis-and-tobacco-products": "2026-12-31",
+  "ottawapolice.ca/en/news/posts/missing-14-year-old-youth-to-locate": "2027-01-01"
  },
  "recent": [
-  {
-   "issue": 179,
-   "key": "news.google.com/rss/articles/CBMiUEFVX3lxTE1jcjZlYWljbWFRUnN0ZWp2WW55enR5REplSkpJMXJ2UTZXclhteHFXay1xVUphNUlUWHhPcHJYNnVIZTlGSnJtTGNWZFJSLTQw",
-   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1jcjZlYWljbWFRUnN0ZWp2WW55enR5REplSkpJMXJ2UTZXclhteHFXay1xVUphNUlUWHhPcHJYNnVIZTlGSnJtTGNWZFJSLTQw?oc=5",
-   "headline": "Man, struck and killed by 2 vehicles while crossing street in Sandwich Town",
-   "published": "2026-12-28T13:22:04.000Z",
-   "seenAt": "2026-12-29T22:13:35.293Z",
-   "tokens": [
-    "struck",
-    "killed",
-    "vehicles",
-    "while",
-    "crossing",
-    "street",
-    "sandwich",
-    "town"
-   ],
-   "streets": [],
-   "outlets": [
-    "CBC"
-   ],
-   "open": false
-  },
   {
    "issue": 180,
    "key": "news.google.com/rss/articles/CBMiUEFVX3lxTE5tNWZUR1Zsd2FaX3VIMmc4UGxyMkFxVzVzYWpxT2ZlR1cxTDk5SkZwTUJXbVB5NHJKWVZia1FxV2QyOGFtclFLR3dxQTJKbDg5",
@@ -247,7 +226,7 @@
  "feeds": {
   "ctv-ottawa": {
    "failures": 0,
-   "lastOk": "2027-01-01T12:48:17.234Z"
+   "lastOk": "2027-01-01T21:33:58.071Z"
   },
   "ottawa-sun": {
    "failures": 18,
@@ -257,26 +236,26 @@
   },
   "citynews-ottawa": {
    "failures": 0,
-   "lastOk": "2027-01-01T12:48:17.234Z"
+   "lastOk": "2027-01-01T21:33:58.071Z"
   },
   "radio-canada-ottawa": {
    "failures": 0,
-   "lastOk": "2027-01-01T12:48:17.234Z"
+   "lastOk": "2027-01-01T21:33:58.071Z"
   },
   "ottawa-police": {
    "failures": 0,
-   "lastOk": "2027-01-01T12:48:17.234Z",
+   "lastOk": "2027-01-01T21:33:58.071Z",
    "lastError": "2026-12-26: fetch failed"
   },
   "ottawa-citizen": {
-   "failures": 1,
+   "failures": 0,
    "lastError": "2027-01-01: HTTP 503",
-   "lastOk": "2027-01-01T01:23:53.215Z"
+   "lastOk": "2027-01-01T21:33:58.071Z"
   },
   "cbc-ottawa": {
-   "failures": 1,
+   "failures": 0,
    "lastError": "2027-01-01: HTTP 503",
-   "lastOk": "2027-01-01T01:23:53.215Z"
+   "lastOk": "2027-01-01T21:33:58.071Z"
   },
   "google-news-en": {
    "failures": 0,
